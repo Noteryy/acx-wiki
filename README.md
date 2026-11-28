@@ -2,7 +2,7 @@
 
 Wiki de fã do **Anime Champions X** (Roblox): calculadora de status, ranking, personagens, traits, tier list, Team Maker e combos.
 
-Site: https://noteryy.github.io/anime-champions-wiki/
+Site: https://noteryy.github.io/acx-wiki/
 
 Contato: Discord **notery_**
 
