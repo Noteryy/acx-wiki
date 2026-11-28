@@ -54,6 +54,14 @@
   --r-rare:#5fa2ff; --r-epic:#b77cff; --r-leg:#f2c14e; --r-myth:#ff6b74; --r-cosmic:#ff6ee8; --r-unk:#8d91a8;
   --t-sp:#ff6b7f; --t-s:#ffa04d; --t-a:#f5cf3a; --t-b:#5fcf7a; --t-c:#62a8f0;
   color-scheme:dark}
+:root[data-theme="gray"]{
+  --bg:#33363d; --panel:#3d4048; --panel-2:#484c55; --fg:#f2f3f6; --muted:#c4c7d1; --line:#575b66;
+  --accent:#a394ff; --accent-ink:#1d1b2e; --accent-soft:#4a4766;
+  --warn:#ffd08a; --warn-bg:#55462c; --ok:#7fe0b5; --ok-bg:#2d5245; --bad:#ffa3ab; --bad-bg:#5c3239;
+  --hp:#7fe0b5; --atk:#ff8a92; --abil:#ffb07a; --crit:#ffe07a; --dodge:#7fdde8; --spd:#cfd2dc;
+  --r-rare:#7ab4ff; --r-epic:#c495ff; --r-leg:#f5cd6a; --r-myth:#ff8a92; --r-cosmic:#ff8cee; --r-unk:#a7abbf;
+  --t-sp:#ff7d8f; --t-s:#ffad62; --t-a:#f7d54f; --t-b:#72d68b; --t-c:#78b5f2;
+  color-scheme:dark}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:15px;line-height:1.5}
@@ -70,7 +78,10 @@ a{color:var(--accent)}
 header.top{background:var(--panel);position:sticky;top:env(safe-area-inset-top,0px);z-index:5;box-shadow:0 1px 0 var(--line)}
 header.top::after{content:"";display:block;height:3px;background:linear-gradient(90deg,var(--r-rare),var(--r-epic),var(--r-leg),var(--r-myth),var(--r-cosmic))}
 header.top .wrap{padding-block:12px 0;display:flex;flex-direction:column;gap:6px}
-.brand{display:flex;align-items:baseline;gap:8px}
+.brand{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.brand h1{margin-right:2px}
+.prefs{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.prefs select{width:auto;padding:5px 8px;font-size:13px}
 .brand h1 span{background:linear-gradient(90deg,var(--accent),var(--r-cosmic));-webkit-background-clip:text;background-clip:text;color:transparent}
 .brand .by{font-family:var(--f-display);font-size:13px;font-weight:600;color:var(--muted)}
 .tabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
@@ -255,7 +266,7 @@ footer .formula{background:var(--panel-2);font-size:13.5px;color:var(--fg)}
 
 <header class="top">
   <div class="wrap">
-    <div class="brand"><h1><span>Anime Champions Wiki</span></h1><span class="by">by Notery</span></div>
+    <div class="brand"><h1><span>Anime Champions Wiki</span></h1><span class="by">by Notery</span><div class="prefs"><select id="selLang" aria-label="Idioma"><option value="pt">PT · Português</option><option value="en">EN · English</option></select><select id="selTheme" aria-label="Tema"><option value="light">☀ Claro</option><option value="dark">☾ Escuro</option><option value="gray">◐ Cinza</option></select></div></div>
     <nav class="tabs" role="tablist" aria-label="Seções">
       <button role="tab" data-v="calculadora">Calculadora</button>
       <button role="tab" data-v="ranking">Ranking</button>
@@ -464,6 +475,190 @@ footer .formula{background:var(--panel-2);font-size:13.5px;color:var(--fg)}
 
 <script>
 (function(){
+// ---------- idioma (PT/EN) e tema ----------
+const EN={
+// cabeçalho, abas, rodapé
+"Seções":"Sections","Calculadora":"Calculator","Personagens":"Characters","Colabore":"Contribute","Idioma":"Language","Tema":"Theme","☀ Claro":"☀ Light","☾ Escuro":"☾ Dark","◐ Cinza":"◐ Gray",
+"31 bonecos · 38 traits · atualizado com o update de 28/11/2026":"31 champions · 38 traits · updated for the 11/28/2026 update",
+"Os números podem mudar um pouco de conta para conta por causa da conquista que aumenta em 5% o poder dos seus personagens. Tentamos deixar o erro o menor possível.":"Numbers may vary a little between accounts because of the achievement that gives your champions +5% power. We try to keep the error as small as possible.",
+"Página de fã, sem ligação com o desenvolvedor. Os números podem mudar a cada update.":"Fan page, not affiliated with the developer. Numbers may change with each update.",
+"status = base Lv 1 × 2":"stats = Lv 1 base × 2","(nível − 1) ÷ 10":"(level − 1) ÷ 10",
+"× shiny (×1,25) × estrelas (1 + 0,25 por ★) × (1 + traits)":"× shiny (×1.25) × stars (1 + 0.25 per ★) × (1 + traits)",
+"× shiny × estrelas × (1 + soma das traits)":"× shiny × stars × (1 + sum of traits)",
+// calculadora
+"Modo":"Mode","Um boneco":"One champion","Comparar dois":"Compare two","Boneco":"Champion","Nível":"Level","Nível (deslizar)":"Level (slider)","Estrelas (★)":"Stars (★)","Estrelas":"Stars","Estrelas ★":"Stars ★","Shiny (✦)":"Shiny (✦)","Não":"No","Sim":"Yes","Sim ✦":"Yes ✦","Trait 2 (2★)":"Trait 2 (2★)","Sem trait":"No trait",
+"Vida":"HP","Ataque (DPS)":"Attack (DPS)","Dano/s total":"Total dmg/s","DPS + habilidade ÷ recarga":"DPS + ability ÷ cooldown","DPS + habilidades ÷ recarga":"DPS + abilities ÷ cooldown","boneco de cura":"healer",
+"Escudo":"Shield","escudo":"shield","Chance de crítico":"Crit chance","base + passiva + traits":"base + passive + traits","Esquiva":"Dodge","Velocidade":"Speed","de movimento":"movement","Recarga da habilidade":"Ability cooldown","sem mudança":"unchanged",
+"de vida e":"HP and","de DPS.":"DPS.","Como a conta funciona":"How the math works","×2 a cada 10":"×2 every 10","+7,18% por nível, igual em toda raridade":"+7.18% per level, same for every rarity","já vale no Lv 1":"applies from Lv 1","+25% por estrela; 2★ abre a 2ª trait":"+25% per star; 2★ unlocks the 2nd trait","somam entre si":"add together","Honoured One repetido conta 1 vez":"a duplicate Honoured One counts once",
+"A vida bate com os cards com erro abaixo de 1%. O dano pode sair até 5% diferente do seu card por causa da conquista que aumenta o poder dos bonecos.":"HP matches the in-game cards within 1%. Damage can be up to 5% off your card because of the achievement that boosts champion power.",
+"Crítico e esquiva somam a base do boneco, a passiva e as traits (Preciso e Ágil). O multiplicador base do crítico ainda não foi visto no jogo, então o crítico não entra no dano/s.":"Crit and dodge add the champion's base, passive and traits (Accurate and Agile). The base crit multiplier hasn't been seen in game yet, so crits are not included in dmg/s.",
+"A cura sobe mais rápido que a vida (72 → 80 do Lv 1 para o 2). Essa parte da fórmula ainda está aberta.":"Healing grows faster than HP (72 → 80 from Lv 1 to 2). That part of the formula is still open.",
+"A cura cresce mais rápido que a vida; o valor mostrado deve sair abaixo do real.":"Healing grows faster than HP; the value shown is probably lower than the real one.",
+"Commander dá +30% de dano ao time todo; isso não aparece no card. Veja no Team Maker.":"Commander gives +30% damage to the whole team; it doesn't show on the card. Check the Team Maker.",
+"Desde o update de 28/11, bonecos lendários ou abaixo não têm passiva.":"Since the 11/28 update, Legendary and lower champions have no passive.",
+"O dano da habilidade deste boneco ainda não fechou entre os prints (mudou no update de 28/11).":"This champion's ability damage still doesn't match across screenshots (it changed in the 11/28 update).",
+"Status":"Stat","DPS (ataque)":"DPS (attack)","Dano da habilidade":"Ability damage","Recarga (s)":"Cooldown (s)","Chance de crítico (%)":"Crit chance (%)","Dano crítico extra (%)":"Extra crit damage (%)","Esquiva (%)":"Dodge (%)",
+// ranking
+"Trait em todos":"Trait on all","Raridade":"Rarity","Todas":"All","Todos":"All","Ordenar por":"Sort by","Habilidade":"Ability","Tipo":"Type","Dano · Vida":"Damage · HP","Dano/s total ▼":"Total dmg/s ▼","Vida ▼":"HP ▼","DPS ▼":"DPS ▼","Habilidade ▼":"Ability ▼","cura":"heal",
+"Dano/s total = DPS + dano da habilidade ÷ recarga. Bonecos de cura ficam no fim do ranking de dano.":"Total dmg/s = DPS + ability damage ÷ cooldown. Healers are placed at the bottom of the damage ranking.",
+// raridades, funções, elementos, classes
+"Cósmico":"Cosmic","Mítico":"Mythic","Lendário":"Legendary","Épico":"Epic","Raro":"Rare","Secreto":"Secret",
+"Dano":"Damage","Tanque":"Tank","Apoio":"Support","Cura":"Healer","Função":"Role","Elemento":"Element","Classe":"Class",
+"Fogo":"Fire","Água":"Water","Natureza":"Nature","Luz":"Light","Trevas":"Dark","Faísca":"Spark","Normal":"Normal",
+"Mago":"Mage","Atirador":"Marksman","Vanguarda":"Vanguard","Suporte":"Support",
+// personagens
+"Buscar":"Search","nome, personagem, passiva…":"name, character, passive…","Nenhum boneco com esse filtro.":"No champion matches this filter.",
+"Vida Lv 1":"HP Lv 1","DPS Lv 1":"DPS Lv 1","Habilidade Lv 1":"Ability Lv 1","Cura Lv 1":"Heal Lv 1","Cura total":"Total healing","Passiva":"Passive","Onde pegar":"How to get","Dica":"Tip",
+"Sem passiva: lendários e abaixo perderam a passiva no update de 28/11.":"No passive: Legendary and lower champions lost their passive in the 11/28 update.",
+"Invocação, pity e evolução":"Summons, pity and evolution",
+"1 invocação: 100 Gems; 10 por 1.000 (900 com Hatch Lv 30). Garantido: Lendário em 60, Mítico em 400, Cósmico em 10.000.":"1 summon: 100 Gems; 10 for 1,000 (900 with Hatch Lv 30). Guaranteed: Legendary at 60, Mythic at 400, Cosmic at 10,000.",
+"Ascensão no Santuário (Champion City): pede cópias do boneco. Ki Warrior 1★→2★ pede 18 cópias; Killua e Solo Hunter pedem 2; Awakened Sorcerer 0★→1★ pede 4.":"Ascension at the Shrine (Champion City) costs copies of the champion. Ki Warrior 1★→2★ needs 18 copies; Killua and Solo Hunter need 2; Awakened Sorcerer 0★→1★ needs 4.",
+"Evoluções: Young Assassin → Lightning Assassin; Ki Warrior (épico) → Awakened Ki Warrior; Untouchable Sorcerer → Awakened Sorcerer (100 Shattered Earring + 2,5M Gold).":"Evolutions: Young Assassin → Lightning Assassin; Ki Warrior (epic) → Awakened Ki Warrior; Untouchable Sorcerer → Awakened Sorcerer (100 Shattered Earring + 2.5M Gold).",
+"Elementos: com vantagem você dá o dobro de dano. Código RELEASE: 1.000 Gems + 2 Vouchers.":"Elements: with advantage you deal double damage. Code RELEASE: 1,000 Gems + 2 Vouchers.",
+"Gojo cósmico":"Cosmic Gojo","Goku (épico)":"Goku (epic)","Killua (base)":"Killua (base form)",
+// onde pegar
+"Banner Fire Devil (Pirate Town), garantido em 10.000":"Fire Devil banner (Pirate Town), guaranteed at 10,000","Banner Fire Devil (Pirate Town), garantido em 400":"Fire Devil banner (Pirate Town), guaranteed at 400","Banner Fire Devil, garantido em 400":"Fire Devil banner, guaranteed at 400","Banner Solo Hunter (Curse City), garantido em 10.000":"Solo Hunter banner (Curse City), guaranteed at 10,000","Banner Wood Sage (Land of Ninjas), garantido em 10.000":"Wood Sage banner (Land of Ninjas), guaranteed at 10,000","Banner Wood Sage, garantido em 400":"Wood Sage banner, guaranteed at 400","Banner do mapa 4":"Map 4 banner","Banners de mapa":"Map banners","Banners de mapa, garantido em 400":"Map banners, guaranteed at 400","Banners de mapa, garantido em 60":"Map banners, guaranteed at 60","Boneco inicial":"Starter champion","Destaque do banner inicial (Blue Planet)":"Featured on the starter banner (Blue Planet)","Evolução do Ki Warrior (missão)":"Evolution of Ki Warrior (quest)","Evolução do Untouchable Sorcerer (100 Shattered Earring + 2,5M Gold)":"Evolution of Untouchable Sorcerer (100 Shattered Earring + 2.5M Gold)","Evolução do Young Assassin":"Evolution of Young Assassin",
+// passivas e habilidades (texto depois do nome)
+"— +2 sombras no máximo.":"— +2 max shadows.",
+"— +50% de dano acima de 90% de vida. 1★: aliados acima de 90% de vida também dão +15% de dano (os dois acima de 90%).":"— +50% damage above 90% HP. 1★: allies above 90% HP also deal +15% damage (both above 90%).",
+"— 3 golpes num inimigo + Queimadura Sagrada por 10 s, recarga 36 s, 11,8 s de conjuração.":"— 3 hits on one enemy + Holy Burn for 10 s, 36 s cooldown, 11.8 s cast.",
+"— 30% de esquiva; quem erra o ataque nele leva Burn (114 em 6 s no Lv 30); anda 2× mais rápido. 1★: 50% de esquiva e teleporta até o alvo.":"— 30% dodge; attackers who miss him are Burned (114 over 6 s at Lv 30); moves 2× faster. 1★: 50% dodge and warps to his target.",
+"— a cada 10 s a areia bloqueia um golpe num aliado. 1★: a Sand Tomb atordoa por 3 s.":"— every 10 s his sand blocks a hit on an ally. 1★: Sand Tomb stuns for 3 s.",
+"— abaixo de 30% de vida, volta com a vida cheia (Segundo Fôlego, 1× a cada 5 min). 1★: depois de voltar, dá dano dobrado por 40 s (Zenkai).":"— below 30% HP he recovers to full HP (Second Wind, once every 5 min). 1★: after recovering he deals double damage for 40 s (Zenkai).",
+"— as habilidades aplicam Burn. 1★: +100% de dano de Burn do time.":"— abilities apply Burn. 1★: +100% team Burn damage.",
+"— atinge um inimigo com um golpe enorme, recarga 30 s.":"— hits one enemy with a huge strike, 30 s cooldown.",
+"— avança causando dano, recarga 20 s.":"— dashes forward dealing damage, 20 s cooldown.",
+"— cria um clone de madeira mais fraco do próximo aliado do time. Recarrega 30 s depois que o clone cai; 4 s de conjuração.":"— grows a weaker wooden clone of the next ally in the team. Recharges 30 s after the clone falls; 4 s cast.",
+"— cura ele e os aliados próximos a cada 5 s. 1★: quando o clone cai, cura o resto do time (7.518 no card visto).":"— heals himself and nearby allies every 5 s. 1★: when his clone falls it heals the rest of the team (7,518 on the card seen).",
+"— cura o time, recarga 8 s.":"— heals the team, 8 s cooldown.","— cura os aliados a cada 5 s. 1★: curas não podem ser bloqueadas.":"— heals allies every 5 s. 1★: heals can't be blocked.",
+"— cura, recarga 11 s.":"— heal, 11 s cooldown.","— cura, recarga 16 s.":"— heal, 16 s cooldown.","— dano em um alvo, recarga 18,5 s.":"— single-target damage, 18.5 s cooldown.","— dano em área, recarga 17 s.":"— area damage, 17 s cooldown.","— dano em área, recarga 18 s. Quebra escudos de boss.":"— area damage, 18 s cooldown. Breaks boss shields.","— dano em área, recarga 27 s.":"— area damage, 27 s cooldown.",
+"— dano, recarga 10 s.":"— damage, 10 s cooldown.","— dano, recarga 12 s.":"— damage, 12 s cooldown.","— dano, recarga 15 s.":"— damage, 15 s cooldown.","— dano, recarga 18 s.":"— damage, 18 s cooldown.","— dano, recarga 8 s. Dano em área.":"— damage, 8 s cooldown. Area damage.",
+"— depois de 5 s sem levar dano de inimigo, a próxima Shuriken de Vento dá dano dobrado. 1★: a shuriken fortalecida deixa os aliados próximos Energizados por 5 s.":"— after 5 s without taking enemy damage, his next Wind Shuriken deals double damage. 1★: empowered shurikens Energise nearby allies for 5 s.",
+"— em vez de cair, luta com 1 de vida por 15 s; se for curado nesse tempo, sobrevive (1× a cada 5 min). 1★: o Gale Cleave aplica Bleed (3.816 em 6 s no card visto).":"— instead of being knocked out he fights on at 1 HP for 15 s; if healed in that time he survives (once every 5 min). 1★: Gale Cleave applies Bleed (3,816 over 6 s on the card seen).",
+"— enquanto ele está de pé, o time todo (ele incluso) recebe −12% de dano. 1★: −22%.":"— while he stands, the whole team (himself included) takes −12% damage. 1★: −22%.",
+"— escudo de 10 s, recarga 20 s.":"— 10 s shield, 20 s cooldown.",
+"— escudo no time todo por 4,5 s e apaga Burn; ele não ataca enquanto o escudo está ativo. 5 s de conjuração, recarga 20 s.":"— shields the whole team for 4.5 s and puts out Burns; he can't attack while the shield is up. 5 s cast, 20 s cooldown.",
+"— imune a Burn. 1★: o escudo também bloqueia golpes em área.":"— immune to Burn. 1★: the shield also blocks area hits.",
+"— imune a Stun e Slow. 1★: a Lança de Raio tem +50% de chance de crítico contra alvo atordoado.":"— immune to Stun and Slow. 1★: Lightning Lance has +50% crit chance against stunned enemies.",
+"— imune a atordoamento. 1★: −25% de recarga da habilidade.":"— immune to stun. 1★: −25% ability cooldown.",
+"— imune a todos os debuffs. 1★: escudos que ele quebra ficam quebrados +3 s.":"— immune to all debuffs. 1★: shields he breaks stay broken +3 s longer.",
+"— o ataque básico também acerta um segundo inimigo com 50% do dano (Chain Lightning). 1★: +50% de esquiva enquanto Energizado.":"— basic attacks also arc to a second enemy for 50% damage (Chain Lightning). 1★: +50% dodge while Energised.",
+"— recarga 17 s.":"— 17 s cooldown.","— recarga 18 s, deixa Energizado.":"— 18 s cooldown, makes him Energised.","— recarga 18 s.":"— 18 s cooldown.","— recarga 19,3 s.":"— 19.3 s cooldown.","— recarga 20 s.":"— 20 s cooldown.","— recarga 20 s. Invoca sombras que seguram dano.":"— 20 s cooldown. Summons shadows that soak damage.",
+"— rouba 15% do dano causado como vida. 1★: +50% de dano contra alvos com Bleed.":"— heals for 15% of the damage he deals. 1★: +50% damage against Bleeding enemies.",
+// nomes de habilidades e passivas
+"Assassinar":"Assassinate","Bola de Fogo":"Fireball","Bola de Fogo (área)":"Fireball (area)","Chuva de Flechas":"Arrow Rain","Corte Sombrio":"Shadow Slash","Corte Veloz":"Swift Slash","Corte de Alma":"Soul Slash","Curar":"Heal","Curar (cura)":"Heal (heal)","Domínio Infinito":"Infinite Domain","Escudo de Ki":"Ki Shield","Escudo de Ki (escudo 10 s)":"Ki Shield (10 s shield)","Espinhos de Gelo":"Ice Spikes","Explosão Roxa":"Purple Blast","Feixe de Aniquilação":"Obliteration Beam","Feixe de Ki":"Ki Beam","Fortificar":"Fortify","Fortificar (escudo 10 s)":"Fortify (10 s shield)","Jutsu de Cura":"Healing Jutsu","Jutsu de Cura (cura)":"Healing Jutsu (heal)","Lança de Raio":"Lightning Lance","Punho de Abalo":"Shock Fist","Rajada Demoníaca":"Demon Barrage","Rajada Gum Gum":"Gum Gum Barrage","Shuriken de Vento":"Wind Shuriken","Soco Acumulado":"Stockpile Punch","Sol de Fogo":"Fire Sun","Sol de Fogo (área)":"Fire Sun (area)","Healing Tide (cura)":"Healing Tide (heal)","Raging Guard (escudo 10 s)":"Raging Guard (10 s shield)","Sand Tomb (+Stun)":"Sand Tomb (+Stun)","Water Shield (escudo no time 4,5 s)":"Water Shield (4.5 s team shield)","Wood Cells (cura a cada 5 s)":"Wood Cells (heals every 5 s)",
+"Espírito de Luta":"Fighting Spirit","Olho Vidente":"Seeing Eye","Corpo Demoníaco":"Demonic Body","Rei Arrogante":"Arrogant King","Infinito":"Infinity","Exército de Sombras":"Shadow Army","Sopro da Natureza":"Nature's Breath","Vontade Inabalável":"Unyielding Will","Devorador de Chamas":"Flame Eater",
+// dicas
+"Aguenta 15 s com 1 de vida: com cura nesse tempo ele sobrevive. Com 1★ aplica Bleed, que liga o Demon Fighter.":"Holds on for 15 s at 1 HP: if healed in that time he survives. At 1★ he applies Bleed, which powers up Demon Fighter.",
+"Coloque o seu maior dano logo à direita dele: o clone copia esse boneco (mais fraco que o original). Com 1★ o clone cura o time ao cair.":"Put your highest damage right after him: the clone copies that champion (weaker than the original). At 1★ the clone heals the team when it falls.",
+"Com 1★ a Sand Tomb atordoa por 3 s: abre o combo do Traitor Ninja e da trait Executor. A areia bloqueia um golpe a cada 10 s.":"At 1★ Sand Tomb stuns for 3 s, enabling the Traitor Ninja combo and the Executioner trait. His sand blocks a hit every 10 s.",
+"Com 1★ tem +50% de chance de crítico na Lança de Raio contra alvo atordoado. Mira Certeira + Executor nele rendem muito.":"At 1★ Lightning Lance has +50% crit chance against stunned enemies. Deadeye + Executioner on him are great.",
+"Depois do nerf o Sol de Fogo dá pouco dano direto. Vale como suporte de Burn: com 1★ dá +100% de dano de Burn ao time.":"After the nerf Fire Sun deals little direct damage. He's worth it as Burn support: at 1★ he gives +100% Burn damage to the team.",
+"Dá +50% de dano com vida acima de 90%: precisa de cura constante (Water Goddess, Wood Sage). Com 1★ dá +15% ao time.":"Deals +50% damage above 90% HP, so he needs constant healing (Water Goddess, Wood Sage). At 1★ he gives +15% to the team.",
+"Explosão Roxa ficou 2× mais forte. Ainda é a peça mais barata para chegar no Awakened Sorcerer.":"Purple Blast got 2× stronger. Still the cheapest step towards Awakened Sorcerer.",
+"Healing Tide cura o time a cada 8 s. É a cura principal para manter o First King acima de 90% de vida.":"Healing Tide heals the team every 8 s. The main healer for keeping First King above 90% HP.",
+"Imune a todo debuff e a Domínio Infinito virou um golpe único enorme: ótimo contra boss. Combina com Demônio Carmesim.":"Immune to every debuff, and Infinite Domain became one huge strike: great against bosses. Pairs well with Crimson Demon.",
+"Maior dano/s do jogo depois do update e 30% de esquiva (50% com 1★). Ótimo alvo para o clone do Wood Sage e para o Honoured One.":"Highest dmg/s in the game after the update and 30% dodge (50% at 1★). Great target for Wood Sage's clone and for Honoured One.",
+"Maior dano/s entre os lendários depois do update (recarga de 10 s).":"Highest dmg/s among Legendaries after the update (10 s cooldown).",
+"Maior dano/s entre os míticos. Deixe ele atrás do tanque para não levar dano e manter a Shuriken de dano dobrado.":"Highest dmg/s among Mythics. Keep him behind the tank so he doesn't take damage and keeps the double-damage Shuriken.",
+"Maior vida do jogo. O escudo protege o time inteiro por 4,5 s e apaga Burn, mas ele não ataca enquanto isso.":"Highest HP in the game. His shield protects the whole team for 4.5 s and puts out Burns, but he can't attack meanwhile.",
+"O básico acerta 2 inimigos (Chain Lightning). Precisa ficar Energizado (Sage Ninja 1★ ou Medical Ninja) para usar os 50% de esquiva do 1★.":"Basic attacks hit 2 enemies (Chain Lightning). He needs to be Energised (Sage Ninja 1★) to use the 50% dodge from 1★.",
+"Rouba 15% do dano como vida sempre. Com 1★ e um Bounty Hunter 1★ no time, dá +50% de dano.":"Always heals for 15% of his damage. At 1★ with a 1★ Bounty Hunter on the team he deals +50% damage.",
+"Segunda maior vida e DPS entre os cósmicos. As sombras seguram golpes do boss. Bom com Lightspeed (bate muito no básico).":"Second-highest HP and DPS among Cosmics. His shadows soak boss hits. Good with Lightspeed (lots of basic attacks).",
+"Sem passiva desde o update de 28/11.":"No passive since the 11/28 update.",
+"Sem passiva, mas a cura ficou bem maior. Melhor cura até chegar na Water Goddess.":"No passive, but her heal got much bigger. Best healer until you get Water Goddess.",
+"Tanque de apoio: o time recebe −12% de dano (−22% com 1★) enquanto ele está de pé. Combina com Water Hashira.":"Support tank: the team takes −12% damage (−22% at 1★) while he stands. Pairs well with Water Hashira.",
+"Tanque lendário mais fácil: escudo de 10 s a cada 20 s e 442 de vida base.":"Easiest Legendary tank: 10 s shield every 20 s and 442 base HP.",
+"Volta com a vida cheia uma vez a cada 5 min. Com 1★ dá dano dobrado por 40 s depois de voltar.":"Recovers to full HP once every 5 min. At 1★ he deals double damage for 40 s after recovering.",
+// traits
+"O que cada trait muda e a chance de sair na máquina de Trait Reroll (muda um pouco por boneco, porque algumas só aparecem em certas classes). \"Poder\" aumenta ataque e habilidade; \"poder de habilidade\" só a habilidade. O slot 2 abre com 2★.":"What each trait does and its chance on the Trait Reroll machine (it varies a little per champion, since some traits only appear for certain classes). \"Power\" boosts attacks and abilities; \"ability power\" only abilities. Slot 2 unlocks at 2★.",
+"0,18% cada (Lucky 0,09%)":"0.18% each (Lucky 0.09%)","0,29–0,31% cada":"0.29–0.31% each","3,57% cada":"3.57% each","9,99% cada":"9.99% each","Champion 0,04% · Lightspeed 0,04–0,05% · Honoured One 0,02%":"Champion 0.04% · Lightspeed 0.04–0.05% · Honoured One 0.02%",
+"+0,25× de sorte de invocação":"+0.25× summon luck","+10% de Gold por abate":"+10% Gold per kill","+10% de esquiva, +25% de velocidade de movimento, Energizado ao esquivar":"+10% dodge, +25% move speed, Energised on dodge","+10% de poder":"+10% power","+10% de poder de habilidade, +10% de velocidade de habilidade":"+10% ability power, +10% ability speed","+10% de vida, −15% de duração de debuff em você":"+10% HP, −15% debuff duration on you",
+"+100% de dano ao longo do tempo (Burn, Bleed…), +40% de poder, +50% de duração dos status que aplica":"+100% damage over time (Burn, Bleed…), +40% power, +50% duration of statuses it applies",
+"+100% de poder do ataque básico, +100% de velocidade de ataque, +100% de velocidade de movimento, teleporta até o alvo em combate (nova)":"+100% basic power, +100% attack speed, +100% move speed, warps to target in combat (new)",
+"+100% de poder do ataque básico, +30% de velocidade de ataque, −30% de poder de habilidade":"+100% basic power, +30% attack speed, −30% ability power",
+"+12% de chance de crítico":"+12% crit chance","+120% de vida e +120% de poder (update: era +100%). Só 1 por time. Ficou mais rara (0,02%)":"+120% HP and +120% power (update: was +100%). Only 1 per team. Now rarer (0.02%)","+15% de Gold por abate":"+15% Gold per kill",
+"+15% de poder, +30% de dano contra alvo atordoado (Stun), +30% de dano contra alvo lento (Slow)":"+15% power, +30% damage vs Stunned, +30% damage vs Slowed","+15% de poder, +50% de dano contra chefes":"+15% power, +50% damage vs bosses","+15% de poder, 25% de chance de Bleed no ataque básico":"+15% power, 25% Bleed chance on basic attacks","+15% de poder, a habilidade atordoa (Stun)":"+15% power, abilities Stun",
+"+15% de poder, curas removem um debuff (Curse primeiro) e cura que enche a vida dá escudo de 4 s":"+15% power, heals cleanse a debuff (Curse first) and overheals give a 4 s shield","+15% de poder, habilidades aplicam Burn de 50% do poder de habilidade por 6 s":"+15% power, abilities apply Burn for 50% of ability power over 6 s",
+"+150% de XP por abate":"+150% XP per kill","+20% de chance de crítico":"+20% crit chance","+20% de esquiva, +40% de velocidade de movimento, Energizado ao esquivar":"+20% dodge, +40% move speed, Energised on dodge","+20% de poder":"+20% power","+20% de poder de habilidade, +18% de velocidade de habilidade":"+20% ability power, +18% ability speed","+20% de vida, −25% de duração de debuff":"+20% HP, −25% debuff duration",
+"+30% de dano do time; um segundo Commander não soma":"+30% team damage; a second Commander doesn't stack","+30% de poder":"+30% power","+30% de vida, −50% de duração de debuff, atrai os inimigos":"+30% HP, −50% debuff duration, taunts enemies","+300% de XP por abate":"+300% XP per kill","+35% de poder de habilidade, +30% de velocidade de habilidade":"+35% ability power, +30% ability speed","+40% de vida, −35% de duração de debuff":"+40% HP, −35% debuff duration",
+"+400% de poder de habilidade, −66,7% de velocidade de habilidade (recarga ×3). Visto só em Magos":"+400% ability power, −66.7% ability speed (cooldown ×3). Seen only on Mages","+5% de Gold por abate":"+5% Gold per kill","+5% de chance de crítico, +200% de dano crítico, +25% de poder (update: era +40% de poder)":"+5% crit chance, +200% crit damage, +25% power (update: was +40% power)","+5% de esquiva, +15% de velocidade de movimento, Energizado ao esquivar":"+5% dodge, +15% move speed, Energised on dodge","+50% de XP por abate":"+50% XP per kill",
+"+50% de vida (update: era +80%), +30% de poder, +50% de tamanho, −35% de duração de debuff, imune a Stun, não pode ser arremessado":"+50% HP (update: was +80%), +30% power, +50% size, −35% debuff duration, immune to Stun, can't be launched","+7% de chance de crítico":"+7% crit chance","+70% de vida, +70% de poder (nova no update de 28/11)":"+70% HP, +70% power (new in the 11/28 update)",
+"Mira Certeira (Deadeye)":"Deadeye","Demônio Carmesim":"Crimson Demon","Apoiador":"Supporter","Concussivo":"Concussive","Escaldante":"Searing","Executor":"Executioner","Farpado":"Barbed","Provocar":"Taunt","Tático":"Tactical",
+// tier list
+"Tier list baseada nos status, passivas e combos. Arraste os bonecos entre as linhas para montar a sua (no celular: toque no boneco e depois na letra da linha). Fica salva neste navegador.":"Tier list based on stats, passives and combos. Drag champions between rows to build your own (on mobile: tap a champion, then the row letter). It's saved in this browser.",
+"Voltar para a tier list original":"Reset to the original tier list","Copiar como texto":"Copy as text","Copiado.":"Copied.","Tier list original restaurada.":"Original tier list restored.","Selecione e copie o texto abaixo.":"Select and copy the text below.",
+"+50% de crítico contra atordoado com 1★.":"+50% crit vs stunned at 1★.","+50% de dano com vida cheia; 1★ dá +15% ao time.":"+50% damage at full HP; 1★ gives +15% to the team.","Básico acerta 2 alvos; ótimo com Energizado.":"Basic attacks hit 2 targets; great when Energised.","Clona o melhor dano do time e cura a cada 5 s.":"Clones the team's best damage dealer and heals every 5 s.","Healing Tide cura o time a cada 8 s.":"Healing Tide heals the team every 8 s.","Imune a debuffs e golpe único enorme contra boss.":"Immune to debuffs; huge single strike vs bosses.","Maior dano/s do jogo e 30–50% de esquiva.":"Highest dmg/s in the game and 30–50% dodge.","Maior dano/s entre os míticos.":"Highest dmg/s among Mythics.","Maior vida e escudo para o time todo.":"Highest HP and a shield for the whole team.","Nerfado: agora é suporte de Burn.":"Nerfed: now a Burn support.","Sobrevive 15 s com 1 de vida e aplica Bleed com 1★.":"Survives 15 s at 1 HP and applies Bleed at 1★.","Vida e DPS altíssimos; sombras seguram golpes.":"Very high HP and DPS; shadows soak hits.",
+// team maker
+"Boneco do slot":"Champion in slot","— vazio —":"— empty —","Tirar do time":"Remove from team","Escolha um boneco para este slot.":"Choose a champion for this slot.","Vida do time":"Team HP","sem bônus de time":"no team bonus","soma das curas por ciclo":"sum of heals per cycle","Todos no Lv 50, 2★":"All Lv 50, 2★","Limpar time":"Clear team","Contar bônus condicionais":"Count conditional bonuses","Contar o clone do Wood Sage":"Count Wood Sage's clone",
+"Commander: +30% de dano para o time todo.":"Commander: +30% damage for the whole team.","First King 1★: +15% de dano do time com aliados acima de 90% de vida.":"First King 1★: +15% team damage with allies above 90% HP.","Coloque um boneco à direita do Wood Sage: ele clona quem está ali.":"Put a champion to Wood Sage's right: he clones whoever is there.",
+"Sand Ninja 1★ atordoa: Traitor Ninja 1★ ganha +50% de chance de crítico na habilidade.":"Sand Ninja 1★ stuns: Traitor Ninja 1★ gets +50% ability crit chance.","Executor: +30% de dano contra os alvos atordoados pela Sand Tomb.":"Executioner: +30% damage vs targets stunned by Sand Tomb.","Water Hashira: escudo de 4,5 s no time todo a cada 20 s.":"Water Hashira: 4.5 s shield on the whole team every 20 s.","Symbol of Peace: o time recebe −12% de dano (−22% com 1★).":"Symbol of Peace: the team takes −12% damage (−22% at 1★).","Bounty Hunter + cura: ele sobrevive ao Last Stand se for curado nos 15 s.":"Bounty Hunter + healer: he survives Last Stand if healed within 15 s.",
+"Bleed do Zoro (1★): Demon Fighter 1★ dá +50% de dano em quem sangra.":"Zoro's Bleed (1★): Demon Fighter 1★ deals +50% damage to Bleeding enemies.","Sage Ninja deixa o Lightning Assassin Energizado.":"Sage Ninja keeps Lightning Assassin Energised.","Burn em dobro: Flame Pirate 1★ dá +100% de dano de Burn ao time.":"Double Burn: Flame Pirate 1★ gives +100% Burn damage to the team.","Mais de um Honoured One no time: só o primeiro conta.":"More than one Honoured One on the team: only the first counts.","Dois Commanders: o segundo não soma.":"Two Commanders: the second doesn't stack.","Sem cura: considere Water Goddess, Medical Ninja ou Wood Sage.":"No healer: consider Water Goddess, Medical Ninja or Wood Sage.","Sem tanque (Vanguarda).":"No tank (Vanguard).",
+// combos
+"Combinações que funcionam bem juntas. Clique em \"Montar no time\" para levar o combo ao Team Maker e ver quanto ele dá.":"Combinations that work well together. Click \"Build team\" to send the combo to the Team Maker and see its numbers.","Montar no time":"Build team","Dupla":"Duo","Trio":"Trio","Time":"Team","Traits":"Traits",
+"Atordoa e crita":"Stun and crit","Sangramento":"Bleed","Energizado":"Energised","Segunda chance":"Second chance","Burn do time":"Team Burn","Clone do melhor dano":"Clone the best damage","Muralha":"Wall","Vida sempre cheia":"Always full HP","Time de raid (cósmicos)":"Raid team (Cosmics)","Time só de míticos":"Mythic-only team","Começo de jogo (lendários)":"Early game (Legendaries)","Onde colocar cada trait":"Where to put each trait",
+"Com 1★, a Sand Tomb atordoa por 3 s e a Lança de Raio do Traitor Ninja 1★ ganha +50% de chance de crítico em alvo atordoado. A trait Executor dá mais +30% de dano contra atordoado.":"At 1★, Sand Tomb stuns for 3 s and a 1★ Traitor Ninja's Lightning Lance gets +50% crit chance on stunned targets. The Executioner trait adds +30% damage vs stunned.",
+"Os dois precisam de 1★: o Gale Cleave do Zoro aplica Bleed e o Demon Fighter dá +50% de dano em quem sangra, roubando 15% do dano como vida.":"Both need 1★: Zoro's Gale Cleave applies Bleed and Demon Fighter deals +50% damage to Bleeding enemies, healing for 15% of his damage.",
+"Com 1★, a Shuriken fortalecida do Naruto energiza os aliados por 5 s, e o Killua 1★ ganha +50% de esquiva enquanto Energizado. Mantenha o Naruto longe de dano para a Shuriken ficar fortalecida.":"At 1★, Naruto's empowered Shuriken Energises allies for 5 s, and a 1★ Killua gets +50% dodge while Energised. Keep Naruto away from damage so the Shuriken stays empowered.",
+"O Zoro luta 15 s com 1 de vida antes de cair; se for curado nesse tempo, sobrevive. A Healing Tide da Aqua a cada 8 s quase sempre salva ele.":"Zoro fights for 15 s at 1 HP before falling; if healed in that time he survives. Aqua's Healing Tide every 8 s almost always saves him.",
+"O Ace com 1★ dá +100% de dano de Burn para o time. O Fire Devil queima quem erra golpe nele. Escaldante e Draconic aumentam ainda mais o Burn.":"A 1★ Ace gives +100% Burn damage to the team. Fire Devil burns anyone who misses him. Searing and Draconic boost Burn even more.",
+"O Wood Sage clona o boneco à direita dele. Hoje o maior dano/s é do Fire Devil; Solo Hunter e Sage Ninja também são boas escolhas.":"Wood Sage clones the champion to his right. Right now Fire Devil has the highest dmg/s; Solo Hunter and Sage Ninja are good picks too.",
+"O escudo do Water Hashira protege o time por 4,5 s e apaga Burn; o Symbol of Peace reduz em 12% (22% com 1★) todo dano que o time recebe.":"Water Hashira's shield protects the team for 4.5 s and puts out Burns; Symbol of Peace cuts all damage the team takes by 12% (22% at 1★).",
+"O First King dá +50% de dano acima de 90% de vida (e +15% ao time com 1★). A Aqua cura a cada 8 s e o Wood Sage a cada 5 s, mantendo todo mundo lá em cima.":"First King deals +50% damage above 90% HP (and gives +15% to the team at 1★). Aqua heals every 8 s and Wood Sage every 5 s, keeping everyone topped up.",
+"Tanque com escudo no time, Wood Sage clonando o Fire Devil, Awakened Sorcerer para o golpe enorme no boss e Aqua curando.":"A tank shielding the team, Wood Sage cloning Fire Devil, Awakened Sorcerer for the huge strike on the boss and Aqua healing.",
+"Escudo no time, Gaara atordoando para o Sasuke critar, Naruto como maior dano mítico e Aqua curando.":"Team shield, Gaara stunning so Sasuke crits, Naruto as the top Mythic damage dealer and Aqua healing.",
+"Lendários não têm mais passiva, então vale quem tem mais status: Berserker para tanque, Tsunade para cura e Gum Gum Pirate + Young Assassin para dano.":"Legendaries no longer have passives, so pick by stats: Berserker to tank, Tsunade to heal and Gum Gum Pirate + Young Assassin for damage.",
+"Honoured One (+120%) no seu maior dano, só 1 por time. Champion (+70%) no segundo maior. Lightspeed em quem vive de ataque básico. Commander num suporte (só 1 conta). Demônio Carmesim no Awakened Sorcerer. O Giant caiu para +50% de vida: no tanque, Resistente III (+40%) fica perto.":"Honoured One (+120%) on your top damage dealer, only 1 per team. Champion (+70%) on the second. Lightspeed on basic-attack champions. Commander on a support (only 1 counts). Crimson Demon on Awakened Sorcerer. Giant dropped to +50% HP: on the tank, Tough III (+40%) is close.",
+// colabore
+"Ajude a completar a wiki.":"Help complete the wiki.","Achou um boneco novo do update que ainda não está aqui, ou um dado que está errado? Mande o print no Discord abaixo; depois de conferido, ele entra no site para todo mundo.":"Found a new champion from an update that isn't here yet, or wrong data? Send a screenshot. It goes to the wiki owner for review; if approved, it's added for everyone.",
+"Achou um boneco novo do update que ainda não está aqui, ou um dado que está errado? Mande o print no Discord abaixo; depois de conferido, ele entra no site para todo mundo.":"Found a new champion from an update that isn't here yet, or wrong data? Send the screenshot on Discord below; once checked, it's added for everyone.",
+"Fale direto comigo no Discord (mensagem privada)":"Message me directly on Discord (DM)","Mande os prints de bonecos novos, correções ou sugestões para a wiki.":"Send screenshots of new champions, corrections or suggestions for the wiki.","Copiar usuário":"Copy username","Copiado!":"Copied!","Selecionado: aperte Ctrl+C.":"Selected: press Ctrl+C.",
+"O formulário abaixo só funciona com a página aberta no claude.ai, com login e com permissão de contribuir. Se o botão de enviar estiver desligado, mande o print direto no Discord:":"The form below only works when the page is open on claude.ai, signed in and with contributor access. If the send button is disabled, send the screenshot directly on Discord:",
+"Mande o print do card (de preferência do":"Send the card screenshot (preferably from the","do jogo, no Lv 1) direto na DM do Discord":"in game, at Lv 1) directly by Discord DM to",", dizendo o nível, as estrelas, se é shiny e as traits do boneco.":", saying the champion's level, stars, whether it's shiny and its traits.",
+"Tipo de envio":"Submission type","Boneco novo":"New champion","Corrigir dado":"Fix data","Corrigir dado de um boneco":"Fix a champion's data","Nome do boneco":"Champion name","Nível no print":"Level in screenshot","Vida (HP)":"HP","Nome da habilidade":"Ability name","Passiva e observações":"Passive and notes","Print do card":"Card screenshot","Prévia do print":"Screenshot preview","Enviar para revisão":"Send for review","O que está errado":"What's wrong","Valor certo":"Correct value","Explique o erro":"Explain the error","Print que mostra o dado certo":"Screenshot showing the correct data","Enviar correção":"Send correction",
+"Elemento ou classe":"Element or class","Imagem":"Image","Outro":"Other","Outra":"Other","Recarga":"Cooldown","Seus envios":"Your submissions","Nenhum envio ainda.":"No submissions yet.","Envios recebidos (só o dono da wiki vê)":"Received submissions (only the wiki owner sees this)","Aprove ou recuse cada envio. Para colocar os aprovados no site, peça ao Claude: \"adicione os envios aprovados da wiki\".":"Approve or reject each submission. To add the approved ones to the site, ask Claude: \"add the approved wiki submissions\".","Atualizar":"Refresh",
+"Como tirar o melhor print":"How to take the best screenshot","Abra o":"Open the","Índice":"Index","do jogo e passe o mouse sobre o boneco: o card aparece no Lv 1, sem estrela, shiny ou trait.":"in game and hover over the champion: the card shows Lv 1 with no stars, shiny or trait.","Se usar o card do seu boneco, informe nível, estrelas (★ amarela), se é shiny (✦) e as traits que ele tem.":"If you use your own champion's card, include its level, stars (yellow ★), whether it's shiny (✦) and its traits.","Para traits, passe o mouse na trait para aparecer o texto com os valores.":"For traits, hover over the trait so the text with its values appears.",
+"Preencha nome, vida e DPS.":"Fill in name, HP and DPS.","Anexe o print do card: ele é obrigatório.":"Attach the card screenshot: it's required.","Escreva o valor certo.":"Write the correct value.","Anexe o print que mostra o dado certo: ele é obrigatório.":"Attach the screenshot showing the correct data: it's required.","Enviando…":"Sending…","Enviado para revisão. Obrigado!":"Sent for review. Thank you!","Você não tem permissão para enviar. Peça acesso de Contribuidor a quem compartilhou a wiki.":"You don't have permission to send. Ask whoever shared the wiki for Contributor access.","O envio não está disponível aqui: abra a wiki no claude.ai com login.":"Sending isn't available here: open the wiki on claude.ai while signed in.","Escolha um arquivo de imagem.":"Choose an image file.","Não consegui abrir essa imagem.":"Couldn't open that image.","A imagem ficou grande demais. Recorte o print e tente de novo.":"The image is too large. Crop the screenshot and try again.",
+"Aprovar":"Approve","Recusar":"Reject","Apagar":"Delete","pendente":"pending","aprovado":"approved","recusado":"rejected","Carregando…":"Loading…","Nenhum envio recebido ainda.":"No submissions received yet.","Não consegui carregar os envios.":"Couldn't load the submissions.","Não consegui carregar seus envios.":"Couldn't load your submissions.","Não consegui salvar.":"Couldn't save.","Print enviado":"Submitted screenshot","Print ampliado":"Enlarged screenshot"
+};
+const RAR_EN={"Raro":"Rare","Épico":"Epic","Lendário":"Legendary","Mítico":"Mythic","Cósmico":"Cosmic"};
+const TRW={"Forte":"Strong","Resistente":"Tough","Feiticeiro":"Sorcerer","Preciso":"Accurate","Ágil":"Agile","Gênio":"Genius","Rico":"Rich","Provocar":"Taunt","Tático":"Tactical","Farpado":"Barbed","Concussivo":"Concussive","Escaldante":"Searing","Apoiador":"Supporter","Executor":"Executioner","Mira Certeira":"Deadeye","Demônio Carmesim":"Crimson Demon"};
+const trName=s=>{const m=s.match(/^(.+?)( I{1,3})?$/);return (TRW[m[1]]||m[1])+(m[2]||"")};
+const PAT=[
+ [/^(.+) \((Raro|Épico|Lendário|Mítico|Cósmico)(, \+30% time)?\)$/,m=>trName(m[1])+" ("+RAR_EN[m[2]]+(m[3]?", +30% team":"")+")"],
+ [/^(Forte|Resistente|Feiticeiro|Preciso|Ágil|Gênio|Rico)( I{1,3})$/,m=>trName(m[0])],
+ [/^Editar (.+)$/,m=>"Edit "+m[1]],[/^Escolher boneco do slot (\d)$/,m=>"Choose champion for slot "+m[1]],[/^Mover para (.+)$/,m=>"Move to "+m[1]],
+ [/^base Lv 1: (.+)$/,m=>"Lv 1 base: "+m[1]],[/^recarga (.+) s$/,m=>"cooldown "+m[1]+" s"],[/^a cada (.+) s$/,m=>"every "+m[1]+" s"],[/^base (.+) s$/,m=>"base "+m[1]+" s"],
+ [/^Do nível (\d+) para o (\d+):$/,m=>"From level "+m[1]+" to "+m[2]+":"],[/^de DPS\. Com 10 níveis a mais \(Lv (\d+)\):$/,m=>"DPS. With 10 more levels (Lv "+m[1]+"):"],
+ [/^(\d+) de (\d+) bonecos$/,m=>m[1]+" of "+m[2]+" champions"],[/^(\d+) bonecos( \+ clone)?$/,m=>m[1]+" champions"+(m[2]||"")],[/^com ×(.+) de bônus do time$/,m=>"with ×"+m[1]+" team bonus"],
+ [/^\+(\d+)% de dano crítico$/,m=>"+"+m[1]+"% crit damage"],
+ [/^Wood Sage clona (.+) \(o próximo boneco à direita dele\)\.$/,m=>"Wood Sage clones "+m[1]+" (the next champion to his right)."],
+ [/^Agora toque na letra da linha para mover (.+)\.$/,m=>"Now tap the row letter to move "+m[1]+"."],[/^(.+) movido para (.+)\.$/,m=>m[1]+" moved to "+m[2]+"."],
+ [/^(\d+) pendente\(s\)$/,m=>m[1]+" pending"],[/^Boneco novo: (.+)$/,m=>"New champion: "+m[1]],[/^Correção: (.+) — (.+)$/,m=>"Correction: "+m[1]+" — "+(EN[m[2]]||m[2])],
+ [/^Não consegui enviar \((.+)\)\. Tente de novo\.$/,m=>"Couldn't send ("+m[1]+"). Try again."],
+ [/^([^:]+): (.+)$/,m=>{const parts=m[2].split(" + ");if(!parts.some(p=>EN[p]||TRW[p.replace(/ I{1,3}$/,"")]))return null;return m[1]+": "+parts.map(p=>EN[p]||trName(p)).join(" + ")}]
+];
+let LANG="pt";try{LANG=localStorage.getItem("acx-lang")==="en"?"en":"pt"}catch(e){}
+function trText(s){const k=s.trim();if(!k)return null;if(EN[k]!==undefined)return EN[k];for(const [re,f] of PAT){const m=k.match(re);if(m){const r=f(m);if(r)return r}}return null}
+const I18N_ATTRS=["placeholder","title","aria-label","alt"];
+const TXT=new WeakMap();
+function i18nNode(n){
+  if(n.nodeType===3){const p=n.parentElement;if(!p||p.closest("script,style"))return;let rec=TXT.get(n);
+    if(LANG==="en"){if(rec&&n.nodeValue===rec.en)return;const pt=n.nodeValue,t=trText(pt);if(t===null){TXT.delete(n);return}
+      const en=pt.replace(pt.trim(),t);TXT.set(n,{pt,en});n.nodeValue=en}
+    else if(rec&&n.nodeValue===rec.en){n.nodeValue=rec.pt;TXT.delete(n)}
+    return}
+  if(n.nodeType!==1||n.closest("script,style"))return;
+  I18N_ATTRS.forEach(a=>{if(!n.hasAttribute(a))return;const key="data-pt-"+a;const cur=n.getAttribute(a);
+    if(LANG==="en"){if(n.hasAttribute(key)&&cur===n.getAttribute("data-en-"+a))return;const t=trText(cur);if(t===null)return;n.setAttribute(key,cur);n.setAttribute("data-en-"+a,t);n.setAttribute(a,t)}
+    else if(n.hasAttribute(key)&&cur===n.getAttribute("data-en-"+a)){n.setAttribute(a,n.getAttribute(key));n.removeAttribute(key);n.removeAttribute("data-en-"+a)}});
+  const w=document.createTreeWalker(n,5);let x;while(x=w.nextNode()){if(x!==n)i18nNode(x)}
+}
+let I18N_BUSY=false;
+function i18nAll(){I18N_BUSY=true;i18nNode(document.body);I18N_BUSY=false}
+new MutationObserver(ms=>{if(LANG!=="en"||I18N_BUSY)return;I18N_BUSY=true;ms.forEach(m=>{if(m.type==="characterData")i18nNode(m.target);else if(m.type==="attributes")i18nNode(m.target);else m.addedNodes.forEach(i18nNode)});I18N_BUSY=false})
+ .observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:I18N_ATTRS});
+
 const DB=[
  {"n":"Wood Sage","a":"Hashirama","r":"cosmic","el":"Nature","cl":"Support","role":"Suporte","icon":"wood-sage","b":{"hp":330.1,"dps":9.1,"ab":26.1,"cd":5,"heal":true,"healUnsure":true,"spd":16,"abn":"Wood Cells (cura a cada 5 s)","src":"card Lv 41 após o update (Executor)"},"ab":"Wood Clone: cria um clone de madeira mais fraco do próximo aliado do time. Recarrega 30 s depois que o clone cai; 4 s de conjuração.","pa":"Wood Cells: cura ele e os aliados próximos a cada 5 s. 1★: quando o clone cai, cura o resto do time (7.518 no card visto).","get":"Banner Wood Sage (Land of Ninjas), garantido em 10.000","note":"Coloque o seu maior dano logo à direita dele: o clone copia esse boneco (mais fraco que o original). Com 1★ o clone cura o time ao cair."},
  {"n":"Fire Devil","a":"","r":"cosmic","el":"Fire","cl":"Slayer","role":"Dano","icon":"fire-devil","b":{"hp":410,"dps":27.7,"ab":586,"cd":20,"spd":35,"dodge":30,"abn":"Flame Dash","src":"card Lv 30 sem trait após o update"},"ab":"Flame Dash: avança causando dano, recarga 20 s.","pa":"Afterimage: 30% de esquiva; quem erra o ataque nele leva Burn (114 em 6 s no Lv 30); anda 2× mais rápido. 1★: 50% de esquiva e teleporta até o alvo.","get":"Banner Fire Devil (Pirate Town), garantido em 10.000","note":"Maior dano/s do jogo depois do update e 30% de esquiva (50% com 1★). Ótimo alvo para o clone do Wood Sage e para o Honoured One."},
@@ -564,7 +759,7 @@ const ROL={Dano:"Dano",Tanque:"Tanque",Suporte:"Apoio",Cura:"Cura"};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const numv=id=>{const v=parseFloat($(id).value);return isFinite(v)?v:0};
-function fmt(v,d){if(!isFinite(v))return"—";const a=Math.abs(v);for(const[x,s]of[[1e12,"T"],[1e9,"B"],[1e6,"M"]])if(a>=x)return(v/x).toLocaleString("pt-BR",{maximumFractionDigits:2})+s;return v.toLocaleString("pt-BR",{maximumFractionDigits:d==null?0:d})}
+function fmt(v,d){if(!isFinite(v))return"—";const a=Math.abs(v);for(const[x,s]of[[1e12,"T"],[1e9,"B"],[1e6,"M"]])if(a>=x)return(v/x).toLocaleString(LANG==="en"?"en-US":"pt-BR",{maximumFractionDigits:2})+s;return v.toLocaleString(LANG==="en"?"en-US":"pt-BR",{maximumFractionDigits:d==null?0:d})}
 const initials=n=>n.split(/\s+/).filter(w=>/^[A-Za-zÀ-ú]/.test(w)).slice(0,2).map(w=>w[0]).join("").toUpperCase();
 const imgOf=c=>c.icon?'<img src="icons/'+c.icon+'.webp" alt="" loading="lazy">':'<span class="ini">'+esc(initials(c.n))+'</span>';
 function face(c,cls){return '<div class="'+cls+' '+(c.r||"unk")+'">'+imgOf(c)+'</div>'}
@@ -635,7 +830,7 @@ function renderCalc(){
   const notes=[];if(c.r!=="cosmic"&&c.r!=="myth")notes.push("Desde o update de 28/11, bonecos lendários ou abaixo não têm passiva.");if(c.b.abUnsure)notes.push("O dano da habilidade deste boneco ainda não fechou entre os prints (mudou no update de 28/11).");if(c.b.dpsUnsure)notes.push("O DPS deste boneco ainda é do card antigo; a vida e a habilidade já são do update de 28/11.");
   if(c.b.heal&&A.L>1)notes.push("A cura cresce mais rápido que a vida; o valor mostrado deve sair abaixo do real.");
   if(A.ids.includes("commander"))notes.push("Commander dá +30% de dano ao time todo; isso não aparece no card. Veja no Team Maker.");
-  $("warn").hidden=!notes.length;$("warn").textContent=notes.join(" ");
+  $("warn").hidden=!notes.length;$("warn").innerHTML=notes.map(n=>"<span>"+esc(n)+"</span>").join(" ");
 }
 function renderCompare(){
   const A=readCfg("A2"),B=readCfg("B");
@@ -675,7 +870,7 @@ $("fgroups").addEventListener("click",e=>{const b=e.target.closest(".fchip");if(
 $("q").addEventListener("input",renderCards);
 function tierOf(n){const tl=getTL();for(const [t] of TIERS)if((tl[t]||[]).includes(n))return t;return""}
 const tierColor=t=>(TIERS.find(x=>x[0]===t)||[0,"--line"])[1];
-function splitName(s){const i=s.indexOf(":");return i>0&&i<40?'<b>'+esc(s.slice(0,i))+'</b> — '+esc(s.slice(i+1).trim()):esc(s)}
+function splitName(s){const i=s.indexOf(":");return i>0&&i<40?'<b>'+esc(s.slice(0,i))+'</b> <span>— '+esc(s.slice(i+1).trim())+'</span>':esc(s)}
 function renderCards(){
   const q=$("q").value.trim().toLowerCase();
   const list=DB.filter(c=>(!FILT.r||c.r===FILT.r)&&(!FILT.role||c.role===FILT.role)&&(!FILT.el||c.el===FILT.el)&&(!FILT.cl||c.cl===FILT.cl)&&(!q||[c.n,c.a,c.ab,c.pa,c.note,c.el,c.cl,c.get].join(" ").toLowerCase().includes(q)));
@@ -766,9 +961,9 @@ function renderTeam(){
   const n=R.mem.filter(x=>x.c).length;
   $("tmSum").innerHTML=
     '<div class="stat hp"><span class="k">Vida do time</span><span class="v">'+fmt(R.H)+'</span><span class="s">'+n+' bonecos'+(R.cloneOf?' + clone':'')+'</span></div>'+
-    '<div class="stat atk"><span class="k">DPS (ataque)</span><span class="v">'+fmt(R.D)+'</span><span class="s">'+(R.teamMul>1?'com ×'+R.teamMul.toFixed(2).replace(".",",")+' de bônus do time':'sem bônus de time')+'</span></div>'+
+    '<div class="stat atk"><span class="k">DPS (ataque)</span><span class="v">'+fmt(R.D)+'</span><span class="s">'+(R.teamMul>1?'com ×'+(LANG==="en"?R.teamMul.toFixed(2):R.teamMul.toFixed(2).replace(".",","))+' de bônus do time':'sem bônus de time')+'</span></div>'+
     '<div class="stat big"><span class="k">Dano/s total</span><span class="v">'+fmt(R.T)+'</span><span class="s">DPS + habilidades ÷ recarga</span></div>'+
-    '<div class="stat dg"><span class="k">Cura</span><span class="v">'+(R.heal?fmt(R.heal):"—")+'</span><span class="s">soma das curas por ciclo</span></div>';
+    '<div class="stat dg"><span class="k">Cura total</span><span class="v">'+(R.heal?fmt(R.heal):"—")+'</span><span class="s">soma das curas por ciclo</span></div>';
   const has=k=>R.names.has(k),syn=[],bad=[];
   if(R.hasCmd)syn.push("Commander: +30% de dano para o time todo.");
   if(R.cond&&R.fk&&R.fk.m.st>=1)syn.push("First King 1★: +15% de dano do time com aliados acima de 90% de vida.");
@@ -887,11 +1082,25 @@ document.addEventListener("click",e=>{const im=e.target.closest("img[data-zoom]"
   }catch(e){off()}
 })();
 
+// ---------- idioma e tema: controles ----------
+function curView(){const v=location.hash.slice(1);return VIEWS.includes(v)?v:"calculadora"}
+function setLang(v){LANG=v==="en"?"en":"pt";try{localStorage.setItem("acx-lang",LANG)}catch(e){}
+  document.documentElement.lang=LANG==="en"?"en":"pt-BR";
+  $("selLang").value=LANG;
+  i18nAll();renderCalc();show(curView());if(LANG==="en")i18nAll()}
+$("selLang").addEventListener("change",()=>setLang($("selLang").value));
+function setTheme(v,save){document.documentElement.setAttribute("data-theme",v);if(save){try{localStorage.setItem("acx-theme",v)}catch(e){}}
+  $("selTheme").value=v}
+$("selTheme").addEventListener("change",()=>setTheme($("selTheme").value,true));
+(()=>{let s=null;try{s=localStorage.getItem("acx-theme")}catch(e){}
+  if(s)setTheme(s,false);else{const cur=document.documentElement.getAttribute("data-theme");const eff=cur==="light"||cur==="dark"?cur:(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");
+    $("selTheme").value=eff}})();
 // ---------- modo site (GitHub Pages) ----------
 if(!window.claude){["segForm","formNovo","formCor","myList","inbox"].forEach(id=>{const el=$(id);if(el){const p=el.closest(".panel")||el;p.hidden=true}});$("colabOff").innerHTML="Mande o print do card (de preferência do <b>Índice</b> do jogo, no Lv 1) direto na DM do Discord <b>notery_</b>, dizendo o nível, as estrelas, se é shiny e as traits do boneco.";$("colabOff").hidden=false;}
 // ---------- início ----------
 buildPick("A","Traitor Ninja");buildPick("A2","Traitor Ninja");buildPick("B","Bounty Hunter");
 renderCalc();show(location.hash.slice(1));
+if(LANG==="en"){$("selLang").value="en";document.documentElement.lang="en";i18nAll()}
 })();
 </script>
 
