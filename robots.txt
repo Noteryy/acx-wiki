@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://noteryy.github.io/anime-champions-wiki/sitemap.xml

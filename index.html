@@ -1,0 +1,898 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Anime Champions Wiki — calculadora, tier list e status | Anime Champions X</title>
+<meta name="description" content="Wiki do Anime Champions X (Roblox): calculadora de status, ranking de dano, todos os personagens com passivas e habilidades, traits com chances, tier list, Team Maker e combos. Atualizado com o update de 28/11/2026.">
+<meta name="keywords" content="Anime Champions X, ACX, Roblox, wiki, tier list, traits, calculadora, status, personagens, combos">
+<meta name="author" content="Notery">
+<link rel="canonical" href="https://noteryy.github.io/anime-champions-wiki/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Anime Champions Wiki by Notery">
+<meta property="og:description" content="Calculadora, ranking, tier list, traits e Team Maker do Anime Champions X.">
+<meta property="og:url" content="https://noteryy.github.io/anime-champions-wiki/">
+<meta property="og:image" content="https://noteryy.github.io/anime-champions-wiki/icons/fire-devil.webp">
+<link rel="icon" href="icons/fire-devil.webp">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
+</head>
+<body>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: app em abas — cabeçalho fixo com marca e abas; cada aba é uma ferramenta; cores por raridade, elemento, classe e função. */
+:root{
+  --bg:#f3f4f8; --panel:#ffffff; --panel-2:#eceef5; --fg:#161827; --muted:#5c6078; --line:#d8dbe6;
+  --accent:#5b3df5; --accent-ink:#ffffff; --accent-soft:#e7e2ff;
+  --warn:#9a5b00; --warn-bg:#fff3dc; --ok:#137a4b; --ok-bg:#ddf5e9; --bad:#b42335; --bad-bg:#fde3e6;
+  --hp:#1f9d55; --atk:#d3333f; --abil:#e8590c; --crit:#c99a00; --dodge:#0c8599; --spd:#5c6078;
+  --r-rare:#2f74d0; --r-epic:#8a3fd1; --r-leg:#c99400; --r-myth:#d3333f; --r-cosmic:#c42bb0; --r-unk:#7b7f93;
+  --t-sp:#e0405a; --t-s:#f08a24; --t-a:#e6b800; --t-b:#3fae5a; --t-c:#3a86d6;
+  --c-fire:#e8590c; --c-water:#1c7ed6; --c-nature:#2b9348; --c-light:#e0a100; --c-dark:#6741d9; --c-spark:#0ea5b7; --c-normal:#7c8591;
+  --c-slayer:#d6336c; --c-mage:#9c36b5; --c-marksman:#e67700; --c-vanguard:#1864ab; --c-support:#2b8a3e;
+  --c-dano:#e03131; --c-tanque:#1971c2; --c-suporte:#0c8599; --c-cura:#2f9e44;
+  --f-display:"Chakra Petch","Segoe UI",system-ui,sans-serif;
+  --f-body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0e0f17; --panel:#171927; --panel-2:#1f2233; --fg:#e9eaf3; --muted:#9a9eb8; --line:#2c3047;
+  --accent:#8f7bff; --accent-ink:#0e0f17; --accent-soft:#2a2350;
+  --warn:#ffc266; --warn-bg:#3a2a10; --ok:#5fd6a0; --ok-bg:#12352a; --bad:#ff8a95; --bad-bg:#3d1820;
+  --hp:#5fd6a0; --atk:#ff6b74; --abil:#ff9a4d; --crit:#ffd54a; --dodge:#4fd1e0; --spd:#b3b7cf;
+  --r-rare:#5fa2ff; --r-epic:#b77cff; --r-leg:#f2c14e; --r-myth:#ff6b74; --r-cosmic:#ff6ee8; --r-unk:#8d91a8;
+  --t-sp:#ff6b7f; --t-s:#ffa04d; --t-a:#f5cf3a; --t-b:#5fcf7a; --t-c:#62a8f0;
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0e0f17; --panel:#171927; --panel-2:#1f2233; --fg:#e9eaf3; --muted:#9a9eb8; --line:#2c3047;
+  --accent:#8f7bff; --accent-ink:#0e0f17; --accent-soft:#2a2350;
+  --warn:#ffc266; --warn-bg:#3a2a10; --ok:#5fd6a0; --ok-bg:#12352a; --bad:#ff8a95; --bad-bg:#3d1820;
+  --hp:#5fd6a0; --atk:#ff6b74; --abil:#ff9a4d; --crit:#ffd54a; --dodge:#4fd1e0; --spd:#b3b7cf;
+  --r-rare:#5fa2ff; --r-epic:#b77cff; --r-leg:#f2c14e; --r-myth:#ff6b74; --r-cosmic:#ff6ee8; --r-unk:#8d91a8;
+  --t-sp:#ff6b7f; --t-s:#ffa04d; --t-a:#f5cf3a; --t-b:#5fcf7a; --t-c:#62a8f0;
+  color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:15px;line-height:1.5}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--panel)}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.15}
+h1{font-size:clamp(24px,4vw,32px);font-weight:700}
+h2{font-size:22px;font-weight:700}
+h3{font-size:16px;font-weight:700}
+p{margin:0}
+a{color:var(--accent)}
+.num{font-family:var(--f-display);font-variant-numeric:tabular-nums}
+.muted{color:var(--muted)} .small{font-size:13px}
+header.top{background:var(--panel);position:sticky;top:env(safe-area-inset-top,0px);z-index:5;box-shadow:0 1px 0 var(--line)}
+header.top::after{content:"";display:block;height:3px;background:linear-gradient(90deg,var(--r-rare),var(--r-epic),var(--r-leg),var(--r-myth),var(--r-cosmic))}
+header.top .wrap{padding-block:12px 0;display:flex;flex-direction:column;gap:6px}
+.brand{display:flex;align-items:baseline;gap:8px}
+.brand h1 span{background:linear-gradient(90deg,var(--accent),var(--r-cosmic));-webkit-background-clip:text;background-clip:text;color:transparent}
+.brand .by{font-family:var(--f-display);font-size:13px;font-weight:600;color:var(--muted)}
+.tabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{border:0;border-radius:0;background:none;color:var(--muted);font-family:var(--f-display);font-weight:700;font-size:15px;padding:10px 14px;border-bottom:3px solid transparent;white-space:nowrap}
+.tabs button[aria-selected="true"]{color:var(--fg);border-bottom-color:var(--accent)}
+.tabs button:hover{color:var(--fg)}
+main{padding-block:22px 10px}
+.view{display:flex;flex-direction:column;gap:16px}
+.lede{color:var(--muted);max-width:76ch}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.calc-top{display:grid;grid-template-columns:112px minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:560px){.calc-top{grid-template-columns:1fr}}
+.portrait{width:112px;height:112px;border-radius:14px;border:3px solid var(--rc,var(--line));overflow:hidden;background:var(--panel-2);display:grid;place-items:center;flex:none}
+.portrait img{width:100%;height:100%;object-fit:cover;display:block}
+.ini{font-family:var(--f-display);font-weight:700;color:var(--rc,var(--muted));font-size:30px}
+.pick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:end}
+@media (max-width:820px){.pick{grid-template-columns:1fr 1fr}}
+@media (max-width:440px){.pick{grid-template-columns:1fr}}
+.ctrl{display:flex;flex-wrap:wrap;gap:12px;align-items:end}
+.ctrl label{min-width:150px;flex:1}
+label{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--muted);font-weight:600;min-width:0}
+input,select,button,textarea{font:inherit;font-size:15px}
+input[type=number],input[type=text],select,textarea{background:var(--panel-2);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;width:100%;font-variant-numeric:tabular-nums}
+textarea{resize:vertical;min-height:70px}
+input[type=file]{font-size:14px;color:var(--fg)}
+select:disabled,button:disabled{opacity:.45}
+input[type=range]{width:100%;accent-color:var(--accent)}
+.lvrow{display:flex;gap:10px;align-items:center}
+.lvrow input[type=number]{width:70px;flex:none}
+input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible,summary:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.seg{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{flex:1;border:0;border-radius:0;background:var(--panel-2);color:var(--fg);padding:8px 10px;font-family:var(--f-display);font-weight:700;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+.seg.big{max-width:420px}
+button{cursor:pointer;border-radius:8px;padding:8px 14px;border:1px solid var(--line);background:var(--panel-2);color:var(--fg);font-weight:600}
+button.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btnrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.check{flex-direction:row;align-items:center;gap:8px;color:var(--fg);font-weight:500}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.pill{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;font-family:var(--f-display);letter-spacing:.03em;border-radius:999px;padding:2px 10px;color:#fff;background:var(--pc,var(--muted));white-space:nowrap}
+.pill.out{background:none;color:var(--pc,var(--muted));border:1.5px solid var(--pc,var(--line))}
+.pill.light{color:#2a2000}
+.result{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+@media (max-width:720px){.result{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.stat{background:var(--panel-2);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:2px;min-width:0;border-top:3px solid var(--sc,transparent)}
+.stat .k{font-size:12.5px;color:var(--muted);font-weight:600}
+.stat .v{font-family:var(--f-display);font-size:26px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.1;overflow-wrap:anywhere;color:var(--sc,var(--fg))}
+.stat .s{font-size:12.5px;color:var(--muted)}
+.stat.hp{--sc:var(--hp)} .stat.atk{--sc:var(--atk)} .stat.ab{--sc:var(--abil)} .stat.cr{--sc:var(--crit)} .stat.dg{--sc:var(--dodge)} .stat.sp{--sc:var(--spd)}
+.stat.big{background:var(--accent);border-top-color:var(--accent)} .stat.big .k,.stat.big .s,.stat.big .v{color:var(--accent-ink)}
+.result.sm .stat .v{font-size:20px}
+.gain{background:var(--accent-soft);border-radius:10px;padding:12px 14px;font-size:14.5px}
+.gain b{font-family:var(--f-display)}
+.warn{border-left:4px solid var(--warn);background:var(--warn-bg);padding:10px 14px;border-radius:8px;font-size:14px}
+.note{border-left:4px solid var(--accent);background:var(--accent-soft);padding:12px 14px;border-radius:8px;font-size:14.5px}
+details{background:var(--panel-2);border-radius:10px;padding:10px 14px}
+summary{cursor:pointer;font-weight:600;font-size:14px}
+details[open] summary{margin-bottom:10px}
+.formula{font-family:var(--f-display);font-size:15px;background:var(--panel);border-radius:8px;padding:10px 12px;overflow-x:auto}
+.mults{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px;margin-top:10px}
+.mults .stat{background:var(--panel)}
+.mults .stat .v{font-size:19px}
+ul.plain{margin:10px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:4px;font-size:13.5px;color:var(--muted)}
+.cmpgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+@media (max-width:820px){.cmpgrid{grid-template-columns:1fr}}
+.cmpgrid .pick{grid-template-columns:1fr 1fr}
+.cmpcol{display:flex;flex-direction:column;gap:12px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;border-top:4px solid var(--rc,var(--line))}
+.cmpcol .head{display:flex;gap:12px;align-items:center}
+.cmpcol .portrait{width:72px;height:72px;border-radius:12px}
+.vs td.win{color:var(--ok);font-weight:700}
+.vs td.lose{color:var(--muted)}
+.diff{font-size:12px;font-weight:700;border-radius:999px;padding:1px 8px;background:var(--ok-bg);color:var(--ok)}
+.diff.neg{background:var(--bad-bg);color:var(--bad)}
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:8px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font-family:var(--f-display);font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);background:var(--panel-2);white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;font-family:var(--f-display);white-space:nowrap}
+th.sort{cursor:pointer} th.sort[aria-sort]{color:var(--fg)}
+.rk{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:8px;font-family:var(--f-display);font-weight:700;background:var(--panel-2)}
+tbody tr:nth-child(1) .rk{background:#f5c518;color:#2a2000} tbody tr:nth-child(2) .rk{background:#c9ced6;color:#1d2026} tbody tr:nth-child(3) .rk{background:#d9895b;color:#2a1405}
+.who{display:flex;align-items:center;gap:10px;min-width:190px}
+.mini{width:36px;height:36px;border-radius:8px;flex:none;border:2px solid var(--rc,var(--line));overflow:hidden;background:var(--panel-2);display:grid;place-items:center}
+.mini img{width:100%;height:100%;object-fit:cover}
+.mini .ini{font-size:13px}
+.rar{display:inline-block;font-family:var(--f-display);font-weight:700;font-size:11px;letter-spacing:.06em;text-transform:uppercase;padding:1px 7px;border-radius:4px;border:1.5px solid currentColor;white-space:nowrap;color:var(--rc)}
+.rare{--rc:var(--r-rare)}.epic{--rc:var(--r-epic)}.leg{--rc:var(--r-leg)}.myth{--rc:var(--r-myth)}.cosmic{--rc:var(--r-cosmic)}.unk{--rc:var(--r-unk)}
+.bars{display:flex;flex-direction:column;gap:3px;min-width:110px}
+.bar{height:7px;border-radius:4px;min-width:2px}
+.bar.d{background:var(--atk)} .bar.h{background:var(--hp)}
+.fgroups{display:flex;flex-direction:column;gap:10px}
+.fgroup{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.fgroup .lab{font-family:var(--f-display);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);width:82px}
+.fchip{border-radius:999px;padding:4px 12px;font-size:13px;font-weight:700;font-family:var(--f-display);background:none;color:var(--pc);border:1.5px solid var(--pc)}
+.fchip[aria-pressed="true"]{background:var(--pc);color:#fff}
+.fchip.light[aria-pressed="true"]{color:#2a2000}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.card .hd{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;align-items:center;padding:14px;background:linear-gradient(135deg,color-mix(in srgb,var(--rc) 22%,transparent),transparent 70%);border-bottom:1px solid var(--line)}
+.card .portrait{width:64px;height:64px;border-radius:12px;border-width:2px}
+.card .portrait .ini{font-size:18px}
+.card .nm{display:flex;flex-direction:column;gap:4px;min-width:0}
+.card .nm h3{font-size:17px}
+.card .alias{font-size:13px;color:var(--muted)}
+.card .body{padding:12px 14px 14px;display:flex;flex-direction:column;gap:10px}
+.card .base{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.card .base div{display:flex;flex-direction:column;font-size:11px;color:var(--muted);background:var(--panel-2);border-radius:8px;padding:6px 8px}
+.card .base b{font-family:var(--f-display);font-size:17px}
+.card .base .h b{color:var(--hp)} .card .base .d b{color:var(--atk)} .card .base .a b{color:var(--abil)}
+.sec{border-left:3px solid var(--secc);padding:2px 0 2px 10px;display:flex;flex-direction:column;gap:2px}
+.sec .lab{font-family:var(--f-display);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.09em;color:var(--secc)}
+.sec p{font-size:14px}
+.sec.ab{--secc:var(--abil)} .sec.pa{--secc:var(--r-epic)} .sec.get{--secc:var(--r-rare)} .sec.tip{--secc:var(--hp)}
+.trait-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.tier-box{background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--rc);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.tier-box h3{display:flex;justify-content:space-between;align-items:baseline}
+.tier-box ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px;font-size:14px}
+.tier-box li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;align-items:center}
+.tier-box li img{width:44px;height:44px;border-radius:8px;display:block}
+.tier-box li span.e{display:block;font-size:12.5px;color:var(--muted)}
+.tier-box li.c span.e{color:var(--fg)}
+.tl{display:flex;flex-direction:column;gap:8px}
+.tl-row{display:grid;grid-template-columns:72px minmax(0,1fr);background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden;min-height:84px}
+.tl-row.drop{outline:2px dashed var(--accent);outline-offset:-2px}
+.tl-label{display:grid;place-items:center;font-family:var(--f-display);font-weight:700;font-size:26px;color:#fff;cursor:pointer;border:0;border-radius:0;padding:0}
+.tl-items{display:flex;flex-wrap:wrap;gap:8px;padding:8px;align-content:flex-start}
+.chip{display:flex;flex-direction:column;align-items:center;gap:3px;width:74px;cursor:grab;background:none;border:2px solid transparent;border-radius:10px;padding:3px;color:var(--fg)}
+.chip .mini{width:58px;height:58px;border-radius:10px}
+.chip span{font-size:10.5px;line-height:1.15;text-align:center;font-weight:600}
+.chip.sel{border-color:var(--accent);background:var(--accent-soft)}
+.teamrow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+@media (max-width:560px){.teamrow{gap:6px}}
+.tile{position:relative;aspect-ratio:1/1;border-radius:14px;border:3px solid var(--rc,var(--line));background:var(--panel-2);overflow:hidden;padding:0;display:block;width:100%}
+.tile img.face{width:100%;height:100%;object-fit:cover;display:block}
+.tile .plus{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--f-display);font-size:34px;color:var(--muted)}
+.tile .lv{position:absolute;left:6px;top:6px;background:rgba(0,0,0,.65);color:#ffd54a;font-family:var(--f-display);font-weight:700;font-size:12px;padding:1px 6px;border-radius:6px}
+.tile .st{position:absolute;right:6px;top:4px;color:#ffd54a;font-size:14px;text-shadow:0 1px 2px #000}
+.tile .tr{position:absolute;left:5px;bottom:5px;display:flex;gap:3px}
+.tile .tr img{width:22%;min-width:18px;max-width:28px;border-radius:5px}
+.tile.sel{outline:3px solid var(--accent);outline-offset:2px}
+.tilename{font-family:var(--f-display);font-weight:700;font-size:12.5px;text-align:center;margin-top:4px;line-height:1.15;overflow-wrap:anywhere}
+.editor{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px}
+@media (max-width:760px){.editor{grid-template-columns:1fr}}
+.editor .fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.editor .fields .wide{grid-column:1/-1}
+.mstats{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-content:start}
+.mstats .stat .v{font-size:20px}
+.syn{display:flex;flex-direction:column;gap:6px}
+.syn div.okk{font-size:14px;padding:8px 12px;border-radius:8px;background:var(--ok-bg)}
+.syn div.bad{font-size:14px;padding:8px 12px;border-radius:8px;background:var(--warn-bg)}
+.combos{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px}
+.combo{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--cc,var(--accent));border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.combo .faces{display:flex;gap:6px;flex-wrap:wrap}
+.combo .faces .mini{width:52px;height:52px;border-radius:10px}
+.combo p{font-size:14px}
+.combo .tr{display:flex;gap:6px;align-items:center;font-size:13px;color:var(--muted)}
+.combo .tr img{width:26px;height:26px;border-radius:6px}
+.form{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
+.form .wide{grid-column:1/-1}
+.req{color:var(--bad)}
+.drop-print{border:2px dashed var(--line);border-radius:10px;padding:14px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;background:var(--panel-2)}
+.drop-print img{max-height:140px;max-width:100%;border-radius:8px;border:1px solid var(--line)}
+.sub{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;background:var(--panel-2);border-radius:10px;padding:10px;align-items:start}
+.sub img{width:96px;height:96px;object-fit:cover;border-radius:8px;cursor:zoom-in;border:1px solid var(--line)}
+.sub .meta{display:flex;flex-direction:column;gap:4px;font-size:13.5px;min-width:0;overflow-wrap:anywhere}
+.status{font-size:11.5px;font-weight:700;font-family:var(--f-display);border-radius:999px;padding:1px 9px;text-transform:uppercase;letter-spacing:.06em}
+.status.pendente{background:var(--warn-bg);color:var(--warn)} .status.aprovado{background:var(--ok-bg);color:var(--ok)} .status.recusado{background:var(--bad-bg);color:var(--bad)}
+.discord{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:linear-gradient(135deg,#5865f2,#7983f5);color:#fff;border-radius:12px;padding:16px 18px}
+.discord .ic{width:44px;height:44px;flex:none}
+.discord .tx{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}
+.discord .tx b{font-family:var(--f-display);font-size:20px;user-select:all}
+.discord .tx span{font-size:13.5px;opacity:.92}
+.discord button{background:#fff;color:#3c45c4;border-color:#fff;font-weight:700}
+.zoom{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.8);display:grid;place-items:center;padding:20px}
+.zoom img{max-width:100%;max-height:100%;border-radius:8px}
+footer{padding-block:24px 40px;color:var(--muted);font-size:13px;border-top:1px solid var(--line);margin-top:24px}
+footer .wrap{display:flex;flex-direction:column;gap:10px}
+footer .formula{background:var(--panel-2);font-size:13.5px;color:var(--fg)}
+</style>
+
+<header class="top">
+  <div class="wrap">
+    <div class="brand"><h1><span>Anime Champions Wiki</span></h1><span class="by">by Notery</span></div>
+    <nav class="tabs" role="tablist" aria-label="Seções">
+      <button role="tab" data-v="calculadora">Calculadora</button>
+      <button role="tab" data-v="ranking">Ranking</button>
+      <button role="tab" data-v="personagens">Personagens</button>
+      <button role="tab" data-v="traits">Traits</button>
+      <button role="tab" data-v="tierlist">Tier List</button>
+      <button role="tab" data-v="time">Team Maker</button>
+      <button role="tab" data-v="combos">Combos</button>
+      <button role="tab" data-v="colabore">Colabore</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section class="view" id="v-calculadora" role="tabpanel">
+  <div class="seg big" id="segMode" role="group" aria-label="Modo"><button type="button" data-v="0" aria-pressed="true">Um boneco</button><button type="button" data-v="1" aria-pressed="false">Comparar dois</button></div>
+  <div class="panel" id="single">
+    <div class="calc-top">
+      <div class="portrait" id="A-face"></div>
+      <div style="display:flex;flex-direction:column;gap:12px;min-width:0">
+        <div class="chips" id="A-info"></div>
+        <div class="pick" id="A-pick"></div>
+      </div>
+    </div>
+    <div class="result" id="result"></div>
+    <div class="result sm" id="result2"></div>
+    <div class="gain" id="gain"></div>
+    <div class="warn" id="warn" hidden></div>
+    <details>
+      <summary>Como a conta funciona</summary>
+      <div class="formula">status = base Lv 1 × 2<sup>(nível − 1) ÷ 10</sup> × shiny × estrelas × (1 + soma das traits)</div>
+      <div class="mults">
+        <div class="stat hp"><span class="k">Nível</span><span class="v">×2 a cada 10</span><span class="s">+7,18% por nível, igual em toda raridade</span></div>
+        <div class="stat cr"><span class="k">Shiny ✦</span><span class="v">×1,25</span><span class="s">já vale no Lv 1</span></div>
+        <div class="stat ab"><span class="k">Estrelas ★</span><span class="v">1,00 · 1,25 · 1,50</span><span class="s">+25% por estrela; 2★ abre a 2ª trait</span></div>
+        <div class="stat atk"><span class="k">Traits</span><span class="v">somam entre si</span><span class="s">Honoured One repetido conta 1 vez</span></div>
+      </div>
+      <ul class="plain">
+        <li>A vida bate com os cards com erro abaixo de 1%. O dano pode sair até 5% diferente do seu card por causa da conquista que aumenta o poder dos bonecos.</li>
+        <li>Crítico e esquiva somam a base do boneco, a passiva e as traits (Preciso e Ágil). O multiplicador base do crítico ainda não foi visto no jogo, então o crítico não entra no dano/s.</li>
+        <li>A cura sobe mais rápido que a vida (72 → 80 do Lv 1 para o 2). Essa parte da fórmula ainda está aberta.</li>
+      </ul>
+    </details>
+  </div>
+  <div id="compare" hidden>
+    <div class="cmpgrid">
+      <div class="cmpcol" id="A2-col"><div class="head"><div class="portrait" id="A2-face"></div><div class="chips" id="A2-info"></div></div><div class="pick" id="A2-pick"></div></div>
+      <div class="cmpcol" id="B-col"><div class="head"><div class="portrait" id="B-face"></div><div class="chips" id="B-info"></div></div><div class="pick" id="B-pick"></div></div>
+    </div>
+    <div class="tbl-wrap" style="margin-top:14px"><table class="vs" id="cmpTable"></table></div>
+  </div>
+</section>
+
+<section class="view" id="v-ranking" role="tabpanel" hidden>
+  <div class="panel">
+    <div class="ctrl">
+      <label>Nível<input id="rLvl" type="number" min="1" max="200" value="50"></label>
+      <label>Estrelas<select id="rSt"><option value="0">0★</option><option value="1">1★</option><option value="2">2★</option></select></label>
+      <label>Shiny<select id="rSh"><option value="0">Não</option><option value="1">Sim ✦</option></select></label>
+      <label>Trait em todos<select id="rT" class="tsel"></select></label>
+      <label>Raridade<select id="rRar"><option value="">Todas</option><option value="cosmic">Cósmico</option><option value="myth">Mítico</option><option value="leg">Lendário</option><option value="epic">Épico</option><option value="rare">Raro</option></select></label>
+      <label>Ordenar por<select id="rSort"><option value="tot">Dano/s total</option><option value="dps">DPS (ataque)</option><option value="hp">Vida</option><option value="ab">Habilidade</option></select></label>
+    </div>
+  </div>
+  <div class="tbl-wrap"><table id="rank"></table></div>
+  <p class="small muted">Dano/s total = DPS + dano da habilidade ÷ recarga. Bonecos de cura ficam no fim do ranking de dano.</p>
+</section>
+
+<section class="view" id="v-personagens" role="tabpanel" hidden>
+  <div class="panel">
+    <label>Buscar<input id="q" type="text" placeholder="nome, personagem, passiva…"></label>
+    <div class="fgroups" id="fgroups"></div>
+  </div>
+  <p class="small muted" id="fcount"></p>
+  <div class="cards" id="cards"></div>
+  <details>
+    <summary>Invocação, pity e evolução</summary>
+    <ul class="plain">
+      <li>1 invocação: 100 Gems; 10 por 1.000 (900 com Hatch Lv 30). Garantido: Lendário em 60, Mítico em 400, Cósmico em 10.000.</li>
+      <li>Ascensão no Santuário (Champion City): pede cópias do boneco. Ki Warrior 1★→2★ pede 18 cópias; Killua e Solo Hunter pedem 2; Awakened Sorcerer 0★→1★ pede 4.</li>
+      <li>Evoluções: Young Assassin → Lightning Assassin; Ki Warrior (épico) → Awakened Ki Warrior; Untouchable Sorcerer → Awakened Sorcerer (100 Shattered Earring + 2,5M Gold).</li>
+      <li>Elementos: com vantagem você dá o dobro de dano. Código RELEASE: 1.000 Gems + 2 Vouchers.</li>
+    </ul>
+  </details>
+</section>
+
+<section class="view" id="v-traits" role="tabpanel" hidden>
+  <p class="lede">O que cada trait muda e a chance de sair na máquina de Trait Reroll (muda um pouco por boneco, porque algumas só aparecem em certas classes). "Poder" aumenta ataque e habilidade; "poder de habilidade" só a habilidade. O slot 2 abre com 2★.</p>
+  <div class="trait-grid" id="traitGrid"></div>
+</section>
+
+<section class="view" id="v-tierlist" role="tabpanel" hidden>
+  <p class="lede">Tier list baseada nos status, passivas e combos. Arraste os bonecos entre as linhas para montar a sua (no celular: toque no boneco e depois na letra da linha). Fica salva neste navegador.</p>
+  <div class="btnrow"><button type="button" id="tlReset">Voltar para a tier list original</button><button type="button" id="tlCopy">Copiar como texto</button><span class="small muted" id="tlMsg" role="status"></span></div>
+  <div class="tl" id="tl"></div>
+</section>
+
+<section class="view" id="v-time" role="tabpanel" hidden>
+  <div class="teamrow" id="teamrow"></div>
+  <div class="panel">
+    <div class="editor">
+      <div class="fields">
+        <label class="wide"><span>Boneco do slot <b id="edSlot">1</b></span><select id="edChamp"></select></label>
+        <label>Nível<input id="edL" type="number" min="1" max="200"></label>
+        <label>Estrelas<select id="edSt"><option value="0">0★</option><option value="1">1★</option><option value="2">2★</option></select></label>
+        <label>Shiny<select id="edSh"><option value="0">Não</option><option value="1">Sim ✦</option></select></label>
+        <label>&nbsp;<button type="button" id="edRemove">Tirar do time</button></label>
+        <label>Trait 1<select id="edT1" class="tsel"></select></label>
+        <label>Trait 2 (2★)<select id="edT2" class="tsel"></select></label>
+      </div>
+      <div class="mstats" id="edStats"></div>
+    </div>
+  </div>
+  <div class="result" id="tmSum"></div>
+  <div class="btnrow">
+    <button type="button" id="tmMax">Todos no Lv 50, 2★</button>
+    <button type="button" id="tmClear">Limpar time</button>
+    <label class="check small"><input type="checkbox" id="tmCond" checked> Contar bônus condicionais</label>
+    <label class="check small"><input type="checkbox" id="tmClone" checked> Contar o clone do Wood Sage</label>
+  </div>
+  <div class="syn" id="tmSyn"></div>
+</section>
+
+<section class="view" id="v-combos" role="tabpanel" hidden>
+  <p class="lede">Combinações que funcionam bem juntas. Clique em "Montar no time" para levar o combo ao Team Maker e ver quanto ele dá.</p>
+  <div class="combos" id="comboGrid"></div>
+</section>
+
+<section class="view" id="v-colabore" role="tabpanel" hidden>
+  <div class="note"><b>Ajude a completar a wiki.</b> Achou um boneco novo do update que ainda não está aqui, ou um dado que está errado? Mande o print no Discord abaixo; depois de conferido, ele entra no site para todo mundo.</div>
+  <div class="discord"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M20.3 4.4A19.6 19.6 0 0 0 15.4 3l-.6 1.3a18 18 0 0 0-5.6 0L8.6 3a19.5 19.5 0 0 0-4.9 1.5C.6 9.1-.3 13.6.1 18.1a19.7 19.7 0 0 0 6 3l1.3-2.1a12.8 12.8 0 0 1-2-1l.5-.4a14 14 0 0 0 12.2 0l.5.4c-.6.4-1.3.7-2 1l1.3 2.1a19.6 19.6 0 0 0 6-3c.5-5.2-.8-9.7-3.6-13.7ZM8 15.4c-1.2 0-2.2-1.1-2.2-2.5S6.8 10.4 8 10.4s2.2 1.1 2.2 2.5-1 2.5-2.2 2.5Zm8 0c-1.2 0-2.2-1.1-2.2-2.5s1-2.5 2.2-2.5 2.2 1.1 2.2 2.5-1 2.5-2.2 2.5Z"/></svg><div class="tx"><span>Fale direto comigo no Discord (mensagem privada)</span><b id="dcName">notery_</b><span>Mande os prints de bonecos novos, correções ou sugestões para a wiki.</span></div><button type="button" id="dcCopy">Copiar usuário</button><span class="small" id="dcMsg" role="status" style="color:#fff"></span></div>
+  <div class="warn" id="colabOff" hidden data-static>O formulário abaixo só funciona com a página aberta no claude.ai, com login e com permissão de contribuir. Se o botão de enviar estiver desligado, mande o print direto no Discord: <b>notery_</b>.</div>
+  <div class="seg big" id="segForm" role="group" aria-label="Tipo de envio"><button type="button" data-v="novo" aria-pressed="true">Boneco novo</button><button type="button" data-v="correcao" aria-pressed="false">Corrigir dado</button></div>
+
+  <div class="panel" id="formNovo">
+    <h3>Boneco novo</h3>
+    <div class="form">
+      <label class="wide">Nome do boneco <span class="req">*</span><input id="nN" type="text" maxlength="60"></label>
+      <label>Raridade<select id="nR"><option value="cosmic">Cósmico</option><option value="myth" selected>Mítico</option><option value="leg">Lendário</option><option value="epic">Épico</option><option value="rare">Raro</option><option value="secret">Secreto</option></select></label>
+      <label>Elemento<select id="nE"><option>Fire</option><option>Water</option><option>Nature</option><option>Light</option><option>Dark</option><option>Spark</option><option>Normal</option><option>Outro</option></select></label>
+      <label>Classe<select id="nC"><option>Slayer</option><option>Mage</option><option>Marksman</option><option>Vanguard</option><option>Support</option><option>Outra</option></select></label>
+      <label>Nível no print <span class="req">*</span><input id="nL" type="number" min="1" value="1"></label>
+      <label>Estrelas<select id="nSt"><option>0</option><option>1</option><option>2</option></select></label>
+      <label>Shiny<select id="nSh"><option value="0">Não</option><option value="1">Sim</option></select></label>
+      <label>Trait 1<select id="nT1" class="tsel"></select></label>
+      <label>Trait 2<select id="nT2" class="tsel"></select></label>
+      <label>Vida (HP) <span class="req">*</span><input id="nHp" type="number" min="0" step="any"></label>
+      <label>Ataque (DPS) <span class="req">*</span><input id="nDps" type="number" min="0" step="any"></label>
+      <label>Nome da habilidade<input id="nAbN" type="text" maxlength="60"></label>
+      <label>Dano da habilidade<input id="nAb" type="number" min="0" step="any"></label>
+      <label>Recarga (s)<input id="nCd" type="number" min="0" step="any"></label>
+      <label class="wide">Passiva e observações<textarea id="nObs" maxlength="600"></textarea></label>
+    </div>
+    <div class="drop-print"><label>Print do card <span class="req">*</span><input id="nPrint" type="file" accept="image/*"></label><img id="nPrev" alt="Prévia do print" hidden></div>
+    <div class="btnrow"><button type="button" class="primary" id="nSend">Enviar para revisão</button><span class="small" id="nMsg" role="status"></span></div>
+  </div>
+
+  <div class="panel" id="formCor" hidden>
+    <h3>Corrigir dado de um boneco</h3>
+    <div class="form">
+      <label class="wide">Boneco <span class="req">*</span><select id="cB"></select></label>
+      <label>O que está errado <span class="req">*</span><select id="cF"><option>Vida</option><option>DPS</option><option>Dano da habilidade</option><option>Recarga</option><option>Passiva</option><option>Elemento ou classe</option><option>Imagem</option><option>Outro</option></select></label>
+      <label>Valor certo <span class="req">*</span><input id="cV" type="text" maxlength="120"></label>
+      <label>Nível no print<input id="cL" type="number" min="1" value="1"></label>
+      <label>Estrelas<select id="cSt"><option>0</option><option>1</option><option>2</option></select></label>
+      <label>Shiny<select id="cSh"><option value="0">Não</option><option value="1">Sim</option></select></label>
+      <label>Trait 1<select id="cT1" class="tsel"></select></label>
+      <label>Trait 2<select id="cT2" class="tsel"></select></label>
+      <label class="wide">Explique o erro<textarea id="cObs" maxlength="600"></textarea></label>
+    </div>
+    <div class="drop-print"><label>Print que mostra o dado certo <span class="req">*</span><input id="cPrint" type="file" accept="image/*"></label><img id="cPrev" alt="Prévia do print" hidden></div>
+    <div class="btnrow"><button type="button" class="primary" id="cSend">Enviar correção</button><span class="small" id="cMsg" role="status"></span></div>
+  </div>
+
+  <div class="panel">
+    <h3>Seus envios</h3>
+    <div id="myList" class="syn"><p class="small muted">Nenhum envio ainda.</p></div>
+  </div>
+
+  <div class="panel" id="inbox" hidden>
+    <h3>Envios recebidos (só o dono da wiki vê)</h3>
+    <p class="small muted">Aprove ou recuse cada envio. Para colocar os aprovados no site, peça ao Claude: "adicione os envios aprovados da wiki".</p>
+    <div class="btnrow"><button type="button" id="inRefresh">Atualizar</button><span class="small muted" id="inMsg" role="status"></span></div>
+    <div id="inList" class="syn"></div>
+  </div>
+  <div class="panel">
+    <h3>Como tirar o melhor print</h3>
+    <ul class="plain" style="margin:0">
+      <li>Abra o <b>Índice</b> do jogo e passe o mouse sobre o boneco: o card aparece no Lv 1, sem estrela, shiny ou trait.</li>
+      <li>Se usar o card do seu boneco, informe nível, estrelas (★ amarela), se é shiny (✦) e as traits que ele tem.</li>
+      <li>Para traits, passe o mouse na trait para aparecer o texto com os valores.</li>
+    </ul>
+  </div>
+</section>
+
+</main>
+<footer>
+  <div class="wrap">
+    <div class="formula">status = base Lv 1 × 2<sup>(nível − 1) ÷ 10</sup> × shiny (×1,25) × estrelas (1 + 0,25 por ★) × (1 + traits)</div>
+    <p class="num">31 bonecos · 38 traits · atualizado com o update de 28/11/2026</p>
+    <p>Os números podem mudar um pouco de conta para conta por causa da conquista que aumenta em 5% o poder dos seus personagens. Tentamos deixar o erro o menor possível.</p>
+    <p>Página de fã, sem ligação com o desenvolvedor. Os números podem mudar a cada update.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+const DB=[
+ {"n":"Wood Sage","a":"Hashirama","r":"cosmic","el":"Nature","cl":"Support","role":"Suporte","icon":"wood-sage","b":{"hp":330.1,"dps":9.1,"ab":26.1,"cd":5,"heal":true,"healUnsure":true,"spd":16,"abn":"Wood Cells (cura a cada 5 s)","src":"card Lv 41 após o update (Executor)"},"ab":"Wood Clone: cria um clone de madeira mais fraco do próximo aliado do time. Recarrega 30 s depois que o clone cai; 4 s de conjuração.","pa":"Wood Cells: cura ele e os aliados próximos a cada 5 s. 1★: quando o clone cai, cura o resto do time (7.518 no card visto).","get":"Banner Wood Sage (Land of Ninjas), garantido em 10.000","note":"Coloque o seu maior dano logo à direita dele: o clone copia esse boneco (mais fraco que o original). Com 1★ o clone cura o time ao cair."},
+ {"n":"Fire Devil","a":"","r":"cosmic","el":"Fire","cl":"Slayer","role":"Dano","icon":"fire-devil","b":{"hp":410,"dps":27.7,"ab":586,"cd":20,"spd":35,"dodge":30,"abn":"Flame Dash","src":"card Lv 30 sem trait após o update"},"ab":"Flame Dash: avança causando dano, recarga 20 s.","pa":"Afterimage: 30% de esquiva; quem erra o ataque nele leva Burn (114 em 6 s no Lv 30); anda 2× mais rápido. 1★: 50% de esquiva e teleporta até o alvo.","get":"Banner Fire Devil (Pirate Town), garantido em 10.000","note":"Maior dano/s do jogo depois do update e 30% de esquiva (50% com 1★). Ótimo alvo para o clone do Wood Sage e para o Honoured One."},
+ {"n":"First King","a":"Gilgamesh","r":"cosmic","el":"Light","cl":"Marksman","role":"Dano","icon":"first-king","b":{"hp":325.2,"dps":25,"ab":410,"cd":36,"spd":16,"abn":"Feixe de Aniquilação","src":"card Lv 50 após o update (Draconic)"},"ab":"Feixe de Aniquilação: 3 golpes num inimigo + Queimadura Sagrada por 10 s, recarga 36 s, 11,8 s de conjuração.","pa":"Rei Arrogante: +50% de dano acima de 90% de vida. 1★: aliados acima de 90% de vida também dão +15% de dano (os dois acima de 90%).","get":"Destaque do banner inicial (Blue Planet)","note":"Dá +50% de dano com vida acima de 90%: precisa de cura constante (Water Goddess, Wood Sage). Com 1★ dá +15% ao time."},
+ {"n":"Solo Hunter","a":"Sung Jin-Woo","r":"cosmic","el":"Dark","cl":"Slayer","role":"Dano","icon":"solo-hunter","b":{"hp":430,"dps":24,"ab":474,"cd":20,"spd":18,"abn":"Corte Sombrio","src":"Índice do jogo, Lv 1 (após o update)"},"ab":"Corte Sombrio: recarga 20 s. Invoca sombras que seguram dano.","pa":"Exército de Sombras: +2 sombras no máximo.","get":"Banner Solo Hunter (Curse City), garantido em 10.000","note":"Segunda maior vida e DPS entre os cósmicos. As sombras seguram golpes do boss. Bom com Lightspeed (bate muito no básico)."},
+ {"n":"Awakened Sorcerer","a":"Gojo cósmico","r":"cosmic","el":"Light","cl":"Mage","role":"Dano","icon":"awakened-sorcerer","b":{"hp":305.2,"dps":14,"ab":675,"cd":30,"spd":16,"abn":"Domínio Infinito","src":"card Lv 49 após o update (trait Champion)"},"ab":"Domínio Infinito: atinge um inimigo com um golpe enorme, recarga 30 s.","pa":"Boundless: imune a todos os debuffs. 1★: escudos que ele quebra ficam quebrados +3 s.","get":"Evolução do Untouchable Sorcerer (100 Shattered Earring + 2,5M Gold)","note":"Imune a todo debuff e a Domínio Infinito virou um golpe único enorme: ótimo contra boss. Combina com Demônio Carmesim."},
+ {"n":"Untouchable Sorcerer","a":"Gojo","r":"myth","el":"Light","cl":"Mage","role":"Dano","icon":"untouchable-sorcerer","b":{"hp":225,"dps":8.5,"ab":290,"cd":18,"cdStar":0.75,"spd":16,"abn":"Explosão Roxa","src":"Índice do jogo, Lv 1 (após o update)"},"ab":"Explosão Roxa: dano em área, recarga 18 s. Quebra escudos de boss.","pa":"Infinito: imune a atordoamento. 1★: −25% de recarga da habilidade.","get":"Banners de mapa, garantido em 400","note":"Explosão Roxa ficou 2× mais forte. Ainda é a peça mais barata para chegar no Awakened Sorcerer."},
+ {"n":"Flame Pirate","a":"Ace","r":"myth","el":"Fire","cl":"Mage","role":"Dano","icon":"flame-pirate","b":{"hp":215.1,"dps":14,"ab":50.5,"cd":17,"spd":16,"abn":"Sol de Fogo (área)","src":"card Lv 50 2★ após o update (Honoured One)"},"ab":"Sol de Fogo: dano em área, recarga 17 s.","pa":"Devorador de Chamas: as habilidades aplicam Burn. 1★: +100% de dano de Burn do time.","get":"Banner Fire Devil (Pirate Town), garantido em 400","note":"Depois do nerf o Sol de Fogo dá pouco dano direto. Vale como suporte de Burn: com 1★ dá +100% de dano de Burn ao time."},
+ {"n":"Sand Ninja","a":"Gaara","r":"myth","el":"Nature","cl":"Mage","role":"Suporte","icon":"sand-ninja","b":{"hp":209.8,"dps":13.9,"ab":167,"cd":18.5,"spd":16,"abn":"Sand Tomb (+Stun)","src":"card Lv 41 shiny 2★, Resistente III + Escaldante"},"ab":"Sand Tomb: dano em um alvo, recarga 18,5 s.","pa":"Sentinel Sand: a cada 10 s a areia bloqueia um golpe num aliado. 1★: a Sand Tomb atordoa por 3 s.","get":"Banner Wood Sage, garantido em 400","note":"Com 1★ a Sand Tomb atordoa por 3 s: abre o combo do Traitor Ninja e da trait Executor. A areia bloqueia um golpe a cada 10 s."},
+ {"n":"Traitor Ninja","a":"Sasuke","r":"myth","el":"Spark","cl":"Slayer","role":"Dano","icon":"traitor-ninja","b":{"hp":288,"dps":16,"ab":270,"cd":18,"spd":18,"abn":"Lança de Raio","src":"Índice do jogo, Lv 1 (após o update)"},"ab":"Lança de Raio: recarga 18 s.","pa":"Olho Vidente: imune a Stun e Slow. 1★: a Lança de Raio tem +50% de chance de crítico contra alvo atordoado.","get":"Banner Wood Sage, garantido em 400","note":"Com 1★ tem +50% de chance de crítico na Lança de Raio contra alvo atordoado. Mira Certeira + Executor nele rendem muito."},
+ {"n":"Lightning Assassin","a":"Killua","r":"myth","el":"Spark","cl":"Slayer","role":"Dano","icon":"lightning-assassin","b":{"hp":275,"dps":17.6,"ab":326,"cd":18,"spd":18,"abn":"Blitz","src":"2 cards Lv 50 2★ após o update (Honoured One +120%)"},"ab":"Blitz: recarga 18 s, deixa Energizado.","pa":"Lightning Reflexes: o ataque básico também acerta um segundo inimigo com 50% do dano (Chain Lightning). 1★: +50% de esquiva enquanto Energizado.","get":"Evolução do Young Assassin","note":"O básico acerta 2 inimigos (Chain Lightning). Precisa ficar Energizado (Sage Ninja 1★ ou Medical Ninja) para usar os 50% de esquiva do 1★."},
+ {"n":"Sage Ninja","a":"Naruto","r":"myth","el":"Nature","cl":"Slayer","role":"Dano","icon":"sage-ninja","b":{"hp":288.6,"dps":18.8,"ab":510,"cd":27,"spd":18,"abn":"Shuriken de Vento","src":"card Lv 20 sem trait (após o update)"},"ab":"Shuriken de Vento: dano em área, recarga 27 s.","pa":"Sopro da Natureza: depois de 5 s sem levar dano de inimigo, a próxima Shuriken de Vento dá dano dobrado. 1★: a shuriken fortalecida deixa os aliados próximos Energizados por 5 s.","get":"Banner Wood Sage, garantido em 400","note":"Maior dano/s entre os míticos. Deixe ele atrás do tanque para não levar dano e manter a Shuriken de dano dobrado."},
+ {"n":"Bounty Hunter","a":"Zoro","r":"myth","el":"Normal","cl":"Slayer","role":"Dano","icon":"bounty-hunter","b":{"hp":274.9,"dps":18,"ab":274,"cd":17,"spd":18,"abn":"Gale Cleave","src":"card Lv 30 sem trait (após o update)"},"ab":"Gale Cleave: recarga 17 s.","pa":"Vontade Inabalável: em vez de cair, luta com 1 de vida por 15 s; se for curado nesse tempo, sobrevive (1× a cada 5 min). 1★: o Gale Cleave aplica Bleed (3.816 em 6 s no card visto).","get":"Banner Fire Devil, garantido em 400","note":"Aguenta 15 s com 1 de vida: com cura nesse tempo ele sobrevive. Com 1★ aplica Bleed, que liga o Demon Fighter."},
+ {"n":"Demon Fighter","a":"","r":"myth","el":"Dark","cl":"Slayer","role":"Dano","icon":"demon-fighter","b":{"hp":275,"dps":14,"ab":297,"cd":20,"abn":"Rajada Demoníaca","src":"Índice do jogo, Lv 1 (após o update)","spd":18},"ab":"Rajada Demoníaca: recarga 20 s.","pa":"Corpo Demoníaco: rouba 15% do dano causado como vida. 1★: +50% de dano contra alvos com Bleed.","get":"Banners de mapa","note":"Rouba 15% do dano como vida sempre. Com 1★ e um Bounty Hunter 1★ no time, dá +50% de dano."},
+ {"n":"Awakened Ki Warrior","a":"Goku","r":"myth","el":"Nature","cl":"Slayer","role":"Dano","icon":"ki-warrior","b":{"hp":275,"dps":14,"ab":300,"cd":19.3,"spd":18,"abn":"Feixe de Ki","src":"Índice do jogo, Lv 1 (após o update)"},"ab":"Feixe de Ki: recarga 19,3 s.","pa":"Espírito de Luta: abaixo de 30% de vida, volta com a vida cheia (Segundo Fôlego, 1× a cada 5 min). 1★: depois de voltar, dá dano dobrado por 40 s (Zenkai).","get":"Evolução do Ki Warrior (missão)","note":"Volta com a vida cheia uma vez a cada 5 min. Com 1★ dá dano dobrado por 40 s depois de voltar."},
+ {"n":"Water Hashira","a":"Tomioka","r":"myth","el":"Water","cl":"Vanguard","role":"Tanque","icon":"water-hashira","b":{"hp":623,"dps":8.8,"ab":0,"cd":20,"spd":14,"abn":"Water Shield (escudo no time 4,5 s)","src":"Índice do jogo, Lv 1 (após o update)"},"ab":"Water Shield: escudo no time todo por 4,5 s e apaga Burn; ele não ataca enquanto o escudo está ativo. 5 s de conjuração, recarga 20 s.","pa":"Still Waters: imune a Burn. 1★: o escudo também bloqueia golpes em área.","get":"Banner Fire Devil, garantido em 400","note":"Maior vida do jogo. O escudo protege o time inteiro por 4,5 s e apaga Burn, mas ele não ataca enquanto isso."},
+ {"n":"Symbol of Peace","a":"All Might","r":"myth","el":"Normal","cl":"Vanguard","role":"Tanque","icon":"symbol-of-peace","b":{"hp":608,"dps":8.8,"ab":95,"cd":20,"spd":14,"abn":"Soco Acumulado","src":"Índice do jogo, Lv 1 (após o update)"},"ab":"Soco Acumulado: recarga 20 s.","pa":"Symbol of Peace: enquanto ele está de pé, o time todo (ele incluso) recebe −12% de dano. 1★: −22%.","get":"Banners de mapa","note":"Tanque de apoio: o time recebe −12% de dano (−22% com 1★) enquanto ele está de pé. Combina com Water Hashira."},
+ {"n":"Water Goddess","a":"Aqua","r":"myth","el":"Light","cl":"Support","role":"Cura","icon":"water-goddess","b":{"hp":232.3,"dps":4.84,"ab":85,"cd":8,"heal":true,"spd":16,"abn":"Healing Tide (cura)","src":"cards Lv 44 1★ e Lv 47 2★ após o update"},"ab":"Healing Tide: cura o time, recarga 8 s.","pa":"Divine Aura: cura os aliados a cada 5 s. 1★: curas não podem ser bloqueadas.","get":"Banner do mapa 4","note":"Healing Tide cura o time a cada 8 s. É a cura principal para manter o First King acima de 90% de vida."},
+ {"n":"Medical Ninja","a":"Tsunade","r":"leg","el":"Nature","cl":"Support","role":"Cura","icon":"medical-ninja","b":{"hp":157,"dps":3.2,"ab":225,"cd":16,"spd":16,"abn":"Jutsu de Cura (cura)","src":"Índice do jogo, Lv 1 (após o update)","heal":true},"ab":"Jutsu de Cura: cura, recarga 16 s.","pa":"","get":"Banners de mapa, garantido em 60","note":"Sem passiva, mas a cura ficou bem maior. Melhor cura até chegar na Water Goddess."},
+ {"n":"Sniper","a":"","r":"leg","el":"Spark","cl":"Marksman","role":"Dano","icon":"sniper","b":{"hp":170,"dps":7.6,"ab":175,"cd":15,"spd":16,"abn":"Piercing Shot","src":"Índice do jogo, Lv 1 (após o update)"},"ab":"Piercing Shot: dano, recarga 15 s.","pa":"","get":"Banners de mapa, garantido em 60","note":"Sem passiva desde o update de 28/11."},
+ {"n":"Ice Princess","a":"Rukia","r":"leg","el":"Water","cl":"Slayer","role":"Suporte","icon":"ice-princess","b":{"hp":204,"dps":11,"ab":160,"cd":15,"spd":18,"abn":"Espinhos de Gelo","src":"Índice do jogo, Lv 1 (após o update)"},"ab":"Espinhos de Gelo: dano, recarga 15 s.","pa":"","get":"Banners de mapa, garantido em 60","note":"Sem passiva desde o update de 28/11."},
+ {"n":"Berserker","a":"Guts","r":"leg","el":"Fire","cl":"Vanguard","role":"Tanque","icon":"berserker","b":{"hp":442,"dps":6.3,"ab":0,"cd":20,"spd":14,"abn":"Raging Guard (escudo 10 s)","src":"Índice do jogo, Lv 1 (após o update)"},"ab":"Raging Guard: escudo de 10 s, recarga 20 s.","pa":"","get":"Banners de mapa, garantido em 60","note":"Tanque lendário mais fácil: escudo de 10 s a cada 20 s e 442 de vida base."},
+ {"n":"Soulbreaker","a":"Ichigo","r":"leg","el":"Light","cl":"Slayer","role":"Dano","icon":"soulbreaker","b":{"hp":200,"dps":11,"ab":151,"cd":15,"spd":18,"abn":"Corte de Alma","src":"Índice do jogo, Lv 1 (após o update)"},"ab":"Corte de Alma: dano, recarga 15 s.","pa":"","get":"Boneco inicial","note":"Sem passiva desde o update de 28/11."},
+ {"n":"Young Assassin","a":"Killua (base)","r":"leg","el":"Dark","cl":"Slayer","role":"Dano","icon":"young-assassin","b":{"hp":200,"dps":10,"ab":216,"cd":18,"spd":18,"abn":"Assassinar","src":"Índice do jogo, Lv 1 (após o update)"},"ab":"Assassinar: dano, recarga 18 s.","pa":"","get":"Banners de mapa","note":"Sem passiva desde o update de 28/11."},
+ {"n":"Cursed Vessel","a":"Itadori","r":"leg","el":"Dark","cl":"Slayer","role":"Dano","icon":"cursed-vessel","b":{"hp":204,"dps":10,"ab":116,"cd":10,"spd":18,"abn":"Punho de Abalo","src":"Índice do jogo, Lv 1 (após o update)"},"ab":"Punho de Abalo: dano, recarga 10 s.","pa":"","get":"Boneco inicial","note":"Sem passiva desde o update de 28/11."},
+ {"n":"Gum Gum Pirate","a":"Luffy","r":"leg","el":"Normal","cl":"Slayer","role":"Dano","icon":"gum-gum-pirate","b":{"hp":204,"dps":11,"ab":138,"cd":10,"spd":18,"abn":"Rajada Gum Gum","src":"Índice do jogo, Lv 1 (após o update)"},"ab":"Rajada Gum Gum: dano, recarga 10 s.","pa":"","get":"Boneco inicial","note":"Maior dano/s entre os lendários depois do update (recarga de 10 s)."},
+ {"n":"Ki Warrior","a":"Goku (épico)","r":"epic","el":"Nature","cl":"Vanguard","role":"Tanque","icon":"ki-warrior-epic","b":{"hp":331,"dps":4,"ab":0,"cd":20,"spd":14,"abn":"Escudo de Ki (escudo 10 s)","src":"Índice do jogo, Lv 1 (após o update)"},"ab":"Escudo de Ki: escudo de 10 s, recarga 20 s.","pa":"","get":"Banners de mapa","note":"Sem passiva desde o update de 28/11."},
+ {"n":"Fire Mage","a":"","r":"epic","el":"Fire","cl":"Mage","role":"Dano","icon":"fire-mage","b":{"hp":114,"dps":6.4,"ab":30,"cd":8,"spd":16,"abn":"Bola de Fogo (área)","src":"Índice do jogo, Lv 1 (após o update)"},"ab":"Bola de Fogo: dano, recarga 8 s. Dano em área.","pa":"","get":"Banners de mapa","note":"Sem passiva desde o update de 28/11."},
+ {"n":"Priestess","a":"","r":"epic","el":"Light","cl":"Support","role":"Cura","icon":"priestess","b":{"hp":117,"dps":2,"ab":27,"cd":11,"spd":16,"abn":"Curar (cura)","src":"Índice do jogo, Lv 1 (após o update)","heal":true},"ab":"Curar: cura, recarga 11 s.","pa":"","get":"Banners de mapa","note":"Sem passiva desde o update de 28/11."},
+ {"n":"Street Brawler","a":"","r":"rare","el":"Normal","cl":"Vanguard","role":"Tanque","icon":"street-brawler","b":{"hp":221,"dps":3.2,"ab":0,"cd":20,"spd":14,"abn":"Fortificar (escudo 10 s)","src":"Índice do jogo, Lv 1 (após o update)"},"ab":"Fortificar: escudo de 10 s, recarga 20 s.","pa":"","get":"Banners de mapa","note":"Sem passiva desde o update de 28/11."},
+ {"n":"Swordsman","a":"","r":"rare","el":"Normal","cl":"Slayer","role":"Dano","icon":"swordsman","b":{"hp":100,"dps":5,"ab":39,"cd":10,"spd":18,"abn":"Corte Veloz","src":"Índice do jogo, Lv 1 (após o update)"},"ab":"Corte Veloz: dano, recarga 10 s.","pa":"","get":"Banners de mapa","note":"Sem passiva desde o update de 28/11."},
+ {"n":"Elf Archer","a":"","r":"rare","el":"Nature","cl":"Marksman","role":"Dano","icon":"elf-archer","b":{"hp":81,"dps":4,"ab":53,"cd":12,"spd":16,"abn":"Chuva de Flechas","src":"Índice do jogo, Lv 1 (após o update)"},"ab":"Chuva de Flechas: dano, recarga 12 s.","pa":"","get":"Banners de mapa","note":"Sem passiva desde o update de 28/11."}
+];
+
+const TR={
+ none:{n:"Sem trait"},
+ honoured:{n:"Honoured One (Cósmico)",hp:120,pow:120,once:true,ic:"honoured.webp"},
+ giant:{n:"Giant (Mítico)",hp:50,pow:30,ic:"giant.webp"},
+ draconic:{n:"Draconic (Mítico)",pow:40,ic:"draconic.webp"},
+ deadeye:{n:"Mira Certeira (Mítico)",pow:25,crit:5,critDmg:200,ic:"deadeye-myth.svg"},
+ champion:{n:"Champion (Cósmico)",hp:70,pow:70,ic:"champion.webp"},
+ lightspeed:{n:"Lightspeed (Cósmico)",basic:200,ic:"lightspeed.webp"},
+ boxer:{n:"Boxer (Mítico)",basic:130,ab:-30,ic:"boxer.webp"},
+ crimson:{n:"Demônio Carmesim (Mítico)",ab:400,spd:-0.667,ic:"crimson.webp"},
+ commander:{n:"Commander (Mítico, +30% time)",team:30,ic:"commander.webp"},
+ lucky:{n:"Lucky (Mítico)",ic:"lucky-myth.svg"},
+ strong3:{n:"Forte III (Lendário)",pow:30,ic:"strong-leg.webp"},
+ tough3:{n:"Resistente III (Lendário)",hp:40,ic:"tough-leg.webp"},
+ taunt:{n:"Provocar (Lendário)",hp:30,ic:"taunt.webp"},
+ sorc3:{n:"Feiticeiro III (Lendário)",ab:35,spd:0.30,ic:"sorcerer-leg.webp"},
+ tactical:{n:"Tático (Lendário)",pow:15,ic:"tactical-leg.svg"},
+ barbed:{n:"Farpado (Lendário)",pow:15,ic:"barbed-leg.svg"},
+ concussive:{n:"Concussivo (Lendário)",pow:15,ic:"concussive-leg.svg"},
+ searing:{n:"Escaldante (Lendário)",pow:15,ic:"searing.webp"},
+ supporter:{n:"Apoiador (Lendário)",pow:15,ic:"supporter.webp"},
+ executioner:{n:"Executor (Lendário)",pow:15,ic:"executioner-leg.svg"},
+ acc3:{n:"Preciso III (Lendário)",crit:20,ic:"accurate-leg.webp"},agile3:{n:"Ágil III (Lendário)",dodge:20,ic:"agile-leg.svg"},genius3:{n:"Gênio III (Lendário)",ic:"genius-leg.svg"},rich3:{n:"Rico III (Lendário)",ic:"rich-leg.svg"},
+ strong2:{n:"Forte II (Épico)",pow:20,ic:"strong-epic.webp"},tough2:{n:"Resistente II (Épico)",hp:20,ic:"tough-epic.webp"},sorc2:{n:"Feiticeiro II (Épico)",ab:20,spd:0.18,ic:"sorcerer-epic.webp"},acc2:{n:"Preciso II (Épico)",crit:12,ic:"accurate-epic.webp"},agile2:{n:"Ágil II (Épico)",dodge:10,ic:"agile-epic.svg"},genius2:{n:"Gênio II (Épico)",ic:"genius-epic.svg"},rich2:{n:"Rico II (Épico)",ic:"rich-epic.svg"},
+ strong1:{n:"Forte I (Raro)",pow:10,ic:"strong-rare.webp"},tough1:{n:"Resistente I (Raro)",hp:10,ic:"tough-rare.webp"},sorc1:{n:"Feiticeiro I (Raro)",ab:10,spd:0.10,ic:"sorcerer-rare.webp"},acc1:{n:"Preciso I (Raro)",crit:7,ic:"accurate-rare.webp"},agile1:{n:"Ágil I (Raro)",dodge:5,ic:"agile-rare.svg"},genius1:{n:"Gênio I (Raro)",ic:"genius-rare.svg"},rich1:{n:"Rico I (Raro)",ic:"rich-rare.svg"}
+};
+const TRAITS=[
+ {t:"Cósmico",r:"cosmic",tot:"0,1%",each:"Champion 0,04% · Lightspeed 0,04–0,05% · Honoured One 0,02%",list:[["Champion","+70% de vida, +70% de poder (nova no update de 28/11)","champion"],["Lightspeed","+100% de poder do ataque básico, +100% de velocidade de ataque, +100% de velocidade de movimento, teleporta até o alvo em combate (nova)","lightspeed"],["Honoured One","+120% de vida e +120% de poder (update: era +100%). Só 1 por time. Ficou mais rara (0,02%)","honoured"]]},
+ {t:"Mítico",r:"myth",tot:"1%",each:"0,18% cada (Lucky 0,09%)",list:[["Giant","+50% de vida (update: era +80%), +30% de poder, +50% de tamanho, −35% de duração de debuff, imune a Stun, não pode ser arremessado","giant"],["Draconic","+100% de dano ao longo do tempo (Burn, Bleed…), +40% de poder, +50% de duração dos status que aplica","draconic"],["Mira Certeira (Deadeye)","+5% de chance de crítico, +200% de dano crítico, +25% de poder (update: era +40% de poder)","deadeye"],["Boxer","+100% de poder do ataque básico, +30% de velocidade de ataque, −30% de poder de habilidade","boxer"],["Commander","+30% de dano do time; um segundo Commander não soma","commander"],["Demônio Carmesim","+400% de poder de habilidade, −66,7% de velocidade de habilidade (recarga ×3). Visto só em Magos","crimson"],["Lucky","+0,25× de sorte de invocação","lucky"]]},
+ {t:"Lendário",r:"leg",tot:"4%",each:"0,29–0,31% cada",list:[["Forte III","+30% de poder","strong3"],["Resistente III","+40% de vida, −35% de duração de debuff","tough3"],["Provocar","+30% de vida, −50% de duração de debuff, atrai os inimigos","taunt"],["Feiticeiro III","+35% de poder de habilidade, +30% de velocidade de habilidade","sorc3"],["Preciso III","+20% de chance de crítico","acc3"],["Ágil III","+20% de esquiva, +40% de velocidade de movimento, Energizado ao esquivar","agile3"],["Tático","+15% de poder, +50% de dano contra chefes","tactical"],["Farpado","+15% de poder, 25% de chance de Bleed no ataque básico","barbed"],["Concussivo","+15% de poder, a habilidade atordoa (Stun)","concussive"],["Escaldante","+15% de poder, habilidades aplicam Burn de 50% do poder de habilidade por 6 s","searing"],["Apoiador","+15% de poder, curas removem um debuff (Curse primeiro) e cura que enche a vida dá escudo de 4 s","supporter"],["Gênio III","+300% de XP por abate","genius3"],["Rico III","+15% de Gold por abate","rich3"],["Executor","+15% de poder, +30% de dano contra alvo atordoado (Stun), +30% de dano contra alvo lento (Slow)","executioner"]]},
+ {t:"Épico",r:"epic",tot:"24,98%",each:"3,57% cada",list:[["Forte II","+20% de poder","strong2"],["Resistente II","+20% de vida, −25% de duração de debuff","tough2"],["Feiticeiro II","+20% de poder de habilidade, +18% de velocidade de habilidade","sorc2"],["Preciso II","+12% de chance de crítico","acc2"],["Ágil II","+10% de esquiva, +25% de velocidade de movimento, Energizado ao esquivar","agile2"],["Gênio II","+150% de XP por abate","genius2"],["Rico II","+10% de Gold por abate","rich2"]]},
+ {t:"Raro",r:"rare",tot:"69,93%",each:"9,99% cada",list:[["Forte I","+10% de poder","strong1"],["Resistente I","+10% de vida, −15% de duração de debuff em você","tough1"],["Feiticeiro I","+10% de poder de habilidade, +10% de velocidade de habilidade","sorc1"],["Preciso I","+7% de chance de crítico","acc1"],["Ágil I","+5% de esquiva, +15% de velocidade de movimento, Energizado ao esquivar","agile1"],["Gênio I","+50% de XP por abate","genius1"],["Rico I","+5% de Gold por abate","rich1"]]}
+];
+const TIERS=[["S+","--t-sp"],["S","--t-s"],["A","--t-a"],["B","--t-b"],["C","--t-c"]];
+const TL_DEFAULT={
+ "S+":["Fire Devil","Wood Sage","Solo Hunter","Awakened Sorcerer"],
+ "S":["First King","Water Hashira","Water Goddess","Sage Ninja","Lightning Assassin","Bounty Hunter"],
+ "A":["Traitor Ninja","Untouchable Sorcerer","Awakened Ki Warrior","Demon Fighter","Symbol of Peace","Sand Ninja","Medical Ninja"],
+ "B":["Flame Pirate","Gum Gum Pirate","Young Assassin","Ice Princess","Cursed Vessel","Soulbreaker","Sniper","Berserker"],
+ "C":["Priestess","Fire Mage","Ki Warrior","Street Brawler","Swordsman","Elf Archer"]
+};
+const WHY={"Fire Devil":"Maior dano/s do jogo e 30–50% de esquiva.","Wood Sage":"Clona o melhor dano do time e cura a cada 5 s.","Solo Hunter":"Vida e DPS altíssimos; sombras seguram golpes.","Awakened Sorcerer":"Imune a debuffs e golpe único enorme contra boss.","First King":"+50% de dano com vida cheia; 1★ dá +15% ao time.","Water Hashira":"Maior vida e escudo para o time todo.","Water Goddess":"Healing Tide cura o time a cada 8 s.","Sage Ninja":"Maior dano/s entre os míticos.","Lightning Assassin":"Básico acerta 2 alvos; ótimo com Energizado.","Bounty Hunter":"Sobrevive 15 s com 1 de vida e aplica Bleed com 1★.","Traitor Ninja":"+50% de crítico contra atordoado com 1★.","Flame Pirate":"Nerfado: agora é suporte de Burn."};
+const COMBOS=[
+ {k:"Dupla",c:"--c-spark",title:"Atordoa e crita",m:["Sand Ninja","Traitor Ninja"],d:"Com 1★, a Sand Tomb atordoa por 3 s e a Lança de Raio do Traitor Ninja 1★ ganha +50% de chance de crítico em alvo atordoado. A trait Executor dá mais +30% de dano contra atordoado.",t:{"Traitor Ninja":["deadeye","executioner"],"Sand Ninja":["concussive","none"]}},
+ {k:"Dupla",c:"--c-dano",title:"Sangramento",m:["Bounty Hunter","Demon Fighter"],d:"Os dois precisam de 1★: o Gale Cleave do Zoro aplica Bleed e o Demon Fighter dá +50% de dano em quem sangra, roubando 15% do dano como vida.",t:{"Bounty Hunter":["draconic","barbed"],"Demon Fighter":["strong3","executioner"]}},
+ {k:"Dupla",c:"--c-light",title:"Energizado",m:["Sage Ninja","Lightning Assassin"],d:"Com 1★, a Shuriken fortalecida do Naruto energiza os aliados por 5 s, e o Killua 1★ ganha +50% de esquiva enquanto Energizado. Mantenha o Naruto longe de dano para a Shuriken ficar fortalecida.",t:{"Lightning Assassin":["lightspeed","none"]}},
+ {k:"Dupla",c:"--c-cura",title:"Segunda chance",m:["Bounty Hunter","Water Goddess"],d:"O Zoro luta 15 s com 1 de vida antes de cair; se for curado nesse tempo, sobrevive. A Healing Tide da Aqua a cada 8 s quase sempre salva ele."},
+ {k:"Dupla",c:"--c-fire",title:"Burn do time",m:["Flame Pirate","Fire Devil"],d:"O Ace com 1★ dá +100% de dano de Burn para o time. O Fire Devil queima quem erra golpe nele. Escaldante e Draconic aumentam ainda mais o Burn.",t:{"Flame Pirate":["searing","draconic"],"Fire Devil":["draconic","none"]}},
+ {k:"Dupla",c:"--c-dark",title:"Clone do melhor dano",m:["Wood Sage","Fire Devil"],d:"O Wood Sage clona o boneco à direita dele. Hoje o maior dano/s é do Fire Devil; Solo Hunter e Sage Ninja também são boas escolhas."},
+ {k:"Dupla",c:"--c-water",title:"Muralha",m:["Water Hashira","Symbol of Peace"],d:"O escudo do Water Hashira protege o time por 4,5 s e apaga Burn; o Symbol of Peace reduz em 12% (22% com 1★) todo dano que o time recebe.",t:{"Water Hashira":["giant","tough3"],"Symbol of Peace":["taunt","none"]}},
+ {k:"Trio",c:"--c-light",title:"Vida sempre cheia",m:["First King","Water Goddess","Wood Sage"],d:"O First King dá +50% de dano acima de 90% de vida (e +15% ao time com 1★). A Aqua cura a cada 8 s e o Wood Sage a cada 5 s, mantendo todo mundo lá em cima."},
+ {k:"Time",c:"--r-cosmic",title:"Time de raid (cósmicos)",m:["Water Hashira","Wood Sage","Fire Devil","Awakened Sorcerer","Water Goddess"],d:"Tanque com escudo no time, Wood Sage clonando o Fire Devil, Awakened Sorcerer para o golpe enorme no boss e Aqua curando.",t:{"Fire Devil":["honoured","strong3"],"Awakened Sorcerer":["crimson","champion"],"Water Goddess":["commander","none"],"Water Hashira":["giant","tough3"]}},
+ {k:"Time",c:"--r-myth",title:"Time só de míticos",m:["Water Hashira","Sand Ninja","Traitor Ninja","Sage Ninja","Water Goddess"],d:"Escudo no time, Gaara atordoando para o Sasuke critar, Naruto como maior dano mítico e Aqua curando.",t:{"Traitor Ninja":["deadeye","executioner"],"Sage Ninja":["strong3","sorc3"],"Water Goddess":["commander","none"]}},
+ {k:"Time",c:"--r-leg",title:"Começo de jogo (lendários)",m:["Berserker","Medical Ninja","Gum Gum Pirate","Young Assassin"],d:"Lendários não têm mais passiva, então vale quem tem mais status: Berserker para tanque, Tsunade para cura e Gum Gum Pirate + Young Assassin para dano."},
+ {k:"Traits",c:"--accent",title:"Onde colocar cada trait",m:["Fire Devil","Solo Hunter","Lightning Assassin","Water Goddess","Awakened Sorcerer"],d:"Honoured One (+120%) no seu maior dano, só 1 por time. Champion (+70%) no segundo maior. Lightspeed em quem vive de ataque básico. Commander num suporte (só 1 conta). Demônio Carmesim no Awakened Sorcerer. O Giant caiu para +50% de vida: no tanque, Resistente III (+40%) fica perto.",t:{"Fire Devil":["honoured","none"],"Solo Hunter":["champion","none"],"Lightning Assassin":["lightspeed","none"],"Water Goddess":["commander","none"],"Awakened Sorcerer":["crimson","none"]}}
+];
+const RAR={cosmic:"Cósmico",myth:"Mítico",leg:"Lendário",epic:"Épico",rare:"Raro",secret:"Secreto",unk:"?"};
+const RARC={cosmic:"--r-cosmic",myth:"--r-myth",leg:"--r-leg",epic:"--r-epic",rare:"--r-rare"};
+const ELC={Fire:["Fogo","--c-fire"],Water:["Água","--c-water"],Nature:["Natureza","--c-nature"],Light:["Luz","--c-light",1],Dark:["Trevas","--c-dark"],Spark:["Faísca","--c-spark"],Normal:["Normal","--c-normal"]};
+const CLC={Slayer:["Slayer","--c-slayer"],Mage:["Mago","--c-mage"],Marksman:["Atirador","--c-marksman"],Vanguard:["Vanguarda","--c-vanguard"],Support:["Suporte","--c-support"]};
+const ROC={Dano:"--c-dano",Tanque:"--c-tanque",Suporte:"--c-suporte",Cura:"--c-cura"};
+const ROL={Dano:"Dano",Tanque:"Tanque",Suporte:"Apoio",Cura:"Cura"};
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const numv=id=>{const v=parseFloat($(id).value);return isFinite(v)?v:0};
+function fmt(v,d){if(!isFinite(v))return"—";const a=Math.abs(v);for(const[x,s]of[[1e12,"T"],[1e9,"B"],[1e6,"M"]])if(a>=x)return(v/x).toLocaleString("pt-BR",{maximumFractionDigits:2})+s;return v.toLocaleString("pt-BR",{maximumFractionDigits:d==null?0:d})}
+const initials=n=>n.split(/\s+/).filter(w=>/^[A-Za-zÀ-ú]/.test(w)).slice(0,2).map(w=>w[0]).join("").toUpperCase();
+const imgOf=c=>c.icon?'<img src="icons/'+c.icon+'.webp" alt="" loading="lazy">':'<span class="ini">'+esc(initials(c.n))+'</span>';
+function face(c,cls){return '<div class="'+cls+' '+(c.r||"unk")+'">'+imgOf(c)+'</div>'}
+function pill(label,color,out,light){return '<span class="pill'+(out?' out':'')+(light&&!out?' light':'')+'" style="--pc:var('+color+')">'+esc(label)+'</span>'}
+function infoChips(c){return pill(RAR[c.r],RARC[c.r]||"--r-unk")+(c.role?pill(ROL[c.role]||c.role,ROC[c.role]):"")+(ELC[c.el]?pill(ELC[c.el][0],ELC[c.el][1],false,ELC[c.el][2]):"")+(CLC[c.cl]?pill(CLC[c.cl][0],CLC[c.cl][1]):"")}
+const store={get(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+
+const lvlF=L=>Math.pow(2,(Math.max(1,L)-1)/10);
+const starF=s=>1+0.25*s, shF=s=>s?1.25:1;
+function traitSum(ids,skipOnce){const seen=new Set(),o={hp:0,pow:0,basic:0,ab:0,spd:0,team:0,crit:0,dodge:0,critDmg:0};ids.forEach(id=>{const t=TR[id];if(!t||id==="none")return;if(t.once&&(seen.has(id)||(skipOnce&&skipOnce.has(id))))return;seen.add(id);Object.keys(o).forEach(k=>o[k]+=t[k]||0)});return o}
+function stats(c,L,st,sh,ids,opt){opt=opt||{};const b=c.b,f=lvlF(L)*starF(st)*shF(sh),t=traitSum(ids,opt.skipOnce);
+  const dm=(opt.dmgMul||1),am=(opt.abMul||1);
+  const hp=b.hp*f*(1+t.hp/100), dps=b.dps*f*(1+(t.pow+t.basic)/100)*dm;
+  const ab=b.heal?b.ab*f*(1+t.pow/100):b.ab*f*Math.max(0,1+(t.pow+t.ab)/100)*dm*am;
+  const cd=b.cd?b.cd/Math.max(0.25,1+t.spd)*((b.cdStar&&st>=1)?b.cdStar:1):0;
+  return{hp,dps,ab,cd,tot:dps+(b.heal||!cd||!b.ab?0:ab/cd),crit:(b.crit||0)+t.crit,dodge:(b.dodge||0)+t.dodge,critDmg:t.critDmg+((b.starCritDmg&&st>=1)?b.starCritDmg:0),spd:b.spd||0}}
+const byName=n=>DB.find(c=>c.n===n);
+
+function fillTraits(sel){Object.entries(TR).forEach(([k,t])=>{const o=document.createElement("option");o.value=k;o.textContent=t.n;sel.appendChild(o)})}
+function champOptions(sel,withEmpty){const cur=sel.value;sel.innerHTML=withEmpty?'<option value="">— vazio —</option>':"";const groups={};
+  DB.forEach(c=>{const k=RAR[c.r];(groups[k]=groups[k]||[]).push(c)});
+  Object.entries(groups).forEach(([k,arr])=>{const og=document.createElement("optgroup");og.label=k;arr.forEach(c=>{const o=document.createElement("option");o.value=c.n;o.textContent=c.n;og.appendChild(o)});sel.appendChild(og)});
+  if([...sel.options].some(o=>o.value===cur))sel.value=cur}
+function segBind(id,cb){const bs=document.querySelectorAll("#"+id+" button");bs.forEach(b=>b.addEventListener("click",()=>{bs.forEach(x=>x.setAttribute("aria-pressed",String(x===b)));cb(b.dataset.v)}))}
+
+const VIEWS=["calculadora","ranking","personagens","traits","tierlist","time","combos","colabore"];
+function show(v){if(!VIEWS.includes(v))v="calculadora";VIEWS.forEach(x=>{$("v-"+x).hidden=x!==v});document.querySelectorAll(".tabs button").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.v===v)));
+  ({ranking:renderRank,personagens:renderCards,tierlist:renderTL,time:renderTeam,combos:renderCombos}[v]||(()=>{}))();}
+document.querySelectorAll(".tabs button").forEach(b=>b.addEventListener("click",()=>{if(location.hash!=="#"+b.dataset.v)location.hash=b.dataset.v;else show(b.dataset.v);window.scrollTo(0,0)}));
+window.addEventListener("hashchange",()=>show(location.hash.slice(1)));
+
+// ---------- calculadora ----------
+const CFG={};
+function buildPick(k,def){
+  $(k+"-pick").innerHTML=
+   '<label>Boneco<select id="'+k+'-champ"></select></label>'+
+   '<label>Nível<span class="lvrow"><input id="'+k+'-lr" type="range" min="1" max="50" value="50" aria-label="Nível (deslizar)"><input id="'+k+'-l" type="number" min="1" max="200" value="50" aria-label="Nível"></span></label>'+
+   '<label>Estrelas (★)<span class="seg" id="'+k+'-st" role="group" aria-label="Estrelas"><button type="button" data-v="0" aria-pressed="true">0★</button><button type="button" data-v="1" aria-pressed="false">1★</button><button type="button" data-v="2" aria-pressed="false">2★</button></span></label>'+
+   '<label>Shiny (✦)<span class="seg" id="'+k+'-sh" role="group" aria-label="Shiny"><button type="button" data-v="0" aria-pressed="true">Não</button><button type="button" data-v="1" aria-pressed="false">Sim ✦</button></span></label>'+
+   '<label>Trait 1<select id="'+k+'-t1"></select></label><label>Trait 2 (2★)<select id="'+k+'-t2"></select></label>';
+  champOptions($(k+"-champ"));$(k+"-champ").value=def;fillTraits($(k+"-t1"));fillTraits($(k+"-t2"));
+  const st={st:0,sh:0};CFG[k]=st;
+  segBind(k+"-st",v=>{st.st=+v;renderCalc()});segBind(k+"-sh",v=>{st.sh=+v;renderCalc()});
+  $(k+"-lr").addEventListener("input",()=>{$(k+"-l").value=$(k+"-lr").value;renderCalc()});
+  $(k+"-l").addEventListener("input",()=>{$(k+"-lr").value=Math.min(50,numv(k+"-l"));renderCalc()});
+  [k+"-champ",k+"-t1",k+"-t2"].forEach(id=>$(id).addEventListener("input",renderCalc));
+}
+function readCfg(k){const s=CFG[k];const c=byName($(k+"-champ").value)||DB[0];const L=Math.max(1,Math.floor(numv(k+"-l"))||1);
+  $(k+"-t2").disabled=s.st<2;const ids=[$(k+"-t1").value,s.st>=2?$(k+"-t2").value:"none"];
+  $(k+"-face").className="portrait "+c.r;$(k+"-face").innerHTML=imgOf(c);$(k+"-info").innerHTML=infoChips(c);
+  return{c,L,st:s.st,sh:s.sh,ids,s:stats(c,L,s.st,s.sh,ids)}}
+let mode=0;
+segBind("segMode",v=>{mode=+v;$("single").hidden=mode===1;$("compare").hidden=mode!==1;renderCalc()});
+function renderCalc(){
+  if(mode===1){renderCompare();return}
+  const A=readCfg("A"),c=A.c,r=A.s,nx=stats(c,A.L+1,A.st,A.sh,A.ids),p10=stats(c,A.L+10,A.st,A.sh,A.ids);
+  $("result").innerHTML=
+    '<div class="stat hp"><span class="k">Vida</span><span class="v">'+fmt(r.hp)+'</span><span class="s">base Lv 1: '+fmt(c.b.hp,1)+'</span></div>'+
+    '<div class="stat atk"><span class="k">Ataque (DPS)</span><span class="v">'+fmt(r.dps)+'</span><span class="s">base Lv 1: '+fmt(c.b.dps,1)+'</span></div>'+
+    '<div class="stat ab"><span class="k">'+esc(c.b.abn||"Habilidade")+'</span><span class="v">'+(c.b.ab?fmt(r.ab):"Escudo")+'</span><span class="s">'+(r.cd?(c.b.heal&&c.b.cd===5?"a cada ":"recarga ")+fmt(r.cd,1)+" s":"&nbsp;")+'</span></div>'+
+    '<div class="stat big"><span class="k">Dano/s total</span><span class="v">'+(c.b.heal?"—":fmt(r.tot))+'</span><span class="s">'+(c.b.heal?"boneco de cura":"DPS + habilidade ÷ recarga")+'</span></div>';
+  $("result2").innerHTML=
+    '<div class="stat cr"><span class="k">Chance de crítico</span><span class="v">'+fmt(r.crit,1)+'%</span><span class="s">'+(r.critDmg?'+'+r.critDmg+'% de dano crítico':'base + passiva + traits')+'</span></div>'+
+    '<div class="stat dg"><span class="k">Esquiva</span><span class="v">'+fmt(r.dodge,1)+'%</span><span class="s">base + passiva + traits</span></div>'+
+    '<div class="stat sp"><span class="k">Velocidade</span><span class="v">'+(r.spd||"—")+'</span><span class="s">de movimento</span></div>'+
+    '<div class="stat"><span class="k">Recarga da habilidade</span><span class="v">'+(r.cd?fmt(r.cd,1)+' s':'—')+'</span><span class="s">'+(c.b.cd&&Math.abs(r.cd-c.b.cd)>0.01?'base '+fmt(c.b.cd,1)+' s':'sem mudança')+'</span></div>';
+  $("gain").innerHTML="Do nível "+A.L+" para o "+(A.L+1)+": <b>+"+fmt(nx.hp-r.hp)+"</b> de vida e <b>+"+fmt(nx.dps-r.dps,1)+"</b> de DPS. Com 10 níveis a mais (Lv "+(A.L+10)+"): <b>"+fmt(p10.hp)+"</b> de vida e <b>"+fmt(p10.dps)+"</b> de DPS.";
+  const notes=[];if(c.r!=="cosmic"&&c.r!=="myth")notes.push("Desde o update de 28/11, bonecos lendários ou abaixo não têm passiva.");if(c.b.abUnsure)notes.push("O dano da habilidade deste boneco ainda não fechou entre os prints (mudou no update de 28/11).");if(c.b.dpsUnsure)notes.push("O DPS deste boneco ainda é do card antigo; a vida e a habilidade já são do update de 28/11.");
+  if(c.b.heal&&A.L>1)notes.push("A cura cresce mais rápido que a vida; o valor mostrado deve sair abaixo do real.");
+  if(A.ids.includes("commander"))notes.push("Commander dá +30% de dano ao time todo; isso não aparece no card. Veja no Team Maker.");
+  $("warn").hidden=!notes.length;$("warn").textContent=notes.join(" ");
+}
+function renderCompare(){
+  const A=readCfg("A2"),B=readCfg("B");
+  $("A2-col").className="cmpcol "+A.c.r;$("B-col").className="cmpcol "+B.c.r;
+  const rows=[["Vida","hp",0,1],["DPS (ataque)","dps",1,1],["Dano da habilidade","ab",0,1],["Recarga (s)","cd",1,-1],["Dano/s total","tot",0,1],["Chance de crítico (%)","crit",1,1],["Dano crítico extra (%)","critDmg",0,1],["Esquiva (%)","dodge",1,1],["Velocidade","spd",0,1]];
+  let h='<thead><tr><th>Status</th><th class="n">'+esc(A.c.n)+'</th><th class="n">'+esc(B.c.n)+'</th><th class="n">'+esc(A.c.n)+' vs. '+esc(B.c.n)+'</th></tr></thead><tbody>';
+  rows.forEach(([lab,k,d,dir])=>{let a=A.s[k],b=B.s[k];if(k==="tot"){if(A.c.b.heal)a=NaN;if(B.c.b.heal)b=NaN}if(k==="ab"){if(!A.c.b.ab)a=NaN;if(!B.c.b.ab)b=NaN}if(k==="cd"){if(!a)a=NaN;if(!b)b=NaN}
+    let ca="",cb="",df="—";if(isFinite(a)&&isFinite(b)&&a!==b){const aw=dir>0?a>b:a<b;ca=aw?"win":"lose";cb=aw?"lose":"win";if(b){const p=(a/b-1)*100;df='<span class="diff'+(aw?'':' neg')+'">'+(p>=0?'+':'')+fmt(p,1)+'%</span>'}}
+    h+='<tr><td>'+lab+'</td><td class="n '+ca+'">'+(isFinite(a)?fmt(a,d):"—")+'</td><td class="n '+cb+'">'+(isFinite(b)?fmt(b,d):"—")+'</td><td class="n">'+df+'</td></tr>'});
+  $("cmpTable").innerHTML=h+'</tbody>';
+}
+
+// ---------- ranking ----------
+function renderRank(){
+  const L=Math.max(1,Math.floor(numv("rLvl"))||1),st=+$("rSt").value,sh=+$("rSh").value,ids=[$("rT").value],fr=$("rRar").value,key=$("rSort").value;
+  const rows=DB.filter(c=>!fr||c.r===fr).map(c=>({c,s:stats(c,L,st,sh,ids)}));
+  rows.sort((a,b)=>{const va=key==="tot"&&a.c.b.heal?-1:a.s[key],vb=key==="tot"&&b.c.b.heal?-1:b.s[key];return vb-va});
+  const mD=Math.max(...rows.map(x=>x.c.b.heal?0:x.s.tot),1),mH=Math.max(...rows.map(x=>x.s.hp),1);
+  const th=(k,l)=>'<th class="n sort"'+(k===key?' aria-sort="descending"':'')+' data-k="'+k+'">'+l+(k===key?' ▼':'')+'</th>';
+  let h='<thead><tr><th>#</th><th>Boneco</th><th>Tipo</th>'+th("hp","Vida")+th("dps","DPS")+th("ab","Habilidade")+th("tot","Dano/s total")+'<th>Dano · Vida</th></tr></thead><tbody>';
+  rows.forEach((x,i)=>{const b=x.c.b,c=x.c;
+    h+='<tr><td><span class="rk">'+(i+1)+'</span></td><td><div class="who">'+face(c,"mini")+'<span><b>'+esc(c.n)+'</b><br><span class="rar '+c.r+'">'+RAR[c.r]+'</span></span></div></td>'+
+    '<td><div class="chips">'+(ELC[c.el]?pill(ELC[c.el][0],ELC[c.el][1],false,ELC[c.el][2]):"")+(CLC[c.cl]?pill(CLC[c.cl][0],CLC[c.cl][1],true):"")+'</div></td>'+
+    '<td class="n" style="color:var(--hp)">'+fmt(x.s.hp)+'</td><td class="n" style="color:var(--atk)">'+fmt(x.s.dps)+'</td><td class="n">'+(b.ab?fmt(x.s.ab)+(b.heal?' <span class="muted small">cura</span>':''):'<span class="muted">escudo</span>')+(x.s.cd?'<br><span class="muted small">'+fmt(x.s.cd,1)+' s</span>':'')+'</td>'+
+    '<td class="n"><b>'+(b.heal?"—":fmt(x.s.tot))+'</b></td><td><div class="bars"><div class="bar d" style="width:'+(b.heal?0:x.s.tot/mD*100).toFixed(1)+'%"></div><div class="bar h" style="width:'+(x.s.hp/mH*100).toFixed(1)+'%"></div></div></td></tr>'});
+  $("rank").innerHTML=h+'</tbody>';
+}
+["rLvl","rSt","rSh","rT","rRar","rSort"].forEach(id=>$(id).addEventListener("input",renderRank));
+$("rank").addEventListener("click",e=>{const t=e.target.closest("th[data-k]");if(!t)return;$("rSort").value=t.dataset.k;renderRank()});
+
+// ---------- personagens ----------
+const FILT={r:"",role:"",el:"",cl:""};
+const FG=[["Raridade","r",Object.keys(RARC).map(k=>[k,RAR[k],RARC[k]])],["Função","role",Object.keys(ROC).map(k=>[k,ROL[k],ROC[k]])],["Elemento","el",Object.keys(ELC).map(k=>[k,ELC[k][0],ELC[k][1],ELC[k][2]])],["Classe","cl",Object.keys(CLC).map(k=>[k,CLC[k][0],CLC[k][1]])]];
+$("fgroups").innerHTML=FG.map(([lab,key,opts])=>'<div class="fgroup"><span class="lab">'+lab+'</span>'+opts.map(([v,l,col,light])=>'<button type="button" class="fchip'+(light?' light':'')+'" style="--pc:var('+col+')" data-k="'+key+'" data-v="'+v+'" aria-pressed="false">'+esc(l)+'</button>').join("")+'</div>').join("");
+$("fgroups").addEventListener("click",e=>{const b=e.target.closest(".fchip");if(!b)return;const k=b.dataset.k;FILT[k]=FILT[k]===b.dataset.v?"":b.dataset.v;
+  document.querySelectorAll('.fchip[data-k="'+k+'"]').forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.v===FILT[k])));renderCards()});
+$("q").addEventListener("input",renderCards);
+function tierOf(n){const tl=getTL();for(const [t] of TIERS)if((tl[t]||[]).includes(n))return t;return""}
+const tierColor=t=>(TIERS.find(x=>x[0]===t)||[0,"--line"])[1];
+function splitName(s){const i=s.indexOf(":");return i>0&&i<40?'<b>'+esc(s.slice(0,i))+'</b> — '+esc(s.slice(i+1).trim()):esc(s)}
+function renderCards(){
+  const q=$("q").value.trim().toLowerCase();
+  const list=DB.filter(c=>(!FILT.r||c.r===FILT.r)&&(!FILT.role||c.role===FILT.role)&&(!FILT.el||c.el===FILT.el)&&(!FILT.cl||c.cl===FILT.cl)&&(!q||[c.n,c.a,c.ab,c.pa,c.note,c.el,c.cl,c.get].join(" ").toLowerCase().includes(q)));
+  $("fcount").textContent=list.length+" de "+DB.length+" bonecos";
+  $("cards").innerHTML=list.map(c=>{const b=c.b,t=tierOf(c.n);
+    return '<article class="card '+c.r+'"><div class="hd">'+face(c,"portrait")+'<div class="nm"><h3>'+esc(c.n)+'</h3>'+(c.a?'<span class="alias">'+esc(c.a)+'</span>':'')+
+      '<div class="chips">'+(t?'<span class="pill" style="--pc:var('+tierColor(t)+')">Tier '+t+'</span>':'')+infoChips(c)+'</div></div></div>'+
+      '<div class="body">'+
+      (b?'<div class="base"><div class="h">Vida Lv 1<b>'+fmt(b.hp,1)+'</b></div><div class="d">DPS Lv 1<b>'+fmt(b.dps,1)+'</b></div><div class="a">'+(b.heal?"Cura":"Habilidade")+' Lv 1<b>'+(b.ab?fmt(b.ab,b.ab<20?1:0)+(b.abUnsure||b.healUnsure?"≈":""):"escudo")+'</b></div></div>':'')+
+      (c.ab?'<div class="sec ab"><span class="lab">Habilidade</span><p>'+splitName(c.ab)+'</p></div>':'')+
+      (c.pa?'<div class="sec pa"><span class="lab">Passiva</span><p>'+splitName(c.pa)+'</p></div>':((c.r==="cosmic"||c.r==="myth")?'':'<div class="sec pa"><span class="lab">Passiva</span><p class="muted">Sem passiva: lendários e abaixo perderam a passiva no update de 28/11.</p></div>'))+
+      '<div class="sec get"><span class="lab">Onde pegar</span><p>'+esc(c.get)+'</p></div>'+
+      (c.note?'<div class="sec tip"><span class="lab">Dica</span><p>'+esc(c.note)+'</p></div>':'')+
+      '</div></article>'}).join("")||'<p class="muted">Nenhum boneco com esse filtro.</p>';
+}
+
+// ---------- traits ----------
+$("traitGrid").innerHTML=TRAITS.map(t=>'<div class="tier-box '+t.r+'"><h3><span class="rar">'+t.t+'</span><span class="num">'+t.tot+'</span></h3><p class="small muted">'+t.each+'</p><ul>'+t.list.map(x=>'<li class="'+(x[3]?"":"c")+'"><img src="traits/'+TR[x[2]].ic+'" alt=""><span><b>'+esc(x[0])+'</b><span class="e">'+esc(x[1])+'</span></span></li>').join("")+'</ul></div>').join("");
+
+// ---------- tier list ----------
+function getTL(){const s=store.get("acx-tier-v2",null);const tl=s&&typeof s==="object"?s:JSON.parse(JSON.stringify(TL_DEFAULT));
+  const all=new Set(Object.values(tl).flat());DB.forEach(c=>{if(!all.has(c.n))(tl.C=tl.C||[]).push(c.n)});return tl}
+let selChip=null;
+function moveTo(name,tier){const tl=getTL();Object.keys(tl).forEach(k=>tl[k]=tl[k].filter(n=>n!==name));(tl[tier]=tl[tier]||[]).push(name);store.set("acx-tier-v2",tl);selChip=null;renderTL()}
+function renderTL(){const tl=getTL();
+  $("tl").innerHTML=TIERS.map(([t,col])=>'<div class="tl-row" data-t="'+t+'"><button type="button" class="tl-label" style="background:var('+col+')" data-t="'+t+'" aria-label="Mover para '+t+'">'+t+'</button><div class="tl-items">'+
+    (tl[t]||[]).map(n=>{const c=DB.find(x=>x.n===n);if(!c)return"";return '<button type="button" class="chip'+(selChip===n?' sel':'')+'" draggable="true" data-n="'+esc(n)+'" title="'+esc(WHY[n]||c.note||n)+'">'+face(c,"mini")+'<span>'+esc(n)+'</span></button>'}).join("")+'</div></div>').join("");
+}
+$("tl").addEventListener("dragstart",e=>{const c=e.target.closest(".chip");if(c){e.dataTransfer.setData("text/plain",c.dataset.n);e.dataTransfer.effectAllowed="move"}});
+$("tl").addEventListener("dragover",e=>{const r=e.target.closest(".tl-row");if(r){e.preventDefault();document.querySelectorAll(".tl-row.drop").forEach(x=>x!==r&&x.classList.remove("drop"));r.classList.add("drop")}});
+$("tl").addEventListener("dragleave",e=>{const r=e.target.closest(".tl-row");if(r&&!r.contains(e.relatedTarget))r.classList.remove("drop")});
+$("tl").addEventListener("drop",e=>{const r=e.target.closest(".tl-row");if(!r)return;e.preventDefault();const n=e.dataTransfer.getData("text/plain");if(n)moveTo(n,r.dataset.t)});
+$("tl").addEventListener("click",e=>{const chip=e.target.closest(".chip");if(chip){selChip=selChip===chip.dataset.n?null:chip.dataset.n;renderTL();$("tlMsg").textContent=selChip?"Agora toque na letra da linha para mover "+selChip+".":"";return}
+  const lab=e.target.closest(".tl-label");if(lab&&selChip){const n=selChip;moveTo(n,lab.dataset.t);$("tlMsg").textContent=n+" movido para "+lab.dataset.t+"."}});
+$("tlReset").addEventListener("click",()=>{store.del("acx-tier-v2");selChip=null;renderTL();$("tlMsg").textContent="Tier list original restaurada."});
+$("tlCopy").addEventListener("click",()=>{const tl=getTL();const txt=TIERS.map(([t])=>t+": "+(tl[t]||[]).join(", ")).join("\n");
+  const fallback=()=>{let ta=$("tlTxt");if(!ta){ta=document.createElement("textarea");ta.id="tlTxt";ta.rows=6;ta.readOnly=true;$("tl").before(ta)}ta.value=txt;ta.select();$("tlMsg").textContent="Selecione e copie o texto abaixo."};
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(()=>{$("tlMsg").textContent="Copiado."},fallback);else fallback()});
+
+// ---------- team maker ----------
+const EMPTY=()=>({n:"",L:50,st:0,sh:0,t1:"none",t2:"none"});
+let team=store.get("acx-team-v2",null);
+if(!Array.isArray(team)||team.length!==5)team=[
+ {n:"Water Hashira",L:50,st:2,sh:0,t1:"giant",t2:"tough3"},
+ {n:"Untouchable Sorcerer",L:50,st:2,sh:0,t1:"crimson",t2:"none"},
+ {n:"Wood Sage",L:50,st:1,sh:0,t1:"none",t2:"none"},
+ {n:"Traitor Ninja",L:50,st:2,sh:0,t1:"honoured",t2:"strong3"},
+ {n:"Water Goddess",L:50,st:2,sh:0,t1:"commander",t2:"none"}];
+let edI=0;
+function saveTeam(){store.set("acx-team-v2",team)}
+function computeTeam(){
+  const cond=$("tmCond").checked,clone=$("tmClone").checked;
+  const mem=team.map(m=>({m,c:m.n?byName(m.n):null}));
+  const names=new Set(mem.filter(x=>x.c).map(x=>x.c.n));
+  const allIds=mem.filter(x=>x.c).flatMap(x=>[x.m.t1,x.m.st>=2?x.m.t2:"none"]);
+  const hasCmd=allIds.includes("commander");
+  const fk=mem.find(x=>x.c&&x.c.n==="First King");
+  const teamMul=1+(hasCmd?0.30:0)+(cond&&fk&&fk.m.st>=1?0.15:0);
+  const hoUsed=new Set();let hoExtra=0;let H=0,D=0,T=0,heal=0;const res=[];
+  mem.forEach((x,i)=>{if(!x.c){res[i]=null;return}
+    const st=x.m.st||0,ids=[x.m.t1,st>=2?x.m.t2:"none"];
+    const skip=new Set(hoUsed);if(ids.includes("honoured")){if(hoUsed.has("honoured"))hoExtra++;hoUsed.add("honoured")}
+    let dmgMul=teamMul,abMul=1;
+    if(cond&&x.c.n==="First King")dmgMul*=1.5;
+    if(cond&&x.c.n==="Sage Ninja")abMul*=2;
+    if(cond&&x.c.n==="Demon Fighter"&&(x.m.st||0)>=1&&names.has("Bounty Hunter")&&(mem.find(y=>y.c&&y.c.n==="Bounty Hunter").m.st||0)>=1)dmgMul*=1.5;
+    const s=stats(x.c,x.m.L||1,st,x.m.sh||0,ids,{skipOnce:skip,dmgMul,abMul});res[i]=s;
+    H+=s.hp;if(x.c.b.heal)heal+=s.ab;else{D+=s.dps;T+=s.tot}});
+  let cloneOf="";
+  if(clone){const wi=mem.findIndex(x=>x.c&&x.c.n==="Wood Sage");if(wi>=0){for(let j=wi+1;j<5;j++){if(res[j]){const s=res[j],c=mem[j].c;H+=s.hp;if(c.b.heal)heal+=s.ab;else{D+=s.dps;T+=s.tot}cloneOf=c.n;break}}}}
+  return{mem,names,allIds,hasCmd,fk,teamMul,hoExtra,H,D,T,heal,res,cloneOf,cond}
+}
+function renderTeam(){
+  if(!$("edChamp").options.length)champOptions($("edChamp"),true);
+  const R=computeTeam();
+  $("teamrow").innerHTML=R.mem.map((x,i)=>{const m=x.m;
+    if(!x.c)return '<div><button type="button" class="tile unk'+(i===edI?' sel':'')+'" data-i="'+i+'" aria-label="Escolher boneco do slot '+(i+1)+'"><span class="plus">+</span></button><div class="tilename muted">Slot '+(i+1)+'</div></div>';
+    const tr=[m.t1,m.st>=2?m.t2:"none"].filter(k=>k&&k!=="none"&&TR[k]&&TR[k].ic).map(k=>'<img src="traits/'+TR[k].ic+'" alt="'+esc(TR[k].n)+'">').join("");
+    return '<div><button type="button" class="tile '+x.c.r+(i===edI?' sel':'')+'" data-i="'+i+'" aria-label="Editar '+esc(x.c.n)+'">'+(x.c.icon?'<img class="face" src="icons/'+x.c.icon+'.webp" alt="">':'<span class="plus ini">'+esc(initials(x.c.n))+'</span>')+
+      '<span class="lv">Lv '+(m.L||1)+'</span>'+(m.st?'<span class="st">'+"★".repeat(m.st)+'</span>':'')+'<span class="tr">'+tr+'</span></button><div class="tilename">'+(m.sh?'✦ ':'')+esc(x.c.n)+'</div></div>'}).join("");
+  const m=team[edI],x=R.mem[edI];
+  $("edSlot").textContent=edI+1;$("edChamp").value=m.n||"";$("edL").value=m.L||50;$("edSt").value=m.st||0;$("edSh").value=m.sh||0;$("edT1").value=m.t1||"none";$("edT2").value=m.t2||"none";
+  ["edL","edSt","edSh","edT1","edT2","edRemove"].forEach(id=>$(id).disabled=!m.n||(id==="edT2"&&(m.st||0)<2));
+  const s=R.res[edI];
+  $("edStats").innerHTML=s?('<div class="stat hp"><span class="k">Vida</span><span class="v">'+fmt(s.hp)+'</span></div><div class="stat atk"><span class="k">DPS</span><span class="v">'+fmt(s.dps)+'</span></div>'+
+    '<div class="stat ab"><span class="k">'+esc(x.c.b.abn||"Habilidade")+'</span><span class="v">'+(x.c.b.ab?fmt(s.ab):"Escudo")+'</span>'+(s.cd?'<span class="s">'+fmt(s.cd,1)+' s</span>':'')+'</div><div class="stat big"><span class="k">'+(x.c.b.heal?"Cura":"Dano/s total")+'</span><span class="v">'+(x.c.b.heal?fmt(s.ab):fmt(s.tot))+'</span></div>'):
+    '<p class="muted small">Escolha um boneco para este slot.</p>';
+  const n=R.mem.filter(x=>x.c).length;
+  $("tmSum").innerHTML=
+    '<div class="stat hp"><span class="k">Vida do time</span><span class="v">'+fmt(R.H)+'</span><span class="s">'+n+' bonecos'+(R.cloneOf?' + clone':'')+'</span></div>'+
+    '<div class="stat atk"><span class="k">DPS (ataque)</span><span class="v">'+fmt(R.D)+'</span><span class="s">'+(R.teamMul>1?'com ×'+R.teamMul.toFixed(2).replace(".",",")+' de bônus do time':'sem bônus de time')+'</span></div>'+
+    '<div class="stat big"><span class="k">Dano/s total</span><span class="v">'+fmt(R.T)+'</span><span class="s">DPS + habilidades ÷ recarga</span></div>'+
+    '<div class="stat dg"><span class="k">Cura</span><span class="v">'+(R.heal?fmt(R.heal):"—")+'</span><span class="s">soma das curas por ciclo</span></div>';
+  const has=k=>R.names.has(k),syn=[],bad=[];
+  if(R.hasCmd)syn.push("Commander: +30% de dano para o time todo.");
+  if(R.cond&&R.fk&&R.fk.m.st>=1)syn.push("First King 1★: +15% de dano do time com aliados acima de 90% de vida.");
+  if(R.cloneOf)syn.push("Wood Sage clona "+R.cloneOf+" (o próximo boneco à direita dele).");
+  else if(has("Wood Sage"))bad.push("Coloque um boneco à direita do Wood Sage: ele clona quem está ali.");
+  if(has("Sand Ninja")&&has("Traitor Ninja"))syn.push("Sand Ninja 1★ atordoa: Traitor Ninja 1★ ganha +50% de chance de crítico na habilidade.");if(R.allIds.includes("executioner")&&has("Sand Ninja"))syn.push("Executor: +30% de dano contra os alvos atordoados pela Sand Tomb.");if(has("Water Hashira"))syn.push("Water Hashira: escudo de 4,5 s no time todo a cada 20 s.");if(has("Symbol of Peace"))syn.push("Symbol of Peace: o time recebe −12% de dano (−22% com 1★).");if(has("Bounty Hunter")&&R.mem.some(x=>x.c&&x.c.b.heal))syn.push("Bounty Hunter + cura: ele sobrevive ao Last Stand se for curado nos 15 s.");
+  if(has("Bounty Hunter")&&has("Demon Fighter"))syn.push("Bleed do Zoro (1★): Demon Fighter 1★ dá +50% de dano em quem sangra.");
+  if(has("Sage Ninja")&&has("Lightning Assassin"))syn.push("Sage Ninja deixa o Lightning Assassin Energizado.");
+  
+  if(has("Flame Pirate")&&(has("Fire Devil")||R.allIds.includes("draconic")||R.allIds.includes("searing")))syn.push("Burn em dobro: Flame Pirate 1★ dá +100% de dano de Burn ao time.");
+  if(R.hoExtra)bad.push("Mais de um Honoured One no time: só o primeiro conta.");
+  if(R.allIds.filter(k=>k==="commander").length>1)bad.push("Dois Commanders: o segundo não soma.");
+  if(n&&!R.mem.some(x=>x.c&&x.c.b.heal))bad.push("Sem cura: considere Water Goddess, Medical Ninja ou Wood Sage.");
+  if(n&&!R.mem.some(x=>x.c&&x.c.cl==="Vanguard"))bad.push("Sem tanque (Vanguarda).");
+  $("tmSyn").innerHTML=syn.map(s=>'<div class="okk">'+esc(s)+'</div>').join("")+bad.map(s=>'<div class="bad">'+esc(s)+'</div>').join("");
+}
+$("teamrow").addEventListener("click",e=>{const t=e.target.closest(".tile");if(!t)return;edI=+t.dataset.i;renderTeam();if(!team[edI].n)$("edChamp").focus()});
+function edSet(k,v){team[edI][k]=v;saveTeam();renderTeam()}
+$("edChamp").addEventListener("input",()=>{const v=$("edChamp").value;if(!v){team[edI]=EMPTY();saveTeam();renderTeam();return}edSet("n",v)});
+$("edL").addEventListener("input",()=>edSet("L",Math.max(1,Math.floor(numv("edL"))||1)));
+$("edSt").addEventListener("input",()=>edSet("st",+$("edSt").value));
+$("edSh").addEventListener("input",()=>edSet("sh",+$("edSh").value));
+$("edT1").addEventListener("input",()=>edSet("t1",$("edT1").value));
+$("edT2").addEventListener("input",()=>edSet("t2",$("edT2").value));
+$("edRemove").addEventListener("click",()=>{team[edI]=EMPTY();saveTeam();renderTeam()});
+$("tmCond").addEventListener("change",renderTeam);$("tmClone").addEventListener("change",renderTeam);
+$("tmMax").addEventListener("click",()=>{team.forEach(m=>{if(m.n){m.L=50;m.st=2}});saveTeam();renderTeam()});
+$("tmClear").addEventListener("click",()=>{team=team.map(EMPTY);edI=0;saveTeam();renderTeam()});
+
+// ---------- combos ----------
+function renderCombos(){
+  $("comboGrid").innerHTML=COMBOS.map((cb,i)=>{const mem=cb.m.map(byName).filter(Boolean);
+    const trs=cb.t?Object.entries(cb.t).map(([n,ts])=>'<div class="tr">'+ts.filter(k=>k!=="none").map(k=>'<img src="traits/'+TR[k].ic+'" alt="" title="'+esc(TR[k].n)+'">').join("")+'<span>'+esc(n)+': '+ts.filter(k=>k!=="none").map(k=>TR[k].n.replace(/ \(.*\)/,"")).join(" + ")+'</span></div>').join(""):"";
+    return '<article class="combo" style="--cc:var('+cb.c+')"><span class="pill" style="--pc:var('+cb.c+');align-self:flex-start">'+cb.k+'</span><h3>'+esc(cb.title)+'</h3><div class="faces">'+mem.map(c=>face(c,"mini")).join("")+'</div><p class="small muted">'+mem.map(c=>esc(c.n)).join(" + ")+'</p><p>'+esc(cb.d)+'</p>'+trs+'<div class="btnrow"><button type="button" class="primary" data-c="'+i+'">Montar no time</button></div></article>'}).join("");
+}
+$("comboGrid").addEventListener("click",e=>{const b=e.target.closest("button[data-c]");if(!b)return;const cb=COMBOS[+b.dataset.c];
+  const keep=team.filter(m=>m.n&&!cb.m.includes(m.n));
+  const nt=cb.m.map(n=>{const ts=(cb.t&&cb.t[n])||["none","none"];return{n,L:50,st:ts[1]&&ts[1]!=="none"?2:1,sh:0,t1:ts[0]||"none",t2:ts[1]||"none"}});
+  team=nt.concat(keep).slice(0,5);while(team.length<5)team.push(EMPTY());edI=0;saveTeam();location.hash="time"});
+
+// ---------- colabore: envio para o dono revisar ----------
+$("dcCopy").addEventListener("click",()=>{const done=()=>{$("dcMsg").textContent="Copiado!"};const sel=()=>{const r=document.createRange();r.selectNodeContents($("dcName"));const s=getSelection();s.removeAllRanges();s.addRange(r);$("dcMsg").textContent="Selecionado: aperte Ctrl+C."};if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText("notery_").then(done,sel);else sel()});
+document.querySelectorAll(".tsel").forEach(fillTraits);
+champOptions($("cB"));
+segBind("segForm",v=>{$("formNovo").hidden=v!=="novo";$("formCor").hidden=v!=="correcao"});
+let DBX=null,UID=null,IS_OWNER=false;
+const PRINT={n:null,c:null};
+async function compress(file){
+  if(!file||!/^image\//.test(file.type))throw new Error("Escolha um arquivo de imagem.");
+  const url=URL.createObjectURL(file);
+  try{const img=await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>no(new Error("Não consegui abrir essa imagem."));i.src=url});
+    const w=img.naturalWidth,h=img.naturalHeight;let max=1280;
+    for(let tries=0;tries<6;tries++){const s=Math.min(1,max/Math.max(w,h));const cv=document.createElement("canvas");cv.width=Math.max(1,Math.round(w*s));cv.height=Math.max(1,Math.round(h*s));
+      cv.getContext("2d").drawImage(img,0,0,cv.width,cv.height);const d=cv.toDataURL("image/jpeg",tries<3?0.82-tries*0.12:0.5);
+      if(d.length<200000)return d;max=Math.round(max*0.8)}
+    throw new Error("A imagem ficou grande demais. Recorte o print e tente de novo.")}finally{URL.revokeObjectURL(url)}}
+function bindPrint(inp,prev,key,msg){$(inp).addEventListener("change",async()=>{const f=$(inp).files[0];PRINT[key]=null;$(prev).hidden=true;
+  if(!f)return;try{PRINT[key]=await compress(f);$(prev).src=PRINT[key];$(prev).hidden=false;$(msg).textContent=""}catch(e){$(msg).textContent=e.message}})}
+bindPrint("nPrint","nPrev","n","nMsg");bindPrint("cPrint","cPrev","c","cMsg");
+const safeImg=s=>typeof s==="string"&&/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(s)?s:"";
+async function send(kind){
+  const msg=kind==="novo"?"nMsg":"cMsg";const say=t=>{$(msg).textContent=t};
+  if(!DBX||!UID){say("O envio não está disponível aqui: abra a wiki no claude.ai com login.");return}
+  let item;
+  if(kind==="novo"){
+    const nome=$("nN").value.trim(),hp=numv("nHp"),dps=numv("nDps");
+    if(!nome||!(hp>0)||!(dps>0)){say("Preencha nome, vida e DPS.");return}
+    if(!PRINT.n){say("Anexe o print do card: ele é obrigatório.");return}
+    item={tipo:"novo",nome,raridade:$("nR").value,elemento:$("nE").value,classe:$("nC").value,nivel:Math.max(1,Math.floor(numv("nL"))||1),estrelas:+$("nSt").value,shiny:+$("nSh").value,
+      trait1:$("nT1").value,trait2:$("nT2").value,vida:hp,dps,habilidade:$("nAbN").value.trim(),danoHab:numv("nAb"),recarga:numv("nCd"),obs:$("nObs").value.trim(),print:PRINT.n};
+  }else{
+    const v=$("cV").value.trim();
+    if(!v){say("Escreva o valor certo.");return}
+    if(!PRINT.c){say("Anexe o print que mostra o dado certo: ele é obrigatório.");return}
+    item={tipo:"correcao",nome:$("cB").value,campo:$("cF").value,valor:v,nivel:Math.max(1,Math.floor(numv("cL"))||1),estrelas:+$("cSt").value,shiny:+$("cSh").value,trait1:$("cT1").value,trait2:$("cT2").value,obs:$("cObs").value.trim(),print:PRINT.c};
+  }
+  item.status="pendente";item.em=new Date().toISOString();
+  const btn=$(kind==="novo"?"nSend":"cSend");btn.disabled=true;say("Enviando…");
+  try{
+    await DBX.collection("envios/"+UID+"/itens").add(item);
+    await DBX.doc("envios/"+UID).set({ultimo:item.em});
+    say("Enviado para revisão. Obrigado!");
+    if(kind==="novo"){["nN","nHp","nDps","nAbN","nAb","nCd","nObs"].forEach(id=>$(id).value="");$("nPrint").value="";$("nPrev").hidden=true;PRINT.n=null}
+    else{["cV","cObs"].forEach(id=>$(id).value="");$("cPrint").value="";$("cPrev").hidden=true;PRINT.c=null}
+    loadMine();if(IS_OWNER)loadInbox();
+  }catch(e){say(e&&e.code==="permission_denied"?"Você não tem permissão para enviar. Peça acesso de Contribuidor a quem compartilhou a wiki.":"Não consegui enviar ("+((e&&e.code)||"erro")+"). Tente de novo.")}
+  finally{btn.disabled=false}
+}
+$("nSend").addEventListener("click",()=>send("novo"));$("cSend").addEventListener("click",()=>send("correcao"));
+function subHTML(d,id,owner,uid){d=d||{};const img=safeImg(d.print);const st=["pendente","aprovado","recusado"].includes(d.status)?d.status:"pendente";
+  const title=d.tipo==="novo"?"Boneco novo: "+esc(d.nome):"Correção: "+esc(d.nome)+" — "+esc(d.campo);
+  const det=d.tipo==="novo"?esc(RAR[d.raridade]||d.raridade)+" · "+esc(d.elemento)+" · "+esc(d.classe)+" · Lv "+esc(d.nivel)+" · "+esc(d.estrelas)+"★"+(d.shiny?" · shiny":"")+" · vida "+esc(d.vida)+" · DPS "+esc(d.dps)+(d.habilidade?" · "+esc(d.habilidade)+" "+esc(d.danoHab||""):"")
+    :"Valor certo: <b>"+esc(d.valor)+"</b> · print no Lv "+esc(d.nivel)+" · "+esc(d.estrelas)+"★"+(d.shiny?" · shiny":"");
+  return '<div class="sub">'+(img?'<img src="'+img+'" alt="Print enviado" data-zoom>':'<span></span>')+'<div class="meta"><div><span class="status '+st+'">'+st+'</span> <b>'+title+'</b></div><div class="small">'+det+'</div>'+(d.obs?'<div class="small muted">'+esc(d.obs)+'</div>':'')+'<div class="small muted">'+esc(d.em?new Date(d.em).toLocaleString("pt-BR"):"")+'</div>'+
+    (owner?'<div class="btnrow"><button type="button" data-act="aprovado" data-u="'+esc(uid)+'" data-id="'+esc(id)+'">Aprovar</button><button type="button" data-act="recusado" data-u="'+esc(uid)+'" data-id="'+esc(id)+'">Recusar</button><button type="button" data-act="apagar" data-u="'+esc(uid)+'" data-id="'+esc(id)+'">Apagar</button></div>':'')+'</div></div>'}
+async function loadMine(){if(!DBX||!UID)return;try{const q=await DBX.collection("envios/"+UID+"/itens").orderBy("em","desc").limit(50).get();
+  $("myList").innerHTML=q.docs.length?q.docs.map(d=>subHTML(d.data(),d.id,false)).join(""):'<p class="small muted">Nenhum envio ainda.</p>'}catch(e){$("myList").innerHTML='<p class="small muted">Não consegui carregar seus envios.</p>'}}
+async function loadInbox(){if(!DBX)return;$("inMsg").textContent="Carregando…";
+  try{const users=await DBX.collection("envios").get();const all=[];
+    for(const u of users.docs){const q=await DBX.collection("envios/"+u.id+"/itens").get();q.docs.forEach(d=>all.push({u:u.id,id:d.id,d:d.data()||{}}))}
+    all.sort((a,b)=>(a.d.status==="pendente"?0:1)-(b.d.status==="pendente"?0:1)||String(b.d.em).localeCompare(String(a.d.em)));
+    $("inList").innerHTML=all.length?all.map(x=>subHTML(x.d,x.id,true,x.u)).join(""):'<p class="small muted">Nenhum envio recebido ainda.</p>';
+    $("inMsg").textContent=all.filter(x=>x.d.status==="pendente").length+" pendente(s)"}catch(e){$("inMsg").textContent="Não consegui carregar os envios."}}
+$("inRefresh").addEventListener("click",loadInbox);
+$("inList").addEventListener("click",async e=>{const b=e.target.closest("button[data-act]");if(!b||!DBX)return;const ref=DBX.doc("envios/"+b.dataset.u+"/itens/"+b.dataset.id);
+  b.disabled=true;try{if(b.dataset.act==="apagar")await ref.delete();else await ref.update({status:b.dataset.act});loadInbox()}catch(err){$("inMsg").textContent="Não consegui salvar."}});
+document.addEventListener("click",e=>{const im=e.target.closest("img[data-zoom]");if(!im)return;const z=document.createElement("div");z.className="zoom";const big=document.createElement("img");big.alt="Print ampliado";big.src=im.src;z.appendChild(big);z.addEventListener("click",()=>z.remove());document.body.appendChild(z)});
+(async()=>{
+  const off=()=>{$("colabOff").hidden=false;["nSend","cSend"].forEach(id=>$(id).disabled=true)};
+  if(!window.claude||typeof window.claude.use!=="function"){off();return}
+  try{const [db,user]=await Promise.all([window.claude.use("db"),window.claude.use("user")]);
+    if(!db||!user){off();return}
+    DBX=db;UID=await user.id();if(!UID){off();return}
+    IS_OWNER=(await user.isOwner())||false;
+    loadMine();if(IS_OWNER){$("inbox").hidden=false;loadInbox()}
+  }catch(e){off()}
+})();
+
+// ---------- modo site (GitHub Pages) ----------
+if(!window.claude){["segForm","formNovo","formCor","myList","inbox"].forEach(id=>{const el=$(id);if(el){const p=el.closest(".panel")||el;p.hidden=true}});$("colabOff").innerHTML="Mande o print do card (de preferência do <b>Índice</b> do jogo, no Lv 1) direto na DM do Discord <b>notery_</b>, dizendo o nível, as estrelas, se é shiny e as traits do boneco.";$("colabOff").hidden=false;}
+// ---------- início ----------
+buildPick("A","Traitor Ninja");buildPick("A2","Traitor Ninja");buildPick("B","Bounty Hunter");
+renderCalc();show(location.hash.slice(1));
+})();
+</script>
+
+</body>
+</html>
