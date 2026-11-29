@@ -285,6 +285,28 @@ tbody tr:nth-child(1) .rk{background:#f5c518;color:#2a2000} tbody tr:nth-child(2
 .mrow>span{display:grid;place-items:center;height:36px;border-radius:9px;color:#fff;font-family:var(--f-display);font-weight:700;font-size:14px}
 .mrow>div{display:flex;flex-wrap:wrap;gap:4px}
 .mrow .mini{width:34px;height:34px;border-radius:9px;border-width:2px}
+/* traits: bonecos indicados */
+.fits{margin-top:8px;display:flex;flex-direction:column;gap:5px}
+.fits .lab{font-size:12px;font-weight:800;color:var(--muted)}
+.fitf{display:flex;flex-wrap:wrap;gap:5px}
+.fitf a{display:block;text-decoration:none}
+.fitf .mini{width:38px;height:38px;border-radius:10px;border-width:2px;transition:transform .12s}
+.fitf a:hover .mini{transform:translateY(-2px) scale(1.06)}
+/* update log */
+.uhead{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.uver{font-family:var(--f-display);font-weight:700;font-size:15px;color:#fff;background:linear-gradient(120deg,var(--accent),var(--accent-2));border-radius:999px;padding:4px 14px}
+.usum{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
+.delta{display:inline-block;font-family:var(--f-display);font-size:12px;font-weight:700;border-radius:999px;padding:0 7px;margin-left:4px;white-space:nowrap}
+.delta.up{background:var(--ok-bg);color:var(--ok)} .delta.down{background:var(--bad-bg);color:var(--bad)} .delta.eq{color:var(--muted)}
+.utbl td .old{color:var(--muted);font-size:12.5px}
+.verd{font-family:var(--f-display);font-weight:700;font-size:12.5px;border-radius:999px;padding:2px 10px;white-space:nowrap}
+.verd.buff{background:var(--ok);color:#fff} .verd.nerf{background:var(--bad);color:#fff} .verd.adj{background:var(--panel-2);color:var(--muted)}
+.uchg{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
+.uchg article{background:var(--panel);border:2px solid var(--line);border-radius:16px;padding:12px;display:grid;grid-template-columns:48px minmax(0,1fr);gap:10px;align-items:start;box-shadow:var(--shadow)}
+.uchg article .mini{width:48px;height:48px}
+.uchg article img.ti{width:48px;height:48px}
+.uchg b{font-family:var(--f-display);font-size:15px}
+.uchg p{font-size:13.5px;margin-top:2px}
 /* tier list em grade */
 .tg{display:flex;flex-direction:column;gap:8px;min-width:0}
 .tg .tg-head,.tg .tg-row{display:grid;grid-template-columns:76px minmax(0,2fr) minmax(0,1fr) minmax(0,1fr)}
@@ -596,6 +618,28 @@ footer .formula{background:var(--panel);font-size:13.5px;color:var(--fg)}
   <div class="tbl-wrap"><table class="echart" id="echart"></table></div>
   <p class="small muted">Linha = quem ataca, coluna = quem recebe. ×2 = dano dobrado.</p>
   <div class="ecycle" id="ecards"></div>
+</section>
+
+<section class="view" id="v-update" role="tabpanel" hidden>
+  <div class="vhead"><div class="uhead"><h2>Update Log</h2><span class="uver">Update 0.5 · 28/11/2026</span></div><p class="lede">O que mudou com o Update 0.5. Os números comparam os status no Lv 1 (sem estrela, shiny ou trait) de antes e de depois do update, tirados dos prints do Índice do jogo.</p></div>
+  <div class="usum" id="updSum"></div>
+  <div class="panel">
+    <h3>Principais mudanças</h3>
+    <ul class="plain" style="margin:0">
+      <li>Bonecos <b>lendários, épicos e raros perderam a passiva</b>. Só míticos e cósmicos ainda têm.</li>
+      <li><b>Fire Devil</b> e <b>Solo Hunter</b> ficaram muito mais fortes; <b>Flame Pirate</b> levou o maior nerf (a habilidade caiu mais de 80%).</li>
+      <li>Várias passivas de míticos foram refeitas: efeitos que vinham de graça agora pedem <b>1★</b> (Sand Ninja, Bounty Hunter, Demon Fighter).</li>
+      <li><b>Honoured One</b> subiu para +120% e ficou mais rara; <b>Giant</b> e <b>Mira Certeira</b> foram nerfadas; entrou a trait cósmica <b>Champion</b>.</li>
+    </ul>
+  </div>
+  <h3>Status de cada boneco</h3>
+  <div class="seg big" id="updFilt" role="group" aria-label="Filtro"><button type="button" data-v="all" aria-pressed="true">Todos</button><button type="button" data-v="buff" aria-pressed="false">Subiram</button><button type="button" data-v="nerf" aria-pressed="false">Desceram</button></div>
+  <div class="tbl-wrap"><table class="utbl" id="updTbl"></table></div>
+  <p class="small muted">▲ subiu, ▼ desceu. "Principal" é o que mais importa para a função: dano/s para quem dá dano, vida para tanque e cura por segundo para quem cura. Diferenças abaixo de 2% contam como iguais (podem ser só arredondamento dos prints).</p>
+  <h3>Passivas e habilidades que mudaram</h3>
+  <div class="uchg" id="updPas"></div>
+  <h3>Traits que mudaram</h3>
+  <div class="uchg" id="updTr"></div>
 </section>
 
 <section class="view" id="v-colabore" role="tabpanel" hidden>
@@ -984,6 +1028,37 @@ Object.assign(EN,{
 "Suporte e Cura":"Support & Healer"
 });
 PAT.unshift([/^Conectado como$/,()=>"Signed in as"],[/^por (.+)$/,m=>"by "+m[1]],[/^Não consegui publicar \((.+)\)\.$/,m=>"Couldn't publish ("+m[1]+")."]);
+// ---------- traduções: update log, bonecos por trait ----------
+Object.assign(EN,{
+"Update Log":"Update Log","O que mudou no Update 0.5: quem subiu e quem desceu.":"What changed in Update 0.5: who got stronger and who got weaker.",
+"Update 0.5 · 28/11/2026":"Update 0.5 · 11/28/2026",
+"O que mudou com o Update 0.5. Os números comparam os status no Lv 1 (sem estrela, shiny ou trait) de antes e de depois do update, tirados dos prints do Índice do jogo.":"What changed with Update 0.5. The numbers compare Lv 1 stats (no stars, shiny or trait) before and after the update, taken from the in-game Index screenshots.",
+"Principais mudanças":"Main changes","Status de cada boneco":"Stats for each champion","Todos":"All","Subiram":"Buffed","Desceram":"Nerfed","Ajustados":"Adjusted","Perderam a passiva":"Lost their passive",
+"bonecos mais fortes":"stronger champions","bonecos mais fracos":"weaker champions","mudaram sem subir nem descer":"changed without going up or down","lendários e abaixo":"legendary and below",
+"Resultado":"Result","Principal":"Main","Habilidade / cura":"Ability / heal","Recarga (s)":"Cooldown (s)","Subiu":"Buffed","Desceu":"Nerfed","Ajuste":"Adjusted","Igual":"Same","Buff":"Buff","Nerf":"Nerf","Mudou":"Changed",
+"▲ subiu, ▼ desceu. \"Principal\" é o que mais importa para a função: dano/s para quem dá dano, vida para tanque e cura por segundo para quem cura. Diferenças abaixo de 2% contam como iguais (podem ser só arredondamento dos prints).":"▲ up, ▼ down. \"Main\" is what matters most for the role: dmg/s for damage dealers, HP for tanks and healing per second for healers. Differences under 2% count as the same (they may just be screenshot rounding).",
+"Passivas e habilidades que mudaram":"Passives and abilities that changed","Traits que mudaram":"Traits that changed","Lendários e abaixo":"Legendary and below",
+"Todos os bonecos lendários, épicos e raros perderam a passiva.":"Every legendary, epic and rare champion lost its passive.",
+"Bonecos":"Champions","lendários, épicos e raros perderam a passiva":"legendary, epic and rare champions lost their passive",". Só míticos e cósmicos ainda têm.":". Only mythic and cosmic ones still have one.",
+"ficaram muito mais fortes;":"got much stronger;","levou o maior nerf (a habilidade caiu mais de 80%).":"took the biggest nerf (its ability dropped over 80%).",
+"Várias passivas de míticos foram refeitas: efeitos que vinham de graça agora pedem":"Several mythic passives were reworked: effects that used to be free now need","(Sand Ninja, Bounty Hunter, Demon Fighter).":"(Sand Ninja, Bounty Hunter, Demon Fighter).",
+"subiu para +120% e ficou mais rara;":"went up to +120% and got rarer;","foram nerfadas; entrou a trait cósmica":"were nerfed; a new cosmic trait arrived:",
+"A habilidade caiu de 290 para 50,5 no Lv 1. Antes o Burn se espalhava quando o inimigo morria e deixava o time imune a Burn; agora as habilidades só aplicam Burn.":"Its ability dropped from 290 to 50.5 at Lv 1. Burn used to spread when an enemy died and made the team immune to Burn; now its abilities only apply Burn.",
+"A redução de dano do time caiu de −25% para −12% (−22% com 1★).":"Team damage reduction dropped from −25% to −12% (−22% at 1★).",
+"Antes: +100% de dano e 25% de roubo de vida contra alvos com Bleed. Agora: 15% de roubo de vida sempre e, com 1★, +50% de dano contra Bleed.":"Before: +100% damage and 25% lifesteal vs Bleeding targets. Now: 15% lifesteal always and, at 1★, +50% damage vs Bleed.",
+"O atordoamento da Sand Tomb agora só vem com 1★. Sem estrela, a areia bloqueia um golpe num aliado a cada 10 s.":"Sand Tomb's stun now needs 1★. Without stars, the sand blocks one hit on an ally every 10 s.",
+"O Bleed do Gale Cleave agora só vem com 1★. Em troca, se for curado durante os 15 s com 1 de vida, ele sobrevive.":"Gale Cleave's Bleed now needs 1★. In exchange, if he's healed during the 15 s at 1 HP, he survives.",
+"A passiva 1★ dá +2 sombras no máximo (antes +3), mas os status subiram muito.":"The 1★ passive gives +2 max shadows (was +3), but his stats went up a lot.",
+"Antes: +100% de cura recebida. Agora: volta com a vida cheia abaixo de 30% (1× a cada 5 min) e, com 1★, dá dano dobrado por 40 s.":"Before: +100% healing received. Now: comes back at full HP below 30% (once every 5 min) and, at 1★, deals double damage for 40 s.",
+"Antes ficava invencível por 4,5 s e puxava o dano do time. Agora dá escudo no time todo por 4,5 s, apaga Burn e é imune a Burn.":"He used to be invincible for 4.5 s and pull the team's damage. Now he shields the whole team for 4.5 s, clears Burn and is immune to Burn.",
+"Purification (tirava debuffs) virou Healing Tide: cura o time a cada 8 s.":"Purification (removed debuffs) became Healing Tide: heals the team every 8 s.",
+"O clone agora é mais fraco que o original. Com 1★, quando o clone cai, cura o resto do time.":"The clone is now weaker than the original. At 1★, when the clone falls, it heals the rest of the team.",
+"Rampage (dano) virou Raging Guard: escudo de 10 s, recarga 20 s. E perdeu a passiva, como todo lendário.":"Rampage (damage) became Raging Guard: a 10 s shield, 20 s cooldown. And it lost its passive, like every legendary.",
+"+100% → +120% de vida e poder. Ficou mais rara (0,02%).":"+100% → +120% HP and power. It got rarer (0.02%).","Nova trait cósmica: +70% de vida e +70% de poder.":"New cosmic trait: +70% HP and +70% power.",
+"+80% → +50% de vida. Continua com +30% de poder e imune a Stun.":"+80% → +50% HP. Still +30% power and Stun immunity.","+40% → +25% de poder. O crítico (+5% e +200% de dano crítico) não mudou.":"+40% → +25% power. The crit (+5% and +200% crit damage) didn't change.",
+"Bonecos que geralmente levam essa trait:":"Champions that usually run this trait:","Vale em qualquer boneco: não muda status, só ajuda a farmar.":"Works on any champion: it doesn't change stats, it only helps farming.",
+"Filtro":"Filter"
+});
 function trText(s){const k=s.trim();if(!k)return null;if(EN[k]!==undefined)return EN[k];for(const [re,f] of PAT){const m=k.match(re);if(m){const r=f(m);if(r)return r}}return null}
 const I18N_ATTRS=["placeholder","title","aria-label","alt"];
 const TXT=new WeakMap();
@@ -1182,6 +1257,7 @@ const TABS=[["inicio","Início","--accent-2",'<path d="M12 3l9 8h-3v9h-5v-6h-2v6
  ["combos","Combos","--c-spark",'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>'],
  ["inimigos","Inimigos","--atk",'<path d="M12 2C6.5 2 3 6 3 10.5c0 2.5 1.2 4.6 3 6V20h3v-2h2v2h2v-2h2v2h3v-3.5c1.8-1.4 3-3.5 3-6C21 6 17.5 2 12 2zm-3.5 11a2 2 0 1 1 0-4 2 2 0 0 1 0 4zm7 0a2 2 0 1 1 0-4 2 2 0 0 1 0 4z"/>'],
  ["elementos","Elementos","--c-fire",'<path d="M12 2c1 4 6 6 6 11a6 6 0 0 1-12 0c0-3 2-4.5 3-6 0 2 1 3 2 3 0-3-1-5 1-8z"/>'],
+ ["update","Update Log","--t-a",'<path d="M13 3a9 9 0 1 0 8.9 10.3l-2-.3A7 7 0 1 1 13 5c1.9 0 3.6.8 4.9 2L15 10h7V3l-2.7 2.7A9 9 0 0 0 13 3zm-1 5v5.4l4.6 2.7 1-1.7-3.6-2.1V8z"/>'],
  ["colabore","Colabore","--c-water",'<path d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H8l-5 4V6a2 2 0 0 1 1-2z"/>']];
 
 const $=id=>document.getElementById(id);
@@ -1224,16 +1300,17 @@ const VIEWS=TABS.map(t=>t[0]);
 $("tabs").innerHTML=TABS.map(([v,l,c,ic])=>'<button role="tab" data-v="'+v+'" style="--tc:var('+c+')"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor">'+ic+'</g></svg><span>'+l+'</span></button>').join("");
 function show(v){if(!VIEWS.includes(v))v="inicio";VIEWS.forEach(x=>{$("v-"+x).hidden=x!==v});document.querySelectorAll(".tabs button").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.v===v)));
   const tc=TABS.find(t=>t[0]===v)[2];$("v-"+v).style.setProperty("--tc","var("+tc+")");
-  ({ranking:renderRank,personagens:renderCards,tierlist:renderTL,time:renderTeam,combos:renderCombos,inimigos:renderEnemies}[v]||(()=>{}))();}
+  ({ranking:renderRank,personagens:renderCards,tierlist:renderTL,time:renderTeam,combos:renderCombos,inimigos:renderEnemies,update:renderUpdate}[v]||(()=>{}))();}
 document.querySelectorAll(".tabs button").forEach(b=>b.addEventListener("click",()=>{if(location.hash!=="#"+b.dataset.v)location.hash=b.dataset.v;else show(b.dataset.v);window.scrollTo(0,0)}));
 window.addEventListener("hashchange",()=>show(location.hash.slice(1)));
 
 // ---------- lobby ----------
-const LOBBY={calculadora:["Status reais de qualquer boneco por nível, estrela, shiny e traits.","Traitor Ninja"],ranking:["Quem dá mais dano e tem mais vida, lado a lado.","Fire Devil"],personagens:["Os 31 bonecos com habilidade, passiva e onde pegar.","Water Goddess"],traits:["Todas as traits, chances e para quem cada uma serve.","Awakened Sorcerer"],tierlist:["A tier oficial de cada mapa, em World e Raid.","Solo Hunter"],time:["Monte seu time e veja como ele vai contra os inimigos.","Wood Sage"],combos:["Duplas e times que funcionam juntos.","Sand Ninja"],inimigos:["Os inimigos de cada mapa e quem ganha deles.","Water Hashira"],elementos:["A tabela de vantagens: quem dá o dobro em quem.","First King"],colabore:["Mande prints, correções e bonecos novos.","Sage Ninja"]};
+const LOBBY={calculadora:["Status reais de qualquer boneco por nível, estrela, shiny e traits.","Traitor Ninja"],ranking:["Quem dá mais dano e tem mais vida, lado a lado.","Fire Devil"],personagens:["Os 31 bonecos com habilidade, passiva e onde pegar.","Water Goddess"],traits:["Todas as traits, chances e para quem cada uma serve.","Awakened Sorcerer"],tierlist:["A tier oficial de cada mapa, em World e Raid.","Solo Hunter"],time:["Monte seu time e veja como ele vai contra os inimigos.","Wood Sage"],combos:["Duplas e times que funcionam juntos.","Sand Ninja"],inimigos:["Os inimigos de cada mapa e quem ganha deles.","Water Hashira"],elementos:["A tabela de vantagens: quem dá o dobro em quem.","First King"],update:["O que mudou no Update 0.5: quem subiu e quem desceu.","Flame Pirate"],colabore:["Mande prints, correções e bonecos novos.","Sage Ninja"]};
 $("lobby").innerHTML=TABS.filter(t=>t[0]!=="inicio").map(([v,l,c,ic],i)=>{const L=LOBBY[v]||["",""];const ch=byName(L[1]);
   return '<a class="lcard'+(i<2?' wide':'')+'" href="#'+v+'" style="--lc:var('+c+')"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="#fff">'+ic+'</g></svg></span><b>'+l+'</b><span class="d">'+L[0]+'</span>'+(ch&&ch.icon?'<img class="art" src="icons/'+ch.icon+'.webp" alt="" loading="lazy">':'')+'</a>'}).join("");
 $("heroFaces").innerHTML=["Fire Devil","Awakened Sorcerer","Wood Sage"].map(byName).filter(c=>c&&c.icon).map(c=>'<img src="icons/'+c.icon+'.webp" alt="">').join("");
 
+document.addEventListener("click",e=>{const a=e.target.closest("[data-fit]");if(!a)return;const s=$("A-champ");if(s){s.value=a.dataset.fit;mode=0;document.querySelectorAll("#segMode button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.v==="0")));$("single").hidden=false;$("compare").hidden=true;renderCalc()}});
 // ---------- calculadora ----------
 const CFG={};
 function buildPick(k,def,host){
@@ -1347,12 +1424,61 @@ function renderCards(){
       '</div></article>'}).join("")||'<p class="muted">Nenhum boneco com esse filtro.</p>';
 }
 
+// ---------- traits: bonecos que combinam ----------
+const TFIT={honoured:["Fire Devil","Awakened Sorcerer","First King","Traitor Ninja"],champion:["Solo Hunter","First King","Lightning Assassin","Sage Ninja"],lightspeed:["Lightning Assassin","Solo Hunter","Fire Devil"],
+ giant:["Water Hashira","Symbol of Peace","Berserker"],draconic:["Flame Pirate","Bounty Hunter","Fire Devil"],deadeye:["Traitor Ninja","Lightning Assassin","Sniper"],boxer:["Solo Hunter","Lightning Assassin","Gum Gum Pirate"],
+ commander:["Water Goddess","Wood Sage","Medical Ninja"],crimson:["Awakened Sorcerer","Untouchable Sorcerer"],lucky:[],
+ strong:["Sage Ninja","Awakened Ki Warrior","Demon Fighter","Bounty Hunter"],tough:["Water Hashira","Symbol of Peace","Berserker"],taunt:["Symbol of Peace","Water Hashira","Ki Warrior"],
+ sorc:["Sage Ninja","Untouchable Sorcerer","Awakened Sorcerer"],acc:["Traitor Ninja","Lightning Assassin","Sniper"],agile:["Fire Devil","Lightning Assassin","Young Assassin"],
+ tactical:["Awakened Sorcerer","First King","Untouchable Sorcerer","Lightning Assassin"],barbed:["Bounty Hunter","Demon Fighter","Lightning Assassin"],concussive:["Sand Ninja","Untouchable Sorcerer","Sage Ninja"],
+ searing:["Flame Pirate","Fire Mage","Fire Devil"],supporter:["Water Goddess","Medical Ninja","Wood Sage"],executioner:["Traitor Ninja","Demon Fighter","Lightning Assassin"],genius:[],rich:[]};
+const tfam=k=>k.replace(/[123]$/,"");
+function fitsHTML(k){const l=(TFIT[tfam(k)]||[]).map(byName).filter(Boolean);
+  if(!l.length)return '<div class="fits"><span class="lab">'+(["lucky","genius","rich"].includes(tfam(k))?"Vale em qualquer boneco: não muda status, só ajuda a farmar.":"")+'</span></div>';
+  return '<div class="fits"><span class="lab">Bonecos que geralmente levam essa trait:</span><div class="fitf">'+l.map(c=>'<a href="#calculadora" data-fit="'+esc(c.n)+'" title="'+esc(c.n)+'">'+face(c,"mini")+'</a>').join("")+'</div></div>'}
+
 // ---------- traits ----------
 const ROLEC={Dano:"--c-dano",Tanque:"--c-tanque",Suporte:"--c-suporte",Farm:"--farm"};
 $("tguide").innerHTML=TGUIDE.map(([n,c,ks,d])=>'<div class="g" style="--gc:var('+c+')"><h3>Melhores para '+n+'</h3><div class="ics">'+ks.map(k=>'<img src="'+TR[k].ic+'" alt="'+esc(TR[k].n)+'" title="'+esc(TR[k].n)+'">').join("")+'</div><p class="small">'+esc(d)+'</p></div>').join("");
 $("traitGrid").innerHTML=TRAITS.map(g=>'<section class="tgroup '+g.r+'"><header><h3>'+g.t+'</h3><span class="num">'+g.tot+'</span></header><div class="tcards">'+
   g.list.map(([k,n,ch,eff,ex,best])=>'<article class="tcard '+g.r+'"><img src="'+TR[k].ic+'" alt=""><div><h4><span>'+esc(n)+'</span><span class="chance">'+ch+'</span></h4><div class="eff">'+eff.map(([t,ty])=>'<span class="ek-'+ty+'">'+esc(t)+'</span>').join("")+'</div>'+
-    (ex?'<p class="ex">'+esc(ex)+'</p>':'')+'<div class="best">'+best.map(b=>pill(b,ROLEC[b],true)).join("")+'</div></div></article>').join("")+'</div></section>').join("");
+    (ex?'<p class="ex">'+esc(ex)+'</p>':'')+'<div class="best">'+best.map(b=>pill(b,ROLEC[b],true)).join("")+'</div>'+fitsHTML(k)+'</div></article>').join("")+'</div></section>').join("");
+
+// ---------- update log ----------
+const UPD_OLD={"Wood Sage":[274.7,6.44,13.6,5],"Fire Devil":[349.9,20.1,275,20],"First King":[284.5,18.8,514,36],"Solo Hunter":[350,23.7,325,20],"Awakened Sorcerer":[305.2,13,602.6,30],"Untouchable Sorcerer":[209.8,9.85,138,18],"Flame Pirate":[236.6,15.4,290,17],"Sand Ninja":[209.8,13.9,167,18.5],"Traitor Ninja":[240.6,21.2,338.4,18],"Lightning Assassin":[302.5,19.4,358.5,18],"Sage Ninja":[275,17.2,222,27],"Bounty Hunter":[275,18.1,268,17],"Demon Fighter":[275,14,202,20],"Awakened Ki Warrior":[274.9,16.3,156,17.5],"Water Hashira":[608.5,10.5,0,20],"Symbol of Peace":[608.5,9.9,119,20],"Water Goddess":[216,3.6,36,5],"Medical Ninja":[157.2,4.2,109,16],"Sniper":[162.4,7.8,82,15],"Ice Princess":[199.9,12.1,145,15],"Berserker":[442,5.25,40,15],"Soulbreaker":[200,11,119,15],"Young Assassin":[200,10,135,18],"Cursed Vessel":[200,10,79,10],"Gum Gum Pirate":[200,11,79,10],"Ki Warrior":[332,3.8,0,20],"Fire Mage":[114,6.4,39,8],"Priestess":[117.8,2.27,29,11],"Street Brawler":[221,2.4,0,20],"Swordsman":[100,5,39,10],"Elf Archer":[81,4,32,12]};
+const UPD_PAS=[["Flame Pirate","nerf","A habilidade caiu de 290 para 50,5 no Lv 1. Antes o Burn se espalhava quando o inimigo morria e deixava o time imune a Burn; agora as habilidades só aplicam Burn."],
+ ["Symbol of Peace","nerf","A redução de dano do time caiu de −25% para −12% (−22% com 1★)."],
+ ["Demon Fighter","nerf","Antes: +100% de dano e 25% de roubo de vida contra alvos com Bleed. Agora: 15% de roubo de vida sempre e, com 1★, +50% de dano contra Bleed."],
+ ["Sand Ninja","nerf","O atordoamento da Sand Tomb agora só vem com 1★. Sem estrela, a areia bloqueia um golpe num aliado a cada 10 s."],
+ ["Bounty Hunter","adj","O Bleed do Gale Cleave agora só vem com 1★. Em troca, se for curado durante os 15 s com 1 de vida, ele sobrevive."],
+ ["Solo Hunter","adj","A passiva 1★ dá +2 sombras no máximo (antes +3), mas os status subiram muito."],
+ ["Awakened Ki Warrior","buff","Antes: +100% de cura recebida. Agora: volta com a vida cheia abaixo de 30% (1× a cada 5 min) e, com 1★, dá dano dobrado por 40 s."],
+ ["Water Hashira","buff","Antes ficava invencível por 4,5 s e puxava o dano do time. Agora dá escudo no time todo por 4,5 s, apaga Burn e é imune a Burn."],
+ ["Water Goddess","buff","Purification (tirava debuffs) virou Healing Tide: cura o time a cada 8 s."],
+ ["Wood Sage","adj","O clone agora é mais fraco que o original. Com 1★, quando o clone cai, cura o resto do time."],
+ ["Berserker","adj","Rampage (dano) virou Raging Guard: escudo de 10 s, recarga 20 s. E perdeu a passiva, como todo lendário."]];
+const UPD_TR=[["honoured","buff","Honoured One","+100% → +120% de vida e poder. Ficou mais rara (0,02%)."],["champion","buff","Champion","Nova trait cósmica: +70% de vida e +70% de poder."],
+ ["giant","nerf","Giant","+80% → +50% de vida. Continua com +30% de poder e imune a Stun."],["deadeye","nerf","Mira Certeira","+40% → +25% de poder. O crítico (+5% e +200% de dano crítico) não mudou."]];
+function updMetric(c,v){const[hp,dps,ab,cd]=v;if(c.role==="Tanque")return hp;if(c.b.heal)return cd?ab/cd:ab;return dps+(ab&&cd?ab/cd:0)}
+function pct(a,b){return a?((b-a)/a)*100:0}
+function dl(p){if(!isFinite(p)||Math.abs(p)<2)return '<span class="delta eq">=</span>';return '<span class="delta '+(p>0?"up":"down")+'">'+(p>0?"▲ +":"▼ ")+fmt(p,0)+'%</span>'}
+let UPDF="all";
+function updRows(){return DB.map(c=>{const o=UPD_OLD[c.n];if(!o)return null;const n=[c.b.hp,c.b.dps,c.b.ab,c.b.cd];const m=pct(updMetric(c,o),updMetric(c,n));
+  const any=[0,1,2].some(i=>Math.abs(pct(o[i],n[i]))>=2)||o[3]!==n[3];const v=m>=2?"buff":m<=-2?"nerf":any?"adj":"eq";return{c,o,n,m,v}}).filter(Boolean)}
+function renderUpdate(){const R=updRows();
+  const cnt=k=>R.filter(x=>x.v===k).length;
+  $("updSum").innerHTML='<div class="stat hp"><span class="k">Subiram</span><span class="v">'+cnt("buff")+'</span><span class="s">bonecos mais fortes</span></div><div class="stat atk"><span class="k">Desceram</span><span class="v">'+cnt("nerf")+'</span><span class="s">bonecos mais fracos</span></div><div class="stat sp"><span class="k">Ajustados</span><span class="v">'+cnt("adj")+'</span><span class="s">mudaram sem subir nem descer</span></div><div class="stat ab"><span class="k">Perderam a passiva</span><span class="v">'+DB.filter(c=>!["cosmic","myth"].includes(c.r)).length+'</span><span class="s">lendários e abaixo</span></div>';
+  const L=R.filter(x=>UPDF==="all"||x.v===UPDF).sort((a,b)=>UPDF==="nerf"?a.m-b.m:b.m-a.m);
+  const cell=(i,x,d)=>{const a=x.o[i],b=x.n[i];if(i===2&&!a&&!b)return '<td class="n muted">—</td>';return '<td class="n"><span class="old">'+fmt(a,d)+' →</span> '+fmt(b,d)+(i===3?(a!==b?' <span class="delta '+(b<a?"up":"down")+'">'+(b<a?"▲":"▼")+' '+fmt(a,1)+' → '+fmt(b,1)+' s</span>':''):dl(pct(a,b)))+'</td>'};
+  const VL={buff:"Subiu",nerf:"Desceu",adj:"Ajuste",eq:"Igual"};
+  $("updTbl").innerHTML='<thead><tr><th>Boneco</th><th>Resultado</th><th class="n">Principal</th><th class="n">Vida</th><th class="n">DPS</th><th class="n">Habilidade / cura</th><th class="n">Recarga (s)</th></tr></thead><tbody>'+
+   L.map(x=>'<tr><td><div class="who">'+face(x.c,"mini")+'<span><b>'+esc(x.c.n)+'</b><br><span class="rar '+x.c.r+'">'+RAR[x.c.r]+'</span></span></div></td><td><span class="verd '+(x.v==="eq"?"adj":x.v)+'">'+VL[x.v]+'</span></td><td class="n">'+dl(x.m)+'</td>'+cell(0,x,1)+cell(1,x,1)+cell(2,x,1)+'<td class="n">'+(x.n[3]?(x.o[3]!==x.n[3]?'<span class="old">'+fmt(x.o[3],1)+' →</span> '+fmt(x.n[3],1):fmt(x.n[3],1)):'—')+'</td></tr>').join("")+'</tbody>';
+  const vb=v=>'<span class="verd '+v+'">'+({buff:"Buff",nerf:"Nerf",adj:"Mudou"}[v])+'</span>';
+  $("updPas").innerHTML=UPD_PAS.map(([n,v,d])=>{const c=byName(n);return c?'<article>'+face(c,"mini")+'<div><b>'+esc(n)+'</b> '+vb(v)+'<p>'+esc(d)+'</p></div></article>':""}).join("")+
+   '<article><div class="mini" style="display:grid;place-items:center;font-family:var(--f-display);font-weight:700">L</div><div><b>Lendários e abaixo</b> '+vb("nerf")+'<p>Todos os bonecos lendários, épicos e raros perderam a passiva.</p></div></article>';
+  $("updTr").innerHTML=UPD_TR.map(([k,v,n,d])=>'<article><img class="ti" src="'+TR[k].ic+'" alt=""><div><b>'+esc(n)+'</b> '+vb(v)+'<p>'+esc(d)+'</p></div></article>').join("");
+}
+segBind("updFilt",v=>{UPDF=v;renderUpdate()});
 
 // ---------- tier list oficial ----------
 let TLMAP="geral",TLMODE="world";
