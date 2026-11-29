@@ -507,12 +507,13 @@ footer .formula{background:var(--panel);font-size:13.5px;color:var(--fg)}
       <label>Shiny<select id="rSh"><option value="0">Não</option><option value="1">Sim ✦</option></select></label>
       <label>Trait em todos<select id="rT" class="tsel"></select></label>
       <label>Raridade<select id="rRar"><option value="">Todas</option><option value="cosmic">Cósmico</option><option value="myth">Mítico</option><option value="leg">Lendário</option><option value="epic">Épico</option><option value="rare">Raro</option></select></label>
+      <label class="check" style="align-self:end"><input type="checkbox" id="rPas" checked> Contar passivas e área</label>
       <label>Contra o mapa<select id="rMap"><option value="">Nenhum (dano puro)</option></select></label>
       <label>Ordenar por<select id="rSort"><option value="tot">Dano/s total</option><option value="dps">DPS (ataque)</option><option value="hp">Vida</option><option value="ab">Habilidade</option></select></label>
     </div>
   </div>
   <div class="tbl-wrap"><table id="rank"></table></div>
-  <p class="small muted">Dano/s total = DPS + dano da habilidade ÷ recarga. Com um mapa escolhido, o dano já conta o dobro contra os inimigos de elemento fraco. Bonecos de cura ficam no fim do ranking de dano.</p>
+  <p class="small muted">Dano/s total = DPS + dano da habilidade ÷ recarga. "Contar passivas e área" soma as passivas que estão ativas nessa estrela (ex.: +50% do First King, Shuriken dobrada do Sage Ninja, básico em 2 alvos do Lightning Assassin) e +40% para habilidades em área. Com um mapa escolhido, o dano já conta o dobro contra os inimigos de elemento fraco. Bonecos de cura ficam no fim do ranking de dano.</p>
 </section>
 
 <section class="view" id="v-personagens" role="tabpanel" hidden>
@@ -541,10 +542,10 @@ footer .formula{background:var(--panel);font-size:13.5px;color:var(--fg)}
 </section>
 
 <section class="view" id="v-tierlist" role="tabpanel" hidden>
-  <div class="vhead"><h2>Tier List</h2><p class="lede">A tier list oficial do site, montada pelo elemento dos inimigos de cada mapa, pelos combos e pelas traits que mais rendem em cada modo. Escolha o mapa e o modo; passe o mouse (ou toque) num boneco para ver o motivo.</p></div>
+  <div class="vhead"><h2>Tier List</h2><p class="lede">A tier list oficial é calculada para cada mapa, modo e ascensão: dano bruto no Lv 50, vantagem de elemento contra os inimigos do mapa, passivas que ativam em cada estrela, escudos e cura. Toque num boneco para ver a conta.</p></div>
   <div class="seg big" id="tlSrc" role="group" aria-label="Qual tier list"><button type="button" data-v="off" aria-pressed="true">Oficial do site</button><button type="button" data-v="com" aria-pressed="false">Da comunidade</button></div>
   <div class="mapbar" id="tlMaps"></div>
-  <div class="tlmode"><div class="seg" id="tlMode" role="group" aria-label="Modo"><button type="button" data-v="world" aria-pressed="true">World</button><button type="button" data-v="raid" aria-pressed="false">Raid</button></div><span class="small muted" id="tlModeNote"></span></div>
+  <div class="tlmode"><div class="seg" id="tlMode" role="group" aria-label="Modo"><button type="button" data-v="world" aria-pressed="true">World</button><button type="button" data-v="raid" aria-pressed="false">Raid</button></div><div class="seg" id="tlStar" role="group" aria-label="Ascensão"><button type="button" data-v="0" aria-pressed="false">0★</button><button type="button" data-v="1" aria-pressed="true">1★</button><button type="button" data-v="2" aria-pressed="false">2★</button></div><span class="small muted" id="tlModeNote"></span></div>
   <p class="small muted" id="tlNote"></p>
   <div id="tlOffBox" style="display:flex;flex-direction:column;gap:14px">
   <div class="tlwrap"><div id="tl"></div><div class="panel tltips" id="tlTips"></div></div>
@@ -1059,6 +1060,29 @@ Object.assign(EN,{
 "Bonecos que geralmente levam essa trait:":"Champions that usually run this trait:","Vale em qualquer boneco: não muda status, só ajuda a farmar.":"Works on any champion: it doesn't change stats, it only helps farming.",
 "Filtro":"Filter"
 });
+// ---------- traduções: tier calculada, passivas do modelo, ranking ----------
+Object.assign(EN,{
+"A tier list oficial é calculada para cada mapa, modo e ascensão: dano bruto no Lv 50, vantagem de elemento contra os inimigos do mapa, passivas que ativam em cada estrela, escudos e cura. Toque num boneco para ver a conta.":"The official tier list is calculated for each map, mode and ascension: raw damage at Lv 50, element advantage against the map's enemies, passives that unlock at each star, shields and healing. Tap a champion to see the math.",
+"Ascensão":"Ascension","Contar passivas e área":"Count passives and area",
+"Dano/s total = DPS + dano da habilidade ÷ recarga. \"Contar passivas e área\" soma as passivas que estão ativas nessa estrela (ex.: +50% do First King, Shuriken dobrada do Sage Ninja, básico em 2 alvos do Lightning Assassin) e +40% para habilidades em área. Com um mapa escolhido, o dano já conta o dobro contra os inimigos de elemento fraco. Bonecos de cura ficam no fim do ranking de dano.":"Total dmg/s = DPS + ability damage ÷ cooldown. \"Count passives and area\" adds the passives active at that star (e.g. First King's +50%, Sage Ninja's doubled Shuriken, Lightning Assassin's 2-target basic) and +40% for area abilities. With a map picked, damage already counts double against enemies of a weaker element. Healers go to the bottom of the damage ranking.",
+"Sem estrela (0★): as passivas de 1★ não contam. Sand Ninja não atordoa, Bounty Hunter não aplica Bleed e Symbol of Peace reduz só 12%.":"No stars (0★): 1★ passives don't count. Sand Ninja doesn't stun, Bounty Hunter doesn't apply Bleed and Symbol of Peace only reduces 12%.",
+"Com 1★: liberam as passivas de estrela. Sand Ninja atordoa, Untouchable Sorcerer tem −25% de recarga, Symbol of Peace reduz 22% e First King dá +15% ao time.":"At 1★: star passives unlock. Sand Ninja stuns, Untouchable Sorcerer gets −25% cooldown, Symbol of Peace reduces 22% and First King gives +15% to the team.",
+"Com 2★: +50% de status em relação ao 0★ e abre a 2ª trait. As passivas são as mesmas do 1★.":"At 2★: +50% stats compared to 0★ and the 2nd trait slot opens. Passives are the same as 1★.",
+"Como calculamos: cada coluna compara os bonecos com o melhor da própria coluna. Dano: dano/s no Lv 50 com elemento, passivas e área, com um bônus para quem sobrevive mais. Tanque: vida efetiva e proteção ao time (escudos e redução de dano). Suporte e cura: cura por segundo, utilidade (clone, atordoamento, buffs) e dano.":"How we calculate: each column compares champions with the best in that column. Damage: dmg/s at Lv 50 with element, passives and area, plus a bonus for those who survive longer. Tank: effective HP and team protection (shields and damage reduction). Support & healer: healing per second, utility (clone, stun, buffs) and damage.",
+"50% de esquiva e teleporte (1★)":"50% dodge and teleport (1★)","30% de esquiva":"30% dodge","queima quem erra o ataque nele":"burns whoever misses him","sombras seguram dano":"shadows soak damage",
+"+50% de dano acima de 90% de vida (conta 60% do tempo)":"+50% damage above 90% HP (counted 60% of the time)","+15% de dano ao time (1★)":"+15% team damage (1★)","imune a debuffs":"immune to debuffs",
+"escudo do chefe fica quebrado +3 s (1★)":"boss shield stays broken +3 s (1★)","clona o aliado da direita":"clones the ally to the right","cura o time quando o clone cai (1★)":"heals the team when the clone falls (1★)",
+"imune a atordoamento":"immune to stun","−25% de recarga (1★)":"−25% cooldown (1★)","quebra o escudo do chefe":"breaks the boss shield","habilidades aplicam Burn":"abilities apply Burn","+100% de Burn do time (1★)":"+100% team Burn (1★)",
+"bloqueia um golpe num aliado a cada 10 s":"blocks one hit on an ally every 10 s","Sand Tomb atordoa 3 s (1★)":"Sand Tomb stuns for 3 s (1★)","imune a Stun e Slow":"immune to Stun and Slow",
+"+50% de crítico em atordoado (1★, precisa de Stun)":"+50% crit vs stunned (1★, needs Stun)","básico em 2 alvos (não conta contra 1 chefe)":"basic hits 2 targets (doesn't count vs a single boss)","básico acerta 2 alvos (+50%)":"basic hits 2 targets (+50%)",
+"+50% de esquiva Energizado (1★)":"+50% dodge while Energized (1★)","Shuriken dobrada após 5 s sem levar dano (conta 60%)":"Shuriken doubled after 5 s without taking damage (counted 60%)","energiza aliados (1★)":"energizes allies (1★)",
+"luta 15 s com 1 de vida":"fights 15 s at 1 HP","Gale Cleave aplica Bleed (1★)":"Gale Cleave applies Bleed (1★)","rouba 15% do dano como vida":"steals 15% of damage as HP","+50% em alvo com Bleed (1★, precisa de Bleed)":"+50% vs Bleeding targets (1★, needs Bleed)",
+"volta com a vida cheia 1× a cada 5 min":"comes back at full HP once every 5 min","dano dobrado por 40 s depois de voltar (1★)":"double damage for 40 s after coming back (1★)",
+"escudo no time todo e imune a Burn":"shields the whole team and is immune to Burn","escudo bloqueia golpes em área (1★)":"shield blocks area hits (1★)","time recebe −22% de dano (1★)":"team takes −22% damage (1★)","time recebe −12% de dano":"team takes −12% damage",
+"Healing Tide cura o time a cada 8 s e aura a cada 5 s":"Healing Tide heals the team every 8 s plus an aura every 5 s","curas não podem ser bloqueadas (1★)":"heals can't be blocked (1★)","escudo de 10 s a cada 20 s":"10 s shield every 20 s","cura forte num alvo":"strong single-target heal",
+"habilidade em área (+40%)":"area ability (+40%)"
+});
+PAT.unshift([/^passiva ×(.+)$/,m=>"passive ×"+m[1]]);
 function trText(s){const k=s.trim();if(!k)return null;if(EN[k]!==undefined)return EN[k];for(const [re,f] of PAT){const m=k.match(re);if(m){const r=f(m);if(r)return r}}return null}
 const I18N_ATTRS=["placeholder","title","aria-label","alt"];
 const TXT=new WeakMap();
@@ -1382,20 +1406,24 @@ function renderCompare(){
 MAPS.forEach(m=>{const o=document.createElement("option");o.value=m.id;o.textContent=m.n;$("rMap").appendChild(o)});
 function renderRank(){
   const L=Math.max(1,Math.floor(numv("rLvl"))||1),st=+$("rSt").value,sh=+$("rSh").value,ids=[$("rT").value],fr=$("rRar").value,key=$("rSort").value,mp=$("rMap").value;
-  const rows=DB.filter(c=>!fr||c.r===fr).map(c=>{const s=stats(c,L,st,sh,ids);if(mp){const m=mapMult(c.el,mp);s.dps*=m;s.ab*=c.b.heal?1:m;s.tot*=m;s.mm=m;s.rk=mapRisk(c.el,mp)}return{c,s}});
+  const pas=$("rPas").checked;
+  const rows=DB.filter(c=>!fr||c.r===fr).map(c=>{const s=stats(c,L,st,sh,ids);
+    if(pas&&!c.b.heal){const p=Object.assign({dps:1,ab:1,dmg:1,notes:[]},(PASV[c.n]||(()=>({})))(st,{raid:false})),aoe=isAoe(c)?1.4:1,abPS=c.b.ab&&s.cd?s.ab/s.cd:0;
+      const nt=(s.dps*p.dps+abPS*p.ab*aoe)*p.dmg;if(Math.abs(nt-s.tot)>0.01*s.tot){s.pm=nt/s.tot;s.pn=p.notes.concat(aoe>1?["habilidade em área (+40%)"]:[])}s.tot=nt}
+    if(mp){const m=mapMult(c.el,mp);s.dps*=m;s.ab*=c.b.heal?1:m;s.tot*=m;s.mm=m;s.rk=mapRisk(c.el,mp)}return{c,s}});
   rows.sort((a,b)=>{const va=key==="tot"&&a.c.b.heal?-1:a.s[key],vb=key==="tot"&&b.c.b.heal?-1:b.s[key];return vb-va});
   const mD=Math.max(...rows.map(x=>x.c.b.heal?0:x.s.tot),1),mH=Math.max(...rows.map(x=>x.s.hp),1);
   const th=(k,l)=>'<th class="n sort"'+(k===key?' aria-sort="descending"':'')+' data-k="'+k+'">'+l+(k===key?' ▼':'')+'</th>';
   let h='<thead><tr><th>#</th><th>Boneco</th><th>Tipo</th>'+th("hp","Vida")+th("dps","DPS")+th("ab","Habilidade")+th("tot","Dano/s total")+'<th>Dano · Vida</th></tr></thead><tbody>';
   rows.forEach((x,i)=>{const b=x.c.b,c=x.c;
     const adv=mp?(x.s.mm>1?' <span class="pill" style="--pc:var(--ok)">×'+fmt(x.s.mm,2)+'</span>':'')+(x.s.rk>1?' <span class="pill" style="--pc:var(--bad)">leva ×'+fmt(x.s.rk,2)+'</span>':''):'';
-    h+='<tr><td><span class="rk">'+(i+1)+'</span></td><td><div class="who">'+face(c,"mini")+'<span><b>'+esc(c.n)+'</b><br><span class="rar '+c.r+'">'+RAR[c.r]+'</span>'+adv+'</span></div></td>'+
+    h+='<tr><td><span class="rk">'+(i+1)+'</span></td><td><div class="who">'+face(c,"mini")+'<span><b>'+esc(c.n)+'</b><br><span class="rar '+c.r+'">'+RAR[c.r]+'</span>'+adv+(x.s.pm?' <span class="pill" style="--pc:var(--accent)" title="'+esc(x.s.pn.map(s=>LANG==="en"&&EN[s]||s).join("; "))+'">passiva ×'+fmt(x.s.pm,2)+'</span>':'')+'</span></div></td>'+
     '<td><div class="chips">'+elPill(c.el)+(CLC[c.cl]?pill(CLC[c.cl][0],CLC[c.cl][1],true):"")+'</div></td>'+
     '<td class="n" style="color:var(--hp)">'+fmt(x.s.hp)+'</td><td class="n" style="color:var(--atk)">'+fmt(x.s.dps)+'</td><td class="n">'+(b.ab?fmt(x.s.ab)+(b.heal?' <span class="muted small">cura</span>':''):'<span class="muted">escudo</span>')+(x.s.cd?'<br><span class="muted small">'+fmt(x.s.cd,1)+' s</span>':'')+'</td>'+
     '<td class="n"><b>'+(b.heal?"—":fmt(x.s.tot))+'</b></td><td><div class="bars"><div class="bar d" style="width:'+(b.heal?0:x.s.tot/mD*100).toFixed(1)+'%"></div><div class="bar h" style="width:'+(x.s.hp/mH*100).toFixed(1)+'%"></div></div></td></tr>'});
   $("rank").innerHTML=h+'</tbody>';
 }
-["rLvl","rSt","rSh","rT","rRar","rSort","rMap"].forEach(id=>$(id).addEventListener("input",renderRank));
+["rLvl","rSt","rSh","rT","rRar","rSort","rMap","rPas"].forEach(id=>$(id).addEventListener("input",renderRank));
 $("rank").addEventListener("click",e=>{const t=e.target.closest("th[data-k]");if(!t)return;$("rSort").value=t.dataset.k;renderRank()});
 
 // ---------- personagens ----------
@@ -1405,7 +1433,7 @@ $("fgroups").innerHTML=FG.map(([lab,key,opts])=>'<div class="fgroup"><span class
 $("fgroups").addEventListener("click",e=>{const b=e.target.closest(".fchip");if(!b)return;const k=b.dataset.k;FILT[k]=FILT[k]===b.dataset.v?"":b.dataset.v;
   document.querySelectorAll('.fchip[data-k="'+k+'"]').forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.v===FILT[k])));renderCards()});
 $("q").addEventListener("input",renderCards);
-function tierOf(n){const tl=getTL("geral");for(const [t] of TIERS)if((tl[t]||[]).includes(n))return t;return""}
+function tierOf(n){const tl=getTL("geral",1);for(const [t] of TIERS)if((tl[t]||[]).includes(n))return t;return""}
 const tierColor=t=>(TIERS.find(x=>x[0]===t)||[0,"--line"])[1];
 function splitName(s){const i=s.indexOf(":");return i>0&&i<40?'<b>'+esc(s.slice(0,i))+'</b> <span>— '+esc(s.slice(i+1).trim())+'</span>':esc(s)}
 function renderCards(){
@@ -1480,8 +1508,68 @@ function renderUpdate(){const R=updRows();
 }
 segBind("updFilt",v=>{UPDF=v;renderUpdate()});
 
+// ---------- modelo de valor ----------
+// Modelo de valor dos bonecos (dano bruto + elemento + passivas por estrela + escudos/cura).
+// Usado no site (colado no tpl) e testado aqui no node.
+// PASV[nome](s, ctx) -> {dps, ab, dmg, surv, prot, heal, util, notes:[]}
+//  dps/ab/dmg: multiplicadores de dano; surv: sobrevivência própria (+%); prot: proteção do time (tanque, +%);
+//  heal: multiplicador de cura; util: valor extra para o time (0..1); ctx.raid: modo raid
+const PASV={
+ "Fire Devil":(s,x)=>({surv:s>=1?0.5:0.3,dmg:1.05,notes:[s>=1?"50% de esquiva e teleporte (1★)":"30% de esquiva","queima quem erra o ataque nele"]}),
+ "Solo Hunter":(s,x)=>({surv:0.25,notes:["sombras seguram dano"]}),
+ "First King":(s,x)=>({dmg:1.3,util:s>=1?0.12:0,notes:["+50% de dano acima de 90% de vida (conta 60% do tempo)"].concat(s>=1?["+15% de dano ao time (1★)"]:[])}),
+ "Awakened Sorcerer":(s,x)=>({surv:0.1,ab:s>=1&&x.raid?1.1:1,notes:["imune a debuffs"].concat(s>=1&&x.raid?["escudo do chefe fica quebrado +3 s (1★)"]:[])}),
+ "Wood Sage":(s,x)=>({util:0.55+(s>=1?0.1:0),notes:["clona o aliado da direita"].concat(s>=1?["cura o time quando o clone cai (1★)"]:[])}),
+ "Untouchable Sorcerer":(s,x)=>({ab:s>=1?1.33:1,util:x.raid?0.12:0,notes:["imune a atordoamento"].concat(s>=1?["−25% de recarga (1★)"]:[],x.raid?["quebra o escudo do chefe"]:[])}),
+ "Flame Pirate":(s,x)=>({ab:1.3,util:s>=1?0.08:0,notes:["habilidades aplicam Burn"].concat(s>=1?["+100% de Burn do time (1★)"]:[])}),
+ "Sand Ninja":(s,x)=>({util:0.12+(s>=1?(x.raid?0.3:0.2):0),notes:["bloqueia um golpe num aliado a cada 10 s"].concat(s>=1?["Sand Tomb atordoa 3 s (1★)"]:[])}),
+ "Traitor Ninja":(s,x)=>({ab:s>=1?1.15:1,surv:0.05,notes:["imune a Stun e Slow"].concat(s>=1?["+50% de crítico em atordoado (1★, precisa de Stun)"]:[])}),
+ "Lightning Assassin":(s,x)=>({dps:x.raid?1:1.5,surv:s>=1?0.15:0,notes:[x.raid?"básico em 2 alvos (não conta contra 1 chefe)":"básico acerta 2 alvos (+50%)"].concat(s>=1?["+50% de esquiva Energizado (1★)"]:[])}),
+ "Sage Ninja":(s,x)=>({ab:1.6,util:s>=1?0.08:0,notes:["Shuriken dobrada após 5 s sem levar dano (conta 60%)"].concat(s>=1?["energiza aliados (1★)"]:[])}),
+ "Bounty Hunter":(s,x)=>({ab:s>=1?1.3:1,surv:0.15,notes:["luta 15 s com 1 de vida"].concat(s>=1?["Gale Cleave aplica Bleed (1★)"]:[])}),
+ "Demon Fighter":(s,x)=>({dmg:s>=1?1.15:1,surv:0.1,notes:["rouba 15% do dano como vida"].concat(s>=1?["+50% em alvo com Bleed (1★, precisa de Bleed)"]:[])}),
+ "Awakened Ki Warrior":(s,x)=>({dmg:s>=1?1.2:1,surv:0.15,notes:["volta com a vida cheia 1× a cada 5 min"].concat(s>=1?["dano dobrado por 40 s depois de voltar (1★)"]:[])}),
+ "Water Hashira":(s,x)=>({prot:0.6+(s>=1?0.15:0),notes:["escudo no time todo e imune a Burn"].concat(s>=1?["escudo bloqueia golpes em área (1★)"]:[])}),
+ "Symbol of Peace":(s,x)=>({prot:s>=1?0.6:0.35,notes:[s>=1?"time recebe −22% de dano (1★)":"time recebe −12% de dano"]}),
+ "Water Goddess":(s,x)=>({heal:1.6+(s>=1?0.1:0),notes:["Healing Tide cura o time a cada 8 s e aura a cada 5 s"].concat(s>=1?["curas não podem ser bloqueadas (1★)"]:[])}),
+ "Berserker":(s,x)=>({prot:0.25,notes:["escudo de 10 s a cada 20 s"]}),
+ "Ki Warrior":(s,x)=>({prot:0.25,notes:["escudo de 10 s a cada 20 s"]}),
+ "Street Brawler":(s,x)=>({prot:0.25,notes:["escudo de 10 s a cada 20 s"]}),
+ "Medical Ninja":(s,x)=>({heal:1.0,notes:["cura forte num alvo"]}),
+ "Priestess":(s,x)=>({heal:1.0,notes:[]})
+};
+const isAoe=c=>/área/i.test(c.ab||"");
+// valor de um boneco. mapId: "geral" ou id do mapa; raid: bool; s: estrelas
+function evalChamp(c,mapId,raid,s){
+  const x={raid},p=Object.assign({dps:1,ab:1,dmg:1,surv:0,prot:0,heal:1,util:0,notes:[]},(PASV[c.n]||(()=>({})))(s,x));
+  const st=stats(c,50,s,0,["none"]);
+  const foes=mapId==="geral"?[]:ENEMIES.filter(e=>e.m===mapId&&(!raid||e.boss));
+  const off=foes.length?foes.reduce((a,e)=>a+emult(c.el,e.el),0)/foes.length:1;
+  const risk=foes.length?foes.reduce((a,e)=>a+emult(e.el,c.el),0)/foes.length:1;
+  const aoe=!raid&&isAoe(c)?1.4:1;
+  const abPS=c.b.heal||!c.b.ab||!st.cd?0:st.ab/st.cd;
+  const dmg=(st.dps*p.dps+abPS*p.ab*aoe)*p.dmg*off;
+  const healPS=c.b.heal&&st.cd?st.ab/st.cd*p.heal:0;
+  const ehp=st.hp*(1+p.surv)/risk;
+  return{c,st,off,risk,dmg,healPS,ehp,p,aoe}
+}
+// pontuação por coluna (função) e tier relativo ao melhor da coluna
+const TCUT=[["S+",0.8],["S",0.6],["A",0.42],["B",0.25],["C",-1]];
+function colOf(c){return c.role==="Tanque"?1:c.role==="Dano"?0:2}
+function scoreAll(mapId,raid,s){
+  const E=DB.map(c=>evalChamp(c,mapId,raid,s));
+  const maxD=Math.max(...E.filter(e=>colOf(e.c)===0).map(e=>e.dmg)),maxH=Math.max(...E.map(e=>e.healPS)),maxT=Math.max(...E.filter(e=>colOf(e.c)===1).map(e=>e.ehp*(1+e.p.prot)));
+  E.forEach(e=>{const col=colOf(e.c);
+    if(col===0)e.score=e.dmg*(1+0.35*Math.min(e.p.surv,0.6))/(1+0.25*(e.risk-1))/maxD;
+    else if(col===1)e.score=e.ehp*(1+e.p.prot)/maxT;
+    else e.score=(e.healPS?0.75*e.healPS/maxH:0)+0.6*e.dmg/maxD+e.p.util*1.2;
+    if(col!==0)e.score+=col===0?0:0;
+  });
+  [0,1,2].forEach(col=>{const g=E.filter(e=>colOf(e.c)===col);const m=Math.max(...g.map(e=>e.score));g.forEach(e=>{e.rel=e.score/m;e.tier=TCUT.find(([,v])=>e.rel>=v)[0]})});
+  return E}
+
 // ---------- tier list oficial ----------
-let TLMAP="geral",TLMODE="world";
+let TLMAP="geral",TLMODE="world",TLSTAR=1;const TLCACHE={};
 const tlKey=()=>TLMAP+(TLMODE==="raid"&&RAID_MAPS.includes(TLMAP)?"-raid":"");
 const TCOLS=[["Dano","--c-dano",["Dano"],'<path d="M20 2l2 2-11 11 2 2-2 2-2-2-3 3-2-2 3-3-2-2 2-2 2 2z"/>'],
  ["Tanque","--c-tanque",["Tanque"],'<path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z"/>'],
@@ -1490,22 +1578,32 @@ function tierGrid(tl,chip,labelBtn,small){
   return '<div class="tg'+(small?' sm':'')+'"><div class="tg-head"><span></span>'+TCOLS.map(([n,c,,ic])=>'<b style="--hc:var('+c+')"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor">'+ic+'</g></svg>'+n+'</b>').join("")+'</div>'+
   TIERS.map(([t,col])=>'<div class="tg-row tl-row" data-t="'+t+'">'+(labelBtn?'<button type="button" class="tl-label" style="background:var('+col+')" data-t="'+t+'" aria-label="Mover para '+t+'">'+t+'</button>':'<div class="tl-label" style="background:var('+col+')">'+t+'</div>')+
     TCOLS.map(([,,roles])=>'<div class="tg-cell">'+(tl[t]||[]).filter(n=>{const c=byName(n);return c&&roles.includes(c.role)}).map(n=>chip(n,byName(n))).join("")+'</div>').join("")+'</div>').join("")+'</div>'}
-function getTL(k){const tl=JSON.parse(JSON.stringify(TL_OFF[k||"geral"]||TL_OFF.geral));const all=new Set(Object.values(tl).flat());DB.forEach(c=>{if(!all.has(c.n))(tl.C=tl.C||[]).push(c.n)});return tl}
+function tlEval(k,s){k=k||"geral";s=s==null?TLSTAR:s;const id=k+"|"+s;if(!TLCACHE[id]){const raid=k.endsWith("-raid");TLCACHE[id]=scoreAll(k.replace("-raid",""),raid,s)}return TLCACHE[id]}
+function getTL(k,s){const E=tlEval(k,s),tl={};TIERS.forEach(([t])=>tl[t]=E.filter(e=>e.tier===t).sort((a,b)=>b.rel-a.rel).map(e=>e.c.n));return tl}
+function whyOf(e){const en=LANG==="en",T=s=>en&&EN[s]||s,c=e.c,col=colOf(c),bits=[];
+  if(col===1)bits.push((en?"effective HP ":"vida efetiva ")+fmt(e.ehp)+(e.p.prot?(en?" · protects the team (+":" · protege o time (+")+fmt(e.p.prot*100,0)+"%)":""));
+  else if(c.b.heal)bits.push((en?"heals ":"cura ")+fmt(e.healPS,1)+"/s");
+  if(col!==1&&e.dmg)bits.push((en?"dmg/s ":"dano/s ")+fmt(e.dmg));
+  if(e.off>1)bits.push("×"+fmt(e.off,2)+(en?" element bonus":" de elemento"));if(e.risk>1)bits.push((en?"takes ×":"leva ×")+fmt(e.risk,2));if(e.aoe>1)bits.push(en?"area ability":"habilidade em área");
+  return bits.join(" · ")+(e.p.notes.length?(en?". Passives: ":". Passivas: ")+e.p.notes.map(T).join("; ")+".":".")+(en?" Score ":" Nota ")+fmt(e.rel*100,0)+(en?"/100 in its column.":"/100 na coluna.")}
 function renderTL(){
   if(!RAID_MAPS.includes(TLMAP))TLMODE="world";
   $("tlMaps").innerHTML=[["geral","Geral","--accent"]].concat(MAPS.map(m=>[m.id,m.n,m.c])).map(([id,n,c])=>'<button type="button" class="mapbtn" style="--mc:var('+c+')" data-m="'+id+'" aria-pressed="'+(id===TLMAP)+'">'+esc(n)+'</button>').join("");
   document.querySelectorAll("#tlMode button").forEach(b=>{b.setAttribute("aria-pressed",String(b.dataset.v===TLMODE));b.disabled=b.dataset.v==="raid"&&!RAID_MAPS.includes(TLMAP)});
   $("tlModeNote").textContent=RAID_MAPS.includes(TLMAP)?"":"Raid só existe em Pirate Town e Curse City.";
   const M=MAPS.find(m=>m.id===TLMAP);$("tlNote").textContent=M?M.note:"";
-  const k=tlKey(),tl=getTL(k);
-  $("tl").innerHTML=tierGrid(tl,(n,c)=>{let badge="";if(M){const o=mapMult(c.el,TLMAP),d=mapRisk(c.el,TLMAP);badge=o>=1.5?'<span class="adv">×2</span>':d>=1.5?'<span class="adv bad">⚠</span>':""}
-      return '<button type="button" class="chip" data-n="'+esc(n)+'" title="'+esc(WHY[n]||WHY_X[n]||c.note||n)+'">'+badge+face(c,"mini")+'<span class="nm">'+esc(n)+'</span></button>'});
+  document.querySelectorAll("#tlStar button").forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset.v===TLSTAR)));
+  const k=tlKey(),tl=getTL(k),EV={};tlEval(k).forEach(e=>EV[e.c.n]=e);
+  $("tl").innerHTML=tierGrid(tl,(n,c)=>{const e=EV[n];let badge="";if(M&&e){badge=e.off>=1.5?'<span class="adv">×2</span>':e.risk>=1.5?'<span class="adv bad">⚠</span>':""}
+      return '<button type="button" class="chip" data-n="'+esc(n)+'" title="'+esc(e?whyOf(e):n)+'">'+badge+face(c,"mini")+'<span class="nm">'+esc(n)+'</span></button>'});
   if(TLSRC==="com")loadCom();renderOffLike();
-  $("tlTips").innerHTML='<h3>'+(TLMODE==="raid"?"Traits e dicas para a Raid":"Traits e dicas para este mapa")+'</h3><ul>'+(TL_TIPS[k]||TL_TIPS.geral).map(s=>'<li>'+esc(s)+'</li>').join("")+'</ul>'+(M?'<p class="small muted">×2 = dá o dobro de dano na maioria dos inimigos daqui. ⚠ = leva o dobro.</p>':'');
+  $("tlTips").innerHTML='<h3>'+(TLMODE==="raid"?"Traits e dicas para a Raid":"Traits e dicas para este mapa")+'</h3><ul>'+(TL_TIPS[k]||TL_TIPS.geral).concat([STAR_TIP[TLSTAR]]).map(s=>'<li>'+esc(s)+'</li>').join("")+'</ul><p class="small muted">Como calculamos: cada coluna compara os bonecos com o melhor da própria coluna. Dano: dano/s no Lv 50 com elemento, passivas e área, com um bônus para quem sobrevive mais. Tanque: vida efetiva e proteção ao time (escudos e redução de dano). Suporte e cura: cura por segundo, utilidade (clone, atordoamento, buffs) e dano.</p>'+(M?'<p class="small muted">×2 = dá o dobro de dano na maioria dos inimigos daqui. ⚠ = leva o dobro.</p>':'');
 }
 $("tlMaps").addEventListener("click",e=>{const b=e.target.closest(".mapbtn");if(!b)return;TLMAP=b.dataset.m;$("tlMsg").textContent="";renderTL()});
 segBind("tlMode",v=>{TLMODE=v;renderTL()});
-$("tl").addEventListener("click",e=>{const chip=e.target.closest(".chip");if(!chip)return;const c=byName(chip.dataset.n);$("tlMsg").textContent=chip.dataset.n+": "+(WHY[chip.dataset.n]||WHY_X[chip.dataset.n]||(c&&c.note)||"")});
+segBind("tlStar",v=>{TLSTAR=+v;renderTL()});
+const STAR_TIP=["Sem estrela (0★): as passivas de 1★ não contam. Sand Ninja não atordoa, Bounty Hunter não aplica Bleed e Symbol of Peace reduz só 12%.","Com 1★: liberam as passivas de estrela. Sand Ninja atordoa, Untouchable Sorcerer tem −25% de recarga, Symbol of Peace reduz 22% e First King dá +15% ao time.","Com 2★: +50% de status em relação ao 0★ e abre a 2ª trait. As passivas são as mesmas do 1★."];
+$("tl").addEventListener("click",e=>{const chip=e.target.closest(".chip");if(!chip)return;const ev=tlEval(tlKey()).find(x=>x.c.n===chip.dataset.n);$("tlMsg").textContent=chip.dataset.n+": "+(ev?whyOf(ev):"")});
 $("tlCopy").addEventListener("click",()=>{const k=tlKey(),tl=getTL(k);const M=MAPS.find(m=>m.id===TLMAP);const txt="Tier List Oficial — "+(M?M.n:"Geral")+(k.endsWith("-raid")?" (Raid)":TLMAP!=="geral"?" (World)":"")+"\n"+TIERS.map(([t])=>t+": "+(tl[t]||[]).join(", ")).join("\n");
   const fallback=()=>{let ta=$("tlTxt");if(!ta){ta=document.createElement("textarea");ta.id="tlTxt";ta.rows=6;ta.readOnly=true;$("tl").before(ta)}ta.value=txt;ta.select();$("tlMsg").textContent="Selecione e copie o texto abaixo."};
   if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(()=>{$("tlMsg").textContent="Copiado."},fallback);else fallback()});
