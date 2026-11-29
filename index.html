@@ -265,19 +265,19 @@ body{background-image:radial-gradient(color-mix(in srgb,var(--fg) 7%,transparent
 .gpanel{background:var(--panel);border:3px solid color-mix(in srgb,#101634 70%,var(--line));border-radius:18px;padding:0 14px 14px;box-shadow:0 4px 0 color-mix(in srgb,#101634 55%,transparent)}
 .gbar{margin:0 -14px 12px;padding:8px 14px;border-radius:15px 15px 0 0;background:linear-gradient(180deg,#5b3df5,#3a22b8);color:#fff;font-size:18px;text-align:center;-webkit-text-stroke:4px #101634;paint-order:stroke fill;border-bottom:3px solid #101634;letter-spacing:.3px}
 .side{display:flex;flex-direction:column;gap:14px}
-.gnav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 14px;padding:8px 4px 2px;justify-items:center}
-.gtile{position:relative;display:flex;flex-direction:column;align-items:center;text-decoration:none;color:#fff;width:100%;max-width:140px}
-.gtile .gbox{position:relative;width:100%;aspect-ratio:1/1;border-radius:20px;border:3px solid #101634;background:linear-gradient(180deg,var(--ga),var(--gb));box-shadow:inset 0 3px 0 rgba(255,255,255,.45),inset 0 -6px 0 rgba(0,0,0,.18),0 4px 0 #101634;display:grid;place-items:center;transition:transform .12s ease}
-.gtile .gbox::before{content:"";position:absolute;left:8px;right:8px;top:6px;height:38%;border-radius:14px 14px 40% 40%;background:linear-gradient(180deg,rgba(255,255,255,.35),rgba(255,255,255,0))}
-.gtile .gi{position:relative;width:66%;height:66%;filter:drop-shadow(0 3px 0 rgba(16,22,52,.35))}
-.gtile .gk{position:absolute;left:-6px;top:-6px;width:24px;height:24px;border-radius:7px;background:#3a4dbf;border:2px solid #101634;display:grid;place-items:center;font-family:var(--f-display);font-weight:700;font-size:13px;color:#fff;box-shadow:inset 0 2px 0 rgba(255,255,255,.35)}
-.gtile .gl{position:absolute;bottom:-12px;left:-10px;right:-10px;text-align:center;font-family:var(--f-display);font-weight:700;font-size:17px;line-height:1.05;color:#fff;-webkit-text-stroke:5px #101634;paint-order:stroke fill}
-.gtile:hover .gbox{transform:translateY(-3px) rotate(-1.5deg)}
-.gtile:active .gbox{transform:translateY(2px);box-shadow:inset 0 3px 0 rgba(255,255,255,.45),inset 0 -6px 0 rgba(0,0,0,.18),0 1px 0 #101634}
-.gtile:focus-visible{outline:none}.gtile:focus-visible .gbox{outline:3px solid #ffd43b;outline-offset:3px}
-.gtile .gd{font-size:12px;color:var(--muted);text-align:center;margin-top:18px;font-weight:700;line-height:1.25;max-width:130px}
-.gkeys{margin-top:10px;text-align:center}
-@media (max-width:640px){.gnav{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 10px}.gtile .gl{font-size:14px;-webkit-text-stroke:4px #101634}.gtile .gd,.gkeys{display:none}.gtile .gk{display:none}}
+.gnav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.gnav .gcard:last-child:nth-child(odd){grid-column:1/-1}
+@media (max-width:560px){.gnav{grid-template-columns:1fr}}
+.gcard{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:16px;text-decoration:none;color:var(--fg);background:color-mix(in srgb,var(--ga) 10%,var(--panel));border:2px solid color-mix(in srgb,var(--ga) 28%,transparent);transition:transform .15s ease,background .15s ease,border-color .15s ease}
+.gcard:hover{transform:translateY(-2px);background:color-mix(in srgb,var(--ga) 18%,var(--panel));border-color:color-mix(in srgb,var(--ga) 55%,transparent)}
+.gcard:focus-visible{outline:3px solid var(--ga);outline-offset:2px}
+.gcard .gic{width:50px;height:50px;flex:none;border-radius:15px;display:grid;place-items:center;background:linear-gradient(180deg,var(--ga),var(--gb));box-shadow:inset 0 2px 0 rgba(255,255,255,.35)}
+.gcard .gic svg{width:36px;height:36px}
+.gcard .gt{display:flex;flex-direction:column;min-width:0}
+.gcard .gt b{font-family:var(--f-display);font-weight:600;font-size:16px;line-height:1.15}
+.gcard .gt small{font-size:12.5px;color:var(--muted);font-weight:700;line-height:1.3}
+.gcard .go{margin-left:auto;font-family:var(--f-display);font-size:24px;line-height:1;color:color-mix(in srgb,var(--ga) 70%,var(--fg));transition:transform .15s ease}
+.gcard:hover .go{transform:translateX(3px)}
 .sup{display:flex;flex-direction:column;gap:6px}
 .sup .row{display:flex;align-items:center;gap:8px;font-weight:800;font-size:13.5px;text-decoration:none;color:inherit}
 .sup .row .mini{width:34px;height:34px;border-radius:10px}
@@ -587,7 +587,6 @@ footer .formula{background:var(--panel);font-size:13.5px;color:var(--fg)}
     <section class="gpanel" aria-labelledby="navTitle">
       <h3 class="gbar" id="navTitle">Navegação</h3>
       <nav class="gnav" id="lobby" aria-label="Categorias"></nav>
-      <p class="small muted gkeys">Atalho: aperte a letra do canto de cada botão para abrir a aba.</p>
     </section>
     <aside class="side">
       <section class="gpanel"><h3 class="gbar">Update 0.5</h3><div id="sideUpd"></div></section>
@@ -1742,7 +1741,7 @@ window.addEventListener("hashchange",()=>show(location.hash.slice(1)));
 // ---------- lobby ----------
 const LOBBY={calculadora:"Status reais por nível, estrela, shiny e traits.",ranking:"Quem dá mais dano e tem mais vida.",personagens:"Os 31 bonecos, habilidades e passivas.",traits:"Todas as traits e para quem servem.",tierlist:"Tier oficial e da comunidade.",time:"Monte o time contra os inimigos.",combos:"Duplas, trios, quartetos e times.",inimigos:"Inimigos, chefes e drops.",elementos:"Quem dá o dobro em quem.",update:"Quem subiu e quem desceu.",colabore:"Mande prints e correções."};
 $("lobby").innerHTML=TABS.filter(t=>t[0]!=="inicio").map(([v,l])=>{const g=GTILE[v]||["#888","#555",""];
-  return '<a class="gtile" href="#'+v+'" style="--ga:'+g[0]+';--gb:'+g[1]+'"><span class="gbox">'+gIcon(v)+'<span class="gk" aria-hidden="true">'+g[2]+'</span><span class="gl">'+l+'</span></span><span class="gd">'+(LOBBY[v]||"")+'</span></a>'}).join("");
+  return '<a class="gcard" href="#'+v+'" style="--ga:'+g[0]+';--gb:'+g[1]+'"><span class="gic">'+gIcon(v)+'</span><span class="gt"><b>'+l+'</b><small>'+(LOBBY[v]||"")+'</small></span><span class="go" aria-hidden="true">›</span></a>'}).join("");
 // atalhos de teclado (como no jogo)
 document.addEventListener("keydown",e=>{if(e.ctrlKey||e.metaKey||e.altKey||e.repeat)return;const el=document.activeElement;if(el&&(/^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName)||el.isContentEditable))return;
   const k=e.key.toUpperCase();const v=Object.keys(GTILE).find(x=>GTILE[x][2]===k);if(v&&VIEWS.includes(v)){location.hash=v}});
