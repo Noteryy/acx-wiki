@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Anime Champions Wiki — calculadora, tier list e status | Anime Champions X</title>
-<meta name="description" content="Wiki do Anime Champions X (Roblox): calculadora de status, ranking de dano, todos os personagens com passivas e habilidades, traits com chances, tier list por mapa, inimigos e elementos, Team Maker com time inimigo e combos. Atualizado com o update de 28/11/2026.">
+<meta name="description" content="Wiki do Anime Champions X (Roblox): calculadora de status, ranking de dano, todos os personagens com passivas e habilidades, traits com chances, tier list oficial por mapa (World e Raid), inimigos e elementos, Team Maker com time inimigo e combos. Atualizado com o update de 28/11/2026.">
 <meta name="keywords" content="Anime Champions X, ACX, Roblox, wiki, tier list, traits, calculadora, status, personagens, combos">
 <meta name="author" content="Notery">
 <meta name="google-site-verification" content="v5KhJ69SzE4epPp-u-VwlJmtnL0cOdc0gibh9Wigyao">
@@ -92,14 +92,17 @@ header.top .wrap{padding-block:12px 10px;display:flex;flex-direction:column;gap:
 .brand .by{font-family:var(--f-display);font-size:13px;font-weight:600;color:var(--muted);background:var(--panel-2);border-radius:999px;padding:2px 10px}
 .prefs{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
 .prefs select{width:auto;padding:6px 10px;font-size:13px;border-radius:999px}
-.tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
 .tabs::-webkit-scrollbar{display:none}
 @media (min-width:900px){.tabs{flex-wrap:wrap;overflow:visible}}
-.tabs button{display:inline-flex;align-items:center;gap:7px;border:2px solid transparent;border-radius:999px;background:var(--panel-2);color:var(--muted);font-family:var(--f-display);font-weight:600;font-size:15px;padding:7px 14px;white-space:nowrap;transition:background .15s,color .15s,transform .15s}
+.tabs button{display:inline-flex;align-items:center;gap:6px;border:2px solid transparent;border-radius:999px;background:var(--panel-2);color:var(--muted);font-family:var(--f-display);font-weight:600;font-size:14px;padding:6px 10px;white-space:nowrap;transition:background .15s,color .15s,transform .15s}
 .tabs button svg{width:17px;height:17px;flex:none}
+.tabs button[data-v="inicio"] span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.tabs button[data-v="inicio"]{padding:6px 12px}
+@media (min-width:900px) and (max-width:1320px){.tabs button:not([data-v="inicio"]) svg{display:none}}
 .tabs button:hover{color:var(--fg);transform:translateY(-1px)}
 .tabs button[aria-selected="true"]{background:var(--tc,var(--accent));color:#fff;box-shadow:0 3px 0 rgba(0,0,0,.18)}
-main{padding-block:30px 10px}
+main.wrap{padding-block:28px 10px}
 .view{display:flex;flex-direction:column;gap:18px}
 .vhead{display:flex;flex-direction:column;gap:6px}
 .vhead h2{display:flex;align-items:center;gap:10px}
@@ -242,13 +245,43 @@ tbody tr:nth-child(1) .rk{background:#f5c518;color:#2a2000} tbody tr:nth-child(2
 .ek-hp{--ec:var(--hp)}.ek-pow{--ec:var(--atk)}.ek-ab{--ec:var(--abil)}.ek-crit{--ec:var(--crit)}.ek-dodge{--ec:var(--dodge)}.ek-spd{--ec:var(--spd)}.ek-farm{--ec:var(--farm)}.ek-team{--ec:var(--team)}.ek-def{--ec:var(--c-water)}.ek-neg{--ec:var(--bad)}.ek-sp{--ec:var(--accent)}
 .tcard .ex{font-size:13px;color:var(--muted);margin-top:6px}
 .tcard .best{display:flex;gap:5px;margin-top:6px;flex-wrap:wrap}
+/* lobby */
+.home{text-decoration:none;color:inherit}
+.hero{position:relative;overflow:hidden;border-radius:24px;padding:28px 26px;color:#fff;background:linear-gradient(120deg,#5b3df5 0%,#b43ad8 55%,#ff5f8f 100%);box-shadow:var(--shadow);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:center}
+.hero h2{font-size:clamp(26px,4vw,38px)}
+.hero p{max-width:60ch;font-size:15.5px;opacity:.95;margin-top:8px}
+.hero .faces{display:flex}
+.hero .faces img{width:74px;height:74px;border-radius:18px;border:3px solid #fff;margin-left:-18px;box-shadow:0 6px 16px rgba(0,0,0,.3);object-fit:cover;background:#fff}
+.hero .faces img:nth-child(2){transform:translateY(-10px)}
+@media (max-width:640px){.hero{grid-template-columns:1fr}.hero .faces{display:none}}
+.fannote{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:start;background:var(--panel);border:2px solid var(--line);border-left:6px solid var(--warn);border-radius:16px;padding:14px 16px;box-shadow:var(--shadow)}
+.fannote .ic{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--warn-bg);color:var(--warn);font-family:var(--f-display);font-weight:700;font-size:20px}
+.fannote b{font-family:var(--f-display);font-size:16px}
+.fannote p{font-size:14px;color:var(--muted);margin-top:3px}
+.lobby{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.lcard{position:relative;display:flex;flex-direction:column;gap:6px;min-height:150px;padding:16px;border-radius:20px;text-decoration:none;color:#fff;background:linear-gradient(140deg,var(--lc),color-mix(in srgb,var(--lc) 55%,#000));overflow:hidden;box-shadow:0 4px 0 color-mix(in srgb,var(--lc) 45%,#000),var(--shadow);transition:transform .15s}
+.lcard:hover{transform:translateY(-3px)}
+.lcard:active{transform:translateY(1px);box-shadow:var(--shadow)}
+.lcard .ico{width:44px;height:44px;border-radius:14px;background:rgba(255,255,255,.22);display:grid;place-items:center}
+.lcard .ico svg{width:26px;height:26px}
+.lcard b{font-family:var(--f-display);font-size:21px;font-weight:700;margin-top:4px}
+.lcard span.d{font-size:13.5px;opacity:.92;max-width:calc(100% - 92px);font-weight:700}
+.lcard img.art{position:absolute;right:-12px;bottom:-12px;width:96px;height:96px;border-radius:24px;object-fit:cover;opacity:.9;transform:rotate(-8deg);border:4px solid rgba(255,255,255,.55)}
+.lcard.wide{grid-column:span 2}
+@media (max-width:520px){.lcard.wide{grid-column:auto}}
 /* tier list */
+.tlwrap{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:16px;align-items:start}
+@media (max-width:860px){.tlwrap{grid-template-columns:1fr}}
+.tltips{display:flex;flex-direction:column;gap:8px}
+.tltips h3{font-size:16px}
+.tltips ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;font-size:13.5px}
+.tlmode{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .tl{display:flex;flex-direction:column;gap:8px}
 .tl-row{display:grid;grid-template-columns:76px minmax(0,1fr);background:var(--panel);border:2px solid var(--line);border-radius:16px;overflow:hidden;min-height:92px}
 .tl-row.drop{outline:3px dashed var(--accent);outline-offset:-3px}
 .tl-label{display:grid;place-items:center;font-family:var(--f-display);font-weight:700;font-size:30px;color:#fff;cursor:pointer;border:0;border-radius:0;padding:0;text-shadow:0 2px 0 rgba(0,0,0,.2)}
 .tl-items{display:flex;flex-wrap:wrap;gap:8px;padding:8px;align-content:flex-start}
-.chip{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;width:78px;cursor:grab;background:none;border:2px solid transparent;border-radius:12px;padding:3px;color:var(--fg)}
+.chip{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;width:78px;cursor:help;background:none;border:2px solid transparent;border-radius:12px;padding:3px;color:var(--fg)}
 .chip .mini{width:60px;height:60px;border-radius:14px}
 .chip span.nm{font-size:10.5px;line-height:1.15;text-align:center;font-weight:800}
 .chip.sel{border-color:var(--accent);background:var(--accent-soft)}
@@ -351,8 +384,7 @@ footer .formula{background:var(--panel);font-size:13.5px;color:var(--fg)}
 <header class="top">
   <div class="wrap">
     <div class="brand">
-      <div class="logo" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="#fff" d="M12 2l2.6 6.3 6.8.6-5.2 4.5 1.6 6.6L12 16.6 6.2 20l1.6-6.6L2.6 8.9l6.8-.6z"/></svg></div>
-      <h1><span>Anime Champions</span> Wiki</h1><span class="by">by Notery</span>
+      <a class="home" href="#inicio" aria-label="Início"><h1><span>Anime Champions</span> Wiki</h1></a><span class="by">by Notery</span>
       <div class="prefs"><select id="selLang" aria-label="Idioma"><option value="pt">PT · Português</option><option value="en">EN · English</option></select><select id="selTheme" aria-label="Tema"><option value="light">☀ Claro</option><option value="dark">☾ Escuro</option><option value="gray">◐ Cinza</option></select></div>
     </div>
     <nav class="tabs" role="tablist" aria-label="Seções" id="tabs"></nav>
@@ -361,7 +393,13 @@ footer .formula{background:var(--panel);font-size:13.5px;color:var(--fg)}
 
 <main class="wrap">
 
-<section class="view" id="v-calculadora" role="tabpanel">
+<section class="view" id="v-inicio" role="tabpanel">
+  <div class="hero"><div><h2>Bem-vindo à Anime Champions Wiki</h2><p>Status, tier list por mapa, traits, inimigos, elementos e um montador de time para o Anime Champions X. Escolha uma área abaixo para começar.</p></div><div class="faces" id="heroFaces"></div></div>
+  <div class="fannote" role="note"><span class="ic" aria-hidden="true">!</span><div><b>Esta é uma wiki feita por fã</b><p>Não é o site oficial do Anime Champions X e não tem ligação com o desenvolvedor do jogo. Os números foram calculados a partir de prints do jogo e podem ter pequenos erros: existe uma conquista que aumenta o dano dos personagens, então os valores da sua conta podem sair um pouco diferentes dos daqui.</p></div></div>
+  <nav class="lobby" id="lobby" aria-label="Categorias"></nav>
+</section>
+
+<section class="view" id="v-calculadora" role="tabpanel" hidden>
   <div class="vhead"><h2>Calculadora</h2><p class="lede">Escolha um boneco, o nível, as estrelas e as traits para ver os status reais. Ou compare até 5 bonecos lado a lado.</p></div>
   <div class="seg big" id="segMode" role="group" aria-label="Modo"><button type="button" data-v="0" aria-pressed="true">Um boneco</button><button type="button" data-v="1" aria-pressed="false">Comparar</button></div>
   <div class="panel" id="single">
@@ -442,11 +480,12 @@ footer .formula{background:var(--panel);font-size:13.5px;color:var(--fg)}
 </section>
 
 <section class="view" id="v-tierlist" role="tabpanel" hidden>
-  <div class="vhead"><h2>Tier List</h2><p class="lede">Escolha o mapa: a tier muda conforme o elemento dos inimigos de cada lugar. Arraste os bonecos entre as linhas para montar a sua (no celular: toque no boneco e depois na letra da linha). Fica salva neste navegador.</p></div>
+  <div class="vhead"><h2>Tier List Oficial</h2><p class="lede">A tier list oficial do site, montada pelo elemento dos inimigos de cada mapa, pelos combos e pelas traits que mais rendem em cada modo. Escolha o mapa e o modo; passe o mouse (ou toque) num boneco para ver o motivo.</p></div>
   <div class="mapbar" id="tlMaps"></div>
+  <div class="tlmode"><div class="seg" id="tlMode" role="group" aria-label="Modo"><button type="button" data-v="world" aria-pressed="true">World</button><button type="button" data-v="raid" aria-pressed="false">Raid</button></div><span class="small muted" id="tlModeNote"></span></div>
   <p class="small muted" id="tlNote"></p>
-  <div class="btnrow"><button type="button" id="tlReset">Voltar para a tier list original</button><button type="button" id="tlCopy">Copiar como texto</button><span class="small muted" id="tlMsg" role="status"></span></div>
-  <div class="tl" id="tl"></div>
+  <div class="tlwrap"><div class="tl" id="tl"></div><div class="panel tltips" id="tlTips"></div></div>
+  <div class="btnrow"><button type="button" id="tlCopy">Copiar como texto</button><span class="small muted" id="tlMsg" role="status"></span></div>
 </section>
 
 <section class="view" id="v-time" role="tabpanel" hidden>
@@ -808,6 +847,65 @@ PAT.unshift(
  [/^(\d+) bonecos · (\d+) inimigos$/,m=>m[1]+" champions · "+m[2]+" enemies"],
  [/^Melhores para (.+)$/,m=>"Best for "+(EN[m[1]]||m[1])]
 );
+// ---------- traduções: lobby, tier oficial, combos novos ----------
+Object.assign(EN,{
+"Início":"Home","Bem-vindo à Anime Champions Wiki":"Welcome to Anime Champions Wiki",
+"Status, tier list por mapa, traits, inimigos, elementos e um montador de time para o Anime Champions X. Escolha uma área abaixo para começar.":"Stats, per-map tier lists, traits, enemies, elements and a team builder for Anime Champions X. Pick an area below to start.",
+"Esta é uma wiki feita por fã":"This is a fan-made wiki",
+"Não é o site oficial do Anime Champions X e não tem ligação com o desenvolvedor do jogo. Os números foram calculados a partir de prints do jogo e podem ter pequenos erros: existe uma conquista que aumenta o dano dos personagens, então os valores da sua conta podem sair um pouco diferentes dos daqui.":"It is not the official Anime Champions X site and has no link to the game's developer. Numbers were calculated from in-game screenshots and may have small errors: an achievement boosts champion damage, so your account's values may come out a little different from these.",
+"Categorias":"Categories",
+"Status reais de qualquer boneco por nível, estrela, shiny e traits.":"Real stats for any champion by level, stars, shiny and traits.",
+"Quem dá mais dano e tem mais vida, lado a lado.":"Who deals the most damage and has the most HP, side by side.",
+"Os 31 bonecos com habilidade, passiva e onde pegar.":"All 31 champions with ability, passive and where to get them.",
+"Todas as traits, chances e para quem cada uma serve.":"Every trait, its odds and who it suits.",
+"A tier oficial de cada mapa, em World e Raid.":"The official tier for each map, in World and Raid.",
+"Monte seu time e veja como ele vai contra os inimigos.":"Build your team and see how it does against enemies.",
+"Duplas e times que funcionam juntos.":"Duos and teams that work together.",
+"Os inimigos de cada mapa e quem ganha deles.":"Each map's enemies and who beats them.",
+"A tabela de vantagens: quem dá o dobro em quem.":"The advantage chart: who deals double to whom.",
+"Mande prints, correções e bonecos novos.":"Send screenshots, corrections and new champions.",
+"Tier List Oficial":"Official Tier List",
+"A tier list oficial do site, montada pelo elemento dos inimigos de cada mapa, pelos combos e pelas traits que mais rendem em cada modo. Escolha o mapa e o modo; passe o mouse (ou toque) num boneco para ver o motivo.":"The site's official tier list, built from each map's enemy elements, the combos and the traits that pay off most in each mode. Pick the map and mode; hover (or tap) a champion to see why.",
+"Raid só existe em Pirate Town e Curse City.":"Raid only exists in Pirate Town and Curse City.",
+"Traits e dicas para a Raid":"Traits and tips for the Raid","Traits e dicas para este mapa":"Traits and tips for this map",
+"×2 = dá o dobro de dano na maioria dos inimigos daqui. ⚠ = leva o dobro.":"×2 = deals double damage to most enemies here. ⚠ = takes double.",
+"Honoured One (+120%) no seu maior dano; só 1 por time.":"Honoured One (+120%) on your top damage; only 1 per team.",
+"Champion (+70%) no segundo maior dano.":"Champion (+70%) on your second-best damage.",
+"Commander (+30% no time) num suporte, como Water Goddess.":"Commander (+30% team) on a support, like Water Goddess.",
+"Giant ou Resistente III no tanque.":"Giant or Tough III on the tank.",
+"Lightspeed em quem vive de ataque básico (Lightning Assassin, Solo Hunter).":"Lightspeed on basic-attack champions (Lightning Assassin, Solo Hunter).",
+"Todos os inimigos são Normal: nenhum elemento ajuda nem atrapalha. Vale o dano puro.":"Every enemy is Normal: no element helps or hurts. Raw damage is what counts.",
+"Honoured One e Champion nos dois maiores danos.":"Honoured One and Champion on your two top damage dealers.",
+"Forte III ou Draconic no resto do time de dano.":"Strong III or Draconic on the rest of your damage dealers.",
+"Leve bonecos de Faísca: Traitor Ninja, Lightning Assassin e Sniper dão o dobro nos Marines.":"Bring Spark champions: Traitor Ninja, Lightning Assassin and Sniper deal double to the Marines.",
+"Fogo leva o dobro: se usar o Fire Devil, conte com a esquiva dele e com o escudo do Water Hashira.":"Fire takes double: if you use Fire Devil, rely on his dodge and Water Hashira's shield.",
+"Lightspeed no Lightning Assassin: o básico acerta 2 alvos.":"Lightspeed on Lightning Assassin: his basic attack hits 2 targets.",
+"Raid é contra chefe: Tático (+50% em chefes) vira a melhor trait lendária.":"Raids are boss fights: Tactical (+50% vs bosses) becomes the best legendary trait.",
+"Sand Ninja 1★ com Concussivo atordoa o chefe e o Traitor Ninja 1★ ganha +50% de crítico.":"Sand Ninja 1★ with Concussive stuns the boss and Traitor Ninja 1★ gets +50% crit.",
+"Executor no Traitor Ninja: +30% contra atordoado.":"Executioner on Traitor Ninja: +30% vs stunned.",
+"Untouchable Sorcerer quebra o escudo do chefe; com o Awakened Sorcerer 1★ ele fica quebrado +3 s.":"Untouchable Sorcerer breaks the boss shield; with Awakened Sorcerer 1★ it stays broken +3 s.",
+"Cada ninja tem um elemento: leve um pouco de cada.":"Each ninja has an element: bring a bit of each.",
+"Fogo ganha dos ninjas de Areia e do Snake Ninja (Natureza): Fire Devil brilha aqui.":"Fire beats the Sand ninjas and Snake Ninja (Nature): Fire Devil shines here.",
+"Luz, Trevas e Normal não levam dano extra de ninguém: Solo Hunter e Awakened Sorcerer são escolhas seguras.":"Light, Dark and Normal take no extra damage from anyone here: Solo Hunter and Awakened Sorcerer are safe picks.",
+"Todos são Trevas: Luz dá o dobro, mas também leva o dobro.":"All are Dark: Light deals double but also takes double.",
+"Tanque com escudo (Water Hashira) e Symbol of Peace (−12% de dano no time) seguram o time de Luz.":"A shield tank (Water Hashira) and Symbol of Peace (−12% team damage taken) keep a Light team alive.",
+"Honoured One no Awakened Sorcerer ou no First King.":"Honoured One on Awakened Sorcerer or First King.",
+"Os chefes são Trevas: Awakened Sorcerer e First King dão o dobro com golpes enormes num alvo só.":"The bosses are Dark: Awakened Sorcerer and First King deal double with huge single-target hits.",
+"Tático (+50% em chefes) e Honoured One no maior dano de Luz.":"Tactical (+50% vs bosses) and Honoured One on your top Light damage.",
+"Giant no Water Hashira e Symbol of Peace no time: os bonecos de Luz levam o dobro.":"Giant on Water Hashira and Symbol of Peace on the team: Light champions take double.",
+"Mantenha a vida acima de 90% (Water Goddess + Wood Sage) para o bônus do First King.":"Keep HP above 90% (Water Goddess + Wood Sage) for First King's bonus.",
+"Quebra o escudo dos chefes.":"Breaks boss shields.","O time recebe −12% de dano (−22% com 1★).":"The team takes −12% damage (−22% at 1★).",
+"Com 1★ atordoa por 3 s: abre o combo do Traitor Ninja.":"At 1★ stuns for 3 s: sets up Traitor Ninja's combo.",
+"Volta com a vida cheia e, com 1★, dá dano dobrado por 40 s.":"Comes back at full HP and, at 1★, deals double damage for 40 s.",
+"Faísca: dá o dobro na Pirate Town.":"Spark: deals double in Pirate Town.",
+"Quebra-escudo":"Shield breaker","Sobreviventes":"Survivors","Blue Planet (inimigos Normal)":"Blue Planet (Normal enemies)","Land of Ninjas (elementos variados)":"Land of Ninjas (mixed elements)","Raid Pirate Town":"Pirate Town Raid","Raid Curse City":"Curse City Raid","Raid":"Raid",
+"A Explosão Roxa do Untouchable Sorcerer quebra o escudo dos chefes, e o Awakened Sorcerer 1★ deixa esse escudo quebrado por mais 3 s. É a janela para o Domínio Infinito acertar o chefe sem proteção. Ótimo em raid.":"Untouchable Sorcerer's Hollow Purple breaks boss shields, and Awakened Sorcerer 1★ keeps them broken 3 s longer. That's the window for Infinite Domain to hit the unprotected boss. Great in raids.",
+"O Awakened Ki Warrior volta com a vida cheia uma vez a cada 5 min e, com 1★, dá dano dobrado por 40 s. Com a Aqua curando, ele chega muito mais vezes nesse ponto.":"Awakened Ki Warrior comes back at full HP once every 5 min and, at 1★, deals double damage for 40 s. With Aqua healing, he reaches that point far more often.",
+"Nenhum elemento tem vantagem contra Normal, então vale o maior dano puro: Fire Devil e Solo Hunter, com o Wood Sage clonando o Fire Devil.":"No element has an edge on Normal, so go for raw damage: Fire Devil and Solo Hunter, with Wood Sage cloning Fire Devil.",
+"Os ninjas são de Fogo, Faísca, Areia (Natureza) e Água. Fire Devil ganha dos de Areia e do Snake Ninja, Traitor Ninja ganha dos de Água, Sage Ninja ganha dos de Faísca e Water Hashira ganha dos de Fogo.":"The ninjas are Fire, Spark, Sand (Nature) and Water. Fire Devil beats the Sand ones and Snake Ninja, Traitor Ninja beats the Water ones, Sage Ninja beats the Spark ones and Water Hashira beats the Fire ones.",
+"Os chefes da Pirate Town são de Água: Faísca dá o dobro. Sand Ninja 1★ atordoa o chefe e o Traitor Ninja 1★ crita na Lança de Raio. Tático dá +50% de dano em chefes.":"Pirate Town's bosses are Water: Spark deals double. Sand Ninja 1★ stuns the boss and Traitor Ninja 1★ crits with Lightning Spear. Tactical gives +50% damage vs bosses.",
+"Os chefes são Trevas: First King e Awakened Sorcerer dão o dobro com golpes enormes. Como Luz também leva o dobro, o escudo do Water Hashira e a redução do Symbol of Peace seguram o time, e a Aqua mantém a vida acima de 90% para o First King.":"The bosses are Dark: First King and Awakened Sorcerer deal double with huge hits. Since Light also takes double, Water Hashira's shield and Symbol of Peace's reduction keep the team alive, and Aqua keeps HP above 90% for First King."
+});
 function trText(s){const k=s.trim();if(!k)return null;if(EN[k]!==undefined)return EN[k];for(const [re,f] of PAT){const m=k.match(re);if(m){const r=f(m);if(r)return r}}return null}
 const I18N_ATTRS=["placeholder","title","aria-label","alt"];
 const TXT=new WeakMap();
@@ -949,13 +1047,25 @@ const TGUIDE=[["Dano","--atk",["honoured","champion","lightspeed","strong3","exe
  ["Suporte","--hp",["commander","supporter","concussive"],"Commander num suporte (só 1 conta). Apoiador em quem cura."],
  ["Farm","--farm",["lucky","genius3","rich3"],"Não mudam status: servem para invocar, upar e juntar Gold."]];
 const TIERS=[["S+","--t-sp"],["S","--t-s"],["A","--t-a"],["B","--t-b"],["C","--t-c"]];
-const TL_DEFAULT={
- "S+":["Fire Devil","Wood Sage","Solo Hunter","Awakened Sorcerer"],
- "S":["First King","Water Hashira","Water Goddess","Sage Ninja","Lightning Assassin","Bounty Hunter"],
- "A":["Traitor Ninja","Untouchable Sorcerer","Awakened Ki Warrior","Demon Fighter","Symbol of Peace","Sand Ninja","Medical Ninja"],
- "B":["Flame Pirate","Gum Gum Pirate","Young Assassin","Ice Princess","Cursed Vessel","Soulbreaker","Sniper","Berserker"],
- "C":["Priestess","Fire Mage","Ki Warrior","Street Brawler","Swordsman","Elf Archer"]
+const TL_OFF={
+ geral:{"S+":["Fire Devil","Wood Sage","Solo Hunter","Awakened Sorcerer"],"S":["First King","Water Hashira","Water Goddess","Sage Ninja","Lightning Assassin","Traitor Ninja"],"A":["Bounty Hunter","Untouchable Sorcerer","Awakened Ki Warrior","Demon Fighter","Symbol of Peace","Sand Ninja","Medical Ninja"],"B":["Gum Gum Pirate","Young Assassin","Cursed Vessel","Soulbreaker","Sniper","Ice Princess","Flame Pirate","Berserker"],"C":["Priestess","Fire Mage","Ki Warrior","Street Brawler","Swordsman","Elf Archer"]},
+ blue:{"S+":["Fire Devil","Solo Hunter","Wood Sage","Sage Ninja"],"S":["Awakened Sorcerer","First King","Lightning Assassin","Water Hashira","Water Goddess","Bounty Hunter"],"A":["Traitor Ninja","Awakened Ki Warrior","Demon Fighter","Untouchable Sorcerer","Symbol of Peace","Sand Ninja","Medical Ninja"],"B":["Gum Gum Pirate","Young Assassin","Cursed Vessel","Soulbreaker","Sniper","Ice Princess","Flame Pirate","Berserker"],"C":["Priestess","Fire Mage","Ki Warrior","Street Brawler","Swordsman","Elf Archer"]},
+ pirate:{"S+":["Lightning Assassin","Traitor Ninja","Wood Sage","Solo Hunter"],"S":["Sage Ninja","Water Hashira","Water Goddess","Awakened Sorcerer","First King","Bounty Hunter"],"A":["Sniper","Fire Devil","Demon Fighter","Awakened Ki Warrior","Untouchable Sorcerer","Symbol of Peace","Sand Ninja","Medical Ninja"],"B":["Gum Gum Pirate","Ice Princess","Young Assassin","Cursed Vessel","Soulbreaker","Flame Pirate"],"C":["Berserker","Fire Mage","Priestess","Ki Warrior","Street Brawler","Swordsman","Elf Archer"]},
+ "pirate-raid":{"S+":["Traitor Ninja","Lightning Assassin","Awakened Sorcerer","Wood Sage"],"S":["Water Hashira","Water Goddess","Sand Ninja","Solo Hunter","First King","Untouchable Sorcerer"],"A":["Sniper","Sage Ninja","Bounty Hunter","Symbol of Peace","Fire Devil","Demon Fighter","Awakened Ki Warrior","Medical Ninja"],"B":["Gum Gum Pirate","Young Assassin","Cursed Vessel","Soulbreaker","Ice Princess","Flame Pirate"],"C":["Berserker","Fire Mage","Priestess","Ki Warrior","Street Brawler","Swordsman","Elf Archer"]},
+ ninja:{"S+":["Fire Devil","Wood Sage","Solo Hunter","Awakened Sorcerer"],"S":["Sage Ninja","Traitor Ninja","First King","Water Hashira","Water Goddess","Lightning Assassin","Bounty Hunter"],"A":["Demon Fighter","Awakened Ki Warrior","Untouchable Sorcerer","Symbol of Peace","Sand Ninja","Medical Ninja","Flame Pirate"],"B":["Gum Gum Pirate","Young Assassin","Ice Princess","Cursed Vessel","Soulbreaker","Sniper","Berserker"],"C":["Priestess","Fire Mage","Ki Warrior","Street Brawler","Swordsman","Elf Archer"]},
+ curse:{"S+":["Awakened Sorcerer","First King","Wood Sage","Water Hashira"],"S":["Untouchable Sorcerer","Water Goddess","Solo Hunter","Fire Devil","Symbol of Peace","Sage Ninja"],"A":["Soulbreaker","Lightning Assassin","Traitor Ninja","Bounty Hunter","Demon Fighter","Awakened Ki Warrior","Medical Ninja","Sand Ninja"],"B":["Gum Gum Pirate","Young Assassin","Cursed Vessel","Ice Princess","Sniper","Flame Pirate","Priestess"],"C":["Berserker","Fire Mage","Ki Warrior","Street Brawler","Swordsman","Elf Archer"]},
+ "curse-raid":{"S+":["Awakened Sorcerer","First King","Water Hashira","Wood Sage"],"S":["Untouchable Sorcerer","Symbol of Peace","Water Goddess","Solo Hunter","Fire Devil"],"A":["Soulbreaker","Sage Ninja","Traitor Ninja","Sand Ninja","Bounty Hunter","Medical Ninja","Lightning Assassin","Awakened Ki Warrior"],"B":["Demon Fighter","Gum Gum Pirate","Young Assassin","Cursed Vessel","Ice Princess","Sniper","Flame Pirate","Priestess"],"C":["Berserker","Fire Mage","Ki Warrior","Street Brawler","Swordsman","Elf Archer"]}
 };
+const RAID_MAPS=["pirate","curse"];
+const TL_TIPS={
+ geral:["Honoured One (+120%) no seu maior dano; só 1 por time.","Champion (+70%) no segundo maior dano.","Commander (+30% no time) num suporte, como Water Goddess.","Giant ou Resistente III no tanque.","Lightspeed em quem vive de ataque básico (Lightning Assassin, Solo Hunter)."],
+ blue:["Todos os inimigos são Normal: nenhum elemento ajuda nem atrapalha. Vale o dano puro.","Honoured One e Champion nos dois maiores danos.","Forte III ou Draconic no resto do time de dano."],
+ pirate:["Leve bonecos de Faísca: Traitor Ninja, Lightning Assassin e Sniper dão o dobro nos Marines.","Fogo leva o dobro: se usar o Fire Devil, conte com a esquiva dele e com o escudo do Water Hashira.","Lightspeed no Lightning Assassin: o básico acerta 2 alvos."],
+ "pirate-raid":["Raid é contra chefe: Tático (+50% em chefes) vira a melhor trait lendária.","Sand Ninja 1★ com Concussivo atordoa o chefe e o Traitor Ninja 1★ ganha +50% de crítico.","Executor no Traitor Ninja: +30% contra atordoado.","Untouchable Sorcerer quebra o escudo do chefe; com o Awakened Sorcerer 1★ ele fica quebrado +3 s."],
+ ninja:["Cada ninja tem um elemento: leve um pouco de cada.","Fogo ganha dos ninjas de Areia e do Snake Ninja (Natureza): Fire Devil brilha aqui.","Luz, Trevas e Normal não levam dano extra de ninguém: Solo Hunter e Awakened Sorcerer são escolhas seguras."],
+ curse:["Todos são Trevas: Luz dá o dobro, mas também leva o dobro.","Tanque com escudo (Water Hashira) e Symbol of Peace (−12% de dano no time) seguram o time de Luz.","Honoured One no Awakened Sorcerer ou no First King."],
+ "curse-raid":["Os chefes são Trevas: Awakened Sorcerer e First King dão o dobro com golpes enormes num alvo só.","Tático (+50% em chefes) e Honoured One no maior dano de Luz.","Giant no Water Hashira e Symbol of Peace no time: os bonecos de Luz levam o dobro.","Mantenha a vida acima de 90% (Water Goddess + Wood Sage) para o bônus do First King."]
+};const WHY_X={"Awakened Ki Warrior":"Volta com a vida cheia e, com 1★, dá dano dobrado por 40 s.","Symbol of Peace":"O time recebe −12% de dano (−22% com 1★).","Sand Ninja":"Com 1★ atordoa por 3 s: abre o combo do Traitor Ninja.","Untouchable Sorcerer":"Quebra o escudo dos chefes.","Sniper":"Faísca: dá o dobro na Pirate Town."};
 const WHY={"Fire Devil":"Maior dano/s do jogo e 30–50% de esquiva.","Wood Sage":"Clona o melhor dano do time e cura a cada 5 s.","Solo Hunter":"Vida e DPS altíssimos; sombras seguram golpes.","Awakened Sorcerer":"Imune a debuffs e golpe único enorme contra boss.","First King":"+50% de dano com vida cheia; 1★ dá +15% ao time.","Water Hashira":"Maior vida e escudo para o time todo.","Water Goddess":"Healing Tide cura o time a cada 8 s.","Sage Ninja":"Maior dano/s entre os míticos.","Lightning Assassin":"Básico acerta 2 alvos; ótimo com Energizado.","Bounty Hunter":"Sobrevive 15 s com 1 de vida e aplica Bleed com 1★.","Traitor Ninja":"+50% de crítico contra atordoado com 1★.","Flame Pirate":"Nerfado: agora é suporte de Burn."};
 const COMBOS=[
  {k:"Dupla",c:"--c-spark",title:"Atordoa e crita",m:["Sand Ninja","Traitor Ninja"],d:"Com 1★, a Sand Tomb atordoa por 3 s e a Lança de Raio do Traitor Ninja 1★ ganha +50% de chance de crítico em alvo atordoado. A trait Executor dá mais +30% de dano contra atordoado.",t:{"Traitor Ninja":["deadeye","executioner"],"Sand Ninja":["concussive","none"]}},
@@ -967,6 +1077,12 @@ const COMBOS=[
  {k:"Dupla",c:"--c-water",title:"Muralha",m:["Water Hashira","Symbol of Peace"],d:"O escudo do Water Hashira protege o time por 4,5 s e apaga Burn; o Symbol of Peace reduz em 12% (22% com 1★) todo dano que o time recebe.",t:{"Water Hashira":["giant","tough3"],"Symbol of Peace":["taunt","none"]}},
  {k:"Trio",c:"--c-light",title:"Vida sempre cheia",m:["First King","Water Goddess","Wood Sage"],d:"O First King dá +50% de dano acima de 90% de vida (e +15% ao time com 1★). A Aqua cura a cada 8 s e o Wood Sage a cada 5 s, mantendo todo mundo lá em cima."},
  {k:"Time",c:"--r-cosmic",title:"Time de raid (cósmicos)",m:["Water Hashira","Wood Sage","Fire Devil","Awakened Sorcerer","Water Goddess"],d:"Tanque com escudo no time, Wood Sage clonando o Fire Devil, Awakened Sorcerer para o golpe enorme no boss e Aqua curando.",t:{"Fire Devil":["honoured","strong3"],"Awakened Sorcerer":["crimson","champion"],"Water Goddess":["commander","none"],"Water Hashira":["giant","tough3"]}},
+ {k:"Dupla",c:"--c-light",title:"Quebra-escudo",m:["Untouchable Sorcerer","Awakened Sorcerer"],d:"A Explosão Roxa do Untouchable Sorcerer quebra o escudo dos chefes, e o Awakened Sorcerer 1★ deixa esse escudo quebrado por mais 3 s. É a janela para o Domínio Infinito acertar o chefe sem proteção. Ótimo em raid.",t:{"Awakened Sorcerer":["honoured","tactical"],"Untouchable Sorcerer":["sorc3","tactical"]}},
+ {k:"Dupla",c:"--c-nature",title:"Sobreviventes",m:["Awakened Ki Warrior","Water Goddess"],d:"O Awakened Ki Warrior volta com a vida cheia uma vez a cada 5 min e, com 1★, dá dano dobrado por 40 s. Com a Aqua curando, ele chega muito mais vezes nesse ponto.",t:{"Awakened Ki Warrior":["strong3","none"],"Water Goddess":["commander","none"]}},
+ {k:"Time",c:"--c-normal",title:"Blue Planet (inimigos Normal)",m:["Water Hashira","Wood Sage","Fire Devil","Solo Hunter","Water Goddess"],d:"Nenhum elemento tem vantagem contra Normal, então vale o maior dano puro: Fire Devil e Solo Hunter, com o Wood Sage clonando o Fire Devil.",t:{"Fire Devil":["honoured","strong3"],"Solo Hunter":["champion","lightspeed"],"Water Goddess":["commander","none"],"Water Hashira":["giant","tough3"]}},
+ {k:"Time",c:"--c-nature",title:"Land of Ninjas (elementos variados)",m:["Water Hashira","Wood Sage","Fire Devil","Traitor Ninja","Sage Ninja"],d:"Os ninjas são de Fogo, Faísca, Areia (Natureza) e Água. Fire Devil ganha dos de Areia e do Snake Ninja, Traitor Ninja ganha dos de Água, Sage Ninja ganha dos de Faísca e Water Hashira ganha dos de Fogo.",t:{"Fire Devil":["honoured","none"],"Traitor Ninja":["champion","executioner"]}},
+ {k:"Raid",c:"--c-spark",title:"Raid Pirate Town",m:["Water Hashira","Sand Ninja","Traitor Ninja","Lightning Assassin","Water Goddess"],d:"Os chefes da Pirate Town são de Água: Faísca dá o dobro. Sand Ninja 1★ atordoa o chefe e o Traitor Ninja 1★ crita na Lança de Raio. Tático dá +50% de dano em chefes.",t:{"Traitor Ninja":["honoured","executioner"],"Lightning Assassin":["champion","tactical"],"Sand Ninja":["concussive","tactical"],"Water Goddess":["commander","none"],"Water Hashira":["giant","tough3"]}},
+ {k:"Raid",c:"--c-dark",title:"Raid Curse City",m:["Water Hashira","Symbol of Peace","First King","Awakened Sorcerer","Water Goddess"],d:"Os chefes são Trevas: First King e Awakened Sorcerer dão o dobro com golpes enormes. Como Luz também leva o dobro, o escudo do Water Hashira e a redução do Symbol of Peace seguram o time, e a Aqua mantém a vida acima de 90% para o First King.",t:{"Awakened Sorcerer":["honoured","tactical"],"First King":["champion","tactical"],"Water Goddess":["commander","none"],"Water Hashira":["giant","tough3"],"Symbol of Peace":["taunt","tough3"]}},
  {k:"Time",c:"--c-water",title:"Pirate Town (inimigos de Água)",m:["Water Hashira","Traitor Ninja","Lightning Assassin","Sniper","Water Goddess"],d:"Quase todos os Marines são Água: bonecos de Faísca dão o dobro de dano neles. Evite Fogo, que leva o dobro.",t:{"Traitor Ninja":["deadeye","executioner"],"Water Goddess":["commander","none"]}},
  {k:"Time",c:"--c-dark",title:"Curse City (inimigos de Trevas)",m:["Water Hashira","First King","Awakened Sorcerer","Soulbreaker","Wood Sage"],d:"Todos são Trevas: Luz dá o dobro de dano, mas também leva o dobro. Por isso o tanque com escudo e a cura do Wood Sage fazem diferença.",t:{"First King":["honoured","none"],"Awakened Sorcerer":["crimson","none"]}},
  {k:"Time",c:"--r-myth",title:"Time só de míticos",m:["Water Hashira","Sand Ninja","Traitor Ninja","Sage Ninja","Water Goddess"],d:"Escudo no time, Gaara atordoando para o Sasuke critar, Naruto como maior dano mítico e Aqua curando.",t:{"Traitor Ninja":["deadeye","executioner"],"Sage Ninja":["strong3","sorc3"],"Water Goddess":["commander","none"]}},
@@ -979,7 +1095,7 @@ const ELC={Fire:["Fogo","--c-fire"],Water:["Água","--c-water"],Nature:["Naturez
 const CLC={Slayer:["Slayer","--c-slayer"],Mage:["Mago","--c-mage"],Marksman:["Atirador","--c-marksman"],Vanguard:["Vanguarda","--c-vanguard"],Support:["Suporte","--c-support"]};
 const ROC={Dano:"--c-dano",Tanque:"--c-tanque",Suporte:"--c-suporte",Cura:"--c-cura"};
 const ROL={Dano:"Dano",Tanque:"Tanque",Suporte:"Apoio",Cura:"Cura"};
-const TABS=[["calculadora","Calculadora","--accent",'<path d="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm2 4v3h10V7zm0 6v2h2v-2zm4 0v2h2v-2zm4 0v6h2v-6zm-8 4v2h2v-2zm4 0v2h2v-2z"/>'],
+const TABS=[["inicio","Início","--accent-2",'<path d="M12 3l9 8h-3v9h-5v-6h-2v6H6v-9H3z"/>'],["calculadora","Calculadora","--accent",'<path d="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm2 4v3h10V7zm0 6v2h2v-2zm4 0v2h2v-2zm4 0v6h2v-6zm-8 4v2h2v-2zm4 0v2h2v-2z"/>'],
  ["ranking","Ranking","--t-s",'<path d="M4 20V10h4v10zm6 0V4h4v16zm6 0v-7h4v7z"/>'],
  ["personagens","Personagens","--r-cosmic",'<path d="M12 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10zm0 2c-4.4 0-8 2.2-8 5v2h16v-2c0-2.8-3.6-5-8-5z"/>'],
  ["traits","Traits","--r-leg",'<path d="M12 2l3 6.5 7 .8-5.2 4.8 1.5 7L12 17.6 5.7 21l1.5-7L2 9.3l7-.8z"/>'],
@@ -1028,11 +1144,17 @@ function segBind(id,cb){const bs=document.querySelectorAll("#"+id+" button");bs.
 // ---------- abas ----------
 const VIEWS=TABS.map(t=>t[0]);
 $("tabs").innerHTML=TABS.map(([v,l,c,ic])=>'<button role="tab" data-v="'+v+'" style="--tc:var('+c+')"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor">'+ic+'</g></svg><span>'+l+'</span></button>').join("");
-function show(v){if(!VIEWS.includes(v))v="calculadora";VIEWS.forEach(x=>{$("v-"+x).hidden=x!==v});document.querySelectorAll(".tabs button").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.v===v)));
+function show(v){if(!VIEWS.includes(v))v="inicio";VIEWS.forEach(x=>{$("v-"+x).hidden=x!==v});document.querySelectorAll(".tabs button").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.v===v)));
   const tc=TABS.find(t=>t[0]===v)[2];$("v-"+v).style.setProperty("--tc","var("+tc+")");
   ({ranking:renderRank,personagens:renderCards,tierlist:renderTL,time:renderTeam,combos:renderCombos,inimigos:renderEnemies}[v]||(()=>{}))();}
 document.querySelectorAll(".tabs button").forEach(b=>b.addEventListener("click",()=>{if(location.hash!=="#"+b.dataset.v)location.hash=b.dataset.v;else show(b.dataset.v);window.scrollTo(0,0)}));
 window.addEventListener("hashchange",()=>show(location.hash.slice(1)));
+
+// ---------- lobby ----------
+const LOBBY={calculadora:["Status reais de qualquer boneco por nível, estrela, shiny e traits.","Traitor Ninja"],ranking:["Quem dá mais dano e tem mais vida, lado a lado.","Fire Devil"],personagens:["Os 31 bonecos com habilidade, passiva e onde pegar.","Water Goddess"],traits:["Todas as traits, chances e para quem cada uma serve.","Awakened Sorcerer"],tierlist:["A tier oficial de cada mapa, em World e Raid.","Solo Hunter"],time:["Monte seu time e veja como ele vai contra os inimigos.","Wood Sage"],combos:["Duplas e times que funcionam juntos.","Sand Ninja"],inimigos:["Os inimigos de cada mapa e quem ganha deles.","Water Hashira"],elementos:["A tabela de vantagens: quem dá o dobro em quem.","First King"],colabore:["Mande prints, correções e bonecos novos.","Sage Ninja"]};
+$("lobby").innerHTML=TABS.filter(t=>t[0]!=="inicio").map(([v,l,c,ic],i)=>{const L=LOBBY[v]||["",""];const ch=byName(L[1]);
+  return '<a class="lcard'+(i<2?' wide':'')+'" href="#'+v+'" style="--lc:var('+c+')"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="#fff">'+ic+'</g></svg></span><b>'+l+'</b><span class="d">'+L[0]+'</span>'+(ch&&ch.icon?'<img class="art" src="icons/'+ch.icon+'.webp" alt="" loading="lazy">':'')+'</a>'}).join("");
+$("heroFaces").innerHTML=["Fire Devil","Awakened Sorcerer","Wood Sage"].map(byName).filter(c=>c&&c.icon).map(c=>'<img src="icons/'+c.icon+'.webp" alt="">').join("");
 
 // ---------- calculadora ----------
 const CFG={};
@@ -1154,37 +1276,26 @@ $("traitGrid").innerHTML=TRAITS.map(g=>'<section class="tgroup '+g.r+'"><header>
   g.list.map(([k,n,ch,eff,ex,best])=>'<article class="tcard '+g.r+'"><img src="'+TR[k].ic+'" alt=""><div><h4><span>'+esc(n)+'</span><span class="chance">'+ch+'</span></h4><div class="eff">'+eff.map(([t,ty])=>'<span class="ek-'+ty+'">'+esc(t)+'</span>').join("")+'</div>'+
     (ex?'<p class="ex">'+esc(ex)+'</p>':'')+'<div class="best">'+best.map(b=>pill(b,ROLEC[b],true)).join("")+'</div></div></article>').join("")+'</div></section>').join("");
 
-// ---------- tier list por mapa ----------
-let TLMAP="geral";
-function rawTL(map){const all=store.get("acx-tier-v3",{});return all&&all[map]?all[map]:null}
-function autoTL(map){const base=getTL("geral");if(map==="geral")return base;
-  const score={};TIERS.forEach(([t],i)=>(base[t]||[]).forEach(n=>score[n]=5-i));
-  const out={};TIERS.forEach(([t])=>out[t]=[]);
-  DB.forEach(c=>{let s=score[c.n]||1;const off=mapMult(c.el,map),def=mapRisk(c.el,map);
-    if(c.role==="Dano")s+=(off>=1.5?1:0)-(def>=1.5?1:0);else s-=(def>=1.5?1:0);
-    s=Math.max(1,Math.min(5,Math.round(s)));out[TIERS[5-s][0]].push(c.n)});return out}
-function getTL(map){map=map||TLMAP;const s=map==="geral"?(rawTL("geral")||store.get("acx-tier-v2",null)):rawTL(map);const tl=s&&typeof s==="object"?JSON.parse(JSON.stringify(s)):(map==="geral"?JSON.parse(JSON.stringify(TL_DEFAULT)):autoTL(map));
-  const all=new Set(Object.values(tl).flat());DB.forEach(c=>{if(!all.has(c.n))(tl.C=tl.C||[]).push(c.n)});return tl}
-function saveTL(tl){const all=store.get("acx-tier-v3",{})||{};all[TLMAP]=tl;store.set("acx-tier-v3",all)}
-let selChip=null;
-function moveTo(name,tier){const tl=getTL();Object.keys(tl).forEach(k=>tl[k]=tl[k].filter(n=>n!==name));(tl[tier]=tl[tier]||[]).push(name);saveTL(tl);selChip=null;renderTL()}
+// ---------- tier list oficial ----------
+let TLMAP="geral",TLMODE="world";
+const tlKey=()=>TLMAP+(TLMODE==="raid"&&RAID_MAPS.includes(TLMAP)?"-raid":"");
+function getTL(k){const tl=JSON.parse(JSON.stringify(TL_OFF[k||"geral"]||TL_OFF.geral));const all=new Set(Object.values(tl).flat());DB.forEach(c=>{if(!all.has(c.n))(tl.C=tl.C||[]).push(c.n)});return tl}
 function renderTL(){
+  if(!RAID_MAPS.includes(TLMAP))TLMODE="world";
   $("tlMaps").innerHTML=[["geral","Geral","--accent"]].concat(MAPS.map(m=>[m.id,m.n,m.c])).map(([id,n,c])=>'<button type="button" class="mapbtn" style="--mc:var('+c+')" data-m="'+id+'" aria-pressed="'+(id===TLMAP)+'">'+esc(n)+'</button>').join("");
+  document.querySelectorAll("#tlMode button").forEach(b=>{b.setAttribute("aria-pressed",String(b.dataset.v===TLMODE));b.disabled=b.dataset.v==="raid"&&!RAID_MAPS.includes(TLMAP)});
+  $("tlModeNote").textContent=RAID_MAPS.includes(TLMAP)?"":"Raid só existe em Pirate Town e Curse City.";
   const M=MAPS.find(m=>m.id===TLMAP);$("tlNote").textContent=M?M.note:"";
-  const tl=getTL();
-  $("tl").innerHTML=TIERS.map(([t,col])=>'<div class="tl-row" data-t="'+t+'"><button type="button" class="tl-label" style="background:var('+col+')" data-t="'+t+'" aria-label="Mover para '+t+'">'+t+'</button><div class="tl-items">'+
-    (tl[t]||[]).map(n=>{const c=DB.find(x=>x.n===n);if(!c)return"";let badge="";if(M){const o=mapMult(c.el,TLMAP),d=mapRisk(c.el,TLMAP);badge=o>=1.5?'<span class="adv">×2</span>':d>=1.5?'<span class="adv bad">⚠</span>':""}
-      return '<button type="button" class="chip'+(selChip===n?' sel':'')+'" draggable="true" data-n="'+esc(n)+'" title="'+esc(WHY[n]||c.note||n)+'">'+badge+face(c,"mini")+'<span class="nm">'+esc(n)+'</span></button>'}).join("")+'</div></div>').join("");
+  const k=tlKey(),tl=getTL(k);
+  $("tl").innerHTML=TIERS.map(([t,col])=>'<div class="tl-row" data-t="'+t+'"><div class="tl-label" style="background:var('+col+')">'+t+'</div><div class="tl-items">'+
+    (tl[t]||[]).map(n=>{const c=byName(n);if(!c)return"";let badge="";if(M){const o=mapMult(c.el,TLMAP),d=mapRisk(c.el,TLMAP);badge=o>=1.5?'<span class="adv">×2</span>':d>=1.5?'<span class="adv bad">⚠</span>':""}
+      return '<button type="button" class="chip" data-n="'+esc(n)+'" title="'+esc(WHY[n]||WHY_X[n]||c.note||n)+'">'+badge+face(c,"mini")+'<span class="nm">'+esc(n)+'</span></button>'}).join("")+'</div></div>').join("");
+  $("tlTips").innerHTML='<h3>'+(TLMODE==="raid"?"Traits e dicas para a Raid":"Traits e dicas para este mapa")+'</h3><ul>'+(TL_TIPS[k]||TL_TIPS.geral).map(s=>'<li>'+esc(s)+'</li>').join("")+'</ul>'+(M?'<p class="small muted">×2 = dá o dobro de dano na maioria dos inimigos daqui. ⚠ = leva o dobro.</p>':'');
 }
-$("tlMaps").addEventListener("click",e=>{const b=e.target.closest(".mapbtn");if(!b)return;TLMAP=b.dataset.m;selChip=null;$("tlMsg").textContent="";renderTL()});
-$("tl").addEventListener("dragstart",e=>{const c=e.target.closest(".chip");if(c){e.dataTransfer.setData("text/plain",c.dataset.n);e.dataTransfer.effectAllowed="move"}});
-$("tl").addEventListener("dragover",e=>{const r=e.target.closest(".tl-row");if(r){e.preventDefault();document.querySelectorAll(".tl-row.drop").forEach(x=>x!==r&&x.classList.remove("drop"));r.classList.add("drop")}});
-$("tl").addEventListener("dragleave",e=>{const r=e.target.closest(".tl-row");if(r&&!r.contains(e.relatedTarget))r.classList.remove("drop")});
-$("tl").addEventListener("drop",e=>{const r=e.target.closest(".tl-row");if(!r)return;e.preventDefault();const n=e.dataTransfer.getData("text/plain");if(n)moveTo(n,r.dataset.t)});
-$("tl").addEventListener("click",e=>{const chip=e.target.closest(".chip");if(chip){selChip=selChip===chip.dataset.n?null:chip.dataset.n;renderTL();$("tlMsg").textContent=selChip?"Agora toque na letra da linha para mover "+selChip+".":"";return}
-  const lab=e.target.closest(".tl-label");if(lab&&selChip){const n=selChip;moveTo(n,lab.dataset.t);$("tlMsg").textContent=n+" movido para "+lab.dataset.t+"."}});
-$("tlReset").addEventListener("click",()=>{const all=store.get("acx-tier-v3",{})||{};delete all[TLMAP];store.set("acx-tier-v3",all);if(TLMAP==="geral")store.del("acx-tier-v2");selChip=null;renderTL();$("tlMsg").textContent="Tier list original restaurada."});
-$("tlCopy").addEventListener("click",()=>{const tl=getTL();const M=MAPS.find(m=>m.id===TLMAP);const txt=(M?M.n:"Geral")+"\n"+TIERS.map(([t])=>t+": "+(tl[t]||[]).join(", ")).join("\n");
+$("tlMaps").addEventListener("click",e=>{const b=e.target.closest(".mapbtn");if(!b)return;TLMAP=b.dataset.m;$("tlMsg").textContent="";renderTL()});
+segBind("tlMode",v=>{TLMODE=v;renderTL()});
+$("tl").addEventListener("click",e=>{const chip=e.target.closest(".chip");if(!chip)return;const c=byName(chip.dataset.n);$("tlMsg").textContent=chip.dataset.n+": "+(WHY[chip.dataset.n]||WHY_X[chip.dataset.n]||(c&&c.note)||"")});
+$("tlCopy").addEventListener("click",()=>{const k=tlKey(),tl=getTL(k);const M=MAPS.find(m=>m.id===TLMAP);const txt="Tier List Oficial — "+(M?M.n:"Geral")+(k.endsWith("-raid")?" (Raid)":TLMAP!=="geral"?" (World)":"")+"\n"+TIERS.map(([t])=>t+": "+(tl[t]||[]).join(", ")).join("\n");
   const fallback=()=>{let ta=$("tlTxt");if(!ta){ta=document.createElement("textarea");ta.id="tlTxt";ta.rows=6;ta.readOnly=true;$("tl").before(ta)}ta.value=txt;ta.select();$("tlMsg").textContent="Selecione e copie o texto abaixo."};
   if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(()=>{$("tlMsg").textContent="Copiado."},fallback);else fallback()});
 
@@ -1426,7 +1537,7 @@ document.addEventListener("click",e=>{const im=e.target.closest("img[data-zoom]"
 })();
 
 // ---------- idioma e tema: controles ----------
-function curView(){const v=location.hash.slice(1);return VIEWS.includes(v)?v:"calculadora"}
+function curView(){const v=location.hash.slice(1);return VIEWS.includes(v)?v:"inicio"}
 function setLang(v){LANG=v==="en"?"en":"pt";try{localStorage.setItem("acx-lang",LANG)}catch(e){}
   document.documentElement.lang=LANG==="en"?"en":"pt-BR";$("selLang").value=LANG;
   i18nAll();renderCalc();show(curView());if(LANG==="en")i18nAll()}
