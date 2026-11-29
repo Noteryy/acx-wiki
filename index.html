@@ -179,6 +179,8 @@ ul.plain{margin:10px 0 0;padding-left:18px;display:flex;flex-direction:column;ga
 .vs td .mb{display:block;height:6px;border-radius:4px;background:var(--line);margin-top:4px;overflow:hidden}
 .vs td .mb i{display:block;height:100%;background:var(--accent);border-radius:4px}
 .vs td.win .mb i{background:var(--ok)}
+.vs tr.grp td{font-family:var(--f-display);font-weight:600;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);background:color-mix(in srgb,var(--ok) 8%,transparent);padding-top:10px;padding-bottom:6px}
+.vs td.tx{font-size:13px;font-weight:700;white-space:normal}
 /* tabelas */
 .tbl-wrap{overflow-x:auto;border:2px solid var(--line);border-radius:16px;background:var(--panel);box-shadow:var(--shadow)}
 table{border-collapse:collapse;width:100%;font-size:14px}
@@ -636,6 +638,7 @@ footer .formula{background:var(--panel);font-size:13.5px;color:var(--fg)}
   <div id="compare" hidden>
     <div class="cmpgrid" id="cmpCols"></div>
     <div class="tbl-wrap" style="margin-top:14px"><table class="vs" id="cmpTable"></table></div>
+    <p class="small muted" id="cmpHealNote" hidden>Cura/s = cura por uso ÷ recarga, em cada aliado que recebe. Quem cura o time todo vale mais do que parece no número: a Water Goddess e a Priestess curam todos, o Wood Sage cura quem está perto e o Medical Ninja só o aliado mais ferido. A cura do clone do Wood Sage (1★) vem uma vez quando o clone cai.</p>
     <p class="small muted" style="margin-top:8px">Verde = melhor da linha, vermelho = pior. A barra mostra cada valor em relação ao maior.</p>
   </div>
 </section>
@@ -1391,6 +1394,10 @@ Object.assign(EN,{"Wiki de fã · Roblox":"Fan wiki · Roblox",
 Object.assign(EN,{"Conquistas \"Bônus de Dano\"":"\"Damage Bonus\" achievements",
 "Cada uma dá +5% permanente de dano para todos os campeões (cura também sobe). Os números do Índice não contam conquistas; os cards do seu inventário contam. Escolha quantas você tem para bater com os seus cards.":"Each one gives a permanent +5% damage to every champion (healing goes up too). Index numbers don't include achievements; the cards in your inventory do. Pick how many you have to match your cards.",
 "status = base Lv 1 × 2":"stats = base Lv 1 × 2"});
+// ---------- traduções: cura no comparar ----------
+Object.assign(EN,{"Cura dos suportes":"Support healing","Cura por uso":"Heal per cast","Cura/s":"Heal/s","Quem recebe":"Who gets it","Cura do clone (1★)":"Clone heal (1★)","Outros":"Other",
+"Aliados próximos":"Nearby allies","Time":"Team","Aliado mais ferido":"Most injured ally",
+"Cura/s = cura por uso ÷ recarga, em cada aliado que recebe. Quem cura o time todo vale mais do que parece no número: a Water Goddess e a Priestess curam todos, o Wood Sage cura quem está perto e o Medical Ninja só o aliado mais ferido. A cura do clone do Wood Sage (1★) vem uma vez quando o clone cai.":"Heal/s = heal per cast ÷ cooldown, on each ally it reaches. Whole-team healers are worth more than the number shows: Water Goddess and Priestess heal everyone, Wood Sage heals whoever is nearby and Medical Ninja only the most injured ally. Wood Sage's clone heal (1★) happens once when the clone falls."});
 function trText(s){const k=s.trim();if(!k)return null;if(EN[k]!==undefined)return EN[k];for(const [re,f] of PAT){const m=k.match(re);if(m){const r=f(m);if(r)return r}}return null}
 const I18N_ATTRS=["placeholder","title","aria-label","alt"];
 const TXT=new WeakMap();
@@ -1822,12 +1829,21 @@ $("cmpCols").addEventListener("click",e=>{const rm=e.target.closest(".rm");if(rm
   if(e.target.closest("#cmpAdd")){const used=new Set(CMP);const nx=DB.find(c=>!used.has(c.n));CMP.push(nx?nx.n:DB[0].n);store.set("acx-cmp-v1",CMP);buildCompare();renderCompare()}});
 function renderCompare(){
   const keys=($("cmpCols").dataset.keys||"").split(",").filter(Boolean);const R=keys.map(readCfg);
-  const rows=[["Vida","hp",0,1],["DPS (ataque)","dps",1,1],["Dano da habilidade","ab",0,1],["Recarga (s)","cd",1,-1],["Dano/s total","tot",0,1],["Chance de crítico (%)","crit",1,1],["Dano crítico extra (%)","critDmg",0,1],["Esquiva (%)","dodge",1,1],["Velocidade","spd",0,1]];
+  const H=x=>!!(x.c.b.heal&&x.c.b.ab),cloneOf=x=>x.c.n==="Wood Sage"&&x.st>=1?x.s.ab*337/22:NaN;
+  const anyH=R.some(H),anyClone=R.some(x=>isFinite(cloneOf(x)));
+  const rows=[["Vida",x=>x.s.hp,0,1],["DPS (ataque)",x=>x.s.dps,1,1],["Dano da habilidade",x=>x.c.b.ab&&!H(x)?x.s.ab:NaN,0,1],["Recarga (s)",x=>x.s.cd||NaN,1,-1],["Dano/s total",x=>H(x)?NaN:x.s.tot,0,1]];
+  if(anyH){rows.push(["Cura dos suportes"],["Cura por uso",x=>H(x)?x.s.ab:NaN,0,1],["Cura/s",x=>H(x)&&x.s.cd?x.s.ab/x.s.cd:NaN,0,1],["Quem recebe",x=>H(x)?x.c.b.tgt||"—":NaN]);
+    if(anyClone)rows.push(["Cura do clone (1★)",x=>cloneOf(x),0,1]);rows.push(["Outros"])}
+  rows.push(["Chance de crítico (%)",x=>x.s.crit,1,1],["Dano crítico extra (%)",x=>x.s.critDmg,0,1],["Esquiva (%)",x=>x.s.dodge,1,1],["Velocidade",x=>x.s.spd,0,1]);
   let h='<thead><tr><th>Status</th>'+R.map(x=>'<th class="n"><div class="who" style="justify-content:flex-end;min-width:0">'+esc(x.c.n)+face(x.c,"mini")+'</div></th>').join("")+'</tr></thead><tbody>';
-  rows.forEach(([lab,k,d,dir])=>{const vals=R.map(x=>{let v=x.s[k];if(k==="tot"&&x.c.b.heal)v=NaN;if(k==="ab"&&!x.c.b.ab)v=NaN;if(k==="cd"&&!v)v=NaN;return v});
+  rows.forEach(([lab,fn,d,dir])=>{
+    if(!fn){h+='<tr class="grp"><td colspan="'+(R.length+1)+'">'+lab+'</td></tr>';return}
+    if(!dir){h+='<tr><td>'+lab+'</td>'+R.map(x=>{const v=fn(x);return '<td class="n tx">'+(typeof v==="string"?esc(v):"—")+'</td>'}).join("")+'</tr>';return}
+    const vals=R.map(fn);
     const fin=vals.filter(isFinite);const best=fin.length?(dir>0?Math.max(...fin):Math.min(...fin)):NaN,worst=fin.length?(dir>0?Math.min(...fin):Math.max(...fin)):NaN,mx=fin.length?Math.max(...fin):1;
     h+='<tr><td>'+lab+'</td>'+vals.map(v=>{const cls=!isFinite(v)||fin.length<2||best===worst?"":v===best?"win":v===worst?"lose":"";return '<td class="n '+cls+'">'+(isFinite(v)?fmt(v,d):"—")+(isFinite(v)&&mx>0?'<span class="mb"><i style="width:'+(v/mx*100).toFixed(1)+'%"></i></span>':'')+'</td>'}).join("")+'</tr>'});
   $("cmpTable").innerHTML=h+'</tbody>';
+  $("cmpHealNote").hidden=!anyH;
 }
 
 // ---------- ranking ----------
