@@ -245,7 +245,60 @@ tbody tr:nth-child(1) .rk{background:#f5c518;color:#2a2000} tbody tr:nth-child(2
 .ek-hp{--ec:var(--hp)}.ek-pow{--ec:var(--atk)}.ek-ab{--ec:var(--abil)}.ek-crit{--ec:var(--crit)}.ek-dodge{--ec:var(--dodge)}.ek-spd{--ec:var(--spd)}.ek-farm{--ec:var(--farm)}.ek-team{--ec:var(--team)}.ek-def{--ec:var(--c-water)}.ek-neg{--ec:var(--bad)}.ek-sp{--ec:var(--accent)}
 .tcard .ex{font-size:13px;color:var(--muted);margin-top:6px}
 .tcard .best{display:flex;gap:5px;margin-top:6px;flex-wrap:wrap}
-/* lobby */
+/* lobby (menu do jogo) */
+body{background-image:radial-gradient(color-mix(in srgb,var(--fg) 7%,transparent) 1px,transparent 1.4px);background-size:22px 22px;background-attachment:fixed}
+.banner{position:relative;overflow:hidden;border-radius:22px;padding:26px 26px 24px;color:#fff;border:3px solid #101634;
+  background:repeating-linear-gradient(135deg,rgba(255,255,255,.05) 0 14px,transparent 14px 28px),radial-gradient(120% 140% at 100% 0%,#ff5f8f 0%,transparent 45%),linear-gradient(115deg,#2a1d7a 0%,#4b2bd1 50%,#8a2bd6 100%);
+  box-shadow:0 6px 0 #101634,var(--shadow)}
+.banner::after{content:"";position:absolute;right:-60px;bottom:-80px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(255,214,90,.55),transparent 65%)}
+.bn-txt{position:relative;z-index:1;max-width:680px}
+.bn-tag{display:inline-block;font-family:var(--f-display);font-weight:700;font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;background:#ffd43b;color:#101634;border:2px solid #101634;border-radius:8px;padding:2px 9px;transform:rotate(-2deg)}
+.banner h2{font-size:clamp(30px,5vw,48px);line-height:1.02;margin-top:10px;color:#fff;-webkit-text-stroke:6px #101634;paint-order:stroke fill;letter-spacing:.5px}
+.banner h2 em{font-style:normal;color:#ffd43b}
+.banner p{font-size:15.5px;margin-top:8px;font-weight:700;opacity:.95;max-width:58ch}
+.bn-chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.bn-chips span{font-family:var(--f-display);font-weight:600;font-size:13px;background:rgba(16,22,52,.55);border:2px solid rgba(255,255,255,.35);border-radius:999px;padding:3px 10px}
+.bn-stk{position:absolute;z-index:1;right:22px;top:20px;font-family:var(--f-display);font-weight:700;font-size:15px;background:#fff;color:#4b2bd1;border:3px solid #101634;border-radius:12px;padding:4px 12px;transform:rotate(6deg);box-shadow:0 3px 0 #101634}
+@media (max-width:640px){.bn-stk{position:static;display:inline-block;margin-top:12px;transform:rotate(-3deg)}}
+.homegrid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:16px;align-items:start}
+@media (max-width:960px){.homegrid{grid-template-columns:1fr}}
+.gpanel{background:var(--panel);border:3px solid color-mix(in srgb,#101634 70%,var(--line));border-radius:18px;padding:0 14px 14px;box-shadow:0 4px 0 color-mix(in srgb,#101634 55%,transparent)}
+.gbar{margin:0 -14px 12px;padding:8px 14px;border-radius:15px 15px 0 0;background:linear-gradient(180deg,#5b3df5,#3a22b8);color:#fff;font-size:18px;text-align:center;-webkit-text-stroke:4px #101634;paint-order:stroke fill;border-bottom:3px solid #101634;letter-spacing:.3px}
+.side{display:flex;flex-direction:column;gap:14px}
+.gnav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 14px;padding:8px 4px 2px;justify-items:center}
+.gtile{position:relative;display:flex;flex-direction:column;align-items:center;text-decoration:none;color:#fff;width:100%;max-width:140px}
+.gtile .gbox{position:relative;width:100%;aspect-ratio:1/1;border-radius:20px;border:3px solid #101634;background:linear-gradient(180deg,var(--ga),var(--gb));box-shadow:inset 0 3px 0 rgba(255,255,255,.45),inset 0 -6px 0 rgba(0,0,0,.18),0 4px 0 #101634;display:grid;place-items:center;transition:transform .12s ease}
+.gtile .gbox::before{content:"";position:absolute;left:8px;right:8px;top:6px;height:38%;border-radius:14px 14px 40% 40%;background:linear-gradient(180deg,rgba(255,255,255,.35),rgba(255,255,255,0))}
+.gtile .gi{position:relative;width:66%;height:66%;filter:drop-shadow(0 3px 0 rgba(16,22,52,.35))}
+.gtile .gk{position:absolute;left:-6px;top:-6px;width:24px;height:24px;border-radius:7px;background:#3a4dbf;border:2px solid #101634;display:grid;place-items:center;font-family:var(--f-display);font-weight:700;font-size:13px;color:#fff;box-shadow:inset 0 2px 0 rgba(255,255,255,.35)}
+.gtile .gl{position:absolute;bottom:-12px;left:-10px;right:-10px;text-align:center;font-family:var(--f-display);font-weight:700;font-size:17px;line-height:1.05;color:#fff;-webkit-text-stroke:5px #101634;paint-order:stroke fill}
+.gtile:hover .gbox{transform:translateY(-3px) rotate(-1.5deg)}
+.gtile:active .gbox{transform:translateY(2px);box-shadow:inset 0 3px 0 rgba(255,255,255,.45),inset 0 -6px 0 rgba(0,0,0,.18),0 1px 0 #101634}
+.gtile:focus-visible{outline:none}.gtile:focus-visible .gbox{outline:3px solid #ffd43b;outline-offset:3px}
+.gtile .gd{font-size:12px;color:var(--muted);text-align:center;margin-top:18px;font-weight:700;line-height:1.25;max-width:130px}
+.gkeys{margin-top:10px;text-align:center}
+@media (max-width:640px){.gnav{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 10px}.gtile .gl{font-size:14px;-webkit-text-stroke:4px #101634}.gtile .gd,.gkeys{display:none}.gtile .gk{display:none}}
+.sup{display:flex;flex-direction:column;gap:6px}
+.sup .row{display:flex;align-items:center;gap:8px;font-weight:800;font-size:13.5px;text-decoration:none;color:inherit}
+.sup .row .mini{width:34px;height:34px;border-radius:10px}
+.sup .row .delta{margin-left:auto}
+.sup h4{font-family:var(--f-display);font-size:14px;margin:6px 0 0;color:var(--muted)}
+.sup .cnt{display:flex;gap:8px}
+.sup .cnt span{flex:1;text-align:center;border-radius:12px;padding:6px 4px;font-family:var(--f-display);font-weight:700;font-size:22px;line-height:1;border:2px solid var(--line)}
+.sup .cnt small{display:block;font-family:var(--f-body);font-size:11.5px;font-weight:800;color:var(--muted);margin-top:3px}
+.sup .cnt .up{color:var(--ok);background:var(--ok-bg)}.sup .cnt .dn{color:var(--bad);background:var(--bad-bg)}
+.stop{display:flex;flex-direction:column;gap:8px}
+.stop .col{display:flex;align-items:center;gap:8px}
+.stop .col b{width:64px;font-family:var(--f-display);font-size:13px}
+.stop .col .fs{display:flex;gap:4px;flex-wrap:wrap}
+.stop .col .fs a{display:block}.stop .col .fs .mini{width:36px;height:36px;border-radius:10px}
+.morel{display:inline-block;margin-top:10px;font-weight:800;font-size:13.5px}
+/* cabeçalho das abas com ícone de jogo */
+.vhead h2 .vgi{width:46px;height:46px;flex:none;border-radius:14px;border:3px solid #101634;background:linear-gradient(180deg,var(--ga),var(--gb));box-shadow:inset 0 2px 0 rgba(255,255,255,.4),0 3px 0 #101634;display:grid;place-items:center}
+.vhead h2 .vgi svg{width:34px;height:34px}
+.vhead h2.hasgi::before{display:none}
+.tabs button svg.tgi{width:22px;height:22px}
+/* lobby antigo */
 .home{text-decoration:none;color:inherit}
 .hero{position:relative;overflow:hidden;border-radius:24px;padding:28px 26px;color:#fff;background:linear-gradient(120deg,#5b3df5 0%,#b43ad8 55%,#ff5f8f 100%);box-shadow:var(--shadow);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:center}
 .hero h2{font-size:clamp(26px,4vw,38px)}
@@ -418,6 +471,28 @@ tbody tr:nth-child(1) .rk{background:#f5c518;color:#2a2000} tbody tr:nth-child(2
 .ebadge.light{color:#2a2000}
 .ewheel{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-family:var(--f-display);font-size:15px}
 .ewheel .arr{color:var(--muted);font-size:18px}
+.card .abm{font-size:12px;color:var(--muted);margin-top:4px;font-weight:700}
+/* drops */
+.ecard .edrop{display:flex;gap:2px;justify-content:center}
+.ecard .edrop img{width:20px;height:20px;border-radius:6px}
+.dropbox{border:2px solid var(--line);border-radius:14px;padding:10px 12px;background:var(--panel-2)}
+.dropbox h3{font-size:16px}
+.dropbox ul{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
+.dropbox li{display:flex;align-items:center;gap:10px;font-weight:800}
+.dropbox li img{width:32px;height:32px;border-radius:8px}
+.dropbox li b{margin-left:auto;font-family:var(--f-display);font-variant-numeric:tabular-nums}
+/* tooltip de traits */
+#tipcard{position:fixed;z-index:90;max-width:300px;background:var(--panel);color:var(--ink);border:2px solid var(--line);border-radius:14px;padding:10px 12px;box-shadow:0 10px 30px rgba(0,0,0,.35);font-size:13px;pointer-events:none;opacity:0;transform:translateY(4px);transition:opacity .12s,transform .12s}
+#tipcard.on{opacity:1;transform:none}
+#tipcard .th{display:flex;align-items:center;gap:8px;font-family:var(--f-display);font-weight:700;font-size:15px}
+#tipcard .th .mini{width:34px;height:34px;border-radius:10px}
+#tipcard .tw{margin:6px 0 0;color:var(--muted);font-size:12.5px}
+#tipcard .tt{display:flex;gap:8px;align-items:flex-start;margin-top:8px;padding-top:8px;border-top:1px dashed var(--line)}
+#tipcard .tt img{width:30px;height:30px;flex:none}
+#tipcard .tt b{display:block;font-size:13.5px}
+#tipcard .tt span{display:block;color:var(--muted);font-size:12.5px;line-height:1.35}
+#tipcard .none{margin-top:6px;color:var(--muted);font-size:12.5px}
+[data-tip]{-webkit-touch-callout:none}
 /* combos */
 .combos{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}
 .combo{background:var(--panel);border:2px solid var(--line);border-top:6px solid var(--cc,var(--accent));border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:10px;box-shadow:var(--shadow)}
@@ -426,6 +501,27 @@ tbody tr:nth-child(1) .rk{background:#f5c518;color:#2a2000} tbody tr:nth-child(2
 .combo p{font-size:14px}
 .combo .tr{display:flex;gap:6px;align-items:center;font-size:13px;color:var(--muted)}
 .combo .tr img{width:28px;height:28px}
+/* drops */
+.ecard .edrop{display:flex;gap:2px;justify-content:center}
+.ecard .edrop img{width:20px;height:20px;border-radius:6px}
+.dropbox{border:2px solid var(--line);border-radius:14px;padding:10px 12px;background:var(--panel-2)}
+.dropbox h3{font-size:16px}
+.dropbox ul{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
+.dropbox li{display:flex;align-items:center;gap:10px;font-weight:800}
+.dropbox li img{width:32px;height:32px;border-radius:8px}
+.dropbox li b{margin-left:auto;font-family:var(--f-display);font-variant-numeric:tabular-nums}
+/* tooltip de traits */
+#tipcard{position:fixed;z-index:90;max-width:300px;background:var(--panel);color:var(--ink);border:2px solid var(--line);border-radius:14px;padding:10px 12px;box-shadow:0 10px 30px rgba(0,0,0,.35);font-size:13px;pointer-events:none;opacity:0;transform:translateY(4px);transition:opacity .12s,transform .12s}
+#tipcard.on{opacity:1;transform:none}
+#tipcard .th{display:flex;align-items:center;gap:8px;font-family:var(--f-display);font-weight:700;font-size:15px}
+#tipcard .th .mini{width:34px;height:34px;border-radius:10px}
+#tipcard .tw{margin:6px 0 0;color:var(--muted);font-size:12.5px}
+#tipcard .tt{display:flex;gap:8px;align-items:flex-start;margin-top:8px;padding-top:8px;border-top:1px dashed var(--line)}
+#tipcard .tt img{width:30px;height:30px;flex:none}
+#tipcard .tt b{display:block;font-size:13.5px}
+#tipcard .tt span{display:block;color:var(--muted);font-size:12.5px;line-height:1.35}
+#tipcard .none{margin-top:6px;color:var(--muted);font-size:12.5px}
+[data-tip]{-webkit-touch-callout:none}
 /* combos */
 .cbm{display:flex;gap:10px;flex-wrap:wrap}
 .cbm .mem{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;width:86px;text-align:center}
@@ -477,9 +573,28 @@ footer .formula{background:var(--panel);font-size:13.5px;color:var(--fg)}
 <main class="wrap">
 
 <section class="view" id="v-inicio" role="tabpanel">
-  <div class="hero"><div><h2>Bem-vindo à Anime Champions Wiki</h2><p>Status, tier list por mapa, traits, inimigos, elementos e um montador de time para o Anime Champions X. Escolha uma área abaixo para começar.</p></div><div class="faces" id="heroFaces"></div></div>
+  <div class="banner">
+    <div class="bn-txt">
+      <span class="bn-tag">Wiki de fã · Roblox</span>
+      <h2>Anime Champions <em>Wiki</em></h2>
+      <p>Status, tier list, traits, combos e inimigos do Anime Champions X, tudo calculado a partir de prints do jogo.</p>
+      <div class="bn-chips"><span>Update 0.5</span><span>31 bonecos</span><span>38 traits</span><span>39 inimigos</span></div>
+    </div>
+    <span class="bn-stk" aria-hidden="true">by Notery</span>
+  </div>
   <div class="fannote" role="note"><span class="ic" aria-hidden="true">!</span><div><b>Esta é uma wiki feita por fã</b><p>Não é o site oficial do Anime Champions X e não tem ligação com o desenvolvedor do jogo. Os números foram calculados a partir de prints do jogo e podem ter pequenos erros: existe uma conquista que aumenta o dano dos personagens, então os valores da sua conta podem sair um pouco diferentes dos daqui.</p></div></div>
-  <nav class="lobby" id="lobby" aria-label="Categorias"></nav>
+  <div class="homegrid">
+    <section class="gpanel" aria-labelledby="navTitle">
+      <h3 class="gbar" id="navTitle">Navegação</h3>
+      <nav class="gnav" id="lobby" aria-label="Categorias"></nav>
+      <p class="small muted gkeys">Atalho: aperte a letra do canto de cada botão para abrir a aba.</p>
+    </section>
+    <aside class="side">
+      <section class="gpanel"><h3 class="gbar">Update 0.5</h3><div id="sideUpd"></div></section>
+      <section class="gpanel"><h3 class="gbar">No topo da tier</h3><div id="sideTop"></div></section>
+      <section class="gpanel"><h3 class="gbar">Achou um erro?</h3><p class="small">Mande o print na aba <a href="#colabore">Colabore</a> ou chame no Discord <b>notery_</b>. Cada correção conferida entra no site.</p></section>
+    </aside>
+  </div>
 </section>
 
 <section class="view" id="v-calculadora" role="tabpanel" hidden>
@@ -1125,6 +1240,149 @@ Object.assign(EN,{
 "Tipo de combo":"Combo type","Dupla":"Duo","Trio":"Trio","Quarteto":"Quartet","Como funciona":"How it works","Montar no time":"Build team","Time":"Team"
 });
 PAT.unshift([/^(Duplas|Trios|Quartetos|Times) \((\d+)\)$/,m=>({Duplas:"Duos",Trios:"Trios",Quartetos:"Quartets",Times:"Teams"}[m[1]])+" ("+m[2]+")"]);
+// ---------- traduções: update 0.5 (Índice) ----------
+Object.assign(EN,{"— cria um clone de madeira mais fraco do próximo aliado do time. Recarrega 30 s depois que o clone cai; 4 s de conjuração.":"— makes a weaker wood clone of the next ally in the team. Recharges 30 s after the clone falls; 4 s cast.",
+"— cura ele e os aliados próximos a cada 5 s (22 no Lv 1). 1★: quando o clone cai, cura o resto do time.":"— heals himself and nearby allies every 5 s (22 at Lv 1). 1★: when the clone falls, it heals the rest of the team.",
+"Coloque o seu maior dano logo à direita dele: o clone copia esse boneco (mais fraco que o original). Cura o time a cada 5 s e, com 1★, cura de novo quando o clone cai.":"Put your top damage right to his right: the clone copies that champion (weaker than the original). Heals the team every 5 s and, at 1★, heals again when the clone falls.",
+"— teleporta até um inimigo, prende ele numa rajada de chamas e termina com um chute (3 golpes). Chefes não ficam presos. Recarga 20 s.":"— blinks to an enemy, holds it in a flame barrage and finishes with a kick (3 hits). Bosses can't be held. 20 s cooldown.",
+"— 30% de esquiva; quem erra o ataque nele leva Queimadura (6 em 6 s no Lv 1); anda 2× mais rápido. 1★: 50% de esquiva e teleporta até o alvo.":"— 30% dodge; whoever misses him takes Burn (6 over 6 s at Lv 1); moves 2× faster. 1★: 50% dodge and warps to the target.",
+"Maior dano/s entre os cósmicos e 30% de esquiva (50% com 1★). Ótimo alvo para o clone do Wood Sage e para o Honoured One.":"Top dmg/s among cosmics and 30% dodge (50% at 1★). Great target for Wood Sage's clone and for Honoured One.",
+"— 3 golpes num inimigo (269) + Queimadura Sagrada por 10 s (150). Recarga 36 s, 11,8 s de conjuração.":"— 3 hits on one enemy (269) + Holy Burn for 10 s (150). 36 s cooldown, 11.8 s cast.",
+"Maior ataque básico do jogo. Dá +50% de dano com vida acima de 90%: precisa de cura constante (Water Goddess, Wood Sage). Com 1★ dá +15% ao time.":"Highest basic attack in the game. Deals +50% damage above 90% HP: needs steady healing (Water Goddess, Wood Sage). At 1★ gives +15% to the team.",
+"— atravessa um inimigo e prende ele numa rajada de sombras (15 golpes). Chefes não ficam presos. Recarga 20 s.":"— dashes through an enemy and holds it in a shadow barrage (15 hits). Bosses can't be held. 20 s cooldown.",
+"— cada inimigo que ele derrota vira um soldado das sombras que luta por 25 s (até 2). 1★: até 4 sombras.":"— every enemy he defeats rises as a shadow soldier that fights for 25 s (up to 2). 1★: up to 4 shadows.",
+"Maior vida entre os bonecos de dano. Nos mundos, os inimigos que ele mata viram sombras que lutam por ele (até 4 com 1★).":"Highest HP among damage dealers. In the worlds, enemies he kills rise as shadows that fight for him (up to 4 at 1★).",
+"— dispara uma esfera roxa num inimigo com um golpe enorme e esvazia a guarda dele de uma vez (Guard Shatter). Recarga 30 s.":"— fires a purple sphere into one enemy with a huge hit and empties its guard at once (Guard Shatter). 30 s cooldown.",
+"— imune a todos os debuffs. 1★: a habilidade deixa o alvo Ferido (Wound) por 8 s.":"— immune to all debuffs. 1★: his ability leaves the target Wounded for 8 s.",
+"Imune a todo debuff e o Domínio Infinito quebra a guarda do chefe num golpe só. Melhor boneco para abrir o chefe na raid.":"Immune to every debuff and Infinite Domain breaks the boss guard in a single hit. Best champion to open the boss in raids.",
+"— teleporta e dispara uma esfera roxa num inimigo. Recarga 18 s.":"— teleports and fires a purple sphere into one enemy. 18 s cooldown.",
+"— imune a atordoamento. 1★: a habilidade quebra a guarda 2× mais rápido.":"— immune to Stun. 1★: his ability breaks guard 2× faster.",
+"Explosão Roxa forte para um mítico. Com 1★ quebra a guarda do chefe 2× mais rápido. Peça mais barata para chegar no Awakened Sorcerer.":"Strong Purple Blast for a mythic. At 1★ breaks the boss guard 2× faster. Cheapest step toward Awakened Sorcerer.",
+"— joga um mini sol no grupo de inimigos (45 em todos por perto). Recarga 17 s.":"— drops a mini sun on the enemy group (45 to everyone nearby). 17 s cooldown.",
+"— o Sol de Fogo deixa os inimigos com Queimadura (18 em 6 s no Lv 1). 1★: +100% de dano de Queimadura do time.":"— Fire Sun leaves enemies Burning (18 over 6 s at Lv 1). 1★: +100% team Burn damage.",
+"O Sol de Fogo dá pouco dano direto, mas acerta o grupo todo. Vale como suporte de Burn: com 1★ dobra o dano de Queimadura do time.":"Fire Sun deals little direct damage but hits the whole group. Worth it as Burn support: at 1★ it doubles the team's Burn damage.",
+"— envolve um inimigo distante em areia. Recarga 18,5 s.":"— wraps a distant enemy in crushing sand. 18.5 s cooldown.",
+"— a cada 10 s a areia bloqueia um golpe num aliado. 1★: a Tumba de Areia atordoa por 3 s.":"— every 10 s his sand blocks a hit on an ally. 1★: Sand Tomb stuns for 3 s.",
+"Com 1★ a Tumba de Areia atordoa por 3 s: abre o combo do Traitor Ninja e da trait Executor. A areia bloqueia um golpe a cada 10 s.":"At 1★ Sand Tomb stuns for 3 s: it opens the Traitor Ninja and Executioner combo. The sand blocks one hit every 10 s.",
+"— concentra raio na mão e avança no inimigo. Recarga 18 s.":"— channels lightning into his hand and dashes into the enemy. 18 s cooldown.",
+"— avança com raios e acerta um inimigo várias vezes (7 golpes). Recarga 18 s.":"— surges with lightning and strikes one enemy again and again (7 hits). 18 s cooldown.",
+"— o ataque básico também acerta um segundo inimigo com 50% do dano (Relâmpago em Cadeia). 1★: +50% de esquiva enquanto Energizado.":"— his basic attack also arcs to a second enemy for 50% damage (Chain Lightning). 1★: +50% dodge while Energized.",
+"O básico acerta 2 inimigos. Precisa ficar Energizado (Sage Ninja 1★) para usar os 50% de esquiva do 1★.":"His basic hits 2 enemies. He needs to be Energized (Sage Ninja 1★) to use the 1★ 50% dodge.",
+"— cria dois clones, molda um shuriken gigante e arremessa no alvo. Recarga 27 s.":"— makes two clones, shapes a giant shuriken and throws it at the target. 27 s cooldown.",
+"Maior habilidade entre os míticos. Deixe ele atrás do tanque para não levar dano e manter a Shuriken com dano dobrado.":"Biggest ability among mythics. Keep him behind the tank so he takes no damage and the Shuriken stays doubled.",
+"— avança e corta um inimigo (3 golpes). Recarga 17 s.":"— dashes in and cleaves one enemy (3 hits). 17 s cooldown.",
+"— em vez de cair, luta com 1 de vida por 15 s; se for curado nesse tempo, sobrevive (1× a cada 5 min). 1★: o Corte do Vendaval deixa Sangramento (174 em 6 s no Lv 1).":"— instead of falling, he fights on at 1 HP for 15 s; if healed in that time, he survives (once every 5 min). 1★: Gale Cleave leaves Bleed (174 over 6 s at Lv 1).",
+"Aguenta 15 s com 1 de vida: com cura nesse tempo ele sobrevive. Com 1★ aplica Sangramento, que liga o Demon Fighter.":"Holds 15 s at 1 HP: with healing in that time he survives. At 1★ he applies Bleed, which switches on Demon Fighter.",
+"— rajada de socos num inimigo (9 golpes). Recarga 20 s.":"— a barrage of punches on one enemy (9 hits). 20 s cooldown.",
+"— carrega e solta um feixe de ki em linha reta (7 golpes). Recarga 19,3 s.":"— charges and releases a ki beam in a straight line (7 hits). 19.3 s cooldown.",
+"— escudo no time todo por 4,5 s e apaga as Queimaduras; ele não ataca enquanto o escudo está ativo. 5 s de conjuração, recarga 20 s.":"— shields the whole team for 4.5 s and puts out Burns; he doesn't attack while the shield is up. 5 s cast, 20 s cooldown.",
+"— imune a Queimadura. 1★: com o escudo ativo, o time não leva dano de ataques em área.":"— immune to Burn. 1★: while the shield is up, the team takes no damage from area attacks.",
+"— carrega e dá um soco enorme num inimigo. Recarga 20 s.":"— charges up and lands one huge punch on an enemy. 20 s cooldown.",
+"— cura todos os aliados (ela inclusa). Recarga 8 s.":"— heals every ally (herself included). 8 s cooldown.",
+"— nada bloqueia nem enfraquece as curas dela. 1★: as curas também removem todos os debuffs.":"— nothing can block or weaken her heals. 1★: her heals also remove every debuff.",
+"Maré Curativa cura o time todo a cada 8 s. É a cura principal para manter o First King acima de 90% de vida. Com 1★ limpa os debuffs do time.":"Healing Tide heals the whole team every 8 s. It's the main heal to keep First King above 90% HP. At 1★ it clears the team's debuffs.",
+"— cura o aliado mais ferido (ele incluso). Recarga 16 s.":"— heals the most injured ally (himself included). 16 s cooldown.",
+"— tiro forte num inimigo distante. Recarga 15 s.":"— a strong shot at a distant enemy. 15 s cooldown.",
+"— bola de fogo num inimigo que respinga no grupo (área). Recarga 8 s.":"— a fireball on one enemy that splashes the group (area). 8 s cooldown.",
+"— cura todos os aliados (ela inclusa). Recarga 11 s.":"— heals every ally (herself included). 11 s cooldown.",
+"Clone de Madeira":"Wood Clone",
+"Células de Madeira":"Wood Cells",
+"Tumba de Areia":"Sand Tomb",
+"Reflexos Relâmpago":"Lightning Reflexes",
+"Corte do Vendaval":"Gale Cleave",
+"Escudo de Água":"Water Shield",
+"Maré Curativa":"Healing Tide",
+"Aura Divina":"Divine Aura",
+"Areia Sentinela":"Sentinel Sand",
+"Águas Calmas":"Still Waters",
+"Vontade Inabalável":"Unbreakable Will",
+"Devorador de Chamas":"Flame Eater",
+"Exército de Sombras":"Shadow Army",
+"Corpo Demoníaco":"Demonic Body",
+"Espírito de Luta":"Fighting Spirit",
+"Rei Arrogante":"Arrogant King",
+"Infinito":"Infinity",
+"Sopro da Natureza":"Nature's Breath",
+"Tiro Perfurante":"Piercing Shot",
+"Sem passiva desde o update 0.5.":"No passive since Update 0.5.",
+"Sem passiva: lendários e abaixo perderam a passiva no update de 28/11.":"No passive: Legendary and lower champions lost their passive in Update 0.5.",
+"A habilidade caiu de 290 para 45, mas agora acerta todos os inimigos por perto. Antes o Burn se espalhava quando o inimigo morria e o time ficava imune a Burn; agora o Sol de Fogo só deixa Queimadura (18 em 6 s no Lv 1).":"The ability dropped from 290 to 45, but it now hits every nearby enemy. Burn used to spread when the enemy died and the team was immune to Burn; now Fire Sun only leaves Burn (18 over 6 s at Lv 1).",
+"A redução de dano do time caiu de −25% para −12%. O 1★ (habilidade em grupo) virou −22% de dano recebido.":"The team damage reduction dropped from −25% to −12%. The 1★ (group ability) became −22% damage taken.",
+"Antes: +100% de dano e 25% de roubo de vida contra alvos com Sangramento. Agora: 15% de roubo de vida sempre e, com 1★, +50% de dano contra Sangramento.":"Before: +100% damage and 25% lifesteal vs Bleeding targets. Now: 15% lifesteal always and, at 1★, +50% damage vs Bleed.",
+"A Explosão Roxa subiu de 138 para 290, mas agora acerta um inimigo só (antes era em área). O 1★ trocou −25% de recarga por quebrar guarda 2× mais rápido.":"Purple Blast went up from 138 to 290, but now hits a single enemy (it used to be area). The 1★ swapped −25% cooldown for breaking guard 2× faster.",
+"O Domínio Infinito agora esvazia a guarda do alvo num golpe (Guard Shatter). O 1★ trocou \"escudo fica quebrado +3 s\" por deixar o alvo Ferido por 8 s.":"Infinite Domain now empties the target's guard in one hit (Guard Shatter). The 1★ swapped \"shield stays broken +3 s\" for leaving the target Wounded for 8 s.",
+"O atordoamento da Tumba de Areia agora só vem com 1★. Sem estrela, a areia bloqueia um golpe num aliado a cada 10 s. A habilidade subiu de 167 para 232.":"Sand Tomb's stun now only comes at 1★. With no stars, the sand blocks a hit on an ally every 10 s. The ability went up from 167 to 232.",
+"A Shuriken de Vento acerta um inimigo só (antes contava como área), mas o dano subiu de 222 para 443.":"Wind Shuriken hits a single enemy (it used to count as area), but the damage went up from 222 to 443.",
+"O Sangramento do Corte do Vendaval agora só vem com 1★ (174 em 6 s no Lv 1). Em troca, se for curado durante os 15 s com 1 de vida, ele sobrevive.":"Gale Cleave's Bleed now only comes at 1★ (174 over 6 s at Lv 1). In exchange, if he's healed during the 15 s at 1 HP, he survives.",
+"Os inimigos que ele derrota viram soldados das sombras por 25 s: até 2 sem estrela e até 4 com 1★. Vida subiu de 350 para 430.":"Enemies he defeats rise as shadow soldiers for 25 s: up to 2 with no stars and up to 4 at 1★. HP went up from 350 to 430.",
+"Antes: +100% de cura recebida. Agora: volta com a vida cheia abaixo de 30% (1× a cada 5 min) e, com 1★, dá dano dobrado por 40 s.":"Before: +100% healing received. Now: comes back at full HP below 30% (once every 5 min) and, at 1★, deals double damage for 40 s.",
+"Antes ficava invencível por 4,5 s e puxava o dano do time. Agora dá escudo no time todo por 4,5 s, apaga Queimadura e é imune a Queimadura. Com 1★ o escudo bloqueia golpes em área.":"He used to be invincible for 4.5 s and pull the team's damage. Now he shields the whole team for 4.5 s, puts out Burn and is immune to Burn. At 1★ the shield blocks area hits.",
+"Purificação (tirava debuffs) virou Maré Curativa: cura o time todo a cada 8 s. As curas não podem ser bloqueadas e, com 1★, removem todos os debuffs.":"Purification (removed debuffs) became Healing Tide: heals the whole team every 8 s. Her heals can't be blocked and, at 1★, remove every debuff.",
+"O clone agora é mais fraco que o original. A cura a cada 5 s subiu (13,6 → 22 no Lv 1) e, com 1★, o clone cura o time quando cai.":"The clone is now weaker than the original. The heal every 5 s went up (13.6 → 22 at Lv 1) and, at 1★, the clone heals the team when it falls.",
+"O Flame Dash agora prende o inimigo (chefes não) em vez de deixar Cauterised. Ganhou 1★: 50% de esquiva e teleporte até o alvo.":"Flame Dash now holds the enemy (not bosses) instead of leaving Cauterised. Gained a 1★: 50% dodge and a warp to the target.",
+"Rampage (dano) virou Raging Guard: escudo de 10 s (leva 50% menos dano), recarga 20 s. E perdeu a passiva, como todo lendário.":"Rampage (damage) became Raging Guard: a 10 s shield (takes 50% less damage), 20 s cooldown. And it lost its passive, like every legendary.",
+"Muito dano/s e 30–50% de esquiva.":"High dmg/s and 30–50% dodge.",
+"Maior dano/s do jogo e muita vida; inimigos mortos viram sombras.":"Top dmg/s in the game and lots of HP; enemies he kills become shadows.",
+"Imune a debuffs e esvazia a guarda do chefe num golpe.":"Immune to debuffs and empties the boss guard in one hit.",
+"Cura o time todo a cada 8 s; com 1★ tira os debuffs.":"Heals the whole team every 8 s; at 1★ clears debuffs.",
+"Maior habilidade entre os míticos.":"Biggest ability among mythics.",
+"Dano em área baixo; suporte de Queimadura.":"Low area damage; Burn support.",
+"Quebra a guarda dos chefes (2× mais rápido com 1★).":"Breaks boss guards (2× faster at 1★).",
+"Com 1★: liberam as passivas de estrela. Sand Ninja atordoa, Untouchable Sorcerer quebra guarda 2× mais rápido, Symbol of Peace reduz 22% e First King dá +15% ao time.":"At 1★: star passives unlock. Sand Ninja stuns, Untouchable Sorcerer breaks guard 2× faster, Symbol of Peace reduces 22% and First King gives +15% to the team.",
+"Lightspeed é a melhor trait para quase todo boneco de dano: o básico dá 4× mais dano por segundo.":"Lightspeed is the best trait for almost every damage dealer: the basic attack deals 4× more damage per second.",
+"Awakened Sorcerer esvazia a guarda do chefe num golpe; Untouchable Sorcerer 1★ quebra guarda 2× mais rápido.":"Awakened Sorcerer empties the boss guard in one hit; Untouchable Sorcerer 1★ breaks guard 2× faster.",
+"Honoured One no Solo Hunter (maior dano/s) e Lightspeed no resto do time de dano.":"Honoured One on Solo Hunter (top dmg/s) and Lightspeed on the rest of the damage team.",
+"Champion no tanque e no suporte: vida e poder juntos.":"Champion on the tank and the support: HP and power together.",
+"Lightspeed no Lightning Assassin: o básico acerta 2 alvos e fica 4× mais forte.":"Lightspeed on Lightning Assassin: the basic hits 2 targets and gets 4× stronger.",
+"Lightspeed é a melhor para quase todo dano: dobra o poder e a velocidade do básico (4× o DPS do básico). Honoured One no maior dano; com 2★ junte Boxer ou Champion; Tático na raid.":"Lightspeed is the best for almost every damage dealer: it doubles basic power and attack speed (4× basic DPS). Honoured One on your top damage; at 2★ add Boxer or Champion; Tactical in raids.",
+"Champion e Giant (vida + poder); Giant ainda deixa imune a Stun. Resistente III é a opção lendária.":"Champion and Giant (HP + power); Giant also makes them immune to Stun. Tough III is the legendary option.",
+"Champion aumenta a cura e a vida; com 2★ junte Commander (+30% no time, só 1 conta).":"Champion raises healing and HP; at 2★ add Commander (+30% to the team, only 1 counts).",
+"Drops":"Drops",
+"Abates no mundo (chance por abate)":"World kills (chance per kill)",
+"Cada vitória no chefe":"Each boss clear",
+"Baú do chefe":"Boss chest",
+"Esse chefe não dá drop.":"This boss has no drops.",
+"Esse inimigo não dá drop.":"This enemy has no drops.",
+"Fragmento de Ki":"Ki Fragment",
+"Ouro":"Gold",
+"Fruta da Maré":"Tide Fruit",
+"Fruta Elemental":"Elemental Fruit",
+"Fruta Amaldiçoada":"Cursed Fruit",
+"Chave de Raid":"Raid Key",
+"Gemas":"Gems",
+"Brinco Quebrado":"Broken Earring",
+"até 2 sombras lutando":"up to 2 shadows fighting",
+"até 4 sombras lutando (1★)":"up to 4 shadows fighting (1★)",
+"sombras só nascem de inimigos derrotados (pouco na raid)":"shadows only rise from defeated enemies (little in raids)",
+"esvazia a guarda do chefe num golpe":"empties the boss guard in one hit",
+"deixa o alvo Ferido 8 s (1★)":"leaves the target Wounded 8 s (1★)",
+"quebra guarda 2× mais rápido (1★)":"breaks guard 2× faster (1★)",
+"cura o time todo a cada 8 s, cura que não pode ser bloqueada":"heals the whole team every 8 s, unblockable",
+"curas removem todos os debuffs (1★)":"heals remove every debuff (1★)",
+"cura forte, mas só no aliado mais ferido":"strong heal, but only on the most injured ally",
+"Sem trait definida.":"No trait set."});
+PAT.unshift([/^Conjuração ([\d.,]+) s((?: · .+)?)$/,m=>"Cast "+m[1]+" s"+m[2].split(" · ").map(x=>({"Um inimigo":"One enemy","Área":"Area","Time":"Team","Aliados próximos":"Nearby allies","Aliado mais ferido":"Most injured ally","Si mesmo":"Self","Corpo a corpo":"Melee","À distância":"Ranged"}[x]||x.replace(/^(\d+) golpes$/,"$1 hits"))).join(" · ")]);
+// ---------- traduções: início novo ----------
+Object.assign(EN,{"Wiki de fã · Roblox":"Fan wiki · Roblox",
+"Status, tier list, traits, combos e inimigos do Anime Champions X, tudo calculado a partir de prints do jogo.":"Stats, tier list, traits, combos and enemies for Anime Champions X, all calculated from in-game screenshots.",
+"39 inimigos":"39 enemies","31 bonecos":"31 champions","Navegação":"Navigation",
+"Status reais por nível, estrela, shiny e traits.":"Real stats by level, star, shiny and traits.",
+"Quem dá mais dano e tem mais vida.":"Who deals the most damage and has the most HP.",
+"Os 31 bonecos, habilidades e passivas.":"All 31 champions, abilities and passives.",
+"Todas as traits e para quem servem.":"Every trait and who it suits.",
+"Tier oficial e da comunidade.":"Official and community tiers.",
+"Monte o time contra os inimigos.":"Build your team against the enemies.",
+"Duplas, trios, quartetos e times.":"Duos, trios, quartets and teams.",
+"Inimigos, chefes e drops.":"Enemies, bosses and drops.",
+"Quem dá o dobro em quem.":"Who deals double to whom.",
+"Quem subiu e quem desceu.":"Who went up and who went down.",
+"Mande prints e correções.":"Send screenshots and fixes.",
+"Atalho: aperte a letra do canto de cada botão para abrir a aba.":"Shortcut: press the letter in each button's corner to open that tab.",
+"No topo da tier":"Top of the tier","Tier Geral, 1★, com as melhores traits.":"Overall tier, 1★, best traits.",
+"Achou um erro?":"Found a mistake?","Mande o print na aba":"Send the screenshot in the","ou chame no Discord":"tab or message on Discord",
+". Cada correção conferida entra no site.":". Every checked fix goes on the site.",
+"subiram":"went up","desceram":"went down","Maiores buffs":"Biggest buffs","Maiores nerfs":"Biggest nerfs",
+"Ver o Update Log completo →":"See the full Update Log →","Abrir a tier list →":"Open the tier list →"});
 function trText(s){const k=s.trim();if(!k)return null;if(EN[k]!==undefined)return EN[k];for(const [re,f] of PAT){const m=k.match(re);if(m){const r=f(m);if(r)return r}}return null}
 const I18N_ATTRS=["placeholder","title","aria-label","alt"];
 const TXT=new WeakMap();
@@ -1147,37 +1405,37 @@ new MutationObserver(ms=>{if(LANG!=="en"||I18N_BUSY)return;I18N_BUSY=true;ms.for
 
 
 const DB=[
- {"n":"Wood Sage","a":"Hashirama","r":"cosmic","el":"Nature","cl":"Support","role":"Suporte","icon":"wood-sage","b":{"hp":330.1,"dps":9.1,"ab":26.1,"cd":5,"heal":true,"healUnsure":true,"spd":16,"abn":"Wood Cells (cura a cada 5 s)","src":"card Lv 41 após o update (Executor)"},"ab":"Wood Clone: cria um clone de madeira mais fraco do próximo aliado do time. Recarrega 30 s depois que o clone cai; 4 s de conjuração.","pa":"Wood Cells: cura ele e os aliados próximos a cada 5 s. 1★: quando o clone cai, cura o resto do time (7.518 no card visto).","get":"Banner Wood Sage (Land of Ninjas), garantido em 10.000","note":"Coloque o seu maior dano logo à direita dele: o clone copia esse boneco (mais fraco que o original). Com 1★ o clone cura o time ao cair."},
- {"n":"Fire Devil","a":"","r":"cosmic","el":"Fire","cl":"Slayer","role":"Dano","icon":"fire-devil","b":{"hp":410,"dps":27.7,"ab":586,"cd":20,"spd":35,"dodge":30,"dodgeStar":50,"abn":"Flame Dash","src":"card Lv 30 sem trait após o update"},"ab":"Flame Dash: avança causando dano, recarga 20 s.","pa":"Afterimage: 30% de esquiva; quem erra o ataque nele leva Burn (114 em 6 s no Lv 30); anda 2× mais rápido. 1★: 50% de esquiva e teleporta até o alvo.","get":"Banner Fire Devil (Pirate Town), garantido em 10.000","note":"Maior dano/s do jogo depois do update e 30% de esquiva (50% com 1★). Ótimo alvo para o clone do Wood Sage e para o Honoured One."},
- {"n":"First King","a":"Gilgamesh","r":"cosmic","el":"Light","cl":"Marksman","role":"Dano","icon":"first-king","b":{"hp":325.2,"dps":25,"ab":410,"cd":36,"spd":16,"abn":"Feixe de Aniquilação","src":"card Lv 50 após o update (Draconic)"},"ab":"Feixe de Aniquilação: 3 golpes num inimigo + Queimadura Sagrada por 10 s, recarga 36 s, 11,8 s de conjuração.","pa":"Rei Arrogante: +50% de dano acima de 90% de vida. 1★: aliados acima de 90% de vida também dão +15% de dano (os dois acima de 90%).","get":"Destaque do banner inicial (Blue Planet)","note":"Dá +50% de dano com vida acima de 90%: precisa de cura constante (Water Goddess, Wood Sage). Com 1★ dá +15% ao time."},
- {"n":"Solo Hunter","a":"Sung Jin-Woo","r":"cosmic","el":"Dark","cl":"Slayer","role":"Dano","icon":"solo-hunter","b":{"hp":430,"dps":24,"ab":474,"cd":20,"spd":18,"abn":"Corte Sombrio","src":"Índice do jogo, Lv 1 (após o update)"},"ab":"Corte Sombrio: recarga 20 s. Invoca sombras que seguram dano.","pa":"Exército de Sombras: +2 sombras no máximo.","get":"Banner Solo Hunter (Curse City), garantido em 10.000","note":"Segunda maior vida e DPS entre os cósmicos. As sombras seguram golpes do boss. Bom com Lightspeed (bate muito no básico)."},
- {"n":"Awakened Sorcerer","a":"Gojo cósmico","r":"cosmic","el":"Light","cl":"Mage","role":"Dano","icon":"awakened-sorcerer","b":{"hp":305.2,"dps":14,"ab":675,"cd":30,"spd":16,"abn":"Domínio Infinito","src":"card Lv 49 após o update (trait Champion)"},"ab":"Domínio Infinito: atinge um inimigo com um golpe enorme, recarga 30 s.","pa":"Boundless: imune a todos os debuffs. 1★: escudos que ele quebra ficam quebrados +3 s.","get":"Evolução do Untouchable Sorcerer (100 Shattered Earring + 2,5M Gold)","note":"Imune a todo debuff e a Domínio Infinito virou um golpe único enorme: ótimo contra boss. Combina com Demônio Carmesim."},
- {"n":"Untouchable Sorcerer","a":"Gojo","r":"myth","el":"Light","cl":"Mage","role":"Dano","icon":"untouchable-sorcerer","b":{"hp":225,"dps":8.5,"ab":290,"cd":18,"cdStar":0.75,"spd":16,"abn":"Explosão Roxa","src":"Índice do jogo, Lv 1 (após o update)"},"ab":"Explosão Roxa: dano em área, recarga 18 s. Quebra escudos de boss.","pa":"Infinito: imune a atordoamento. 1★: −25% de recarga da habilidade.","get":"Banners de mapa, garantido em 400","note":"Explosão Roxa ficou 2× mais forte. Ainda é a peça mais barata para chegar no Awakened Sorcerer."},
- {"n":"Flame Pirate","a":"Ace","r":"myth","el":"Fire","cl":"Mage","role":"Dano","icon":"flame-pirate","b":{"hp":215.1,"dps":14,"ab":50.5,"cd":17,"spd":16,"abn":"Sol de Fogo (área)","src":"card Lv 50 2★ após o update (Honoured One)"},"ab":"Sol de Fogo: dano em área, recarga 17 s.","pa":"Devorador de Chamas: as habilidades aplicam Burn. 1★: +100% de dano de Burn do time.","get":"Banner Fire Devil (Pirate Town), garantido em 400","note":"Depois do nerf o Sol de Fogo dá pouco dano direto. Vale como suporte de Burn: com 1★ dá +100% de dano de Burn ao time."},
- {"n":"Sand Ninja","a":"Gaara","r":"myth","el":"Nature","cl":"Mage","role":"Suporte","icon":"sand-ninja","b":{"hp":209.8,"dps":13.9,"ab":167,"cd":18.5,"spd":16,"abn":"Sand Tomb (+Stun)","src":"card Lv 41 shiny 2★, Resistente III + Escaldante"},"ab":"Sand Tomb: dano em um alvo, recarga 18,5 s.","pa":"Sentinel Sand: a cada 10 s a areia bloqueia um golpe num aliado. 1★: a Sand Tomb atordoa por 3 s.","get":"Banner Wood Sage, garantido em 400","note":"Com 1★ a Sand Tomb atordoa por 3 s: abre o combo do Traitor Ninja e da trait Executor. A areia bloqueia um golpe a cada 10 s."},
- {"n":"Traitor Ninja","a":"Sasuke","r":"myth","el":"Spark","cl":"Slayer","role":"Dano","icon":"traitor-ninja","b":{"hp":288,"dps":16,"ab":270,"cd":18,"spd":18,"abn":"Lança de Raio","src":"Índice do jogo, Lv 1 (após o update)"},"ab":"Lança de Raio: recarga 18 s.","pa":"Olho Vidente: imune a Stun e Slow. 1★: a Lança de Raio tem +50% de chance de crítico contra alvo atordoado.","get":"Banner Wood Sage, garantido em 400","note":"Com 1★ tem +50% de chance de crítico na Lança de Raio contra alvo atordoado. Mira Certeira + Executor nele rendem muito."},
- {"n":"Lightning Assassin","a":"Killua","r":"myth","el":"Spark","cl":"Slayer","role":"Dano","icon":"lightning-assassin","b":{"hp":275,"dps":17.6,"ab":326,"cd":18,"spd":18,"abn":"Blitz","src":"2 cards Lv 50 2★ após o update (Honoured One +120%)"},"ab":"Blitz: recarga 18 s, deixa Energizado.","pa":"Lightning Reflexes: o ataque básico também acerta um segundo inimigo com 50% do dano (Chain Lightning). 1★: +50% de esquiva enquanto Energizado.","get":"Evolução do Young Assassin","note":"O básico acerta 2 inimigos (Chain Lightning). Precisa ficar Energizado (Sage Ninja 1★ ou Medical Ninja) para usar os 50% de esquiva do 1★."},
- {"n":"Sage Ninja","a":"Naruto","r":"myth","el":"Nature","cl":"Slayer","role":"Dano","icon":"sage-ninja","b":{"hp":288.6,"dps":18.8,"ab":510,"cd":27,"spd":18,"abn":"Shuriken de Vento","src":"card Lv 20 sem trait (após o update)"},"ab":"Shuriken de Vento: dano em área, recarga 27 s.","pa":"Sopro da Natureza: depois de 5 s sem levar dano de inimigo, a próxima Shuriken de Vento dá dano dobrado. 1★: a shuriken fortalecida deixa os aliados próximos Energizados por 5 s.","get":"Banner Wood Sage, garantido em 400","note":"Maior dano/s entre os míticos. Deixe ele atrás do tanque para não levar dano e manter a Shuriken de dano dobrado."},
- {"n":"Bounty Hunter","a":"Zoro","r":"myth","el":"Normal","cl":"Slayer","role":"Dano","icon":"bounty-hunter","b":{"hp":274.9,"dps":18,"ab":274,"cd":17,"spd":18,"abn":"Gale Cleave","src":"card Lv 30 sem trait (após o update)"},"ab":"Gale Cleave: recarga 17 s.","pa":"Vontade Inabalável: em vez de cair, luta com 1 de vida por 15 s; se for curado nesse tempo, sobrevive (1× a cada 5 min). 1★: o Gale Cleave aplica Bleed (3.816 em 6 s no card visto).","get":"Banner Fire Devil, garantido em 400","note":"Aguenta 15 s com 1 de vida: com cura nesse tempo ele sobrevive. Com 1★ aplica Bleed, que liga o Demon Fighter."},
- {"n":"Demon Fighter","a":"","r":"myth","el":"Dark","cl":"Slayer","role":"Dano","icon":"demon-fighter","b":{"hp":275,"dps":14,"ab":297,"cd":20,"abn":"Rajada Demoníaca","src":"Índice do jogo, Lv 1 (após o update)","spd":18},"ab":"Rajada Demoníaca: recarga 20 s.","pa":"Corpo Demoníaco: rouba 15% do dano causado como vida. 1★: +50% de dano contra alvos com Bleed.","get":"Banners de mapa","note":"Rouba 15% do dano como vida sempre. Com 1★ e um Bounty Hunter 1★ no time, dá +50% de dano."},
- {"n":"Awakened Ki Warrior","a":"Goku","r":"myth","el":"Nature","cl":"Slayer","role":"Dano","icon":"ki-warrior","b":{"hp":275,"dps":14,"ab":300,"cd":19.3,"spd":18,"abn":"Feixe de Ki","src":"Índice do jogo, Lv 1 (após o update)"},"ab":"Feixe de Ki: recarga 19,3 s.","pa":"Espírito de Luta: abaixo de 30% de vida, volta com a vida cheia (Segundo Fôlego, 1× a cada 5 min). 1★: depois de voltar, dá dano dobrado por 40 s (Zenkai).","get":"Evolução do Ki Warrior (missão)","note":"Volta com a vida cheia uma vez a cada 5 min. Com 1★ dá dano dobrado por 40 s depois de voltar."},
- {"n":"Water Hashira","a":"Tomioka","r":"myth","el":"Water","cl":"Vanguard","role":"Tanque","icon":"water-hashira","b":{"hp":623,"dps":8.8,"ab":0,"cd":20,"spd":14,"abn":"Water Shield (escudo no time 4,5 s)","src":"Índice do jogo, Lv 1 (após o update)"},"ab":"Water Shield: escudo no time todo por 4,5 s e apaga Burn; ele não ataca enquanto o escudo está ativo. 5 s de conjuração, recarga 20 s.","pa":"Still Waters: imune a Burn. 1★: o escudo também bloqueia golpes em área.","get":"Banner Fire Devil, garantido em 400","note":"Maior vida do jogo. O escudo protege o time inteiro por 4,5 s e apaga Burn, mas ele não ataca enquanto isso."},
- {"n":"Symbol of Peace","a":"All Might","r":"myth","el":"Normal","cl":"Vanguard","role":"Tanque","icon":"symbol-of-peace","b":{"hp":608,"dps":8.8,"ab":95,"cd":20,"spd":14,"abn":"Soco Acumulado","src":"Índice do jogo, Lv 1 (após o update)"},"ab":"Soco Acumulado: recarga 20 s.","pa":"Symbol of Peace: enquanto ele está de pé, o time todo (ele incluso) recebe −12% de dano. 1★: −22%.","get":"Banners de mapa","note":"Tanque de apoio: o time recebe −12% de dano (−22% com 1★) enquanto ele está de pé. Combina com Water Hashira."},
- {"n":"Water Goddess","a":"Aqua","r":"myth","el":"Light","cl":"Support","role":"Cura","icon":"water-goddess","b":{"hp":232.3,"dps":4.84,"ab":85,"cd":8,"heal":true,"spd":16,"abn":"Healing Tide (cura)","src":"cards Lv 44 1★ e Lv 47 2★ após o update"},"ab":"Healing Tide: cura o time, recarga 8 s.","pa":"Divine Aura: cura os aliados a cada 5 s. 1★: curas não podem ser bloqueadas.","get":"Banner do mapa 4","note":"Healing Tide cura o time a cada 8 s. É a cura principal para manter o First King acima de 90% de vida."},
- {"n":"Medical Ninja","a":"Tsunade","r":"leg","el":"Nature","cl":"Support","role":"Cura","icon":"medical-ninja","b":{"hp":157,"dps":3.2,"ab":225,"cd":16,"spd":16,"abn":"Jutsu de Cura (cura)","src":"Índice do jogo, Lv 1 (após o update)","heal":true},"ab":"Jutsu de Cura: cura, recarga 16 s.","pa":"","get":"Banners de mapa, garantido em 60","note":"Sem passiva, mas a cura ficou bem maior. Melhor cura até chegar na Water Goddess."},
- {"n":"Sniper","a":"","r":"leg","el":"Spark","cl":"Marksman","role":"Dano","icon":"sniper","b":{"hp":170,"dps":7.6,"ab":175,"cd":15,"spd":16,"abn":"Piercing Shot","src":"Índice do jogo, Lv 1 (após o update)"},"ab":"Piercing Shot: dano, recarga 15 s.","pa":"","get":"Banners de mapa, garantido em 60","note":"Sem passiva desde o update de 28/11."},
- {"n":"Ice Princess","a":"Rukia","r":"leg","el":"Water","cl":"Slayer","role":"Suporte","icon":"ice-princess","b":{"hp":204,"dps":11,"ab":160,"cd":15,"spd":18,"abn":"Espinhos de Gelo","src":"Índice do jogo, Lv 1 (após o update)"},"ab":"Espinhos de Gelo: dano, recarga 15 s.","pa":"","get":"Banners de mapa, garantido em 60","note":"Sem passiva desde o update de 28/11."},
- {"n":"Berserker","a":"Guts","r":"leg","el":"Fire","cl":"Vanguard","role":"Tanque","icon":"berserker","b":{"hp":442,"dps":6.3,"ab":0,"cd":20,"spd":14,"abn":"Raging Guard (escudo 10 s)","src":"Índice do jogo, Lv 1 (após o update)"},"ab":"Raging Guard: escudo de 10 s, recarga 20 s.","pa":"","get":"Banners de mapa, garantido em 60","note":"Tanque lendário mais fácil: escudo de 10 s a cada 20 s e 442 de vida base."},
- {"n":"Soulbreaker","a":"Ichigo","r":"leg","el":"Light","cl":"Slayer","role":"Dano","icon":"soulbreaker","b":{"hp":200,"dps":11,"ab":151,"cd":15,"spd":18,"abn":"Corte de Alma","src":"Índice do jogo, Lv 1 (após o update)"},"ab":"Corte de Alma: dano, recarga 15 s.","pa":"","get":"Boneco inicial","note":"Sem passiva desde o update de 28/11."},
- {"n":"Young Assassin","a":"Killua (base)","r":"leg","el":"Dark","cl":"Slayer","role":"Dano","icon":"young-assassin","b":{"hp":200,"dps":10,"ab":216,"cd":18,"spd":18,"abn":"Assassinar","src":"Índice do jogo, Lv 1 (após o update)"},"ab":"Assassinar: dano, recarga 18 s.","pa":"","get":"Banners de mapa","note":"Sem passiva desde o update de 28/11."},
- {"n":"Cursed Vessel","a":"Itadori","r":"leg","el":"Dark","cl":"Slayer","role":"Dano","icon":"cursed-vessel","b":{"hp":204,"dps":10,"ab":116,"cd":10,"spd":18,"abn":"Punho de Abalo","src":"Índice do jogo, Lv 1 (após o update)"},"ab":"Punho de Abalo: dano, recarga 10 s.","pa":"","get":"Boneco inicial","note":"Sem passiva desde o update de 28/11."},
- {"n":"Gum Gum Pirate","a":"Luffy","r":"leg","el":"Normal","cl":"Slayer","role":"Dano","icon":"gum-gum-pirate","b":{"hp":204,"dps":11,"ab":138,"cd":10,"spd":18,"abn":"Rajada Gum Gum","src":"Índice do jogo, Lv 1 (após o update)"},"ab":"Rajada Gum Gum: dano, recarga 10 s.","pa":"","get":"Boneco inicial","note":"Maior dano/s entre os lendários depois do update (recarga de 10 s)."},
- {"n":"Ki Warrior","a":"Goku (épico)","r":"epic","el":"Nature","cl":"Vanguard","role":"Tanque","icon":"ki-warrior-epic","b":{"hp":331,"dps":4,"ab":0,"cd":20,"spd":14,"abn":"Escudo de Ki (escudo 10 s)","src":"Índice do jogo, Lv 1 (após o update)"},"ab":"Escudo de Ki: escudo de 10 s, recarga 20 s.","pa":"","get":"Banners de mapa","note":"Sem passiva desde o update de 28/11."},
- {"n":"Fire Mage","a":"","r":"epic","el":"Fire","cl":"Mage","role":"Dano","icon":"fire-mage","b":{"hp":114,"dps":6.4,"ab":30,"cd":8,"spd":16,"abn":"Bola de Fogo (área)","src":"Índice do jogo, Lv 1 (após o update)"},"ab":"Bola de Fogo: dano, recarga 8 s. Dano em área.","pa":"","get":"Banners de mapa","note":"Sem passiva desde o update de 28/11."},
- {"n":"Priestess","a":"","r":"epic","el":"Light","cl":"Support","role":"Cura","icon":"priestess","b":{"hp":117,"dps":2,"ab":27,"cd":11,"spd":16,"abn":"Curar (cura)","src":"Índice do jogo, Lv 1 (após o update)","heal":true},"ab":"Curar: cura, recarga 11 s.","pa":"","get":"Banners de mapa","note":"Sem passiva desde o update de 28/11."},
- {"n":"Street Brawler","a":"","r":"rare","el":"Normal","cl":"Vanguard","role":"Tanque","icon":"street-brawler","b":{"hp":221,"dps":3.2,"ab":0,"cd":20,"spd":14,"abn":"Fortificar (escudo 10 s)","src":"Índice do jogo, Lv 1 (após o update)"},"ab":"Fortificar: escudo de 10 s, recarga 20 s.","pa":"","get":"Banners de mapa","note":"Sem passiva desde o update de 28/11."},
- {"n":"Swordsman","a":"","r":"rare","el":"Normal","cl":"Slayer","role":"Dano","icon":"swordsman","b":{"hp":100,"dps":5,"ab":39,"cd":10,"spd":18,"abn":"Corte Veloz","src":"Índice do jogo, Lv 1 (após o update)"},"ab":"Corte Veloz: dano, recarga 10 s.","pa":"","get":"Banners de mapa","note":"Sem passiva desde o update de 28/11."},
- {"n":"Elf Archer","a":"","r":"rare","el":"Nature","cl":"Marksman","role":"Dano","icon":"elf-archer","b":{"hp":81,"dps":4,"ab":53,"cd":12,"spd":16,"abn":"Chuva de Flechas","src":"Índice do jogo, Lv 1 (após o update)"},"ab":"Chuva de Flechas: dano, recarga 12 s.","pa":"","get":"Banners de mapa","note":"Sem passiva desde o update de 28/11."}
+ {"n":"Wood Sage","a":"Hashirama","r":"cosmic","el":"Nature","cl":"Support","role":"Suporte","icon":"wood-sage","b":{"hp":330,"dps":7.5,"ab":22,"cd":5,"heal":true,"spd":16,"abn":"Células de Madeira (cura a cada 5 s)","src":"Índice do jogo, Lv 1 (update 0.5)","cast":4,"tgt":"Aliados próximos","rng":"À distância"},"ab":"Clone de Madeira: cria um clone de madeira mais fraco do próximo aliado do time. Recarrega 30 s depois que o clone cai; 4 s de conjuração.","pa":"Células de Madeira: cura ele e os aliados próximos a cada 5 s (22 no Lv 1). 1★: quando o clone cai, cura o resto do time.","get":"Banner Wood Sage (Land of Ninjas), garantido em 10.000","note":"Coloque o seu maior dano logo à direita dele: o clone copia esse boneco (mais fraco que o original). Cura o time a cada 5 s e, com 1★, cura de novo quando o clone cai."},
+ {"n":"Fire Devil","a":"","r":"cosmic","el":"Fire","cl":"Slayer","role":"Dano","icon":"fire-devil","b":{"hp":409,"dps":20,"ab":450,"cd":20,"spd":35,"dodge":30,"dodgeStar":50,"abn":"Flame Dash","src":"Índice do jogo, Lv 1 (update 0.5)","cast":3.9,"hits":3,"tgt":"Um inimigo","rng":"Corpo a corpo"},"ab":"Flame Dash: teleporta até um inimigo, prende ele numa rajada de chamas e termina com um chute (3 golpes). Chefes não ficam presos. Recarga 20 s.","pa":"Afterimage: 30% de esquiva; quem erra o ataque nele leva Queimadura (6 em 6 s no Lv 1); anda 2× mais rápido. 1★: 50% de esquiva e teleporta até o alvo.","get":"Banner Fire Devil (Pirate Town), garantido em 10.000","note":"Maior dano/s entre os cósmicos e 30% de esquiva (50% com 1★). Ótimo alvo para o clone do Wood Sage e para o Honoured One."},
+ {"n":"First King","a":"Gilgamesh","r":"cosmic","el":"Light","cl":"Marksman","role":"Dano","icon":"first-king","b":{"hp":325,"dps":26,"ab":419,"cd":36,"spd":16,"abn":"Feixe de Aniquilação","src":"Índice do jogo, Lv 1 (update 0.5)","cast":11.8,"hits":3,"tgt":"Um inimigo","rng":"À distância"},"ab":"Feixe de Aniquilação: 3 golpes num inimigo (269) + Queimadura Sagrada por 10 s (150). Recarga 36 s, 11,8 s de conjuração.","pa":"Rei Arrogante: +50% de dano acima de 90% de vida. 1★: aliados acima de 90% de vida também dão +15% de dano (os dois acima de 90%).","get":"Destaque do banner inicial (Blue Planet)","note":"Maior ataque básico do jogo. Dá +50% de dano com vida acima de 90%: precisa de cura constante (Water Goddess, Wood Sage). Com 1★ dá +15% ao time."},
+ {"n":"Solo Hunter","a":"Sung Jin-Woo","r":"cosmic","el":"Dark","cl":"Slayer","role":"Dano","icon":"solo-hunter","b":{"hp":430,"dps":24,"ab":474,"cd":20,"spd":18,"abn":"Corte Sombrio","src":"Índice do jogo, Lv 1 (update 0.5)","cast":6.2,"hits":15,"tgt":"Um inimigo","rng":"Corpo a corpo"},"ab":"Corte Sombrio: atravessa um inimigo e prende ele numa rajada de sombras (15 golpes). Chefes não ficam presos. Recarga 20 s.","pa":"Exército de Sombras: cada inimigo que ele derrota vira um soldado das sombras que luta por 25 s (até 2). 1★: até 4 sombras.","get":"Banner Solo Hunter (Curse City), garantido em 10.000","note":"Maior vida entre os bonecos de dano. Nos mundos, os inimigos que ele mata viram sombras que lutam por ele (até 4 com 1★)."},
+ {"n":"Awakened Sorcerer","a":"Gojo cósmico","r":"cosmic","el":"Light","cl":"Mage","role":"Dano","icon":"awakened-sorcerer","b":{"hp":305,"dps":12,"ab":573,"cd":30,"spd":16,"abn":"Domínio Infinito","src":"Índice do jogo, Lv 1 (update 0.5)","cast":4.5,"hits":1,"tgt":"Um inimigo","rng":"À distância"},"ab":"Domínio Infinito: dispara uma esfera roxa num inimigo com um golpe enorme e esvazia a guarda dele de uma vez (Guard Shatter). Recarga 30 s.","pa":"Boundless: imune a todos os debuffs. 1★: a habilidade deixa o alvo Ferido (Wound) por 8 s.","get":"Evolução do Untouchable Sorcerer (100 Shattered Earring + 2,5M Gold)","note":"Imune a todo debuff e o Domínio Infinito quebra a guarda do chefe num golpe só. Melhor boneco para abrir o chefe na raid."},
+ {"n":"Untouchable Sorcerer","a":"Gojo","r":"myth","el":"Light","cl":"Mage","role":"Dano","icon":"untouchable-sorcerer","b":{"hp":225,"dps":8.5,"ab":290,"cd":18,"spd":16,"abn":"Explosão Roxa","src":"Índice do jogo, Lv 1 (update 0.5)","cast":4.5,"hits":1,"tgt":"Um inimigo","rng":"À distância"},"ab":"Explosão Roxa: teleporta e dispara uma esfera roxa num inimigo. Recarga 18 s.","pa":"Infinito: imune a atordoamento. 1★: a habilidade quebra a guarda 2× mais rápido.","get":"Banners de mapa, garantido em 400","note":"Explosão Roxa forte para um mítico. Com 1★ quebra a guarda do chefe 2× mais rápido. Peça mais barata para chegar no Awakened Sorcerer."},
+ {"n":"Flame Pirate","a":"Ace","r":"myth","el":"Fire","cl":"Mage","role":"Dano","icon":"flame-pirate","b":{"hp":215,"dps":12,"ab":45,"cd":17,"spd":16,"abn":"Sol de Fogo (área)","src":"Índice do jogo, Lv 1 (update 0.5)","cast":4.2,"hits":1,"tgt":"Área","rng":"À distância"},"ab":"Sol de Fogo: joga um mini sol no grupo de inimigos (45 em todos por perto). Recarga 17 s.","pa":"Devorador de Chamas: o Sol de Fogo deixa os inimigos com Queimadura (18 em 6 s no Lv 1). 1★: +100% de dano de Queimadura do time.","get":"Banner Fire Devil (Pirate Town), garantido em 400","note":"O Sol de Fogo dá pouco dano direto, mas acerta o grupo todo. Vale como suporte de Burn: com 1★ dobra o dano de Queimadura do time."},
+ {"n":"Sand Ninja","a":"Gaara","r":"myth","el":"Nature","cl":"Mage","role":"Suporte","icon":"sand-ninja","b":{"hp":220,"dps":13,"ab":232,"cd":18.5,"spd":16,"abn":"Tumba de Areia (+Stun com 1★)","src":"Índice do jogo, Lv 1 (update 0.5)","cast":4.6,"hits":1,"tgt":"Um inimigo","rng":"À distância"},"ab":"Tumba de Areia: envolve um inimigo distante em areia. Recarga 18,5 s.","pa":"Areia Sentinela: a cada 10 s a areia bloqueia um golpe num aliado. 1★: a Tumba de Areia atordoa por 3 s.","get":"Banner Wood Sage, garantido em 400","note":"Com 1★ a Tumba de Areia atordoa por 3 s: abre o combo do Traitor Ninja e da trait Executor. A areia bloqueia um golpe a cada 10 s."},
+ {"n":"Traitor Ninja","a":"Sasuke","r":"myth","el":"Spark","cl":"Slayer","role":"Dano","icon":"traitor-ninja","b":{"hp":288,"dps":16,"ab":270,"cd":18,"spd":18,"abn":"Lança de Raio","src":"Índice do jogo, Lv 1 (update 0.5)","cast":3,"hits":1,"tgt":"Um inimigo","rng":"Corpo a corpo"},"ab":"Lança de Raio: concentra raio na mão e avança no inimigo. Recarga 18 s.","pa":"Olho Vidente: imune a Stun e Slow. 1★: a Lança de Raio tem +50% de chance de crítico contra alvo atordoado.","get":"Banner Wood Sage, garantido em 400","note":"Com 1★ tem +50% de chance de crítico na Lança de Raio contra alvo atordoado. Mira Certeira + Executor nele rendem muito."},
+ {"n":"Lightning Assassin","a":"Killua","r":"myth","el":"Spark","cl":"Slayer","role":"Dano","icon":"lightning-assassin","b":{"hp":275,"dps":14,"ab":292,"cd":18,"spd":18,"abn":"Blitz","src":"Índice do jogo, Lv 1 (update 0.5)","cast":5.2,"hits":7,"tgt":"Um inimigo","rng":"Corpo a corpo"},"ab":"Blitz: avança com raios e acerta um inimigo várias vezes (7 golpes). Recarga 18 s.","pa":"Reflexos Relâmpago: o ataque básico também acerta um segundo inimigo com 50% do dano (Relâmpago em Cadeia). 1★: +50% de esquiva enquanto Energizado.","get":"Evolução do Young Assassin","note":"O básico acerta 2 inimigos. Precisa ficar Energizado (Sage Ninja 1★) para usar os 50% de esquiva do 1★."},
+ {"n":"Sage Ninja","a":"Naruto","r":"myth","el":"Nature","cl":"Slayer","role":"Dano","icon":"sage-ninja","b":{"hp":288,"dps":16,"ab":443,"cd":27,"spd":18,"abn":"Shuriken de Vento","src":"Índice do jogo, Lv 1 (update 0.5)","cast":6.8,"hits":1,"tgt":"Um inimigo","rng":"Corpo a corpo"},"ab":"Shuriken de Vento: cria dois clones, molda um shuriken gigante e arremessa no alvo. Recarga 27 s.","pa":"Sopro da Natureza: depois de 5 s sem levar dano de inimigo, a próxima Shuriken de Vento dá dano dobrado. 1★: a shuriken fortalecida deixa os aliados próximos Energizados por 5 s.","get":"Banner Wood Sage, garantido em 400","note":"Maior habilidade entre os míticos. Deixe ele atrás do tanque para não levar dano e manter a Shuriken com dano dobrado."},
+ {"n":"Bounty Hunter","a":"Zoro","r":"myth","el":"Normal","cl":"Slayer","role":"Dano","icon":"bounty-hunter","b":{"hp":275,"dps":14,"ab":238,"cd":17,"spd":18,"abn":"Corte do Vendaval","src":"Índice do jogo, Lv 1 (update 0.5)","cast":2.5,"hits":3,"tgt":"Um inimigo","rng":"Corpo a corpo"},"ab":"Corte do Vendaval: avança e corta um inimigo (3 golpes). Recarga 17 s.","pa":"Vontade Inabalável: em vez de cair, luta com 1 de vida por 15 s; se for curado nesse tempo, sobrevive (1× a cada 5 min). 1★: o Corte do Vendaval deixa Sangramento (174 em 6 s no Lv 1).","get":"Banner Fire Devil, garantido em 400","note":"Aguenta 15 s com 1 de vida: com cura nesse tempo ele sobrevive. Com 1★ aplica Sangramento, que liga o Demon Fighter."},
+ {"n":"Demon Fighter","a":"","r":"myth","el":"Dark","cl":"Slayer","role":"Dano","icon":"demon-fighter","b":{"hp":275,"dps":14,"ab":297,"cd":20,"abn":"Rajada Demoníaca","src":"Índice do jogo, Lv 1 (update 0.5)","spd":18,"cast":4,"hits":9,"tgt":"Um inimigo","rng":"Corpo a corpo"},"ab":"Rajada Demoníaca: rajada de socos num inimigo (9 golpes). Recarga 20 s.","pa":"Corpo Demoníaco: rouba 15% do dano causado como vida. 1★: +50% de dano contra alvos com Bleed.","get":"Banners de mapa","note":"Rouba 15% do dano como vida sempre. Com 1★ e um Bounty Hunter 1★ no time, dá +50% de dano."},
+ {"n":"Awakened Ki Warrior","a":"Goku","r":"myth","el":"Nature","cl":"Slayer","role":"Dano","icon":"ki-warrior","b":{"hp":275,"dps":14,"ab":300,"cd":19.3,"spd":18,"abn":"Feixe de Ki","src":"Índice do jogo, Lv 1 (update 0.5)","cast":4.8,"hits":7,"tgt":"Um inimigo","rng":"Corpo a corpo"},"ab":"Feixe de Ki: carrega e solta um feixe de ki em linha reta (7 golpes). Recarga 19,3 s.","pa":"Espírito de Luta: abaixo de 30% de vida, volta com a vida cheia (Segundo Fôlego, 1× a cada 5 min). 1★: depois de voltar, dá dano dobrado por 40 s (Zenkai).","get":"Evolução do Ki Warrior (missão)","note":"Volta com a vida cheia uma vez a cada 5 min. Com 1★ dá dano dobrado por 40 s depois de voltar."},
+ {"n":"Water Hashira","a":"Tomioka","r":"myth","el":"Water","cl":"Vanguard","role":"Tanque","icon":"water-hashira","b":{"hp":623,"dps":8.8,"ab":0,"cd":20,"spd":14,"abn":"Escudo de Água (escudo no time 4,5 s)","src":"Índice do jogo, Lv 1 (update 0.5)","cast":5,"tgt":"Time","rng":"À distância"},"ab":"Escudo de Água: escudo no time todo por 4,5 s e apaga as Queimaduras; ele não ataca enquanto o escudo está ativo. 5 s de conjuração, recarga 20 s.","pa":"Águas Calmas: imune a Queimadura. 1★: com o escudo ativo, o time não leva dano de ataques em área.","get":"Banner Fire Devil, garantido em 400","note":"Maior vida do jogo. O escudo protege o time inteiro por 4,5 s e apaga Burn, mas ele não ataca enquanto isso."},
+ {"n":"Symbol of Peace","a":"All Might","r":"myth","el":"Normal","cl":"Vanguard","role":"Tanque","icon":"symbol-of-peace","b":{"hp":608,"dps":8.8,"ab":95,"cd":20,"spd":14,"abn":"Soco Acumulado","src":"Índice do jogo, Lv 1 (update 0.5)","cast":5,"hits":1,"tgt":"Um inimigo","rng":"Corpo a corpo"},"ab":"Soco Acumulado: carrega e dá um soco enorme num inimigo. Recarga 20 s.","pa":"Symbol of Peace: enquanto ele está de pé, o time todo (ele incluso) recebe −12% de dano. 1★: −22%.","get":"Banners de mapa","note":"Tanque de apoio: o time recebe −12% de dano (−22% com 1★) enquanto ele está de pé. Combina com Water Hashira."},
+ {"n":"Water Goddess","a":"Aqua","r":"myth","el":"Light","cl":"Support","role":"Cura","icon":"water-goddess","b":{"hp":232,"dps":4,"ab":74,"cd":8,"heal":true,"spd":16,"abn":"Maré Curativa (cura)","src":"Índice do jogo, Lv 1 (update 0.5)","cast":3.5,"tgt":"Time","rng":"À distância"},"ab":"Maré Curativa: cura todos os aliados (ela inclusa). Recarga 8 s.","pa":"Aura Divina: nada bloqueia nem enfraquece as curas dela. 1★: as curas também removem todos os debuffs.","get":"Banner do mapa 4","note":"Maré Curativa cura o time todo a cada 8 s. É a cura principal para manter o First King acima de 90% de vida. Com 1★ limpa os debuffs do time."},
+ {"n":"Medical Ninja","a":"Tsunade","r":"leg","el":"Nature","cl":"Support","role":"Cura","icon":"medical-ninja","b":{"hp":157,"dps":3.2,"ab":225,"cd":16,"spd":16,"abn":"Jutsu de Cura (cura)","src":"Índice do jogo, Lv 1 (update 0.5)","heal":true,"cast":1.5,"tgt":"Aliado mais ferido","rng":"À distância"},"ab":"Jutsu de Cura: cura o aliado mais ferido (ele incluso). Recarga 16 s.","pa":"","get":"Banners de mapa, garantido em 60","note":"Sem passiva, mas a cura ficou bem maior. Melhor cura até chegar na Water Goddess."},
+ {"n":"Sniper","a":"","r":"leg","el":"Spark","cl":"Marksman","role":"Dano","icon":"sniper","b":{"hp":170,"dps":7.6,"ab":175,"cd":15,"spd":16,"abn":"Tiro Perfurante","src":"Índice do jogo, Lv 1 (update 0.5)","cast":1.3,"hits":1,"tgt":"Um inimigo","rng":"À distância"},"ab":"Tiro Perfurante: tiro forte num inimigo distante. Recarga 15 s.","pa":"","get":"Banners de mapa, garantido em 60","note":"Sem passiva desde o update 0.5."},
+ {"n":"Ice Princess","a":"Rukia","r":"leg","el":"Water","cl":"Slayer","role":"Suporte","icon":"ice-princess","b":{"hp":204,"dps":11,"ab":160,"cd":15,"spd":18,"abn":"Espinhos de Gelo","src":"Índice do jogo, Lv 1 (update 0.5)","cast":2.5,"hits":1,"tgt":"Um inimigo","rng":"Corpo a corpo"},"ab":"Espinhos de Gelo: dano, recarga 15 s.","pa":"","get":"Banners de mapa, garantido em 60","note":"Sem passiva desde o update 0.5."},
+ {"n":"Berserker","a":"Guts","r":"leg","el":"Fire","cl":"Vanguard","role":"Tanque","icon":"berserker","b":{"hp":442,"dps":6.3,"ab":0,"cd":20,"spd":14,"abn":"Raging Guard (escudo 10 s)","src":"Índice do jogo, Lv 1 (update 0.5)","cast":1,"tgt":"Si mesmo"},"ab":"Raging Guard: escudo de 10 s, recarga 20 s.","pa":"","get":"Banners de mapa, garantido em 60","note":"Tanque lendário mais fácil: escudo de 10 s a cada 20 s e 442 de vida base."},
+ {"n":"Soulbreaker","a":"Ichigo","r":"leg","el":"Light","cl":"Slayer","role":"Dano","icon":"soulbreaker","b":{"hp":200,"dps":11,"ab":151,"cd":15,"spd":18,"abn":"Corte de Alma","src":"Índice do jogo, Lv 1 (update 0.5)","cast":2.6,"hits":1,"tgt":"Um inimigo","rng":"À distância"},"ab":"Corte de Alma: dano, recarga 15 s.","pa":"","get":"Boneco inicial","note":"Sem passiva desde o update 0.5."},
+ {"n":"Young Assassin","a":"Killua (base)","r":"leg","el":"Dark","cl":"Slayer","role":"Dano","icon":"young-assassin","b":{"hp":200,"dps":10,"ab":216,"cd":18,"spd":18,"abn":"Assassinar","src":"Índice do jogo, Lv 1 (update 0.5)","cast":5.5,"hits":1,"tgt":"Um inimigo","rng":"Corpo a corpo"},"ab":"Assassinar: dano, recarga 18 s.","pa":"","get":"Banners de mapa","note":"Sem passiva desde o update 0.5."},
+ {"n":"Cursed Vessel","a":"Itadori","r":"leg","el":"Dark","cl":"Slayer","role":"Dano","icon":"cursed-vessel","b":{"hp":204,"dps":10,"ab":116,"cd":10,"spd":18,"abn":"Punho de Abalo","src":"Índice do jogo, Lv 1 (update 0.5)","cast":2.5,"hits":2,"tgt":"Um inimigo","rng":"Corpo a corpo"},"ab":"Punho de Abalo: dano, recarga 10 s.","pa":"","get":"Boneco inicial","note":"Sem passiva desde o update 0.5."},
+ {"n":"Gum Gum Pirate","a":"Luffy","r":"leg","el":"Normal","cl":"Slayer","role":"Dano","icon":"gum-gum-pirate","b":{"hp":204,"dps":11,"ab":138,"cd":10,"spd":18,"abn":"Rajada Gum Gum","src":"Índice do jogo, Lv 1 (update 0.5)","cast":4.4,"hits":13,"tgt":"Um inimigo","rng":"Corpo a corpo"},"ab":"Rajada Gum Gum: dano, recarga 10 s.","pa":"","get":"Boneco inicial","note":"Maior dano/s entre os lendários depois do update (recarga de 10 s)."},
+ {"n":"Ki Warrior","a":"Goku (épico)","r":"epic","el":"Nature","cl":"Vanguard","role":"Tanque","icon":"ki-warrior-epic","b":{"hp":331,"dps":4,"ab":0,"cd":20,"spd":14,"abn":"Escudo de Ki (escudo 10 s)","src":"Índice do jogo, Lv 1 (update 0.5)","cast":2,"tgt":"Si mesmo"},"ab":"Escudo de Ki: escudo de 10 s, recarga 20 s.","pa":"","get":"Banners de mapa","note":"Sem passiva desde o update 0.5."},
+ {"n":"Fire Mage","a":"","r":"epic","el":"Fire","cl":"Mage","role":"Dano","icon":"fire-mage","b":{"hp":114,"dps":6.4,"ab":30,"cd":8,"spd":16,"abn":"Bola de Fogo (área)","src":"Índice do jogo, Lv 1 (update 0.5)","cast":1.5,"hits":1,"tgt":"Área","rng":"À distância"},"ab":"Bola de Fogo: bola de fogo num inimigo que respinga no grupo (área). Recarga 8 s.","pa":"","get":"Banners de mapa","note":"Sem passiva desde o update 0.5."},
+ {"n":"Priestess","a":"","r":"epic","el":"Light","cl":"Support","role":"Cura","icon":"priestess","b":{"hp":117,"dps":2,"ab":27,"cd":11,"spd":16,"abn":"Curar (cura)","src":"Índice do jogo, Lv 1 (update 0.5)","heal":true,"cast":1.4,"tgt":"Time","rng":"À distância"},"ab":"Curar: cura todos os aliados (ela inclusa). Recarga 11 s.","pa":"","get":"Banners de mapa","note":"Sem passiva desde o update 0.5."},
+ {"n":"Street Brawler","a":"","r":"rare","el":"Normal","cl":"Vanguard","role":"Tanque","icon":"street-brawler","b":{"hp":221,"dps":3.2,"ab":0,"cd":20,"spd":14,"abn":"Fortificar (escudo 10 s)","src":"Índice do jogo, Lv 1 (update 0.5)","cast":0.6,"tgt":"Si mesmo"},"ab":"Fortificar: escudo de 10 s, recarga 20 s.","pa":"","get":"Banners de mapa","note":"Sem passiva desde o update 0.5."},
+ {"n":"Swordsman","a":"","r":"rare","el":"Normal","cl":"Slayer","role":"Dano","icon":"swordsman","b":{"hp":100,"dps":5,"ab":39,"cd":10,"spd":18,"abn":"Corte Veloz","src":"Índice do jogo, Lv 1 (update 0.5)","cast":2.5,"hits":1,"tgt":"Um inimigo","rng":"Corpo a corpo"},"ab":"Corte Veloz: dano, recarga 10 s.","pa":"","get":"Banners de mapa","note":"Sem passiva desde o update 0.5."},
+ {"n":"Elf Archer","a":"","r":"rare","el":"Nature","cl":"Marksman","role":"Dano","icon":"elf-archer","b":{"hp":81,"dps":4,"ab":53,"cd":12,"spd":16,"abn":"Chuva de Flechas","src":"Índice do jogo, Lv 1 (update 0.5)","cast":3.3,"hits":6,"tgt":"Um inimigo","rng":"À distância"},"ab":"Chuva de Flechas: dano, recarga 12 s.","pa":"","get":"Banners de mapa","note":"Sem passiva desde o update 0.5."}
 ];
 
 // ---------- elementos, mapas e inimigos ----------
@@ -1196,6 +1454,17 @@ const ENEMIES=[
  ["ninja","Fire Kunoichi","Fire"],["ninja","Fire Shinobi","Fire"],["ninja","Lightning Kunoichi","Spark"],["ninja","Lightning Shinobi","Spark"],["ninja","Sand Kunoichi","Nature"],["ninja","Sand Shinobi","Nature"],["ninja","Water Kunoichi","Water"],["ninja","Water Shinobi","Water"],["ninja","Fire Jonin","Fire"],["ninja","Lightning Jonin","Spark"],["ninja","Sand Jonin","Nature"],["ninja","Water Jonin","Water"],["ninja","Sealed Fire Master","Fire",1],["ninja","Sealed Lightning Master","Spark",1],["ninja","Sealed Sand Master","Nature",1],["ninja","Sealed Water Master","Water",1],["ninja","Snake Ninja","Nature",1],
  ["curse","Bound Spirit","Dark"],["curse","Cursed Spirit","Dark"],["curse","Vessel","Dark"],["curse","Weeping Bud","Dark"],["curse","Malformed Curse","Dark"],["curse","Veiled Spirit","Dark"],["curse","Veil Vessel","Dark"],["curse","Spirit User","Dark",1],["curse","Curse King","Dark",1]
 ].map(([m,n,el,boss])=>({m,n,el,boss:!!boss,img:"enemies/"+n.toLowerCase().replace(/[^a-z0-9]+/g,"-")+".webp"}));
+// drops (prints do jogo, update 0.5). kind: "kill" = abate no mundo (chance), "clear" = cada vitória no chefe, "chest" = baú do chefe
+const ITEMS={ki:["Fragmento de Ki","items/ki-fragment.png"],gold:["Ouro","items/gold.png"],tide:["Fruta da Maré","items/tide-fruit.png"],elem:["Fruta Elemental","items/elemental-fruit.png"],curse:["Fruta Amaldiçoada","items/cursed-fruit.png"],key:["Chave de Raid","items/raid-key.png"],gems:["Gemas","items/gems.png"],earring:["Brinco Quebrado","items/broken-earring.png"]};
+const DROPS={
+ "Alien Recruit":["kill",[["ki","0,1%"]]],"Alien Gunner":["kill",[["ki","0,1%"]]],"Alien Warrior":["kill",[["ki","0,1%"]]],"Alien Brute":["kill",[["ki","0,1%"]]],"Alien General":["kill",[["ki","0,1%"]]],
+ "Galactic Emperor":["clear",[["gold","550–950"],["tide","2–3"]]],
+ "Marine Captain":["clear",[["elem","3–4"],["gold","1.650–2.850"]]],
+ "Snake Ninja":["clear",[["curse","3–4"],["gold","4.950–8.550"]]],
+ "Veil Vessel":["kill",[["key","0,5%"]]],
+ "Spirit User":["chest",[["gems","100–200"],["earring","1–2"],["curse","6–10"],["gold","14.850–25.650"]]],
+ "Curse King":["clear",[["curse","6–13"],["gold","14.850–25.650"]]]
+};
 
 const TR={
  none:{n:"Sem trait"},
@@ -1261,9 +1530,9 @@ const TRAITS=[
   ["sorc1","Feiticeiro I","9,99%",[["+10% Poder de habilidade","ab"],["+10% Vel. de habilidade","spd"]],"",["Dano"]],["acc1","Preciso I","9,99%",[["+7% Crítico","crit"]],"",["Dano"]],
   ["agile1","Ágil I","9,99%",[["+5% Esquiva","dodge"],["+15% Vel. de movimento","spd"],["Energizado ao esquivar","sp"]],"",["Tanque"]],["genius1","Gênio I","9,99%",[["+50% XP por abate","farm"]],"",["Farm"]],["rich1","Rico I","9,99%",[["+5% Gold por abate","farm"]],"",["Farm"]]]}
 ];
-const TGUIDE=[["Dano","--atk",["honoured","champion","lightspeed","strong3","executioner"],"Honoured One no maior dano, Champion no segundo. Lightspeed em quem vive de ataque básico."],
- ["Tanque","--c-water",["giant","tough3","taunt"],"Giant ainda é a melhor (vida + poder + imune a Stun); Resistente III fica perto."],
- ["Suporte","--hp",["commander","supporter","concussive"],"Commander num suporte (só 1 conta). Apoiador em quem cura."],
+const TGUIDE=[["Dano","--atk",["lightspeed","honoured","boxer","champion","tactical"],"Lightspeed é a melhor para quase todo dano: dobra o poder e a velocidade do básico (4× o DPS do básico). Honoured One no maior dano; com 2★ junte Boxer ou Champion; Tático na raid."],
+ ["Tanque","--c-water",["champion","giant","tough3","taunt"],"Champion e Giant (vida + poder); Giant ainda deixa imune a Stun. Resistente III é a opção lendária."],
+ ["Suporte","--hp",["champion","commander","supporter"],"Champion aumenta a cura e a vida; com 2★ junte Commander (+30% no time, só 1 conta)."],
  ["Farm","--farm",["lucky","genius3","rich3"],"Não mudam status: servem para invocar, upar e juntar Gold."]];
 const TIERS=[["S+","--t-sp"],["S","--t-s"],["A","--t-a"],["B","--t-b"],["C","--t-c"]];
 const TL_OFF={
@@ -1277,111 +1546,118 @@ const TL_OFF={
 };
 const RAID_MAPS=["pirate","curse"];
 const TL_TIPS={
- geral:["Honoured One (+120%) no seu maior dano; só 1 por time.","Champion (+70%) no segundo maior dano.","Commander (+30% no time) num suporte, como Water Goddess.","Giant ou Resistente III no tanque.","Lightspeed em quem vive de ataque básico (Lightning Assassin, Solo Hunter)."],
- blue:["Todos os inimigos são Normal: nenhum elemento ajuda nem atrapalha. Vale o dano puro.","Honoured One e Champion nos dois maiores danos.","Forte III ou Draconic no resto do time de dano."],
- pirate:["Leve bonecos de Faísca: Traitor Ninja, Lightning Assassin e Sniper dão o dobro nos Marines.","Fogo leva o dobro: se usar o Fire Devil, conte com a esquiva dele e com o escudo do Water Hashira.","Lightspeed no Lightning Assassin: o básico acerta 2 alvos."],
- "pirate-raid":["Raid é contra chefe: Tático (+50% em chefes) vira a melhor trait lendária.","Sand Ninja 1★ com Concussivo atordoa o chefe e o Traitor Ninja 1★ ganha +50% de crítico.","Executor no Traitor Ninja: +30% contra atordoado.","Untouchable Sorcerer quebra o escudo do chefe; com o Awakened Sorcerer 1★ ele fica quebrado +3 s."],
+ geral:["Honoured One (+120%) no seu maior dano; só 1 por time.","Champion (+70%) no segundo maior dano.","Commander (+30% no time) num suporte, como Water Goddess.","Giant ou Resistente III no tanque.","Lightspeed é a melhor trait para quase todo boneco de dano: o básico dá 4× mais dano por segundo."],
+ blue:["Todos os inimigos são Normal: nenhum elemento ajuda nem atrapalha. Vale o dano puro.","Honoured One no Solo Hunter (maior dano/s) e Lightspeed no resto do time de dano.","Champion no tanque e no suporte: vida e poder juntos."],
+ pirate:["Leve bonecos de Faísca: Traitor Ninja, Lightning Assassin e Sniper dão o dobro nos Marines.","Fogo leva o dobro: se usar o Fire Devil, conte com a esquiva dele e com o escudo do Water Hashira.","Lightspeed no Lightning Assassin: o básico acerta 2 alvos e fica 4× mais forte."],
+ "pirate-raid":["Raid é contra chefe: Tático (+50% em chefes) vira a melhor trait lendária.","Sand Ninja 1★ com Concussivo atordoa o chefe e o Traitor Ninja 1★ ganha +50% de crítico.","Executor no Traitor Ninja: +30% contra atordoado.","Awakened Sorcerer esvazia a guarda do chefe num golpe; Untouchable Sorcerer 1★ quebra guarda 2× mais rápido."],
  ninja:["Cada ninja tem um elemento: leve um pouco de cada.","Fogo ganha dos ninjas de Areia e do Snake Ninja (Natureza): Fire Devil brilha aqui.","Luz, Trevas e Normal não levam dano extra de ninguém: Solo Hunter e Awakened Sorcerer são escolhas seguras."],
  curse:["Todos são Trevas: Luz dá o dobro, mas também leva o dobro.","Tanque com escudo (Water Hashira) e Symbol of Peace (−12% de dano no time) seguram o time de Luz.","Honoured One no Awakened Sorcerer ou no First King."],
  "curse-raid":["Os chefes são Trevas: Awakened Sorcerer e First King dão o dobro com golpes enormes num alvo só.","Tático (+50% em chefes) e Honoured One no maior dano de Luz.","Giant no Water Hashira e Symbol of Peace no time: os bonecos de Luz levam o dobro.","Mantenha a vida acima de 90% (Water Goddess + Wood Sage) para o bônus do First King."]
-};const WHY_X={"Awakened Ki Warrior":"Volta com a vida cheia e, com 1★, dá dano dobrado por 40 s.","Symbol of Peace":"O time recebe −12% de dano (−22% com 1★).","Sand Ninja":"Com 1★ atordoa por 3 s: abre o combo do Traitor Ninja.","Untouchable Sorcerer":"Quebra o escudo dos chefes.","Sniper":"Faísca: dá o dobro na Pirate Town."};
-const WHY={"Fire Devil":"Maior dano/s do jogo e 30–50% de esquiva.","Wood Sage":"Clona o melhor dano do time e cura a cada 5 s.","Solo Hunter":"Vida e DPS altíssimos; sombras seguram golpes.","Awakened Sorcerer":"Imune a debuffs e golpe único enorme contra boss.","First King":"+50% de dano com vida cheia; 1★ dá +15% ao time.","Water Hashira":"Maior vida e escudo para o time todo.","Water Goddess":"Healing Tide cura o time a cada 8 s.","Sage Ninja":"Maior dano/s entre os míticos.","Lightning Assassin":"Básico acerta 2 alvos; ótimo com Energizado.","Bounty Hunter":"Sobrevive 15 s com 1 de vida e aplica Bleed com 1★.","Traitor Ninja":"+50% de crítico contra atordoado com 1★.","Flame Pirate":"Nerfado: agora é suporte de Burn."};
+};const WHY_X={"Awakened Ki Warrior":"Volta com a vida cheia e, com 1★, dá dano dobrado por 40 s.","Symbol of Peace":"O time recebe −12% de dano (−22% com 1★).","Sand Ninja":"Com 1★ atordoa por 3 s: abre o combo do Traitor Ninja.","Untouchable Sorcerer":"Quebra a guarda dos chefes (2× mais rápido com 1★).","Sniper":"Faísca: dá o dobro na Pirate Town."};
+const WHY={"Fire Devil":"Muito dano/s e 30–50% de esquiva.","Wood Sage":"Clona o melhor dano do time e cura a cada 5 s.","Solo Hunter":"Maior dano/s do jogo e muita vida; inimigos mortos viram sombras.","Awakened Sorcerer":"Imune a debuffs e esvazia a guarda do chefe num golpe.","First King":"+50% de dano com vida cheia; 1★ dá +15% ao time.","Water Hashira":"Maior vida e escudo para o time todo.","Water Goddess":"Cura o time todo a cada 8 s; com 1★ tira os debuffs.","Sage Ninja":"Maior habilidade entre os míticos.","Lightning Assassin":"Básico acerta 2 alvos; ótimo com Energizado.","Bounty Hunter":"Sobrevive 15 s com 1 de vida e aplica Bleed com 1★.","Traitor Ninja":"+50% de crítico contra atordoado com 1★.","Flame Pirate":"Dano em área baixo; suporte de Queimadura."};
 const COMBOS=[
  // ---------------- DUPLAS ----------------
  {g:"dupla",c:"--c-spark",mode:"Todos",title:"Atordoa e crita",m:[["Sand Ninja",1,"concussive"],["Traitor Ninja",1,"deadeye","executioner"]],
   d:"O Sand Ninja atordoa e o Traitor Ninja crita muito mais em alvo atordoado.",
-  how:["Sand Ninja com 1★: a Sand Tomb atordoa o alvo por 3 s.","Traitor Ninja com 1★: a Lança de Raio ganha +50% de chance de crítico contra alvo atordoado.","Use a Lança logo depois da Sand Tomb, dentro dos 3 s.","Trait Mira Certeira no Traitor (+200% de dano crítico) e Executor (+30% contra atordoado). Concussivo no Sand Ninja dá um segundo atordoamento."]},
- {g:"dupla",c:"--c-dano",mode:"Todos",title:"Sangramento",m:[["Bounty Hunter",1,"barbed","draconic"],["Demon Fighter",1,"strong3","champion"]],
-  d:"O Bounty Hunter aplica Bleed e o Demon Fighter bate +50% em quem sangra.",
-  how:["Bounty Hunter com 1★: o Gale Cleave aplica Bleed em quem acerta.","Demon Fighter com 1★: +50% de dano contra alvos com Bleed, e ele ainda rouba 15% do dano como vida.","Farpado no Bounty Hunter aplica ainda mais Bleed (25% no básico); Draconic dá +100% no dano do Bleed.","Sem 1★ nos dois o combo não liga: o Bleed e o bônus contra Bleed só vêm com estrela."]},
- {g:"dupla",c:"--c-light",mode:"World",title:"Energizado",m:[["Sage Ninja",1,"sorc3"],["Lightning Assassin",1,"lightspeed"]],
+  how:["Sand Ninja com 1★: a Tumba de Areia atordoa o alvo por 3 s.","Traitor Ninja com 1★: a Lança de Raio ganha +50% de chance de crítico contra alvo atordoado.","Use a Lança logo depois da Tumba de Areia, dentro dos 3 s.","Mira Certeira no Traitor (+200% de dano crítico) e Executor (+30% contra atordoado). Concussivo no Sand Ninja dá um segundo atordoamento."]},
+ {g:"dupla",c:"--c-dano",mode:"Todos",title:"Sangramento",m:[["Bounty Hunter",1,"barbed","draconic"],["Demon Fighter",1,"lightspeed","champion"]],
+  d:"O Bounty Hunter deixa Sangramento e o Demon Fighter bate +50% em quem sangra.",
+  how:["Bounty Hunter com 1★: o Corte do Vendaval deixa Sangramento (174 em 6 s no Lv 1).","Demon Fighter com 1★: +50% de dano contra alvos sangrando, e ele rouba 15% do dano como vida.","Farpado no Bounty Hunter aplica Sangramento também no básico (25%); Draconic dá +100% no dano do Sangramento.","Sem 1★ nos dois o combo não liga: o Sangramento e o bônus contra ele só vêm com estrela."]},
+ {g:"dupla",c:"--c-light",mode:"World",title:"Energizado",m:[["Sage Ninja",1,"sorc3"],["Lightning Assassin",1,"agile3","lightspeed"]],
   d:"A Shuriken fortalecida do Sage Ninja energiza o Lightning Assassin, que ganha +50% de esquiva.",
-  how:["Sage Ninja: depois de 5 s sem levar dano, a próxima Shuriken de Vento dá dano dobrado.","Com 1★, essa Shuriken fortalecida deixa os aliados próximos Energizados por 5 s.","Lightning Assassin com 1★: +50% de esquiva enquanto Energizado.","Deixe o Sage Ninja longe da linha de frente para a Shuriken ficar sempre fortalecida."]},
+  how:["Sage Ninja: depois de 5 s sem levar dano, a próxima Shuriken de Vento dá dano dobrado.","Com 1★, essa Shuriken fortalecida deixa os aliados próximos Energizados por 5 s.","Lightning Assassin com 1★: +50% de esquiva enquanto Energizado.","Ágil III no Lightning Assassin também deixa ele Energizado quando esquiva: a esquiva se alimenta sozinha."]},
  {g:"dupla",c:"--c-cura",mode:"Todos",title:"Segunda chance",m:[["Bounty Hunter",0,"champion"],["Water Goddess",0,"commander"]],
   d:"O Bounty Hunter luta 15 s com 1 de vida; se for curado nesse tempo, sobrevive.",
-  how:["Quando o Bounty Hunter cairia, ele fica 15 s com 1 de vida (1× a cada 5 min).","A Healing Tide da Water Goddess cura o time a cada 8 s, então quase sempre pega ele dentro dos 15 s.","Funciona sem estrela. Com 1★ no Bounty Hunter ele ainda aplica Bleed."]},
- {g:"dupla",c:"--c-fire",mode:"World",title:"Burn do time",m:[["Flame Pirate",1,"searing","draconic"],["Fire Devil",0,"champion"]],
-  d:"O Flame Pirate dobra o dano de Burn do time; o Fire Devil queima quem erra golpe nele.",
-  how:["Flame Pirate: as habilidades dele aplicam Burn.","Com 1★: +100% de dano de Burn para o time todo.","Fire Devil: quem erra o ataque nele leva Burn (30% de esquiva, 50% com 1★).","Escaldante e Draconic aumentam ainda mais o Burn. Não use contra Água (Pirate Town): Fogo leva o dobro."]},
- {g:"dupla",c:"--c-dark",mode:"Todos",title:"Clone do melhor dano",m:[["Wood Sage",0,"commander"],["Fire Devil",0,"champion","lightspeed"]],
+  how:["Quando o Bounty Hunter cairia, ele fica 15 s com 1 de vida (1× a cada 5 min).","A Maré Curativa da Water Goddess cura o time todo a cada 8 s, então sempre pega ele dentro dos 15 s.","Nada bloqueia a cura dela, nem debuff de cura.","Sem Water Goddess: o Medical Ninja cura o aliado mais ferido, que vai ser o Bounty Hunter com 1 de vida."]},
+ {g:"dupla",c:"--c-fire",mode:"World",title:"Burn do time",m:[["Flame Pirate",1,"searing","draconic"],["Fire Devil",0,"agile3","lightspeed"]],
+  d:"O Flame Pirate dobra o dano de Queimadura do time; o Fire Devil queima quem erra golpe nele.",
+  how:["Flame Pirate: o Sol de Fogo acerta o grupo e deixa Queimadura.","Com 1★: +100% de dano de Queimadura para o time todo.","Fire Devil: quem erra o ataque nele leva Queimadura (30% de esquiva, 50% com 1★). Ágil III soma +20% de esquiva: mais erros, mais Queimadura.","Escaldante e Draconic aumentam ainda mais. Não use contra Água (Pirate Town): Fogo leva o dobro."]},
+ {g:"dupla",c:"--c-dark",mode:"Todos",title:"Clone do melhor dano",m:[["Wood Sage",0,"commander"],["Solo Hunter",0,"champion","lightspeed"]],
   d:"O Wood Sage clona o boneco à direita dele: coloque ali o seu maior dano.",
-  how:["O Wood Clone cria uma cópia mais fraca do próximo aliado do time (o da direita no Team Maker).","O clone volta 30 s depois de cair.","Com 1★, quando o clone cai ele cura o resto do time.","Hoje o maior dano/s é o Fire Devil; Solo Hunter e Sage Ninja também funcionam."]},
+  how:["O Clone de Madeira cria uma cópia mais fraca do próximo aliado do time (o da direita no Team Maker).","O clone volta 30 s depois de cair.","Com 1★, quando o clone cai ele cura o resto do time.","Hoje o maior dano/s é o Solo Hunter; First King e Fire Devil vêm logo atrás."]},
  {g:"dupla",c:"--c-water",mode:"Todos",title:"Muralha",m:[["Water Hashira",1,"giant","tough3"],["Symbol of Peace",1,"taunt","champion"]],
   d:"Escudo no time todo e redução de dano para todos.",
-  how:["Water Hashira: escudo em todo o time por 4,5 s a cada 20 s, que também apaga Burn.","Com 1★ o escudo bloqueia golpes em área.","Symbol of Peace: enquanto ele está de pé, o time recebe −12% de dano (−22% com 1★).","Provocar no Symbol of Peace puxa os inimigos para ele."]},
- {g:"dupla",c:"--c-light",mode:"Raid",title:"Quebra-escudo",m:[["Untouchable Sorcerer",0,"sorc3","tactical"],["Awakened Sorcerer",1,"crimson","tactical"]],
-  d:"Um quebra o escudo do chefe, o outro mantém quebrado e bate forte.",
-  how:["A Explosão Roxa do Untouchable Sorcerer quebra o escudo dos chefes (com 1★ recarrega 25% mais rápido).","Awakened Sorcerer com 1★: escudos que ele quebra ficam quebrados por +3 s.","Use o Domínio Infinito logo depois que o escudo cair.","Tático (+50% em chefes) nos dois."]},
- {g:"dupla",c:"--c-nature",mode:"Todos",title:"Sobreviventes",m:[["Awakened Ki Warrior",1,"strong3"],["Water Goddess",0,"commander"]],
+  how:["Water Hashira: escudo em todo o time por 4,5 s a cada 20 s, que também apaga Queimadura. Ele não ataca enquanto o escudo está ativo.","Com 1★, com o escudo ativo o time não leva dano de ataques em área.","Symbol of Peace: enquanto ele está de pé, o time recebe −12% de dano (−22% com 1★).","Provocar no Symbol of Peace puxa os inimigos para ele."]},
+ {g:"dupla",c:"--c-light",mode:"Raid",title:"Quebra-guarda",m:[["Untouchable Sorcerer",1,"sorc3","tactical"],["Awakened Sorcerer",0,"lightspeed","tactical"]],
+  d:"Os dois Gojos tiram a guarda do chefe rápido e abrem a janela de dano.",
+  how:["Awakened Sorcerer: o Domínio Infinito esvazia a guarda do alvo num golpe só (Guard Shatter). Funciona sem estrela.","Untouchable Sorcerer com 1★: a Explosão Roxa quebra guarda 2× mais rápido.","Use a Explosão Roxa quando o Domínio estiver recarregando, para a guarda não voltar.","Awakened Sorcerer com 1★ ainda deixa o alvo Ferido por 8 s. Tático (+50% em chefes) nos dois."]},
+ {g:"dupla",c:"--c-nature",mode:"Todos",title:"Sobreviventes",m:[["Awakened Ki Warrior",1,"lightspeed"],["Water Goddess",0,"commander"]],
   d:"O Awakened Ki Warrior volta com a vida cheia e dá dano dobrado por 40 s.",
-  how:["Abaixo de 30% de vida, o Awakened Ki Warrior volta com a vida cheia (1× a cada 5 min).","Com 1★, depois de voltar ele dá dano dobrado por 40 s.","A cura da Water Goddess mantém ele vivo durante esses 40 s."]},
- {g:"dupla",c:"--c-light",mode:"Todos",title:"Rei de vida cheia",m:[["First King",0,"champion"],["Water Goddess",0,"commander"]],
+  how:["Abaixo de 30% de vida, o Awakened Ki Warrior volta com a vida cheia (1× a cada 5 min).","Com 1★, depois de voltar ele dá dano dobrado por 40 s (Zenkai).","A cura da Water Goddess mantém ele vivo durante esses 40 s."]},
+ {g:"dupla",c:"--c-light",mode:"Todos",title:"Rei de vida cheia",m:[["First King",0,"lightspeed","champion"],["Water Goddess",0,"commander"]],
   d:"O First King dá +50% de dano acima de 90% de vida; a cura mantém ele lá.",
-  how:["First King: +50% de dano enquanto está acima de 90% de vida.","Com 1★: aliados acima de 90% de vida também dão +15% de dano.","A Healing Tide (a cada 8 s) e a aura (a cada 5 s) da Water Goddess seguram a vida dele alta."]},
- {g:"dupla",c:"--c-water",mode:"Todos",title:"Shuriken protegida",m:[["Sage Ninja",0,"champion","sorc3"],["Water Hashira",0,"giant"]],
-  d:"Com escudo, o Sage Ninja fica sem levar dano e a Shuriken sai sempre dobrada.",
+  how:["First King: +50% de dano enquanto está com 90% de vida ou mais.","Com 1★: aliados acima de 90% de vida também dão +15% de dano.","A Maré Curativa da Water Goddess cura o time todo a cada 8 s e segura a vida dele alta."]},
+ {g:"dupla",c:"--c-water",mode:"Todos",title:"Shuriken protegida",m:[["Sage Ninja",0,"lightspeed","sorc3"],["Water Hashira",0,"giant"]],
+  d:"Com escudo, o Sage Ninja fica sem levar dano e a Shuriken sai dobrada.",
   how:["A Shuriken de Vento só dobra depois de 5 s sem o Sage Ninja levar dano.","O escudo do Water Hashira (4,5 s a cada 20 s) segura esse dano.","O Sand Ninja também ajuda: a areia bloqueia um golpe num aliado a cada 10 s."]},
+ {g:"dupla",c:"--c-dark",mode:"World",title:"Exército de sombras",m:[["Solo Hunter",1,"lightspeed","champion"],["Flame Pirate",0,"sorc3"]],
+  d:"O Sol de Fogo enfraquece o grupo e cada inimigo que o Solo Hunter mata vira uma sombra.",
+  how:["Solo Hunter: cada inimigo que ele derrota vira um soldado das sombras por 25 s (até 2; até 4 com 1★).","O Sol de Fogo do Flame Pirate acerta o grupo todo, então o Solo Hunter finaliza vários seguidos.","Funciona nos mundos. Na raid quase não nasce sombra: só tem o chefe."]},
  // ---------------- TRIOS ----------------
- {g:"trio",c:"--c-light",mode:"Todos",title:"Vida sempre cheia",m:[["First King",1,"champion","tactical"],["Water Goddess",0,"commander"],["Wood Sage",1]],
+ {g:"trio",c:"--c-light",mode:"Todos",title:"Vida sempre cheia",m:[["First King",1,"lightspeed","tactical"],["Water Goddess",0,"commander"],["Wood Sage",1]],
   d:"Duas curas mantêm o First King e o time acima de 90% de vida.",
-  how:["First King: +50% de dano acima de 90% de vida; com 1★, o time também ganha +15%.","Water Goddess cura a cada 8 s e o Wood Sage a cada 5 s.","Com 1★, quando o clone do Wood Sage cai, ele cura o time."]},
+  how:["First King: +50% de dano acima de 90% de vida; com 1★, o time também ganha +15%.","Water Goddess cura o time a cada 8 s e o Wood Sage a cada 5 s.","Com 1★, quando o clone do Wood Sage cai, ele cura o time."]},
  {g:"trio",c:"--c-spark",mode:"Todos",title:"Execução",m:[["Sand Ninja",1,"concussive"],["Traitor Ninja",1,"deadeye","executioner"],["Lightning Assassin",0,"lightspeed","executioner"]],
   d:"Um atordoa, dois aproveitam o atordoamento.",
   how:["Sand Ninja 1★ atordoa por 3 s; Concussivo dá mais um atordoamento.","Traitor Ninja 1★: +50% de crítico em atordoado.","Executor no Traitor e no Lightning Assassin: +30% de dano contra atordoado.","O básico do Lightning Assassin acerta 2 alvos, ótimo em grupo."]},
- {g:"trio",c:"--c-dano",mode:"Todos",title:"Sangue e cura",m:[["Bounty Hunter",1,"barbed"],["Demon Fighter",1,"strong3"],["Water Goddess",0,"commander"]],
-  d:"Bleed, dano extra contra Bleed e cura para os dois aguentarem.",
-  how:["Bounty Hunter 1★ aplica Bleed; Demon Fighter 1★ bate +50% em quem sangra.","Demon Fighter rouba 15% do dano como vida.","Se o Bounty Hunter cair, a cura da Water Goddess salva ele nos 15 s."]},
- {g:"trio",c:"--c-light",mode:"Raid",title:"Chefe sem defesa",m:[["Sand Ninja",1,"concussive","tactical"],["Untouchable Sorcerer",0,"tactical"],["Awakened Sorcerer",1,"crimson","tactical"]],
-  d:"Atordoa o chefe, quebra o escudo e solta o golpe enorme.",
-  how:["Untouchable Sorcerer quebra o escudo do chefe; Awakened Sorcerer 1★ mantém quebrado +3 s.","Sand Ninja 1★ atordoa o chefe por 3 s.","Domínio Infinito do Awakened Sorcerer na janela sem escudo. Tático em todos."]},
+ {g:"trio",c:"--c-dano",mode:"Todos",title:"Sangue e cura",m:[["Bounty Hunter",1,"barbed"],["Demon Fighter",1,"lightspeed"],["Water Goddess",0,"commander"]],
+  d:"Sangramento, dano extra contra Sangramento e cura para os dois aguentarem.",
+  how:["Bounty Hunter 1★ deixa Sangramento; Demon Fighter 1★ bate +50% em quem sangra.","Demon Fighter rouba 15% do dano como vida.","Se o Bounty Hunter cair, a cura da Water Goddess salva ele nos 15 s."]},
+ {g:"trio",c:"--c-light",mode:"Raid",title:"Chefe sem defesa",m:[["Sand Ninja",1,"concussive","tactical"],["Untouchable Sorcerer",1,"tactical"],["Awakened Sorcerer",0,"lightspeed","tactical"]],
+  d:"Atordoa o chefe, tira a guarda e solta o golpe enorme.",
+  how:["Awakened Sorcerer esvazia a guarda do chefe num golpe; Untouchable Sorcerer 1★ quebra guarda 2× mais rápido.","Sand Ninja 1★ atordoa o chefe por 3 s.","Bata com tudo enquanto o chefe está sem guarda. Tático em todos."]},
  {g:"trio",c:"--c-fire",mode:"World",title:"Burn total",m:[["Flame Pirate",1,"searing","draconic"],["Fire Devil",0,"draconic"],["First King",0,"draconic"]],
-  d:"Três fontes de Burn com o dano de Burn dobrado.",
-  how:["Flame Pirate aplica Burn com as habilidades; com 1★ o Burn do time dá +100%.","Fire Devil queima quem erra golpe nele.","O Feixe de Aniquilação do First King deixa Queimadura Sagrada por 10 s.","Draconic (+100% de dano ao longo do tempo) em todos."]},
- {g:"trio",c:"--c-spark",mode:"World",title:"Energia protegida",m:[["Sage Ninja",1,"sorc3"],["Lightning Assassin",1,"lightspeed"],["Water Hashira",0,"giant"]],
+  d:"Três fontes de Queimadura com o dano de Queimadura dobrado.",
+  how:["O Sol de Fogo do Flame Pirate deixa Queimadura no grupo; com 1★ a Queimadura do time dá +100%.","Fire Devil queima quem erra golpe nele.","O Feixe de Aniquilação do First King deixa Queimadura Sagrada por 10 s (150 no Lv 1).","Draconic (+100% de dano ao longo do tempo) em todos."]},
+ {g:"trio",c:"--c-spark",mode:"World",title:"Energia protegida",m:[["Sage Ninja",1,"sorc3"],["Lightning Assassin",1,"agile3"],["Water Hashira",0,"giant"]],
   d:"O escudo protege o Sage Ninja, que energiza o Lightning Assassin.",
-  how:["Escudo do Water Hashira deixa o Sage Ninja sem levar dano.","Shuriken fortalecida (dobrada) energiza os aliados com 1★.","Lightning Assassin 1★ ganha +50% de esquiva energizado."]},
+  how:["O escudo do Water Hashira deixa o Sage Ninja sem levar dano.","A Shuriken fortalecida (dobrada) energiza os aliados com 1★.","Lightning Assassin 1★ ganha +50% de esquiva energizado; Ágil III energiza ele de novo a cada esquiva."]},
+ {g:"trio",c:"--c-cura",mode:"Raid",title:"Time limpo",m:[["Water Goddess",1,"commander"],["Water Hashira",0,"giant"],["First King",0,"lightspeed","tactical"]],
+  d:"Cura que tira debuffs, escudo que apaga Queimadura e o First King sempre cheio.",
+  how:["Water Goddess com 1★: as curas removem todos os debuffs do time.","Water Hashira: o escudo apaga Queimaduras e ele é imune a Queimadura.","Com o time limpo e curado, o First King fica acima de 90% e mantém +50% de dano."]},
  // ---------------- QUARTETOS ----------------
- {g:"quarteto",c:"--c-water",mode:"Todos",title:"Fortaleza",m:[["Water Hashira",1,"giant","tough3"],["Symbol of Peace",1,"taunt"],["Water Goddess",0,"commander"],["First King",1,"champion","tactical"]],
+ {g:"quarteto",c:"--c-water",mode:"Todos",title:"Fortaleza",m:[["Water Hashira",1,"giant","tough3"],["Symbol of Peace",1,"taunt"],["Water Goddess",0,"commander"],["First King",1,"lightspeed","tactical"]],
   d:"Escudo, redução de dano e cura para o First King nunca sair de 90%.",
-  how:["Water Hashira 1★: escudo no time que bloqueia até golpes em área.","Symbol of Peace 1★: o time recebe −22% de dano.","Water Goddess cura o time; o First King fica com +50% e dá +15% ao time com 1★."]},
- {g:"quarteto",c:"--c-nature",mode:"Todos",title:"Vila Ninja",m:[["Sand Ninja",1,"concussive"],["Traitor Ninja",1,"deadeye","executioner"],["Sage Ninja",1,"sorc3"],["Lightning Assassin",1,"lightspeed"]],
+  how:["Water Hashira 1★: com o escudo ativo o time não leva dano em área.","Symbol of Peace 1★: o time recebe −22% de dano.","Water Goddess cura o time; o First King fica com +50% e dá +15% ao time com 1★."]},
+ {g:"quarteto",c:"--c-nature",mode:"Todos",title:"Vila Ninja",m:[["Sand Ninja",1,"concussive"],["Traitor Ninja",1,"deadeye","executioner"],["Sage Ninja",1,"sorc3"],["Lightning Assassin",1,"agile3"]],
   d:"Todos os ninjas míticos: atordoamento para crítico e energia para esquiva.",
   how:["Sand Ninja 1★ atordoa; Traitor Ninja 1★ crita +50% em atordoado.","Sage Ninja 1★ energiza; Lightning Assassin 1★ ganha +50% de esquiva.","A areia do Sand Ninja bloqueia um golpe a cada 10 s, ajudando o Sage Ninja a ficar sem dano.","Não tem cura: em modos difíceis troque um deles pela Water Goddess."]},
- {g:"quarteto",c:"--c-dano",mode:"Todos",title:"Sangue protegido",m:[["Bounty Hunter",1,"barbed"],["Demon Fighter",1,"strong3"],["Water Goddess",0,"commander"],["Symbol of Peace",1,"taunt"]],
-  d:"O combo de Bleed com tanque e cura.",
-  how:["Bounty Hunter 1★ aplica Bleed; Demon Fighter 1★ dá +50% em quem sangra.","Symbol of Peace puxa os inimigos (Provocar) e reduz o dano do time.","Water Goddess segura o Last Stand do Bounty Hunter."]},
- {g:"quarteto",c:"--c-fire",mode:"World",title:"Clone de fogo",m:[["Wood Sage",1,"commander"],["Fire Devil",1,"champion","lightspeed"],["Flame Pirate",1,"searing"],["Water Hashira",0,"giant"]],
-  d:"Wood Sage clona o Fire Devil e o Flame Pirate dobra o Burn dos dois.",
-  how:["Coloque o Fire Devil logo à direita do Wood Sage.","Fire Devil 1★: 50% de esquiva e queima quem erra.","Flame Pirate 1★ dá +100% de Burn ao time; o escudo do Water Hashira apaga o Burn dos inimigos no seu time."]},
+ {g:"quarteto",c:"--c-dano",mode:"Todos",title:"Sangue protegido",m:[["Bounty Hunter",1,"barbed"],["Demon Fighter",1,"lightspeed"],["Water Goddess",0,"commander"],["Symbol of Peace",1,"taunt"]],
+  d:"O combo de Sangramento com tanque e cura.",
+  how:["Bounty Hunter 1★ deixa Sangramento; Demon Fighter 1★ dá +50% em quem sangra.","Symbol of Peace puxa os inimigos (Provocar) e reduz o dano do time.","Water Goddess salva a Última Resistência do Bounty Hunter."]},
+ {g:"quarteto",c:"--c-fire",mode:"World",title:"Clone de fogo",m:[["Wood Sage",1,"commander"],["Fire Devil",1,"agile3","lightspeed"],["Flame Pirate",1,"searing"],["Water Hashira",0,"giant"]],
+  d:"O Wood Sage clona o Fire Devil e o Flame Pirate dobra a Queimadura dos dois.",
+  how:["Coloque o Fire Devil logo à direita do Wood Sage.","Fire Devil 1★: 50% de esquiva (70% com Ágil III) e queima quem erra.","Flame Pirate 1★ dá +100% de Queimadura ao time; o escudo do Water Hashira apaga a Queimadura que os inimigos põem no seu time."]},
  // ---------------- TIMES ----------------
- {g:"time",c:"--r-cosmic",mode:"Raid",title:"Time de raid (cósmicos)",m:[["Water Hashira",1,"giant","tough3"],["Wood Sage",1,"commander"],["Fire Devil",1,"honoured","tactical"],["Awakened Sorcerer",1,"crimson","tactical"],["Water Goddess",1,"champion"]],
-  d:"Tanque com escudo, Wood Sage clonando o Fire Devil, Awakened Sorcerer para o chefe e cura.",
-  how:["Ordem no time: Water Hashira, Wood Sage, Fire Devil (o clone), Awakened Sorcerer, Water Goddess.","Honoured One no Fire Devil; Tático nos dois de dano para o chefe.","Commander no Wood Sage: o time todo ganha +30%."]},
- {g:"time",c:"--c-normal",mode:"World",title:"Blue Planet (inimigos Normal)",m:[["Water Hashira",0,"giant"],["Wood Sage",0,"commander"],["Fire Devil",0,"honoured","strong3"],["Solo Hunter",0,"champion","lightspeed"],["Water Goddess",0,"champion"]],
+ {g:"time",c:"--r-cosmic",mode:"Raid",title:"Time de raid (cósmicos)",m:[["Water Hashira",1,"giant","tough3"],["Wood Sage",1,"commander"],["Solo Hunter",1,"honoured","tactical"],["Awakened Sorcerer",0,"lightspeed","tactical"],["First King",1,"lightspeed","tactical"]],
+  d:"Tanque com escudo, Wood Sage clonando o Solo Hunter, Awakened Sorcerer tirando a guarda e First King de dano.",
+  how:["Ordem no time: Water Hashira, Wood Sage, Solo Hunter (o clone), Awakened Sorcerer, First King.","O Wood Sage cura o time a cada 5 s, o que ajuda o First King a ficar acima de 90%.","Honoured One no Solo Hunter; Tático nos de dano para o chefe; Commander no Wood Sage (+30% no time)."]},
+ {g:"time",c:"--c-normal",mode:"World",title:"Blue Planet (inimigos Normal)",m:[["Water Hashira",0,"giant"],["Wood Sage",0,"commander"],["Solo Hunter",0,"honoured","lightspeed"],["First King",0,"lightspeed"],["Fire Devil",0,"lightspeed"]],
   d:"Nenhum elemento tem vantagem contra Normal: vale o maior dano puro.",
-  how:["Fire Devil e Solo Hunter são os maiores danos/s.","Wood Sage clona o Fire Devil.","Funciona sem estrelas; com 2★ entra a 2ª trait."]},
- {g:"time",c:"--c-water",mode:"World",title:"Pirate Town (inimigos de Água)",m:[["Water Hashira",1,"giant"],["Traitor Ninja",1,"champion","executioner"],["Lightning Assassin",1,"lightspeed"],["Sand Ninja",1,"concussive"],["Water Goddess",0,"commander"]],
+  how:["Solo Hunter, First King e Fire Devil são os maiores danos/s.","Wood Sage clona o Solo Hunter e cura o time a cada 5 s.","Funciona sem estrelas; com 2★ entra a 2ª trait."]},
+ {g:"time",c:"--c-water",mode:"World",title:"Pirate Town (inimigos de Água)",m:[["Water Hashira",1,"giant"],["Traitor Ninja",1,"lightspeed","executioner"],["Lightning Assassin",1,"lightspeed"],["Sand Ninja",1,"concussive"],["Water Goddess",0,"commander"]],
   d:"Quase todos os Marines são Água: Faísca dá o dobro.",
   how:["Traitor Ninja e Lightning Assassin são Faísca: ×2 nos Marines.","Sand Ninja 1★ atordoa para o Traitor critar.","Evite Fogo: leva o dobro dos Marines."]},
- {g:"time",c:"--c-spark",mode:"Raid",title:"Raid Pirate Town",m:[["Water Hashira",1,"giant","tough3"],["Sand Ninja",1,"concussive","tactical"],["Traitor Ninja",1,"honoured","executioner"],["Lightning Assassin",1,"champion","tactical"],["Water Goddess",1,"commander"]],
+ {g:"time",c:"--c-spark",mode:"Raid",title:"Raid Pirate Town",m:[["Water Hashira",1,"giant","tough3"],["Sand Ninja",1,"concussive","tactical"],["Traitor Ninja",1,"honoured","tactical"],["Lightning Assassin",1,"lightspeed","tactical"],["Water Goddess",1,"commander"]],
   d:"Chefes de Água: Faísca dá o dobro, Sand Ninja atordoa o chefe.",
-  how:["Sand Ninja 1★ atordoa o chefe 3 s; Traitor Ninja 1★ crita +50% nele.","Tático (+50% em chefes) nos de dano.","Honoured One no Traitor Ninja."]},
- {g:"time",c:"--c-nature",mode:"World",title:"Land of Ninjas (elementos variados)",m:[["Water Hashira",0,"giant"],["Wood Sage",0,"commander"],["Fire Devil",0,"honoured"],["Traitor Ninja",0,"champion"],["Sage Ninja",0,"sorc3"]],
+  how:["Sand Ninja 1★ atordoa o chefe 3 s; Traitor Ninja 1★ crita +50% nele.","Tático (+50% em chefes) nos de dano.","Honoured One no Traitor Ninja. Water Goddess 1★ limpa os debuffs do time."]},
+ {g:"time",c:"--c-nature",mode:"World",title:"Land of Ninjas (elementos variados)",m:[["Water Hashira",0,"giant"],["Wood Sage",0,"commander"],["Fire Devil",0,"honoured","lightspeed"],["Traitor Ninja",0,"lightspeed"],["Sage Ninja",0,"lightspeed"]],
   d:"Cada ninja tem um elemento: leve um de cada para responder.",
   how:["Fire Devil ganha dos ninjas de Areia e do Snake Ninja (Natureza).","Traitor Ninja ganha dos de Água; Sage Ninja dos de Faísca; Water Hashira dos de Fogo.","Wood Sage clona o Fire Devil."]},
- {g:"time",c:"--c-dark",mode:"World",title:"Curse City (inimigos de Trevas)",m:[["Water Hashira",1,"giant"],["First King",1,"honoured"],["Awakened Sorcerer",0,"champion"],["Soulbreaker",0,"strong3"],["Wood Sage",0,"commander"]],
+ {g:"time",c:"--c-dark",mode:"World",title:"Curse City (inimigos de Trevas)",m:[["Water Hashira",1,"giant"],["First King",1,"honoured","lightspeed"],["Awakened Sorcerer",0,"lightspeed"],["Soulbreaker",0,"strong3"],["Wood Sage",0,"commander"]],
   d:"Todos são Trevas: Luz dá o dobro, mas também leva o dobro.",
   how:["First King, Awakened Sorcerer e Soulbreaker são Luz: ×2 de dano.","Por levarem ×2 também, o escudo do Water Hashira e a cura do Wood Sage são essenciais."]},
- {g:"time",c:"--c-dark",mode:"Raid",title:"Raid Curse City",m:[["Water Hashira",1,"giant","tough3"],["Symbol of Peace",1,"taunt","tough3"],["First King",1,"champion","tactical"],["Awakened Sorcerer",1,"honoured","tactical"],["Water Goddess",1,"commander"]],
+ {g:"time",c:"--c-dark",mode:"Raid",title:"Raid Curse City",m:[["Water Hashira",1,"giant","tough3"],["Symbol of Peace",1,"taunt","tough3"],["First King",1,"lightspeed","tactical"],["Awakened Sorcerer",0,"honoured","tactical"],["Water Goddess",1,"commander"]],
   d:"Chefes de Trevas: os dois de Luz dão o dobro com golpes enormes.",
-  how:["Water Hashira e Symbol of Peace seguram o dano: Luz leva ×2 dos chefes.","Water Goddess mantém a vida acima de 90% para o First King.","Tático e Honoured One nos dois de Luz."]},
- {g:"time",c:"--r-myth",mode:"Todos",title:"Time só de míticos",m:[["Water Hashira",1,"giant"],["Sand Ninja",1,"concussive"],["Traitor Ninja",1,"deadeye","executioner"],["Sage Ninja",1,"champion"],["Water Goddess",0,"commander"]],
-  d:"Escudo, atordoamento para crítico, o maior dano mítico e cura.",
+  how:["Water Hashira e Symbol of Peace seguram o dano: Luz leva ×2 dos chefes.","Awakened Sorcerer esvazia a guarda do chefe; Water Goddess mantém a vida acima de 90% para o First King.","Tático e Honoured One nos dois de Luz."]},
+ {g:"time",c:"--r-myth",mode:"Todos",title:"Time só de míticos",m:[["Water Hashira",1,"giant"],["Sand Ninja",1,"concussive"],["Traitor Ninja",1,"deadeye","executioner"],["Sage Ninja",1,"lightspeed"],["Water Goddess",0,"commander"]],
+  d:"Escudo, atordoamento para crítico, a maior habilidade mítica e cura.",
   how:["Sand Ninja 1★ atordoa para o Traitor Ninja 1★ critar.","Water Hashira protege o Sage Ninja, que solta Shuriken dobrada.","Water Goddess cura o time."]},
- {g:"time",c:"--r-leg",mode:"Todos",title:"Começo de jogo (lendários)",m:[["Berserker",0,"tough3"],["Medical Ninja",0,"supporter"],["Gum Gum Pirate",0,"strong3"],["Young Assassin",0,"strong3"],["Sniper",0,"acc3"]],
+ {g:"time",c:"--r-leg",mode:"Todos",title:"Começo de jogo (lendários)",m:[["Berserker",0,"tough3"],["Medical Ninja",0,"supporter"],["Gum Gum Pirate",0,"strong3"],["Ice Princess",0,"strong3"],["Sniper",0,"acc3"]],
   d:"Lendários não têm passiva: vale quem tem mais status.",
-  how:["Berserker de tanque (escudo de 10 s a cada 20 s).","Medical Ninja cura forte depois do buff do update.","Gum Gum Pirate, Young Assassin e Sniper de dano."]}
-];const RAR={cosmic:"Cósmico",myth:"Mítico",leg:"Lendário",epic:"Épico",rare:"Raro",secret:"Secreto",unk:"?"};
+  how:["Berserker de tanque (escudo de 10 s a cada 20 s, leva 50% menos dano).","Medical Ninja cura o aliado mais ferido.","Gum Gum Pirate, Ice Princess e Sniper de dano."]}
+];
+const RAR={cosmic:"Cósmico",myth:"Mítico",leg:"Lendário",epic:"Épico",rare:"Raro",secret:"Secreto",unk:"?"};
 const RARC={cosmic:"--r-cosmic",myth:"--r-myth",leg:"--r-leg",epic:"--r-epic",rare:"--r-rare"};
 const ELC={Fire:["Fogo","--c-fire"],Water:["Água","--c-water"],Nature:["Natureza","--c-nature"],Light:["Luz","--c-light",1],Dark:["Trevas","--c-dark"],Spark:["Faísca","--c-spark"],Normal:["Normal","--c-normal"]};
 const CLC={Slayer:["Slayer","--c-slayer"],Mage:["Mago","--c-mage"],Marksman:["Atirador","--c-marksman"],Vanguard:["Vanguarda","--c-vanguard"],Support:["Suporte","--c-support"]};
@@ -1436,7 +1712,27 @@ function segBind(id,cb){const bs=document.querySelectorAll("#"+id+" button");bs.
 
 // ---------- abas ----------
 const VIEWS=TABS.map(t=>t[0]);
-$("tabs").innerHTML=TABS.map(([v,l,c,ic])=>'<button role="tab" data-v="'+v+'" style="--tc:var('+c+')"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor">'+ic+'</g></svg><span>'+l+'</span></button>').join("");
+// Ícones "de jogo" (contorno grosso, brilho) para o lobby e cabeçalhos. viewBox 0 0 64 64
+const GO='stroke="#101634" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"';
+const GICON={
+inicio:`<path d="M10 30 32 11l22 19" fill="none" ${GO} stroke-width="5"/><path d="M15 28v24h34V28L32 14z" fill="#ffd36e" ${GO}/><path d="M15 28 32 14l17 14" fill="#ff7a59" ${GO}/><rect x="27" y="36" width="10" height="16" rx="2" fill="#8a4b1f" ${GO}/><rect x="18" y="33" width="7" height="7" rx="1.5" fill="#9fe3ff" ${GO} stroke-width="2.5"/><rect x="39" y="33" width="7" height="7" rx="1.5" fill="#9fe3ff" ${GO} stroke-width="2.5"/>`,
+calculadora:`<rect x="13" y="7" width="38" height="50" rx="8" fill="#9b7bff" ${GO}/><rect x="13" y="7" width="38" height="14" rx="8" fill="#b9a2ff" opacity=".6"/><rect x="19" y="13" width="26" height="11" rx="3" fill="#c9ffd8" ${GO} stroke-width="2.5"/><path d="M36 16v5M40 16v5" stroke="#1d6b3a" stroke-width="2.4" stroke-linecap="round"/><g ${GO} stroke-width="2.5"><rect x="19" y="29" width="7" height="7" rx="2" fill="#fff"/><rect x="28.5" y="29" width="7" height="7" rx="2" fill="#fff"/><rect x="38" y="29" width="7" height="7" rx="2" fill="#ffcf4a"/><rect x="19" y="39" width="7" height="7" rx="2" fill="#fff"/><rect x="28.5" y="39" width="7" height="7" rx="2" fill="#fff"/><rect x="38" y="39" width="7" height="13" rx="2" fill="#ff6b8b"/><rect x="19" y="48" width="16.5" height="5" rx="2" fill="#fff"/></g>`,
+ranking:`<path d="M20 10h24v14a12 12 0 0 1-24 0z" fill="#ffd43b" ${GO}/><path d="M20 14h-6a6 6 0 0 0 6 10M44 14h6a6 6 0 0 1-6 10" fill="none" ${GO}/><path d="M24 12h4v14a6 6 0 0 1-4-5z" fill="#fff6b8" opacity=".8"/><path d="M32 36v8" ${GO} stroke-width="5"/><path d="M32 36v8" stroke="#f59f00" stroke-width="2"/><rect x="21" y="44" width="22" height="9" rx="3" fill="#a0612b" ${GO}/><path d="m32 15 2.2 4.5 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5-3.6-3.5 5-.7z" fill="#fff" ${GO} stroke-width="2"/>`,
+personagens:`<path d="M12 56c0-12 9-18 20-18s20 6 20 18z" fill="#3b8cff" ${GO}/><path d="M24 40h16l-8 10z" fill="#ffd43b" ${GO} stroke-width="2.5"/><circle cx="32" cy="27" r="11" fill="#ffe0c7" ${GO}/><path d="M19 26c-2-9 4-17 13-17 10 0 15 7 13 17l-3-6-3 4-2-7-4 6-3-7-3 6-2-4z" fill="#ffcc00" ${GO}/><path d="M27 28h2M35 28h2" stroke="#101634" stroke-width="3" stroke-linecap="round"/>`,
+traits:`<path d="M20 40 14 58l8-3 5 6 5-17M44 40l6 18-8-3-5 6-5-17" fill="#ff5fa2" ${GO}/><circle cx="32" cy="27" r="19" fill="#ffd43b" ${GO}/><circle cx="32" cy="27" r="13" fill="#ffb300" ${GO} stroke-width="2"/><path d="m32 17 3 6.2 6.8.9-5 4.7 1.3 6.7-6.1-3.3-6.1 3.3 1.3-6.7-5-4.7 6.8-.9z" fill="#fff" ${GO} stroke-width="2"/>`,
+tierlist:`<g ${GO}><rect x="8" y="9" width="14" height="13" rx="3" fill="#ff4d6d"/><rect x="25" y="9" width="31" height="13" rx="3" fill="#ffd1da"/><rect x="8" y="25.5" width="14" height="13" rx="3" fill="#ff9f43"/><rect x="25" y="25.5" width="23" height="13" rx="3" fill="#ffe3c7"/><rect x="8" y="42" width="14" height="13" rx="3" fill="#ffd43b"/><rect x="25" y="42" width="15" height="13" rx="3" fill="#fff3bf"/></g><g fill="#fff" stroke="#101634" stroke-width="2.4" paint-order="stroke" font-family="Fredoka,Arial Black,sans-serif" font-weight="700" font-size="11" text-anchor="middle"><text x="15" y="19.5">S</text><text x="15" y="36">A</text><text x="15" y="52.5">B</text></g>`,
+time:`<circle cx="18" cy="26" r="8" fill="#ffe0c7" ${GO}/><path d="M6 50c0-9 5-14 12-14s12 5 12 14z" fill="#ff8c42" ${GO}/><circle cx="46" cy="26" r="8" fill="#ffe0c7" ${GO}/><path d="M34 50c0-9 5-14 12-14s12 5 12 14z" fill="#3b8cff" ${GO}/><circle cx="32" cy="22" r="10" fill="#ffe0c7" ${GO}/><path d="M17 56c0-11 6-17 15-17s15 6 15 17z" fill="#2fbf71" ${GO}/><path d="M22 20c0-7 5-10 10-10s10 3 10 10l-4-3-6 3-6-3z" fill="#5b3a1a" ${GO} stroke-width="2.5"/>`,
+combos:`<path d="M30 6 14 34h12l-5 24 22-32H31l7-20z" fill="#ffe14d" ${GO}/><path d="M48 18 40 32h6l-3 12 11-16h-7l4-10z" fill="#4fd8ff" ${GO} stroke-width="2.5"/><path d="M10 14l3 3M8 22h4M52 50l3 3M50 56h4" stroke="#101634" stroke-width="3" stroke-linecap="round"/>`,
+inimigos:`<path d="M14 16c-4-6-3-11 1-12 0 5 4 8 8 9M50 16c4-6 3-11-1-12 0 5-4 8-8 9" fill="#ffb3c1" ${GO}/><path d="M12 32c0-13 9-21 20-21s20 8 20 21c0 7-3 11-7 13v8H19v-8c-4-2-7-6-7-13z" fill="#a259ff" ${GO}/><path d="M18 30l10 3-2 6-8-2zM46 30l-10 3 2 6 8-2z" fill="#fff" ${GO} stroke-width="2.5"/><circle cx="23" cy="34" r="2" fill="#ff2d55"/><circle cx="41" cy="34" r="2" fill="#ff2d55"/><path d="M26 47v6M32 47v6M38 47v6" stroke="#101634" stroke-width="2.5"/>`,
+elementos:`<circle cx="32" cy="14" r="9" fill="#ff7a29" ${GO}/><circle cx="50" cy="32" r="9" fill="#2fbf71" ${GO}/><circle cx="32" cy="50" r="9" fill="#ffd43b" ${GO}/><circle cx="14" cy="32" r="9" fill="#3b8cff" ${GO}/><path d="M32 9c3 3 3 6 0 9-3-2-3-6 0-9zM46 32c3-4 7-4 8 0-4 2-6 1-8 0zM30 46l4 0-3 5h3l-4 5 1-4h-3zM10 33a4 4 0 0 0 8 0l-4-6z" fill="#fff" stroke="#101634" stroke-width="1.8" stroke-linejoin="round"/><circle cx="32" cy="32" r="5" fill="#fff" ${GO} stroke-width="2.5"/>`,
+update:`<path d="M16 12h30a6 6 0 0 1 6 6v34H22a6 6 0 0 1-6-6z" fill="#ffe8a3" ${GO}/><path d="M10 12a6 6 0 0 1 12 0v6H10z" fill="#d9a441" ${GO}/><path d="M22 52a6 6 0 0 1-12 0v-4h12" fill="#d9a441" ${GO}/><path d="M27 22h18M27 29h18M27 36h12" stroke="#a87b2a" stroke-width="3" stroke-linecap="round"/><circle cx="44" cy="46" r="7" fill="#e03131" ${GO}/><path d="m44 42 1.2 2.6 2.8.3-2.1 1.9.6 2.8-2.5-1.4-2.5 1.4.6-2.8-2.1-1.9 2.8-.3z" fill="#ffd43b"/>`,
+colabore:`<path d="M8 14a6 6 0 0 1 6-6h36a6 6 0 0 1 6 6v24a6 6 0 0 1-6 6H28l-12 11v-11h-2a6 6 0 0 1-6-6z" fill="#ff6fb1" ${GO}/><path d="M32 37c-8-5-12-9-12-14a6 6 0 0 1 12-2 6 6 0 0 1 12 2c0 5-4 9-12 14z" fill="#fff" ${GO} stroke-width="2.5"/>`
+};
+// cor de fundo dos botões (como o menu do jogo) e tecla de atalho
+const GTILE={inicio:["#ff8a5b","#d9481e","H"],calculadora:["#8f6bff","#5a33d6","C"],ranking:["#ffb02e","#d77a00","R"],personagens:["#3aa8ff","#1764d6","P"],traits:["#ff6bb5","#d02f80","T"],tierlist:["#ff5f6d","#cc2a3d","L"],time:["#3ccf7a","#159a4f","M"],combos:["#27c4e0","#0b8aa8","B"],inimigos:["#9b5cff","#6326c9","I"],elementos:["#ff8f3a","#cf5a0d","E"],update:["#f5c437","#c58f00","U"],colabore:["#f25ca8","#b8236f","O"]};
+const gIcon=(v,cls)=>'<svg class="'+(cls||"gi")+'" viewBox="0 0 64 64" aria-hidden="true">'+(GICON[v]||"")+'</svg>';
+
+$("tabs").innerHTML=TABS.map(([v,l,c,ic])=>'<button role="tab" data-v="'+v+'" style="--tc:var('+c+')">'+(GICON[v]?'<svg class="tgi" viewBox="0 0 64 64" aria-hidden="true">'+GICON[v]+'</svg>':'<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor">'+ic+'</g></svg>')+'<span>'+l+'</span></button>').join("");
 function show(v){if(!VIEWS.includes(v))v="inicio";VIEWS.forEach(x=>{$("v-"+x).hidden=x!==v});document.querySelectorAll(".tabs button").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.v===v)));
   const tc=TABS.find(t=>t[0]===v)[2];$("v-"+v).style.setProperty("--tc","var("+tc+")");
   ({ranking:renderRank,personagens:renderCards,tierlist:renderTL,time:renderTeam,combos:renderCombos,inimigos:renderEnemies,update:renderUpdate}[v]||(()=>{}))();}
@@ -1444,10 +1740,14 @@ document.querySelectorAll(".tabs button").forEach(b=>b.addEventListener("click",
 window.addEventListener("hashchange",()=>show(location.hash.slice(1)));
 
 // ---------- lobby ----------
-const LOBBY={calculadora:["Status reais de qualquer boneco por nível, estrela, shiny e traits.","Traitor Ninja"],ranking:["Quem dá mais dano e tem mais vida, lado a lado.","Fire Devil"],personagens:["Os 31 bonecos com habilidade, passiva e onde pegar.","Water Goddess"],traits:["Todas as traits, chances e para quem cada uma serve.","Awakened Sorcerer"],tierlist:["A tier oficial de cada mapa, em World e Raid.","Solo Hunter"],time:["Monte seu time e veja como ele vai contra os inimigos.","Wood Sage"],combos:["Duplas e times que funcionam juntos.","Sand Ninja"],inimigos:["Os inimigos de cada mapa e quem ganha deles.","Water Hashira"],elementos:["A tabela de vantagens: quem dá o dobro em quem.","First King"],update:["O que mudou no Update 0.5: quem subiu e quem desceu.","Flame Pirate"],colabore:["Mande prints, correções e bonecos novos.","Sage Ninja"]};
-$("lobby").innerHTML=TABS.filter(t=>t[0]!=="inicio").map(([v,l,c,ic],i)=>{const L=LOBBY[v]||["",""];const ch=byName(L[1]);
-  return '<a class="lcard'+(i<2?' wide':'')+'" href="#'+v+'" style="--lc:var('+c+')"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="#fff">'+ic+'</g></svg></span><b>'+l+'</b><span class="d">'+L[0]+'</span>'+(ch&&ch.icon?'<img class="art" src="icons/'+ch.icon+'.webp" alt="" loading="lazy">':'')+'</a>'}).join("");
-$("heroFaces").innerHTML=["Fire Devil","Awakened Sorcerer","Wood Sage"].map(byName).filter(c=>c&&c.icon).map(c=>'<img src="icons/'+c.icon+'.webp" alt="">').join("");
+const LOBBY={calculadora:"Status reais por nível, estrela, shiny e traits.",ranking:"Quem dá mais dano e tem mais vida.",personagens:"Os 31 bonecos, habilidades e passivas.",traits:"Todas as traits e para quem servem.",tierlist:"Tier oficial e da comunidade.",time:"Monte o time contra os inimigos.",combos:"Duplas, trios, quartetos e times.",inimigos:"Inimigos, chefes e drops.",elementos:"Quem dá o dobro em quem.",update:"Quem subiu e quem desceu.",colabore:"Mande prints e correções."};
+$("lobby").innerHTML=TABS.filter(t=>t[0]!=="inicio").map(([v,l])=>{const g=GTILE[v]||["#888","#555",""];
+  return '<a class="gtile" href="#'+v+'" style="--ga:'+g[0]+';--gb:'+g[1]+'"><span class="gbox">'+gIcon(v)+'<span class="gk" aria-hidden="true">'+g[2]+'</span><span class="gl">'+l+'</span></span><span class="gd">'+(LOBBY[v]||"")+'</span></a>'}).join("");
+// atalhos de teclado (como no jogo)
+document.addEventListener("keydown",e=>{if(e.ctrlKey||e.metaKey||e.altKey||e.repeat)return;const el=document.activeElement;if(el&&(/^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName)||el.isContentEditable))return;
+  const k=e.key.toUpperCase();const v=Object.keys(GTILE).find(x=>GTILE[x][2]===k);if(v&&VIEWS.includes(v)){location.hash=v}});
+// ícone de jogo no título de cada aba
+VIEWS.forEach(v=>{const h=document.querySelector("#v-"+v+" .vhead h2");const g=GTILE[v];if(!h||!g)return;h.classList.add("hasgi");h.insertAdjacentHTML("afterbegin",'<span class="vgi" style="--ga:'+g[0]+';--gb:'+g[1]+'">'+gIcon(v,"")+'</span>')});
 
 document.addEventListener("click",e=>{const a=e.target.closest("[data-fit]");if(!a)return;const s=$("A-champ");if(s){s.value=a.dataset.fit;mode=0;document.querySelectorAll("#segMode button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.v==="0")));$("single").hidden=false;$("compare").hidden=true;renderCalc()}});
 // ---------- calculadora ----------
@@ -1551,6 +1851,7 @@ $("q").addEventListener("input",renderCards);
 function tierOf(n){const tl=getTL("geral",1);for(const [t] of TIERS)if((tl[t]||[]).includes(n))return t;return""}
 const tierColor=t=>(TIERS.find(x=>x[0]===t)||[0,"--line"])[1];
 function splitName(s){const i=s.indexOf(":");return i>0&&i<40?'<b>'+esc(s.slice(0,i))+'</b> <span>— '+esc(s.slice(i+1).trim())+'</span>':esc(s)}
+function abMeta(b){if(!b)return"";const m=[];if(b.cast)m.push("Conjuração "+fmt(b.cast,1)+" s");if(b.hits>1)m.push(b.hits+" golpes");if(b.tgt)m.push(b.tgt);if(b.rng)m.push(b.rng);return m.length?'<p class="abm">'+m.map(esc).join(" · ")+'</p>':""}
 function renderCards(){
   const q=$("q").value.trim().toLowerCase();
   const list=DB.filter(c=>(!FILT.r||c.r===FILT.r)&&(!FILT.role||c.role===FILT.role)&&(!FILT.el||c.el===FILT.el)&&(!FILT.cl||c.cl===FILT.cl)&&(!q||[c.n,c.a,c.ab,c.pa,c.note,c.el,c.cl,c.get].join(" ").toLowerCase().includes(q)));
@@ -1560,7 +1861,7 @@ function renderCards(){
       '<div class="chips">'+(t?'<span class="pill" style="--pc:var('+tierColor(t)+')">Tier '+t+'</span>':'')+infoChips(c)+'</div></div></div>'+
       '<div class="body">'+
       (b?'<div class="base"><div class="h">Vida Lv 1<b>'+fmt(b.hp,1)+'</b></div><div class="d">DPS Lv 1<b>'+fmt(b.dps,1)+'</b></div><div class="a">'+(b.heal?"Cura":"Habilidade")+' Lv 1<b>'+(b.ab?fmt(b.ab,b.ab<20?1:0)+(b.abUnsure||b.healUnsure?"≈":""):"escudo")+'</b></div></div>':'')+
-      (c.ab?'<div class="sec ab"><span class="lab">Habilidade</span><p>'+splitName(c.ab)+'</p></div>':'')+
+      (c.ab?'<div class="sec ab"><span class="lab">Habilidade</span><p>'+splitName(c.ab)+'</p>'+abMeta(b)+'</div>':'')+
       (c.pa?'<div class="sec pa"><span class="lab">Passiva</span><p>'+splitName(c.pa)+'</p></div>':((c.r==="cosmic"||c.r==="myth")?'':'<div class="sec pa"><span class="lab">Passiva</span><p class="muted">Sem passiva: lendários e abaixo perderam a passiva no update de 28/11.</p></div>'))+
       '<div class="sec get"><span class="lab">Onde pegar</span><p>'+esc(c.get)+'</p></div>'+
       (c.note?'<div class="sec tip"><span class="lab">Dica</span><p>'+esc(c.note)+'</p></div>':'')+
@@ -1568,11 +1869,11 @@ function renderCards(){
 }
 
 // ---------- traits: bonecos que combinam ----------
-const TFIT={honoured:["Fire Devil","Awakened Sorcerer","First King","Traitor Ninja"],champion:["Solo Hunter","First King","Lightning Assassin","Sage Ninja"],lightspeed:["Lightning Assassin","Solo Hunter","Fire Devil"],
- giant:["Water Hashira","Symbol of Peace","Berserker"],draconic:["Flame Pirate","Bounty Hunter","Fire Devil"],deadeye:["Traitor Ninja","Lightning Assassin","Sniper"],boxer:["Solo Hunter","Lightning Assassin","Gum Gum Pirate"],
+const TFIT={honoured:["Solo Hunter","First King","Fire Devil","Traitor Ninja"],champion:["Water Hashira","Wood Sage","Water Goddess","Symbol of Peace"],lightspeed:["First King","Solo Hunter","Lightning Assassin","Fire Devil","Sage Ninja"],
+ giant:["Water Hashira","Symbol of Peace","Berserker"],draconic:["Flame Pirate","Bounty Hunter","Fire Devil"],deadeye:["Traitor Ninja","Lightning Assassin","Sniper"],boxer:["First King","Lightning Assassin","Solo Hunter"],
  commander:["Water Goddess","Wood Sage","Medical Ninja"],crimson:["Awakened Sorcerer","Untouchable Sorcerer"],lucky:[],
  strong:["Sage Ninja","Awakened Ki Warrior","Demon Fighter","Bounty Hunter"],tough:["Water Hashira","Symbol of Peace","Berserker"],taunt:["Symbol of Peace","Water Hashira","Ki Warrior"],
- sorc:["Sage Ninja","Untouchable Sorcerer","Awakened Sorcerer"],acc:["Traitor Ninja","Lightning Assassin","Sniper"],agile:["Fire Devil","Lightning Assassin","Young Assassin"],
+ sorc:["Sage Ninja","Untouchable Sorcerer","Awakened Sorcerer"],acc:["Traitor Ninja","Lightning Assassin","Sniper"],agile:["Fire Devil","Lightning Assassin"],
  tactical:["Awakened Sorcerer","First King","Untouchable Sorcerer","Lightning Assassin"],barbed:["Bounty Hunter","Demon Fighter","Lightning Assassin"],concussive:["Sand Ninja","Untouchable Sorcerer","Sage Ninja"],
  searing:["Flame Pirate","Fire Mage","Fire Devil"],supporter:["Water Goddess","Medical Ninja","Wood Sage"],executioner:["Traitor Ninja","Demon Fighter","Lightning Assassin"],genius:[],rich:[]};
 const tfam=k=>k.replace(/[123]$/,"");
@@ -1589,17 +1890,21 @@ $("traitGrid").innerHTML=TRAITS.map(g=>'<section class="tgroup '+g.r+'"><header>
 
 // ---------- update log ----------
 const UPD_OLD={"Wood Sage":[274.7,6.44,13.6,5],"Fire Devil":[349.9,20.1,275,20],"First King":[284.5,18.8,514,36],"Solo Hunter":[350,23.7,325,20],"Awakened Sorcerer":[305.2,13,602.6,30],"Untouchable Sorcerer":[209.8,9.85,138,18],"Flame Pirate":[236.6,15.4,290,17],"Sand Ninja":[209.8,13.9,167,18.5],"Traitor Ninja":[240.6,21.2,338.4,18],"Lightning Assassin":[302.5,19.4,358.5,18],"Sage Ninja":[275,17.2,222,27],"Bounty Hunter":[275,18.1,268,17],"Demon Fighter":[275,14,202,20],"Awakened Ki Warrior":[274.9,16.3,156,17.5],"Water Hashira":[608.5,10.5,0,20],"Symbol of Peace":[608.5,9.9,119,20],"Water Goddess":[216,3.6,36,5],"Medical Ninja":[157.2,4.2,109,16],"Sniper":[162.4,7.8,82,15],"Ice Princess":[199.9,12.1,145,15],"Berserker":[442,5.25,40,15],"Soulbreaker":[200,11,119,15],"Young Assassin":[200,10,135,18],"Cursed Vessel":[200,10,79,10],"Gum Gum Pirate":[200,11,79,10],"Ki Warrior":[332,3.8,0,20],"Fire Mage":[114,6.4,39,8],"Priestess":[117.8,2.27,29,11],"Street Brawler":[221,2.4,0,20],"Swordsman":[100,5,39,10],"Elf Archer":[81,4,32,12]};
-const UPD_PAS=[["Flame Pirate","nerf","A habilidade caiu de 290 para 50,5 no Lv 1. Antes o Burn se espalhava quando o inimigo morria e deixava o time imune a Burn; agora as habilidades só aplicam Burn."],
- ["Symbol of Peace","nerf","A redução de dano do time caiu de −25% para −12% (−22% com 1★)."],
- ["Demon Fighter","nerf","Antes: +100% de dano e 25% de roubo de vida contra alvos com Bleed. Agora: 15% de roubo de vida sempre e, com 1★, +50% de dano contra Bleed."],
- ["Sand Ninja","nerf","O atordoamento da Sand Tomb agora só vem com 1★. Sem estrela, a areia bloqueia um golpe num aliado a cada 10 s."],
- ["Bounty Hunter","adj","O Bleed do Gale Cleave agora só vem com 1★. Em troca, se for curado durante os 15 s com 1 de vida, ele sobrevive."],
- ["Solo Hunter","adj","A passiva 1★ dá +2 sombras no máximo (antes +3), mas os status subiram muito."],
+const UPD_PAS=[["Flame Pirate","nerf","A habilidade caiu de 290 para 45, mas agora acerta todos os inimigos por perto. Antes o Burn se espalhava quando o inimigo morria e o time ficava imune a Burn; agora o Sol de Fogo só deixa Queimadura (18 em 6 s no Lv 1)."],
+ ["Symbol of Peace","nerf","A redução de dano do time caiu de −25% para −12%. O 1★ (habilidade em grupo) virou −22% de dano recebido."],
+ ["Demon Fighter","nerf","Antes: +100% de dano e 25% de roubo de vida contra alvos com Sangramento. Agora: 15% de roubo de vida sempre e, com 1★, +50% de dano contra Sangramento."],
+ ["Untouchable Sorcerer","adj","A Explosão Roxa subiu de 138 para 290, mas agora acerta um inimigo só (antes era em área). O 1★ trocou −25% de recarga por quebrar guarda 2× mais rápido."],
+ ["Awakened Sorcerer","adj","O Domínio Infinito agora esvazia a guarda do alvo num golpe (Guard Shatter). O 1★ trocou \"escudo fica quebrado +3 s\" por deixar o alvo Ferido por 8 s."],
+ ["Sand Ninja","adj","O atordoamento da Tumba de Areia agora só vem com 1★. Sem estrela, a areia bloqueia um golpe num aliado a cada 10 s. A habilidade subiu de 167 para 232."],
+ ["Sage Ninja","adj","A Shuriken de Vento acerta um inimigo só (antes contava como área), mas o dano subiu de 222 para 443."],
+ ["Bounty Hunter","adj","O Sangramento do Corte do Vendaval agora só vem com 1★ (174 em 6 s no Lv 1). Em troca, se for curado durante os 15 s com 1 de vida, ele sobrevive."],
+ ["Solo Hunter","buff","Os inimigos que ele derrota viram soldados das sombras por 25 s: até 2 sem estrela e até 4 com 1★. Vida subiu de 350 para 430."],
  ["Awakened Ki Warrior","buff","Antes: +100% de cura recebida. Agora: volta com a vida cheia abaixo de 30% (1× a cada 5 min) e, com 1★, dá dano dobrado por 40 s."],
- ["Water Hashira","buff","Antes ficava invencível por 4,5 s e puxava o dano do time. Agora dá escudo no time todo por 4,5 s, apaga Burn e é imune a Burn."],
- ["Water Goddess","buff","Purification (tirava debuffs) virou Healing Tide: cura o time a cada 8 s."],
- ["Wood Sage","adj","O clone agora é mais fraco que o original. Com 1★, quando o clone cai, cura o resto do time."],
- ["Berserker","adj","Rampage (dano) virou Raging Guard: escudo de 10 s, recarga 20 s. E perdeu a passiva, como todo lendário."]];
+ ["Water Hashira","buff","Antes ficava invencível por 4,5 s e puxava o dano do time. Agora dá escudo no time todo por 4,5 s, apaga Queimadura e é imune a Queimadura. Com 1★ o escudo bloqueia golpes em área."],
+ ["Water Goddess","buff","Purificação (tirava debuffs) virou Maré Curativa: cura o time todo a cada 8 s. As curas não podem ser bloqueadas e, com 1★, removem todos os debuffs."],
+ ["Wood Sage","adj","O clone agora é mais fraco que o original. A cura a cada 5 s subiu (13,6 → 22 no Lv 1) e, com 1★, o clone cura o time quando cai."],
+ ["Fire Devil","adj","O Flame Dash agora prende o inimigo (chefes não) em vez de deixar Cauterised. Ganhou 1★: 50% de esquiva e teleporte até o alvo."],
+ ["Berserker","adj","Rampage (dano) virou Raging Guard: escudo de 10 s (leva 50% menos dano), recarga 20 s. E perdeu a passiva, como todo lendário."]];
 const UPD_TR=[["honoured","buff","Honoured One","+100% → +120% de vida e poder. Ficou mais rara (0,02%)."],["champion","buff","Champion","Nova trait cósmica: +70% de vida e +70% de poder."],
  ["giant","nerf","Giant","+80% → +50% de vida. Continua com +30% de poder e imune a Stun."],["deadeye","nerf","Mira Certeira","+40% → +25% de poder. O crítico (+5% e +200% de dano crítico) não mudou."]];
 function updMetric(c,v){const[hp,dps,ab,cd]=v;if(c.role==="Tanque")return hp;if(c.b.heal)return cd?ab/cd:ab;return dps+(ab&&cd?ab/cd:0)}
@@ -1627,30 +1932,30 @@ segBind("updFilt",v=>{UPDF=v;renderUpdate()});
 // Modelo de valor dos bonecos (dano bruto + vida + elemento + passivas por estrela + escudos/cura + traits).
 // PASV[nome](s, ctx) -> {dps, ab, dmg, surv, prot, heal, util, notes:[]}
 const PASV={
- "Fire Devil":(s,x)=>({surv:s>=1?0.5:0.3,dmg:1.05,notes:[s>=1?"50% de esquiva e teleporte (1★)":"30% de esquiva","queima quem erra o ataque nele"]}),
- "Solo Hunter":(s,x)=>({surv:0.25,notes:["sombras seguram dano"]}),
+ "Fire Devil":(s,x)=>({surv:s>=1?0.5:0.3,dmg:1.02,notes:[s>=1?"50% de esquiva e teleporte (1★)":"30% de esquiva","queima quem erra o ataque nele"]}),
+ "Solo Hunter":(s,x)=>({surv:x.raid?0.1:(s>=1?0.35:0.25),dmg:x.raid?1:(s>=1?1.15:1.08),notes:[x.raid?"sombras só nascem de inimigos derrotados (pouco na raid)":(s>=1?"até 4 sombras lutando (1★)":"até 2 sombras lutando")]}),
  "First King":(s,x)=>({dmg:1.3,util:s>=1?0.12:0,notes:["+50% de dano acima de 90% de vida (conta 60% do tempo)"].concat(s>=1?["+15% de dano ao time (1★)"]:[])}),
- "Awakened Sorcerer":(s,x)=>({surv:0.1,ab:s>=1&&x.raid?1.1:1,notes:["imune a debuffs"].concat(s>=1&&x.raid?["escudo do chefe fica quebrado +3 s (1★)"]:[])}),
- "Wood Sage":(s,x)=>({util:0.55+(s>=1?0.1:0),notes:["clona o aliado da direita"].concat(s>=1?["cura o time quando o clone cai (1★)"]:[])}),
- "Untouchable Sorcerer":(s,x)=>({util:x.raid?0.12:0,notes:["imune a atordoamento"].concat(s>=1?["−25% de recarga (1★)"]:[],x.raid?["quebra o escudo do chefe"]:[])}),
- "Flame Pirate":(s,x)=>({ab:1.3,util:s>=1?0.08:0,notes:["habilidades aplicam Burn"].concat(s>=1?["+100% de Burn do time (1★)"]:[])}),
+ "Awakened Sorcerer":(s,x)=>({surv:0.1,ab:s>=1?1.08:1,util:x.raid?0.18:0,notes:["imune a debuffs"].concat(x.raid?["esvazia a guarda do chefe num golpe"]:[],s>=1?["deixa o alvo Ferido 8 s (1★)"]:[])}),
+ "Wood Sage":(s,x)=>({util:0.5+(s>=1?0.1:0),notes:["clona o aliado da direita"].concat(s>=1?["cura o time quando o clone cai (1★)"]:[])}),
+ "Untouchable Sorcerer":(s,x)=>({util:x.raid?(s>=1?0.16:0.06):0,notes:["imune a atordoamento"].concat(s>=1?["quebra guarda 2× mais rápido (1★)"]:[])}),
+ "Flame Pirate":(s,x)=>({ab:1.4,util:s>=1?0.08:0,notes:["habilidades aplicam Burn"].concat(s>=1?["+100% de Burn do time (1★)"]:[])}),
  "Sand Ninja":(s,x)=>({util:0.12+(s>=1?(x.raid?0.3:0.2):0),notes:["bloqueia um golpe num aliado a cada 10 s"].concat(s>=1?["Sand Tomb atordoa 3 s (1★)"]:[])}),
  "Traitor Ninja":(s,x)=>({ab:s>=1?1.15:1,surv:0.05,notes:["imune a Stun e Slow"].concat(s>=1?["+50% de crítico em atordoado (1★, precisa de Stun)"]:[])}),
  "Lightning Assassin":(s,x)=>({dps:x.raid?1:1.5,surv:s>=1?0.15:0,notes:[x.raid?"básico em 2 alvos (não conta contra 1 chefe)":"básico acerta 2 alvos (+50%)"].concat(s>=1?["+50% de esquiva Energizado (1★)"]:[])}),
  "Sage Ninja":(s,x)=>({ab:1.6,util:s>=1?0.08:0,notes:["Shuriken dobrada após 5 s sem levar dano (conta 60%)"].concat(s>=1?["energiza aliados (1★)"]:[])}),
- "Bounty Hunter":(s,x)=>({ab:s>=1?1.3:1,surv:0.15,notes:["luta 15 s com 1 de vida"].concat(s>=1?["Gale Cleave aplica Bleed (1★)"]:[])}),
+ "Bounty Hunter":(s,x)=>({ab:s>=1?1.7:1,surv:0.15,notes:["luta 15 s com 1 de vida"].concat(s>=1?["Gale Cleave aplica Bleed (1★)"]:[])}),
  "Demon Fighter":(s,x)=>({dmg:s>=1?1.15:1,surv:0.1,notes:["rouba 15% do dano como vida"].concat(s>=1?["+50% em alvo com Bleed (1★, precisa de Bleed)"]:[])}),
  "Awakened Ki Warrior":(s,x)=>({dmg:s>=1?1.2:1,surv:0.15,notes:["volta com a vida cheia 1× a cada 5 min"].concat(s>=1?["dano dobrado por 40 s depois de voltar (1★)"]:[])}),
  "Water Hashira":(s,x)=>({prot:0.6+(s>=1?0.15:0),notes:["escudo no time todo e imune a Burn"].concat(s>=1?["escudo bloqueia golpes em área (1★)"]:[])}),
  "Symbol of Peace":(s,x)=>({prot:s>=1?0.6:0.35,notes:[s>=1?"time recebe −22% de dano (1★)":"time recebe −12% de dano"]}),
- "Water Goddess":(s,x)=>({heal:1.6+(s>=1?0.1:0),notes:["Healing Tide cura o time a cada 8 s e aura a cada 5 s"].concat(s>=1?["curas não podem ser bloqueadas (1★)"]:[])}),
+ "Water Goddess":(s,x)=>({heal:1.1,util:s>=1?0.1:0.03,notes:["cura o time todo a cada 8 s, cura que não pode ser bloqueada"].concat(s>=1?["curas removem todos os debuffs (1★)"]:[])}),
  "Berserker":(s,x)=>({prot:0.25,notes:["escudo de 10 s a cada 20 s"]}),
  "Ki Warrior":(s,x)=>({prot:0.25,notes:["escudo de 10 s a cada 20 s"]}),
  "Street Brawler":(s,x)=>({prot:0.25,notes:["escudo de 10 s a cada 20 s"]}),
- "Medical Ninja":(s,x)=>({heal:1.0,notes:["cura forte num alvo"]}),
+ "Medical Ninja":(s,x)=>({heal:0.6,notes:["cura forte, mas só no aliado mais ferido"]}),
  "Priestess":(s,x)=>({heal:1.0,notes:[]})
 };
-const isAoe=c=>/área/i.test(c.ab||"");
+const isAoe=c=>c.b.tgt==="Área";
 const colOf=c=>c.role==="Tanque"?1:c.role==="Dano"?0:2;
 // traits que o modelo considera para recomendar (Honoured One fica de fora: só 1 por time)
 const TRC=["champion","lightspeed","giant","draconic","deadeye","boxer","commander","crimson","strong3","tough3","taunt","sorc3","tactical","supporter"];
@@ -1691,7 +1996,7 @@ function scoreCtx(mapId,raid,s,withTr){
   const mx=(f,col)=>Math.max(...E.filter(e=>col==null||colOf(e.c)===col).map(f),1e-9);
   const maxD=mx(e=>e.dmg,0),maxE0=mx(e=>e.ehp,0),maxT=mx(e=>e.ehp*(1+e.p.prot),1),maxH=mx(e=>e.healPS),maxE2=mx(e=>e.ehp,2);
   E.forEach(e=>{const col=colOf(e.c);
-    if(col===0)e.score=(0.72*e.dmg/maxD+0.28*e.ehp/maxE0)/(1+0.15*(e.risk-1));
+    if(col===0)e.score=(0.72*e.dmg/maxD+0.28*e.ehp/maxE0)*(1+0.6*e.p.util)/(1+0.15*(e.risk-1));
     else if(col===1)e.score=e.ehp*(1+e.p.prot)/maxT;
     else e.score=(e.healPS?0.6*e.healPS/maxH:0)+0.2*e.ehp/maxE2+0.35*e.dmg/maxD+e.p.util*1.2;});
   [0,1,2].forEach(col=>{const g=E.filter(e=>colOf(e.c)===col);const m=Math.max(...g.map(e=>e.score));g.forEach(e=>{e.rel=e.score/m;e.tier=TCUT.find(([,v])=>e.rel>=v)[0]})});
@@ -1706,12 +2011,42 @@ function scoreAll(mapId,raid,s,withTr){
   [0,1,2].forEach(col=>{const g=E.filter(e=>colOf(e.c)===col);const m=Math.max(...g.map(e=>e.score));g.forEach(e=>{e.rel=e.score/m;e.tier=TCUT.find(([,v])=>e.rel>=v)[0]})});
   return E}
 
+
+// ---------- lateral do início ----------
+function renderSide(){const en=LANG==="en";
+  const R=updRows(),up=R.filter(x=>x.v==="buff").sort((a,b)=>b.m-a.m),dn=R.filter(x=>x.v==="nerf").sort((a,b)=>a.m-b.m);
+  const row=x=>'<a class="row" href="#update">'+face(x.c,"mini")+'<span>'+esc(x.c.n)+'</span>'+dl(x.m)+'</a>';
+  $("sideUpd").innerHTML='<div class="sup"><div class="cnt"><span class="up">'+up.length+'<small>'+(en?"went up":"subiram")+'</small></span><span class="dn">'+dn.length+'<small>'+(en?"went down":"desceram")+'</small></span></div><h4>'+(en?"Biggest buffs":"Maiores buffs")+'</h4>'+up.slice(0,3).map(row).join("")+'<h4>'+(en?"Biggest nerfs":"Maiores nerfs")+'</h4>'+dn.slice(0,3).map(row).join("")+'</div><a class="morel" href="#update">'+(en?"See the full Update Log →":"Ver o Update Log completo →")+'</a>';
+  const E=scoreAll("geral",false,1,true),COLN=en?["Damage","Tank","Support"]:["Dano","Tanque","Suporte"];
+  $("sideTop").innerHTML='<div class="stop">'+[0,1,2].map(col=>'<div class="col"><b>'+COLN[col]+'</b><div class="fs">'+E.filter(e=>colOf(e.c)===col&&e.tier==="S+").sort((a,b)=>b.rel-a.rel).slice(0,4).map(e=>'<a href="#tierlist" title="'+esc(e.c.n)+'">'+face(e.c,"mini")+'</a>').join("")+'</div></div>').join("")+'</div><p class="small muted" style="margin-top:8px">'+(en?"Overall tier, 1★, best traits.":"Tier Geral, 1★, com as melhores traits.")+'</p><a class="morel" href="#tierlist">'+(en?"Open the tier list →":"Abrir a tier list →")+'</a>'}
+renderSide();
 // ---------- tier list oficial ----------
 let TLMAP="geral",TLMODE="world",TLSTAR=1,TLTR=true;const TLCACHE={};
 const tlKey=()=>TLMAP+(TLMODE==="raid"&&RAID_MAPS.includes(TLMAP)?"-raid":"");
 const TCOLS=[["Dano","--c-dano",["Dano"],'<path d="M20 2l2 2-11 11 2 2-2 2-2-2-3 3-2-2 3-3-2-2 2-2 2 2z"/>'],
  ["Tanque","--c-tanque",["Tanque"],'<path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z"/>'],
  ["Suporte e Cura","--c-suporte",["Suporte","Cura"],'<path d="M10 3h4v7h7v4h-7v7h-4v-7H3v-4h7z"/>']];
+// efeitos de cada trait, a partir dos cartões
+const TREFF={};TRAITS.forEach(g=>g.list.forEach(([k,n,ch,eff,ex])=>{TREFF[k]={n,eff:eff.map(x=>x[0]),ex}}));
+const tipEl=document.createElement("div");tipEl.id="tipcard";tipEl.setAttribute("role","tooltip");document.body.appendChild(tipEl);
+let tipFor=null,tipTimer=0,tipTouch=false;
+function tipShow(el){const n=el.dataset.n,c=byName(n);if(!c)return;tipFor=el;
+  const ids=(el.dataset.tr||"").split(",").filter(k=>k&&TR[k]&&k!=="none"),en=LANG==="en";
+  tipEl.innerHTML='<div class="th">'+face(c,"mini")+'<span>'+esc(n)+'</span></div>'+(el.dataset.why?'<p class="tw">'+esc(el.dataset.why)+'</p>':'')+
+    (ids.length?ids.map(k=>{const d=TREFF[k];return '<div class="tt"><img src="'+TR[k].ic+'" alt=""><div><b>'+esc(d?d.n:TR[k].n)+'</b><span>'+esc(d?d.eff.join(" · "):"")+'</span>'+(d&&d.ex?'<span>'+esc(d.ex)+'</span>':'')+'</div></div>'}).join("")
+      :'<p class="none">'+(en?"No trait set.":"Sem trait definida.")+'</p>');
+  tipEl.classList.add("on");tipPlace(el)}
+function tipPlace(el){const r=el.getBoundingClientRect(),w=tipEl.offsetWidth,h=tipEl.offsetHeight,vw=innerWidth,vh=innerHeight;
+  let x=r.left+r.width/2-w/2,y=r.bottom+8;if(y+h>vh-8)y=r.top-h-8;x=Math.max(8,Math.min(x,vw-w-8));y=Math.max(8,y);
+  tipEl.style.left=x+"px";tipEl.style.top=y+"px"}
+function tipHide(){tipEl.classList.remove("on");tipFor=null}
+document.addEventListener("mouseover",e=>{if(tipTouch)return;const el=e.target.closest("[data-tip]");if(el&&el!==tipFor)tipShow(el);else if(!el&&tipFor)tipHide()});
+document.addEventListener("touchstart",e=>{tipTouch=true;const el=e.target.closest("[data-tip]");clearTimeout(tipTimer);if(!el){tipHide();return}
+  tipTimer=setTimeout(()=>{tipShow(el);el.dataset.held="1"},420)},{passive:true});
+["touchend","touchmove","touchcancel"].forEach(ev=>document.addEventListener(ev,()=>clearTimeout(tipTimer),{passive:true}));
+document.addEventListener("click",e=>{const el=e.target.closest("[data-tip]");if(el&&el.dataset.held){delete el.dataset.held;e.preventDefault();e.stopPropagation()}},true);
+document.addEventListener("contextmenu",e=>{if(e.target.closest("[data-tip]")&&tipTouch)e.preventDefault()});
+addEventListener("scroll",()=>{if(tipFor)tipHide()},{passive:true});
 function tierGrid(tl,chip,labelBtn,small){
   return '<div class="tg'+(small?' sm':'')+'"><div class="tg-head"><span></span>'+TCOLS.map(([n,c,,ic])=>'<b style="--hc:var('+c+')"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor">'+ic+'</g></svg>'+n+'</b>').join("")+'</div>'+
   TIERS.map(([t,col])=>'<div class="tg-row tl-row" data-t="'+t+'">'+(labelBtn?'<button type="button" class="tl-label" style="background:var('+col+')" data-t="'+t+'" aria-label="Mover para '+t+'">'+t+'</button>':'<div class="tl-label" style="background:var('+col+')">'+t+'</div>')+
@@ -1738,7 +2073,7 @@ function renderTL(){
   document.querySelectorAll("#tlStar button").forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset.v===TLSTAR)));
   const k=tlKey(),tl=getTL(k),EV={};tlEval(k).forEach(e=>EV[e.c.n]=e);
   $("tl").innerHTML=tierGrid(tl,(n,c)=>{const e=EV[n];let badge="";if(M&&e){badge=e.off>=1.5?'<span class="adv">×2</span>':e.risk>=1.5?'<span class="adv bad">⚠</span>':""}
-      return '<button type="button" class="chip" data-n="'+esc(n)+'" title="'+esc(e?whyOf(e):n)+'">'+badge+face(c,"mini")+(TLTR&&e?trIcons(e.ids):"")+'<span class="nm">'+esc(n)+'</span></button>'});
+      return '<button type="button" class="chip" data-n="'+esc(n)+'" data-tip="1" data-tr="'+(TLTR&&e?(e.ids||[]).join(","):"")+'" data-why="'+esc(e?whyOf(e):"")+'" aria-label="'+esc(n)+'">'+badge+face(c,"mini")+(TLTR&&e?trIcons(e.ids):"")+'<span class="nm">'+esc(n)+'</span></button>'});
   if(TLSRC==="com")loadCom();renderOffLike();
   $("tlTips").innerHTML='<h3>'+(TLMODE==="raid"?"Traits e dicas para a Raid":"Traits e dicas para este mapa")+'</h3><ul>'+(TLMAP==="geral"?["A Geral junta todos os modos: média das notas nos 4 mundos e nas 2 raids, com as raids pesando 1,75×. Quem serve em mais modos fica mais alto."]:[]).concat(TL_TIPS[k]||TL_TIPS.geral,[STAR_TIP[TLSTAR]],TLTR?["As traits mostradas são a melhor combinação calculada para cada boneco neste mapa e estrela (2 traits com 2★). Honoured One fica de fora porque só 1 conta por time: coloque no seu maior dano."]:[]).map(s=>'<li>'+esc(s)+'</li>').join("")+'</ul><p class="small muted">Como calculamos: cada coluna compara os bonecos com o melhor da própria coluna. Dano: 72% dano/s (Lv 50, com elemento, passivas e área) e 28% vida efetiva, porque quem tem mais vida fica mais tempo batendo. Tanque: vida efetiva e proteção ao time (escudos e redução de dano). Suporte e cura: cura por segundo, vida, utilidade (clone, atordoamento, buffs) e dano.</p>'+(M?'<p class="small muted">×2 = dá o dobro de dano na maioria dos inimigos daqui. ⚠ = leva o dobro.</p>':'');
 }
@@ -1746,7 +2081,7 @@ $("tlMaps").addEventListener("click",e=>{const b=e.target.closest(".mapbtn");if(
 segBind("tlMode",v=>{TLMODE=v;renderTL()});
 segBind("tlStar",v=>{TLSTAR=+v;renderTL()});
 $("tlTr").addEventListener("change",()=>{TLTR=$("tlTr").checked;renderTL()});
-const STAR_TIP=["Sem estrela (0★): as passivas de 1★ não contam. Sand Ninja não atordoa, Bounty Hunter não aplica Bleed e Symbol of Peace reduz só 12%.","Com 1★: liberam as passivas de estrela. Sand Ninja atordoa, Untouchable Sorcerer tem −25% de recarga, Symbol of Peace reduz 22% e First King dá +15% ao time.","Com 2★: +50% de status em relação ao 0★ e abre a 2ª trait. As passivas são as mesmas do 1★."];
+const STAR_TIP=["Sem estrela (0★): as passivas de 1★ não contam. Sand Ninja não atordoa, Bounty Hunter não aplica Bleed e Symbol of Peace reduz só 12%.","Com 1★: liberam as passivas de estrela. Sand Ninja atordoa, Untouchable Sorcerer quebra guarda 2× mais rápido, Symbol of Peace reduz 22% e First King dá +15% ao time.","Com 2★: +50% de status em relação ao 0★ e abre a 2ª trait. As passivas são as mesmas do 1★."];
 $("tl").addEventListener("click",e=>{const chip=e.target.closest(".chip");if(!chip)return;const ev=tlEval(tlKey()).find(x=>x.c.n===chip.dataset.n);$("tlMsg").textContent=chip.dataset.n+": "+(ev?whyOf(ev):"")});
 $("tlCopy").addEventListener("click",()=>{const k=tlKey(),tl=getTL(k);const M=MAPS.find(m=>m.id===TLMAP);const txt="Tier List Oficial — "+(M?M.n:"Geral")+(k.endsWith("-raid")?" (Raid)":TLMAP!=="geral"?" (World)":"")+"\n"+TIERS.map(([t])=>t+": "+(tl[t]||[]).join(", ")).join("\n");
   const fallback=()=>{let ta=$("tlTxt");if(!ta){ta=document.createElement("textarea");ta.id="tlTxt";ta.rows=6;ta.readOnly=true;$("tl").before(ta)}ta.value=txt;ta.select();$("tlMsg").textContent="Selecione e copie o texto abaixo."};
@@ -1769,7 +2104,7 @@ async function toggleLike(col,id){if(!fbMods)return;if(!FB.user){fbLogin();retur
 function comCard(x,i){const mine=FB.user&&x.uid===FB.user.uid,k=x.col+"/"+x.id,tl=okTiers(x.tiers);
   return '<article class="tcom'+(x.oficial?' off':'')+'"><header><span class="rk">'+(i+1)+'</span><div><b>'+esc(String(x.titulo||"Sem título").slice(0,60))+'</b>'+(x.oficial?' <span class="pill" style="--pc:var(--accent)">Oficial</span>':'')+'<br><span class="small muted">por '+esc(String(x.autor||"jogador").slice(0,40))+'</span></div>'+
     '<button type="button" class="like'+(LIKED.has(k)?' on':'')+'" data-like="'+x.col+'" data-id="'+esc(x.id)+'" aria-label="Curtir">♥ <span>'+(Math.max(0,+x.likes||0))+'</span></button>'+
-    ((mine||IS_OWNER)&&!x.oficial?'<button type="button" data-del="'+esc(x.id)+'">Apagar</button>':'')+'</header>'+tierGrid(tl,(n,c)=>{const tr=okTr(x.traits)[n];return '<span class="tfx" title="'+esc(n+(tr?" — "+trNames(tr):""))+'">'+face(c,"mini")+(tr?trIcons(tr):"")+'</span>'},false,true)+'</article>'}
+    ((mine||IS_OWNER)&&!x.oficial?'<button type="button" data-del="'+esc(x.id)+'">Apagar</button>':'')+'</header>'+tierGrid(tl,(n,c)=>{const tr=okTr(x.traits)[n];return '<span class="tfx" data-tip="1" data-n="'+esc(n)+'" data-tr="'+(tr||[]).join(",")+'" aria-label="'+esc(n+(tr?" — "+trNames(tr):""))+'">'+face(c,"mini")+(tr?trIcons(tr):"")+'</span>'},false,true)+'</article>'}
 async function loadCom(){const box=$("tlList");
   if(!fbMods){box.innerHTML='<p class="muted">A tier list da comunidade funciona no site animechampionswiki.com.br.</p>';$("tlPubBtn").disabled=true;return}
   box.innerHTML='<p class="small muted">Carregando…</p>';const F=fbMods.fs,D=fbMods.D,k=tlKey();
@@ -1786,7 +2121,7 @@ $("tlLike").addEventListener("click",async()=>{$("tlLike").disabled=true;try{awa
 $("edMap").innerHTML='<option value="geral">Geral</option>'+MAPS.map(m=>'<option value="'+m.id+'">'+esc(m.n)+'</option>').join("");
 const edKey=()=>$("edMap").value+($("edMode").value==="raid"&&RAID_MAPS.includes($("edMap").value)?"-raid":"");
 function edSync(){const raid=RAID_MAPS.includes($("edMap").value);$("edMode").querySelector('[value="raid"]').disabled=!raid;if(!raid)$("edMode").value="world"}
-function renderEd(){$("edTl").innerHTML=tierGrid(EDTL,(n,c)=>'<button type="button" class="chip'+(edSel===n?' sel':'')+'" draggable="true" data-n="'+esc(n)+'">'+face(c,"mini")+trIcons(EDTR[n])+'<span class="nm">'+esc(n)+'</span></button>',true);
+function renderEd(){$("edTl").innerHTML=tierGrid(EDTL,(n,c)=>'<button type="button" class="chip'+(edSel===n?' sel':'')+'" draggable="true" data-n="'+esc(n)+'" data-tip="1" data-tr="'+(EDTR[n]||[]).join(",")+'">'+face(c,"mini")+trIcons(EDTR[n])+'<span class="nm">'+esc(n)+'</span></button>',true);
   const tb=$("edTr");if(!edSel){tb.hidden=true;return}tb.hidden=false;const cur=EDTR[edSel]||[];
   tb.innerHTML='<b class="small">'+esc(edSel)+'</b><label>Trait 1<select data-tr="0"></select></label><label>Trait 2<select data-tr="1"></select></label><span class="small muted">Para mudar a linha, toque na letra dela.</span>';
   tb.querySelectorAll("select").forEach((s,i)=>{fillTraits(s);s.value=cur[i]||"none"})}
@@ -1810,11 +2145,15 @@ $("edPub").addEventListener("click",async()=>{if(!fbMods)return;if(!FB.user){fbL
 // ---------- inimigos ----------
 let ENMAP="blue",ENSEL=null;
 function enemyBest(e){const L=50,st=2;return DB.map(c=>({c,s:stats(c,L,st,0,["none"]),o:emult(c.el,e.el),d:emult(e.el,c.el)}))}
+const DROPK={kill:"Abates no mundo (chance por abate)",clear:"Cada vitória no chefe",chest:"Baú do chefe"};
+function dropHTML(e){const d=DROPS[e.n];
+  if(!d)return '<div class="dropbox none"><h3>Drops</h3><p class="small muted">'+(e.boss?"Esse chefe não dá drop.":"Esse inimigo não dá drop.")+'</p></div>';
+  return '<div class="dropbox"><h3>Drops</h3><p class="small muted">'+DROPK[d[0]]+'</p><ul>'+d[1].map(([k,q])=>'<li><img src="'+ITEMS[k][1]+'" alt=""><span>'+esc(ITEMS[k][0])+'</span><b>'+esc(q)+'</b></li>').join("")+'</ul></div>'}
 function renderEnemies(){
   $("enMaps").innerHTML=MAPS.map(m=>'<button type="button" class="mapbtn" style="--mc:var('+m.c+')" data-m="'+m.id+'" aria-pressed="'+(m.id===ENMAP)+'">'+esc(m.n)+'</button>').join("");
   const M=MAPS.find(m=>m.id===ENMAP);$("enNote").textContent=M.note;
   const es=mapEnemies(ENMAP);if(!ENSEL||ENSEL.m!==ENMAP)ENSEL=es[0];
-  $("enGrid").innerHTML=es.map((e,i)=>'<button type="button" class="ecard'+(e===ENSEL?' sel':'')+'" data-i="'+ENEMIES.indexOf(e)+'" style="--ec:var('+ELC[e.el][1]+')"><img src="'+e.img+'" alt="" loading="lazy"><span class="en">'+esc(e.n)+'</span><span class="chips">'+elPill(e.el)+(e.boss?'<span class="boss">Chefe</span>':'')+'</span></button>').join("");
+  $("enGrid").innerHTML=es.map((e,i)=>'<button type="button" class="ecard'+(e===ENSEL?' sel':'')+'" data-i="'+ENEMIES.indexOf(e)+'" style="--ec:var('+ELC[e.el][1]+')"><img src="'+e.img+'" alt="" loading="lazy"><span class="en">'+esc(e.n)+'</span><span class="chips">'+elPill(e.el)+(e.boss?'<span class="boss">Chefe</span>':'')+'</span>'+(DROPS[e.n]?'<span class="edrop">'+DROPS[e.n][1].map(([k])=>'<img src="'+ITEMS[k][1]+'" alt="'+esc(ITEMS[k][0])+'" title="'+esc(ITEMS[k][0])+'">').join("")+'</span>':'')+'</button>').join("");
   const e=ENSEL,list=enemyBest(e).filter(x=>!x.c.b.heal),good=list.filter(x=>x.o>1).sort((a,b)=>b.s.tot-a.s.tot),bad=DB.filter(c=>emult(e.el,c.el)>1);
   const cm=(c,x,cls)=>'<span class="cmini">'+face(c,"mini")+esc(c.n)+(x?'<span class="x'+(cls?' '+cls:'')+'">'+x+'</span>':'')+'</span>';
   const strongEl=ELEMS.filter(a=>emult(a,e.el)>1),weakEl=ELEMS.filter(a=>emult(e.el,a)>1);
@@ -1822,7 +2161,7 @@ function renderEnemies(){
   $("enDetail").innerHTML='<div class="edetail"><img class="big" src="'+e.img+'" alt=""><div style="display:flex;flex-direction:column;gap:12px;min-width:0"><div><h3 style="font-size:24px">'+esc(e.n)+'</h3><div class="chips" style="margin-top:6px">'+elPill(e.el)+(e.boss?'<span class="boss">Chefe</span>':'')+pill(M.n,M.c,true)+'</div></div>'+
    (strongEl.length?'<div><h3 style="color:var(--ok)">Dão o dobro de dano nele</h3><p class="small muted">Elemento: '+strongEl.map(a=>ELC[a][0]).join(", ")+'. Ordem: maior dano/s no Lv 50, 2★.</p><div class="clist" style="margin-top:6px">'+(good.length?good.map(x=>cm(x.c,"×2")).join(""):'<span class="muted">Nenhum boneco desse elemento.</span>')+'</div></div>':'<div class="note">Normal não tem fraqueza: nenhum elemento dá dano extra nele. Use o seu maior dano puro.</div>')+
    (weakEl.length?'<div><h3 style="color:var(--bad)">Levam o dobro de dano dele</h3><p class="small muted">Elemento: '+weakEl.map(a=>ELC[a][0]).join(", ")+'.</p><div class="clist" style="margin-top:6px">'+(bad.length?bad.map(c=>cm(c,"⚠","bad")).join(""):'<span class="muted">Nenhum.</span>')+'</div></div>':'')+
-   '<div class="btnrow"><button type="button" class="primary" id="enToTeam">Enfrentar no Team Maker</button></div></div></div>';
+   dropHTML(e)+'<div class="btnrow"><button type="button" class="primary" id="enToTeam">Enfrentar no Team Maker</button></div></div></div>';
 }
 $("enMaps").addEventListener("click",e=>{const b=e.target.closest(".mapbtn");if(!b)return;ENMAP=b.dataset.m;ENSEL=null;renderEnemies()});
 $("enGrid").addEventListener("click",e=>{const b=e.target.closest(".ecard");if(!b)return;ENSEL=ENEMIES[+b.dataset.i];renderEnemies();$("enDetail").scrollIntoView({behavior:"smooth",block:"nearest"})});
@@ -1958,35 +2297,37 @@ $("tmClear").addEventListener("click",()=>{team=team.map(EMPTY);edI=0;saveTeam()
 // ---------- combos ----------
 const COMBOS_EN=[
  {title:"Stun and crit",d:"Sand Ninja stuns and Traitor Ninja crits far more on stunned targets.",how:["Sand Ninja at 1★: Sand Tomb stuns the target for 3 s.","Traitor Ninja at 1★: Lightning Spear gets +50% crit chance vs stunned targets.","Use the Spear right after Sand Tomb, within the 3 s.","Deadeye on Traitor (+200% crit damage) and Executioner (+30% vs stunned). Concussive on Sand Ninja adds a second stun."]},
- {title:"Bleed",d:"Bounty Hunter applies Bleed and Demon Fighter hits Bleeding targets for +50%.",how:["Bounty Hunter at 1★: Gale Cleave applies Bleed to whatever it hits.","Demon Fighter at 1★: +50% damage vs Bleeding targets, and he steals 15% of damage as HP.","Barbed on Bounty Hunter applies even more Bleed (25% on basic); Draconic gives +100% Bleed damage.","Without 1★ on both the combo doesn't work: the Bleed and the bonus vs Bleed only come with a star."]},
- {title:"Energized",d:"Sage Ninja's empowered Shuriken energizes Lightning Assassin, who gets +50% dodge.",how:["Sage Ninja: after 5 s without taking damage, the next Wind Shuriken deals double damage.","At 1★, that empowered Shuriken energizes nearby allies for 5 s.","Lightning Assassin at 1★: +50% dodge while Energized.","Keep Sage Ninja away from the front line so the Shuriken stays empowered."]},
- {title:"Second chance",d:"Bounty Hunter fights 15 s at 1 HP; if healed in that time, he survives.",how:["When Bounty Hunter would fall, he stays at 1 HP for 15 s (once every 5 min).","Water Goddess's Healing Tide heals the team every 8 s, so it almost always catches him within the 15 s.","Works with no stars. At 1★ Bounty Hunter also applies Bleed."]},
- {title:"Team Burn",d:"Flame Pirate doubles the team's Burn damage; Fire Devil burns whoever misses him.",how:["Flame Pirate: his abilities apply Burn.","At 1★: +100% Burn damage for the whole team.","Fire Devil: whoever misses him takes Burn (30% dodge, 50% at 1★).","Searing and Draconic boost Burn even more. Don't use it vs Water (Pirate Town): Fire takes double."]},
- {title:"Clone the best damage",d:"Wood Sage clones the champion to his right: put your top damage there.",how:["Wood Clone makes a weaker copy of the next ally in the team (the one to the right in the Team Maker).","The clone comes back 30 s after falling.","At 1★, when the clone falls it heals the rest of the team.","Today the top dmg/s is Fire Devil; Solo Hunter and Sage Ninja also work."]},
- {title:"Wall",d:"A shield on the whole team and damage reduction for everyone.",how:["Water Hashira: shields the whole team for 4.5 s every 20 s, which also clears Burn.","At 1★ the shield blocks area hits.","Symbol of Peace: while he's standing, the team takes −12% damage (−22% at 1★).","Taunt on Symbol of Peace pulls enemies onto him."]},
- {title:"Shield breaker",d:"One breaks the boss shield, the other keeps it broken and hits hard.",how:["Untouchable Sorcerer's Hollow Purple breaks boss shields (at 1★ it recharges 25% faster).","Awakened Sorcerer at 1★: shields he breaks stay broken +3 s.","Use Infinite Domain right after the shield drops.","Tactical (+50% vs bosses) on both."]},
- {title:"Survivors",d:"Awakened Ki Warrior comes back at full HP and deals double damage for 40 s.",how:["Below 30% HP, Awakened Ki Warrior comes back at full HP (once every 5 min).","At 1★, after coming back he deals double damage for 40 s.","Water Goddess's healing keeps him alive during those 40 s."]},
- {title:"Full-HP King",d:"First King deals +50% damage above 90% HP; healing keeps him there.",how:["First King: +50% damage while above 90% HP.","At 1★: allies above 90% HP also deal +15% damage.","Water Goddess's Healing Tide (every 8 s) and aura (every 5 s) keep his HP high."]},
- {title:"Protected Shuriken",d:"With a shield, Sage Ninja takes no damage and the Shuriken always comes out doubled.",how:["Wind Shuriken only doubles after 5 s without Sage Ninja taking damage.","Water Hashira's shield (4.5 s every 20 s) soaks that damage.","Sand Ninja helps too: the sand blocks one hit on an ally every 10 s."]},
- {title:"Always full HP",d:"Two healers keep First King and the team above 90% HP.",how:["First King: +50% damage above 90% HP; at 1★ the team also gets +15%.","Water Goddess heals every 8 s and Wood Sage every 5 s.","At 1★, when Wood Sage's clone falls, it heals the team."]},
+ {title:"Bleed",d:"Bounty Hunter applies Bleed and Demon Fighter hits Bleeding targets for +50%.",how:["Bounty Hunter at 1★: Gale Cleave leaves Bleed (174 over 6 s at Lv 1).","Demon Fighter at 1★: +50% damage vs Bleeding targets, and he steals 15% of damage as HP.","Barbed on Bounty Hunter also applies Bleed on basic hits (25%); Draconic gives +100% Bleed damage.","Without 1★ on both the combo doesn't work: Bleed and the bonus vs Bleed only come with a star."]},
+ {title:"Energized",d:"Sage Ninja's empowered Shuriken energizes Lightning Assassin, who gets +50% dodge.",how:["Sage Ninja: after 5 s without taking damage, the next Wind Shuriken deals double damage.","At 1★, that empowered Shuriken energizes nearby allies for 5 s.","Lightning Assassin at 1★: +50% dodge while Energized.","Agile III on Lightning Assassin also energizes him when he dodges: the dodge feeds itself."]},
+ {title:"Second chance",d:"Bounty Hunter fights 15 s at 1 HP; if healed in that time, he survives.",how:["When Bounty Hunter would fall, he stays at 1 HP for 15 s (once every 5 min).","Water Goddess's Healing Tide heals the whole team every 8 s, so it always catches him within the 15 s.","Nothing blocks her heals, not even healing debuffs.","No Water Goddess: Medical Ninja heals the most injured ally, which will be Bounty Hunter at 1 HP."]},
+ {title:"Team Burn",d:"Flame Pirate doubles the team's Burn damage; Fire Devil burns whoever misses him.",how:["Flame Pirate: Fire Sun hits the whole group and leaves Burn.","At 1★: +100% Burn damage for the whole team.","Fire Devil: whoever misses him takes Burn (30% dodge, 50% at 1★). Agile III adds +20% dodge: more misses, more Burn.","Searing and Draconic boost it further. Don't use it vs Water (Pirate Town): Fire takes double."]},
+ {title:"Clone the best damage",d:"Wood Sage clones the champion to his right: put your top damage there.",how:["Wood Clone makes a weaker copy of the next ally in the team (the one to the right in the Team Maker).","The clone comes back 30 s after falling.","At 1★, when the clone falls it heals the rest of the team.","Today the top dmg/s is Solo Hunter; First King and Fire Devil are right behind."]},
+ {title:"Wall",d:"A shield on the whole team and damage reduction for everyone.",how:["Water Hashira: shields the whole team for 4.5 s every 20 s, which also clears Burn. He doesn't attack while the shield is up.","At 1★, while the shield is up the team takes no damage from area attacks.","Symbol of Peace: while he's standing, the team takes −12% damage (−22% at 1★).","Taunt on Symbol of Peace pulls enemies onto him."]},
+ {title:"Guard breaker",d:"Both Gojos strip the boss guard fast and open the damage window.",how:["Awakened Sorcerer: Infinite Domain empties the target's guard in one hit (Guard Shatter). Works with no stars.","Untouchable Sorcerer at 1★: Purple Blast breaks guard 2× faster.","Use Purple Blast while Domain is recharging so the guard doesn't come back.","Awakened Sorcerer at 1★ also leaves the target Wounded for 8 s. Tactical (+50% vs bosses) on both."]},
+ {title:"Survivors",d:"Awakened Ki Warrior comes back at full HP and deals double damage for 40 s.",how:["Below 30% HP, Awakened Ki Warrior comes back at full HP (once every 5 min).","At 1★, after coming back he deals double damage for 40 s (Zenkai).","Water Goddess's healing keeps him alive during those 40 s."]},
+ {title:"Full-HP King",d:"First King deals +50% damage above 90% HP; healing keeps him there.",how:["First King: +50% damage while at 90% HP or more.","At 1★: allies above 90% HP also deal +15% damage.","Water Goddess's Healing Tide heals the whole team every 8 s and keeps his HP high."]},
+ {title:"Protected Shuriken",d:"With a shield, Sage Ninja takes no damage and the Shuriken comes out doubled.",how:["Wind Shuriken only doubles after 5 s without Sage Ninja taking damage.","Water Hashira's shield (4.5 s every 20 s) soaks that damage.","Sand Ninja helps too: the sand blocks one hit on an ally every 10 s."]},
+ {title:"Shadow army",d:"Fire Sun softens the group and every enemy Solo Hunter kills becomes a shadow.",how:["Solo Hunter: every enemy he defeats rises as a shadow soldier for 25 s (up to 2; up to 4 at 1★).","Flame Pirate's Fire Sun hits the whole group, so Solo Hunter finishes several in a row.","Works in the worlds. In raids almost no shadows rise: there's only the boss."]},
+ {title:"Always full HP",d:"Two healers keep First King and the team above 90% HP.",how:["First King: +50% damage above 90% HP; at 1★ the team also gets +15%.","Water Goddess heals the team every 8 s and Wood Sage every 5 s.","At 1★, when Wood Sage's clone falls, it heals the team."]},
  {title:"Execution",d:"One stuns, two cash in on the stun.",how:["Sand Ninja 1★ stuns for 3 s; Concussive adds another stun.","Traitor Ninja 1★: +50% crit vs stunned.","Executioner on Traitor and Lightning Assassin: +30% damage vs stunned.","Lightning Assassin's basic hits 2 targets, great vs groups."]},
- {title:"Blood and healing",d:"Bleed, extra damage vs Bleed and healing so both hold on.",how:["Bounty Hunter 1★ applies Bleed; Demon Fighter 1★ hits +50% on Bleeding targets.","Demon Fighter steals 15% of damage as HP.","If Bounty Hunter falls, Water Goddess's healing saves him within the 15 s."]},
- {title:"Defenseless boss",d:"Stun the boss, break the shield and land the huge hit.",how:["Untouchable Sorcerer breaks the boss shield; Awakened Sorcerer 1★ keeps it broken +3 s.","Sand Ninja 1★ stuns the boss for 3 s.","Awakened Sorcerer's Infinite Domain in the no-shield window. Tactical on everyone."]},
- {title:"Total Burn",d:"Three Burn sources with Burn damage doubled.",how:["Flame Pirate applies Burn with his abilities; at 1★ team Burn deals +100%.","Fire Devil burns whoever misses him.","First King's Annihilation Beam leaves Holy Burn for 10 s.","Draconic (+100% damage over time) on all of them."]},
- {title:"Protected energy",d:"The shield protects Sage Ninja, who energizes Lightning Assassin.",how:["Water Hashira's shield keeps Sage Ninja from taking damage.","The empowered (doubled) Shuriken energizes allies at 1★.","Lightning Assassin 1★ gets +50% dodge while energized."]},
- {title:"Fortress",d:"Shield, damage reduction and healing so First King never drops below 90%.",how:["Water Hashira 1★: a team shield that blocks even area hits.","Symbol of Peace 1★: the team takes −22% damage.","Water Goddess heals the team; First King keeps +50% and gives +15% to the team at 1★."]},
+ {title:"Blood and healing",d:"Bleed, extra damage vs Bleed and healing so both hold on.",how:["Bounty Hunter 1★ leaves Bleed; Demon Fighter 1★ hits +50% on Bleeding targets.","Demon Fighter steals 15% of damage as HP.","If Bounty Hunter falls, Water Goddess's healing saves him within the 15 s."]},
+ {title:"Defenseless boss",d:"Stun the boss, strip the guard and land the huge hit.",how:["Awakened Sorcerer empties the boss guard in one hit; Untouchable Sorcerer 1★ breaks guard 2× faster.","Sand Ninja 1★ stuns the boss for 3 s.","Go all in while the boss has no guard. Tactical on everyone."]},
+ {title:"Total Burn",d:"Three Burn sources with Burn damage doubled.",how:["Flame Pirate's Fire Sun leaves Burn on the group; at 1★ team Burn deals +100%.","Fire Devil burns whoever misses him.","First King's Annihilation Beam leaves Holy Burn for 10 s (150 at Lv 1).","Draconic (+100% damage over time) on all of them."]},
+ {title:"Protected energy",d:"The shield protects Sage Ninja, who energizes Lightning Assassin.",how:["Water Hashira's shield keeps Sage Ninja from taking damage.","The empowered (doubled) Shuriken energizes allies at 1★.","Lightning Assassin 1★ gets +50% dodge while energized; Agile III energizes him again on every dodge."]},
+ {title:"Clean team",d:"Heals that clear debuffs, a shield that puts out Burn and First King always full.",how:["Water Goddess at 1★: her heals remove every debuff from the team.","Water Hashira: the shield puts out Burns and he's immune to Burn.","With the team clean and healed, First King stays above 90% and keeps +50% damage."]},
+ {title:"Fortress",d:"Shield, damage reduction and healing so First King never drops below 90%.",how:["Water Hashira 1★: while the shield is up the team takes no area damage.","Symbol of Peace 1★: the team takes −22% damage.","Water Goddess heals the team; First King keeps +50% and gives +15% to the team at 1★."]},
  {title:"Ninja Village",d:"Every mythic ninja: stun into crit and energy into dodge.",how:["Sand Ninja 1★ stuns; Traitor Ninja 1★ crits +50% on stunned.","Sage Ninja 1★ energizes; Lightning Assassin 1★ gets +50% dodge.","Sand Ninja's sand blocks one hit every 10 s, helping Sage Ninja stay unhurt.","No healer: in hard modes swap one of them for Water Goddess."]},
- {title:"Protected blood",d:"The Bleed combo with a tank and a healer.",how:["Bounty Hunter 1★ applies Bleed; Demon Fighter 1★ deals +50% to Bleeding targets.","Symbol of Peace pulls enemies (Taunt) and reduces the team's damage taken.","Water Goddess saves Bounty Hunter's Last Stand."]},
- {title:"Fire clone",d:"Wood Sage clones Fire Devil and Flame Pirate doubles both of their Burn.",how:["Put Fire Devil right to the right of Wood Sage.","Fire Devil 1★: 50% dodge and burns whoever misses.","Flame Pirate 1★ gives +100% Burn to the team; Water Hashira's shield clears enemy Burn on your team."]},
- {title:"Raid team (cosmics)",d:"Shield tank, Wood Sage cloning Fire Devil, Awakened Sorcerer for the boss and healing.",how:["Team order: Water Hashira, Wood Sage, Fire Devil (the clone), Awakened Sorcerer, Water Goddess.","Honoured One on Fire Devil; Tactical on both damage dealers for the boss.","Commander on Wood Sage: the whole team gets +30%."]},
- {title:"Blue Planet (Normal enemies)",d:"No element has an edge on Normal: raw damage is what counts.",how:["Fire Devil and Solo Hunter have the highest dmg/s.","Wood Sage clones Fire Devil.","Works with no stars; at 2★ the 2nd trait unlocks."]},
+ {title:"Protected blood",d:"The Bleed combo with a tank and a healer.",how:["Bounty Hunter 1★ leaves Bleed; Demon Fighter 1★ deals +50% to Bleeding targets.","Symbol of Peace pulls enemies (Taunt) and reduces the team's damage taken.","Water Goddess saves Bounty Hunter's Last Stand."]},
+ {title:"Fire clone",d:"Wood Sage clones Fire Devil and Flame Pirate doubles both of their Burn.",how:["Put Fire Devil right to the right of Wood Sage.","Fire Devil 1★: 50% dodge (70% with Agile III) and burns whoever misses.","Flame Pirate 1★ gives +100% Burn to the team; Water Hashira's shield clears the Burn enemies put on your team."]},
+ {title:"Raid team (cosmics)",d:"Shield tank, Wood Sage cloning Solo Hunter, Awakened Sorcerer stripping the guard and First King for damage.",how:["Team order: Water Hashira, Wood Sage, Solo Hunter (the clone), Awakened Sorcerer, First King.","Wood Sage heals the team every 5 s, which helps First King stay above 90%.","Honoured One on Solo Hunter; Tactical on the damage dealers for the boss; Commander on Wood Sage (+30% to the team)."]},
+ {title:"Blue Planet (Normal enemies)",d:"No element has an edge on Normal: raw damage is what counts.",how:["Solo Hunter, First King and Fire Devil have the highest dmg/s.","Wood Sage clones Solo Hunter and heals the team every 5 s.","Works with no stars; at 2★ the 2nd trait unlocks."]},
  {title:"Pirate Town (Water enemies)",d:"Almost every Marine is Water: Spark deals double.",how:["Traitor Ninja and Lightning Assassin are Spark: ×2 on the Marines.","Sand Ninja 1★ stuns so Traitor can crit.","Avoid Fire: it takes double from the Marines."]},
- {title:"Pirate Town Raid",d:"Water bosses: Spark deals double, Sand Ninja stuns the boss.",how:["Sand Ninja 1★ stuns the boss 3 s; Traitor Ninja 1★ crits +50% on it.","Tactical (+50% vs bosses) on the damage dealers.","Honoured One on Traitor Ninja."]},
+ {title:"Pirate Town Raid",d:"Water bosses: Spark deals double, Sand Ninja stuns the boss.",how:["Sand Ninja 1★ stuns the boss 3 s; Traitor Ninja 1★ crits +50% on it.","Tactical (+50% vs bosses) on the damage dealers.","Honoured One on Traitor Ninja. Water Goddess 1★ clears the team's debuffs."]},
  {title:"Land of Ninjas (mixed elements)",d:"Each ninja has an element: bring one of each to answer.",how:["Fire Devil beats the Sand ninjas and Snake Ninja (Nature).","Traitor Ninja beats the Water ones; Sage Ninja the Spark ones; Water Hashira the Fire ones.","Wood Sage clones Fire Devil."]},
  {title:"Curse City (Dark enemies)",d:"All are Dark: Light deals double but also takes double.",how:["First King, Awakened Sorcerer and Soulbreaker are Light: ×2 damage.","Since they also take ×2, Water Hashira's shield and Wood Sage's healing are essential."]},
- {title:"Curse City Raid",d:"Dark bosses: both Light champions deal double with huge hits.",how:["Water Hashira and Symbol of Peace soak the damage: Light takes ×2 from the bosses.","Water Goddess keeps HP above 90% for First King.","Tactical and Honoured One on both Light champions."]},
- {title:"Mythics-only team",d:"Shield, stun into crit, the top mythic damage and healing.",how:["Sand Ninja 1★ stuns so Traitor Ninja 1★ can crit.","Water Hashira protects Sage Ninja, who throws doubled Shurikens.","Water Goddess heals the team."]},
- {title:"Early game (legendaries)",d:"Legendaries have no passive: pick by stats.",how:["Berserker as tank (10 s shield every 20 s).","Medical Ninja heals hard after the update buff.","Gum Gum Pirate, Young Assassin and Sniper for damage."]}
+ {title:"Curse City Raid",d:"Dark bosses: both Light champions deal double with huge hits.",how:["Water Hashira and Symbol of Peace soak the damage: Light takes ×2 from the bosses.","Awakened Sorcerer empties the boss guard; Water Goddess keeps HP above 90% for First King.","Tactical and Honoured One on both Light champions."]},
+ {title:"Mythics-only team",d:"Shield, stun into crit, the biggest mythic ability and healing.",how:["Sand Ninja 1★ stuns so Traitor Ninja 1★ can crit.","Water Hashira protects Sage Ninja, who throws doubled Shurikens.","Water Goddess heals the team."]},
+ {title:"Early game (legendaries)",d:"Legendaries have no passive: pick by stats.",how:["Berserker as tank (10 s shield every 20 s, takes 50% less damage).","Medical Ninja heals the most injured ally.","Gum Gum Pirate, Ice Princess and Sniper for damage."]}
 ];
 const CBG=[["dupla","Duplas"],["trio","Trios"],["quarteto","Quartetos"],["time","Times"]];let CBTAB="dupla";
 const MODEC={Todos:"--accent",World:"--c-nature",Raid:"--atk"};
