@@ -265,19 +265,16 @@ body{background-image:radial-gradient(color-mix(in srgb,var(--fg) 7%,transparent
 .gpanel{background:var(--panel);border:3px solid color-mix(in srgb,#101634 70%,var(--line));border-radius:18px;padding:0 14px 14px;box-shadow:0 4px 0 color-mix(in srgb,#101634 55%,transparent)}
 .gbar{margin:0 -14px 12px;padding:8px 14px;border-radius:15px 15px 0 0;background:linear-gradient(180deg,#5b3df5,#3a22b8);color:#fff;font-size:18px;text-align:center;-webkit-text-stroke:4px #101634;paint-order:stroke fill;border-bottom:3px solid #101634;letter-spacing:.3px}
 .side{display:flex;flex-direction:column;gap:14px}
-.gnav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.gnav .gcard:last-child:nth-child(odd){grid-column:1/-1}
-@media (max-width:560px){.gnav{grid-template-columns:1fr}}
-.gcard{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:16px;text-decoration:none;color:var(--fg);background:color-mix(in srgb,var(--ga) 10%,var(--panel));border:2px solid color-mix(in srgb,var(--ga) 28%,transparent);transition:transform .15s ease,background .15s ease,border-color .15s ease}
-.gcard:hover{transform:translateY(-2px);background:color-mix(in srgb,var(--ga) 18%,var(--panel));border-color:color-mix(in srgb,var(--ga) 55%,transparent)}
-.gcard:focus-visible{outline:3px solid var(--ga);outline-offset:2px}
-.gcard .gic{width:50px;height:50px;flex:none;border-radius:15px;display:grid;place-items:center;background:linear-gradient(180deg,var(--ga),var(--gb));box-shadow:inset 0 2px 0 rgba(255,255,255,.35)}
-.gcard .gic svg{width:36px;height:36px}
-.gcard .gt{display:flex;flex-direction:column;min-width:0}
-.gcard .gt b{font-family:var(--f-display);font-weight:600;font-size:16px;line-height:1.15}
-.gcard .gt small{font-size:12.5px;color:var(--muted);font-weight:700;line-height:1.3}
-.gcard .go{margin-left:auto;font-family:var(--f-display);font-size:24px;line-height:1;color:color-mix(in srgb,var(--ga) 70%,var(--fg));transition:transform .15s ease}
-.gcard:hover .go{transform:translateX(3px)}
+.gnav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 12px;padding:6px 2px 2px}
+@media (max-width:640px){.gnav{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 8px}}
+.ntile{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;text-decoration:none;color:var(--fg);border-radius:18px;padding:4px 2px}
+.ntile .nbox{width:100%;max-width:112px;aspect-ratio:1/1;border-radius:26px;display:grid;place-items:center;background:linear-gradient(150deg,var(--ga),var(--gb));box-shadow:0 8px 18px -8px color-mix(in srgb,var(--gb) 75%,transparent),inset 0 1px 0 rgba(255,255,255,.35);margin-bottom:6px;transition:transform .18s ease,box-shadow .18s ease}
+.ntile .nbox svg{width:46%;height:46%;fill:none;stroke:#fff;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.ntile b{font-family:var(--f-display);font-weight:600;font-size:15.5px;line-height:1.15}
+.ntile small{font-size:12px;color:var(--muted);font-weight:700;line-height:1.3;max-width:150px}
+.ntile:hover .nbox{transform:translateY(-4px);box-shadow:0 14px 22px -10px color-mix(in srgb,var(--gb) 85%,transparent),inset 0 1px 0 rgba(255,255,255,.35)}
+.ntile:focus-visible{outline:none}.ntile:focus-visible .nbox{outline:3px solid var(--ga);outline-offset:3px}
+@media (max-width:640px){.ntile small{display:none}.ntile b{font-size:13.5px}.ntile .nbox{border-radius:20px}}
 .sup{display:flex;flex-direction:column;gap:6px}
 .sup .row{display:flex;align-items:center;gap:8px;font-weight:800;font-size:13.5px;text-decoration:none;color:inherit}
 .sup .row .mini{width:34px;height:34px;border-radius:10px}
@@ -1740,8 +1737,9 @@ window.addEventListener("hashchange",()=>show(location.hash.slice(1)));
 
 // ---------- lobby ----------
 const LOBBY={calculadora:"Status reais por nível, estrela, shiny e traits.",ranking:"Quem dá mais dano e tem mais vida.",personagens:"Os 31 bonecos, habilidades e passivas.",traits:"Todas as traits e para quem servem.",tierlist:"Tier oficial e da comunidade.",time:"Monte o time contra os inimigos.",combos:"Duplas, trios, quartetos e times.",inimigos:"Inimigos, chefes e drops.",elementos:"Quem dá o dobro em quem.",update:"Quem subiu e quem desceu.",colabore:"Mande prints e correções."};
+const NAVI={"calculadora":"<rect x=\"5\" y=\"2.5\" width=\"14\" height=\"19\" rx=\"3\"/><rect x=\"8\" y=\"5.5\" width=\"8\" height=\"4\" rx=\"1\"/><path d=\"M8.5 13h.01M12 13h.01M15.5 13h.01M8.5 16.5h.01M12 16.5h.01M15.5 16.5h.01\"/>","ranking":"<path d=\"M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z\"/><path d=\"M7 6H4.5a2.5 2.5 0 0 0 3 4M17 6h2.5a2.5 2.5 0 0 1-3 4\"/>","personagens":"<circle cx=\"12\" cy=\"8\" r=\"4\"/><path d=\"M4 21a8 8 0 0 1 16 0\"/>","traits":"<path d=\"m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z\"/>","tierlist":"<rect x=\"3\" y=\"4\" width=\"5\" height=\"4\" rx=\"1\"/><rect x=\"3\" y=\"10\" width=\"5\" height=\"4\" rx=\"1\"/><rect x=\"3\" y=\"16\" width=\"5\" height=\"4\" rx=\"1\"/><path d=\"M11 6h10M11 12h7M11 18h4\"/>","time":"<circle cx=\"9\" cy=\"8\" r=\"3.5\"/><path d=\"M2.5 20a6.5 6.5 0 0 1 13 0\"/><circle cx=\"17\" cy=\"9\" r=\"2.5\"/><path d=\"M17 14a4.5 4.5 0 0 1 4.5 6\"/>","combos":"<path d=\"M13 2 4 14h7l-1 8 9-12h-7z\"/>","inimigos":"<path d=\"M12 3a8 8 0 0 0-8 8c0 3 1.5 5 3.5 6v3.5h9V17c2-1 3.5-3 3.5-6a8 8 0 0 0-8-8z\"/><circle cx=\"9\" cy=\"11.5\" r=\"1.6\"/><circle cx=\"15\" cy=\"11.5\" r=\"1.6\"/><path d=\"M10.5 20.5V18M13.5 20.5V18\"/>","elementos":"<path d=\"M12 2.5c3.5 4 6.5 6.8 6.5 11a6.5 6.5 0 0 1-13 0c0-2.8 1.5-4.8 3-6.5.6 1.8 1.6 2.8 2.8 3.2-.3-2.6.1-5 .7-7.7z\"/>","update":"<path d=\"M3.5 12a8.5 8.5 0 1 0 2.6-6.1L3.5 8.5\"/><path d=\"M3.5 3.5v5h5M12 7.5V12l3 2\"/>","colabore":"<path d=\"M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v9a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 4v-4h0A1.5 1.5 0 0 1 4 15.5z\"/><path d=\"M12 13.5c-2.6-1.6-3.8-2.9-3.8-4.3a1.9 1.9 0 0 1 3.8-.4 1.9 1.9 0 0 1 3.8.4c0 1.4-1.2 2.7-3.8 4.3z\"/>"};
 $("lobby").innerHTML=TABS.filter(t=>t[0]!=="inicio").map(([v,l])=>{const g=GTILE[v]||["#888","#555",""];
-  return '<a class="gcard" href="#'+v+'" style="--ga:'+g[0]+';--gb:'+g[1]+'"><span class="gic">'+gIcon(v)+'</span><span class="gt"><b>'+l+'</b><small>'+(LOBBY[v]||"")+'</small></span><span class="go" aria-hidden="true">›</span></a>'}).join("");
+  return '<a class="ntile" href="#'+v+'" style="--ga:'+g[0]+';--gb:'+g[1]+'"><span class="nbox"><svg viewBox="0 0 24 24" aria-hidden="true">'+(NAVI[v]||"")+'</svg></span><b>'+l+'</b><small>'+(LOBBY[v]||"")+'</small></a>'}).join("");
 // atalhos de teclado (como no jogo)
 document.addEventListener("keydown",e=>{if(e.ctrlKey||e.metaKey||e.altKey||e.repeat)return;const el=document.activeElement;if(el&&(/^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName)||el.isContentEditable))return;
   const k=e.key.toUpperCase();const v=Object.keys(GTILE).find(x=>GTILE[x][2]===k);if(v&&VIEWS.includes(v)){location.hash=v}});
