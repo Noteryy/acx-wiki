@@ -1,10 +1,10 @@
 rules_version = '2';
 // Regras do banco da Anime Champions Wiki.
-// Troque SEU_UID pelo "Seu ID" que aparece na aba Colabore depois de entrar com o Google.
+// Dono da wiki (único que vê e aprova as correções): vkVrOTRwQDga22vFphKIy5epqjn1
 service cloud.firestore {
   match /databases/{database}/documents {
     function signed() { return request.auth != null; }
-    function isAdmin() { return signed() && request.auth.uid == 'SEU_UID'; }
+    function isAdmin() { return signed() && request.auth.uid == 'vkVrOTRwQDga22vFphKIy5epqjn1'; }
     function chaves() { return ['geral', 'blue', 'pirate', 'pirate-raid', 'ninja', 'curse', 'curse-raid']; }
     function likeChange(likePath) {
       return request.resource.data.diff(resource.data).affectedKeys().hasOnly(['likes'])
