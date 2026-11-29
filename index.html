@@ -285,12 +285,35 @@ tbody tr:nth-child(1) .rk{background:#f5c518;color:#2a2000} tbody tr:nth-child(2
 .mrow>span{display:grid;place-items:center;height:36px;border-radius:9px;color:#fff;font-family:var(--f-display);font-weight:700;font-size:14px}
 .mrow>div{display:flex;flex-wrap:wrap;gap:4px}
 .mrow .mini{width:34px;height:34px;border-radius:9px;border-width:2px}
+/* tier list em grade */
+.tg{display:flex;flex-direction:column;gap:8px;min-width:0}
+.tg .tg-head,.tg .tg-row{display:grid;grid-template-columns:76px minmax(0,2fr) minmax(0,1fr) minmax(0,1fr)}
+.tg-head{gap:0;background:var(--panel);border:2px solid var(--line);border-radius:14px;overflow:hidden}
+.tg-head>span{background:var(--panel-2)}
+.tg-head b{display:flex;align-items:center;justify-content:center;gap:7px;padding:9px 6px;font-family:var(--f-display);font-size:14px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--hc);border-left:2px solid var(--line);text-align:center}
+.tg-head b:nth-child(3){background:color-mix(in srgb,var(--panel-2) 60%,transparent)}
+.tg-head b svg{width:17px;height:17px;flex:none}
+.tg .tg-row{background:var(--panel);border:2px solid var(--line);border-radius:16px;overflow:hidden;min-height:92px}
+.tg-row .tl-label{display:grid;place-items:center;font-family:var(--f-display);font-weight:700;font-size:28px;color:#fff;border:0;border-radius:0;padding:0;text-shadow:0 2px 0 rgba(0,0,0,.2)}
+.tg-cell{display:flex;flex-wrap:wrap;gap:6px;padding:8px;align-content:flex-start;border-left:2px solid var(--line);min-width:0}
+.tg-row .tg-cell:nth-child(3){background:color-mix(in srgb,var(--panel-2) 60%,transparent)}
+.tg-row.drop{outline:3px dashed var(--accent);outline-offset:-3px}
+.tg .chip{width:72px}
+.tg .chip .mini{width:56px;height:56px}
+@media (max-width:640px){.tg .tg-head,.tg .tg-row{grid-template-columns:44px minmax(0,1.6fr) minmax(0,1fr) minmax(0,1fr)}.tg-row .tl-label{font-size:18px}.tg-head b{font-size:10.5px;letter-spacing:0;flex-direction:column;gap:2px;padding:6px 2px}.tg .chip{width:44px}.tg .chip .mini{width:40px;height:40px;border-radius:10px}.tg .chip span.nm{display:none}.tg-cell{gap:4px;padding:5px}}
+.tg.sm .tg-head,.tg.sm .tg-row{grid-template-columns:38px minmax(0,2fr) minmax(0,1fr) minmax(0,1fr)}
+.tg.sm{gap:4px}
+.tg.sm .tg-head b{font-size:11px;padding:5px 4px}
+.tg.sm .tg-row{min-height:0;border-radius:10px;border-width:1px}
+.tg.sm .tl-label{font-size:14px}
+.tg.sm .tg-cell{gap:3px;padding:4px;border-left-width:1px}
+.tg.sm .mini{width:32px;height:32px;border-radius:8px;border-width:2px}
 /* tier list */
-.tlwrap{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:16px;align-items:start}
+.tlwrap{display:flex;flex-direction:column;gap:16px}
 @media (max-width:860px){.tlwrap{grid-template-columns:1fr}}
 .tltips{display:flex;flex-direction:column;gap:8px}
 .tltips h3{font-size:16px}
-.tltips ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;font-size:13.5px}
+.tltips ul{margin:0;padding-left:18px;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:6px 22px;font-size:13.5px}
 .tlmode{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .tl{display:flex;flex-direction:column;gap:8px}
 .tl-row{display:grid;grid-template-columns:76px minmax(0,1fr);background:var(--panel);border:2px solid var(--line);border-radius:16px;overflow:hidden;min-height:92px}
@@ -502,7 +525,7 @@ footer .formula{background:var(--panel);font-size:13.5px;color:var(--fg)}
   <div class="tlmode"><div class="seg" id="tlMode" role="group" aria-label="Modo"><button type="button" data-v="world" aria-pressed="true">World</button><button type="button" data-v="raid" aria-pressed="false">Raid</button></div><span class="small muted" id="tlModeNote"></span></div>
   <p class="small muted" id="tlNote"></p>
   <div id="tlOffBox" style="display:flex;flex-direction:column;gap:14px">
-  <div class="tlwrap"><div class="tl" id="tl"></div><div class="panel tltips" id="tlTips"></div></div>
+  <div class="tlwrap"><div id="tl"></div><div class="panel tltips" id="tlTips"></div></div>
   <div class="btnrow"><button type="button" class="like" id="tlLike" hidden>♥ <span>0</span></button><button type="button" id="tlCopy">Copiar como texto</button><span class="small muted" id="tlMsg" role="status"></span></div>
   </div>
   <div id="tlComBox" hidden style="display:flex;flex-direction:column;gap:14px">
@@ -513,7 +536,7 @@ footer .formula{background:var(--panel);font-size:13.5px;color:var(--fg)}
       <h3>Publicar a minha tier list</h3>
       <div class="ctrl"><label>Título<input id="edTitle" type="text" maxlength="60" placeholder="Ex.: Minha tier de raid"></label><label>Mapa<select id="edMap"></select></label><label>Modo<select id="edMode"><option value="world">World</option><option value="raid">Raid</option></select></label></div>
       <p class="small muted">Começa igual à oficial. Arraste os bonecos entre as linhas (no celular: toque no boneco e depois na letra da linha).</p>
-      <div class="tl" id="edTl"></div>
+      <div id="edTl"></div>
       <div class="btnrow"><button type="button" class="primary" id="edPub">Publicar</button><button type="button" id="edCancel">Cancelar</button><span class="small" id="edMsg" role="status"></span></div>
     </div>
     <div class="tcoms" id="tlList"></div>
@@ -957,7 +980,8 @@ Object.assign(EN,{
 "Habilidade (texto)":"Ability (text)","Valor certo":"Correct value",
 "Para corrigir vida, DPS, habilidade ou recarga: mande o print e o valor certo, com nível, estrelas, shiny e traits do print. Para passiva, basta o print.":"To fix HP, DPS, ability or cooldown: send the screenshot and the correct value, with the level, stars, shiny and traits shown. For a passive, the screenshot is enough.",
 "Se o envio não funcionar, mande o print direto no Discord:":"If sending doesn't work, send the screenshot straight to Discord:",
-"Apagar esta tier list? Não dá para desfazer.":"Delete this tier list? This can't be undone."
+"Apagar esta tier list? Não dá para desfazer.":"Delete this tier list? This can't be undone.",
+"Suporte e Cura":"Support & Healer"
 });
 PAT.unshift([/^Conectado como$/,()=>"Signed in as"],[/^por (.+)$/,m=>"by "+m[1]],[/^Não consegui publicar \((.+)\)\.$/,m=>"Couldn't publish ("+m[1]+")."]);
 function trText(s){const k=s.trim();if(!k)return null;if(EN[k]!==undefined)return EN[k];for(const [re,f] of PAT){const m=k.match(re);if(m){const r=f(m);if(r)return r}}return null}
@@ -1333,6 +1357,13 @@ $("traitGrid").innerHTML=TRAITS.map(g=>'<section class="tgroup '+g.r+'"><header>
 // ---------- tier list oficial ----------
 let TLMAP="geral",TLMODE="world";
 const tlKey=()=>TLMAP+(TLMODE==="raid"&&RAID_MAPS.includes(TLMAP)?"-raid":"");
+const TCOLS=[["Dano","--c-dano",["Dano"],'<path d="M20 2l2 2-11 11 2 2-2 2-2-2-3 3-2-2 3-3-2-2 2-2 2 2z"/>'],
+ ["Tanque","--c-tanque",["Tanque"],'<path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z"/>'],
+ ["Suporte e Cura","--c-suporte",["Suporte","Cura"],'<path d="M10 3h4v7h7v4h-7v7h-4v-7H3v-4h7z"/>']];
+function tierGrid(tl,chip,labelBtn,small){
+  return '<div class="tg'+(small?' sm':'')+'"><div class="tg-head"><span></span>'+TCOLS.map(([n,c,,ic])=>'<b style="--hc:var('+c+')"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor">'+ic+'</g></svg>'+n+'</b>').join("")+'</div>'+
+  TIERS.map(([t,col])=>'<div class="tg-row tl-row" data-t="'+t+'">'+(labelBtn?'<button type="button" class="tl-label" style="background:var('+col+')" data-t="'+t+'" aria-label="Mover para '+t+'">'+t+'</button>':'<div class="tl-label" style="background:var('+col+')">'+t+'</div>')+
+    TCOLS.map(([,,roles])=>'<div class="tg-cell">'+(tl[t]||[]).filter(n=>{const c=byName(n);return c&&roles.includes(c.role)}).map(n=>chip(n,byName(n))).join("")+'</div>').join("")+'</div>').join("")+'</div>'}
 function getTL(k){const tl=JSON.parse(JSON.stringify(TL_OFF[k||"geral"]||TL_OFF.geral));const all=new Set(Object.values(tl).flat());DB.forEach(c=>{if(!all.has(c.n))(tl.C=tl.C||[]).push(c.n)});return tl}
 function renderTL(){
   if(!RAID_MAPS.includes(TLMAP))TLMODE="world";
@@ -1341,9 +1372,8 @@ function renderTL(){
   $("tlModeNote").textContent=RAID_MAPS.includes(TLMAP)?"":"Raid só existe em Pirate Town e Curse City.";
   const M=MAPS.find(m=>m.id===TLMAP);$("tlNote").textContent=M?M.note:"";
   const k=tlKey(),tl=getTL(k);
-  $("tl").innerHTML=TIERS.map(([t,col])=>'<div class="tl-row" data-t="'+t+'"><div class="tl-label" style="background:var('+col+')">'+t+'</div><div class="tl-items">'+
-    (tl[t]||[]).map(n=>{const c=byName(n);if(!c)return"";let badge="";if(M){const o=mapMult(c.el,TLMAP),d=mapRisk(c.el,TLMAP);badge=o>=1.5?'<span class="adv">×2</span>':d>=1.5?'<span class="adv bad">⚠</span>':""}
-      return '<button type="button" class="chip" data-n="'+esc(n)+'" title="'+esc(WHY[n]||WHY_X[n]||c.note||n)+'">'+badge+face(c,"mini")+'<span class="nm">'+esc(n)+'</span></button>'}).join("")+'</div></div>').join("");
+  $("tl").innerHTML=tierGrid(tl,(n,c)=>{let badge="";if(M){const o=mapMult(c.el,TLMAP),d=mapRisk(c.el,TLMAP);badge=o>=1.5?'<span class="adv">×2</span>':d>=1.5?'<span class="adv bad">⚠</span>':""}
+      return '<button type="button" class="chip" data-n="'+esc(n)+'" title="'+esc(WHY[n]||WHY_X[n]||c.note||n)+'">'+badge+face(c,"mini")+'<span class="nm">'+esc(n)+'</span></button>'});
   if(TLSRC==="com")loadCom();renderOffLike();
   $("tlTips").innerHTML='<h3>'+(TLMODE==="raid"?"Traits e dicas para a Raid":"Traits e dicas para este mapa")+'</h3><ul>'+(TL_TIPS[k]||TL_TIPS.geral).map(s=>'<li>'+esc(s)+'</li>').join("")+'</ul>'+(M?'<p class="small muted">×2 = dá o dobro de dano na maioria dos inimigos daqui. ⚠ = leva o dobro.</p>':'');
 }
@@ -1369,8 +1399,7 @@ async function toggleLike(col,id){if(!fbMods)return;if(!FB.user){fbLogin();retur
 function comCard(x,i){const mine=FB.user&&x.uid===FB.user.uid,k=x.col+"/"+x.id,tl=okTiers(x.tiers);
   return '<article class="tcom'+(x.oficial?' off':'')+'"><header><span class="rk">'+(i+1)+'</span><div><b>'+esc(String(x.titulo||"Sem título").slice(0,60))+'</b>'+(x.oficial?' <span class="pill" style="--pc:var(--accent)">Oficial</span>':'')+'<br><span class="small muted">por '+esc(String(x.autor||"jogador").slice(0,40))+'</span></div>'+
     '<button type="button" class="like'+(LIKED.has(k)?' on':'')+'" data-like="'+x.col+'" data-id="'+esc(x.id)+'" aria-label="Curtir">♥ <span>'+(Math.max(0,+x.likes||0))+'</span></button>'+
-    ((mine||IS_OWNER)&&!x.oficial?'<button type="button" data-del="'+esc(x.id)+'">Apagar</button>':'')+'</header><div class="mtl">'+
-    TIERS.map(([t,col])=>'<div class="mrow"><span style="background:var('+col+')">'+t+'</span><div>'+tl[t].map(n=>'<span title="'+esc(n)+'">'+face(byName(n),"mini")+'</span>').join("")+'</div></div>').join("")+'</div></article>'}
+    ((mine||IS_OWNER)&&!x.oficial?'<button type="button" data-del="'+esc(x.id)+'">Apagar</button>':'')+'</header>'+tierGrid(tl,(n,c)=>'<span title="'+esc(n)+'">'+face(c,"mini")+'</span>',false,true)+'</article>'}
 async function loadCom(){const box=$("tlList");
   if(!fbMods){box.innerHTML='<p class="muted">A tier list da comunidade funciona no site animechampionswiki.com.br.</p>';$("tlPubBtn").disabled=true;return}
   box.innerHTML='<p class="small muted">Carregando…</p>';const F=fbMods.fs,D=fbMods.D,k=tlKey();
@@ -1387,8 +1416,7 @@ $("tlLike").addEventListener("click",async()=>{$("tlLike").disabled=true;try{awa
 $("edMap").innerHTML='<option value="geral">Geral</option>'+MAPS.map(m=>'<option value="'+m.id+'">'+esc(m.n)+'</option>').join("");
 const edKey=()=>$("edMap").value+($("edMode").value==="raid"&&RAID_MAPS.includes($("edMap").value)?"-raid":"");
 function edSync(){const raid=RAID_MAPS.includes($("edMap").value);$("edMode").querySelector('[value="raid"]').disabled=!raid;if(!raid)$("edMode").value="world"}
-function renderEd(){$("edTl").innerHTML=TIERS.map(([t,col])=>'<div class="tl-row" data-t="'+t+'"><button type="button" class="tl-label" style="background:var('+col+')" data-t="'+t+'" aria-label="Mover para '+t+'">'+t+'</button><div class="tl-items">'+
-  (EDTL[t]||[]).map(n=>{const c=byName(n);return c?'<button type="button" class="chip'+(edSel===n?' sel':'')+'" draggable="true" data-n="'+esc(n)+'">'+face(c,"mini")+'<span class="nm">'+esc(n)+'</span></button>':""}).join("")+'</div></div>').join("")}
+function renderEd(){$("edTl").innerHTML=tierGrid(EDTL,(n,c)=>'<button type="button" class="chip'+(edSel===n?' sel':'')+'" draggable="true" data-n="'+esc(n)+'">'+face(c,"mini")+'<span class="nm">'+esc(n)+'</span></button>',true)}
 function edMove(n,t){Object.keys(EDTL).forEach(k=>EDTL[k]=EDTL[k].filter(x=>x!==n));(EDTL[t]=EDTL[t]||[]).push(n);edSel=null;renderEd()}
 $("tlPubBtn").addEventListener("click",()=>{if(!fbMods)return;if(!FB.user){fbLogin();return}$("edMap").value=TLMAP;$("edMode").value=TLMODE;edSync();EDTL=getTL(edKey());edSel=null;$("edMsg").textContent="";$("tlEd").hidden=false;renderEd()});
 $("edMap").addEventListener("change",edSync);
