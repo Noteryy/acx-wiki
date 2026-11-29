@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Anime Champions Wiki — calculadora, tier list e status | Anime Champions X</title>
-<meta name="description" content="Wiki do Anime Champions X (Roblox): calculadora de status, ranking de dano, todos os personagens com passivas e habilidades, traits com chances, tier list, Team Maker e combos. Atualizado com o update de 28/11/2026.">
+<meta name="description" content="Wiki do Anime Champions X (Roblox): calculadora de status, ranking de dano, todos os personagens com passivas e habilidades, traits com chances, tier list por mapa, inimigos e elementos, Team Maker com time inimigo e combos. Atualizado com o update de 28/11/2026.">
 <meta name="keywords" content="Anime Champions X, ACX, Roblox, wiki, tier list, traits, calculadora, status, personagens, combos">
 <meta name="author" content="Notery">
 <meta name="google-site-verification" content="v5KhJ69SzE4epPp-u-VwlJmtnL0cOdc0gibh9Wigyao">
@@ -21,81 +21,94 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap">
 <style>
-/* Layout: app em abas — cabeçalho fixo com marca e abas; cada aba é uma ferramenta; cores por raridade, elemento, classe e função. */
+/* Layout: wiki de jogo — cabeçalho com marca e abas em pílulas; cada aba é uma ferramenta em cartões arredondados, como a interface do próprio jogo. */
 :root{
-  --bg:#f3f4f8; --panel:#ffffff; --panel-2:#eceef5; --fg:#161827; --muted:#5c6078; --line:#d8dbe6;
-  --accent:#5b3df5; --accent-ink:#ffffff; --accent-soft:#e7e2ff;
-  --warn:#9a5b00; --warn-bg:#fff3dc; --ok:#137a4b; --ok-bg:#ddf5e9; --bad:#b42335; --bad-bg:#fde3e6;
-  --hp:#1f9d55; --atk:#d3333f; --abil:#e8590c; --crit:#c99a00; --dodge:#0c8599; --spd:#5c6078;
-  --r-rare:#2f74d0; --r-epic:#8a3fd1; --r-leg:#c99400; --r-myth:#d3333f; --r-cosmic:#c42bb0; --r-unk:#7b7f93;
+  --bg:#edf2fb; --bg-2:#e3eaf7; --panel:#ffffff; --panel-2:#f3f6fc; --fg:#1a2140; --muted:#5b6588; --line:#d6deef;
+  --accent:#6a45ff; --accent-2:#ff4fa3; --accent-ink:#ffffff; --accent-soft:#ebe5ff;
+  --warn:#9a5b00; --warn-bg:#fff2d6; --ok:#0f7a4a; --ok-bg:#d9f6e8; --bad:#b42335; --bad-bg:#fde2e6;
+  --hp:#16a05a; --atk:#e0344a; --abil:#f06a10; --crit:#c99600; --dodge:#0b93a8; --spd:#5b6588; --farm:#8a4fd8; --team:#2f74d0;
+  --r-rare:#2f74d0; --r-epic:#8a3fd1; --r-leg:#d08f00; --r-myth:#e0344a; --r-cosmic:#c42bb0; --r-unk:#7b7f93;
+  --t-myth:#5fae1d;
   --t-sp:#e0405a; --t-s:#f08a24; --t-a:#e6b800; --t-b:#3fae5a; --t-c:#3a86d6;
-  --c-fire:#e8590c; --c-water:#1c7ed6; --c-nature:#2b9348; --c-light:#e0a100; --c-dark:#6741d9; --c-spark:#0ea5b7; --c-normal:#7c8591;
+  --c-fire:#ef5a0c; --c-water:#1b7fe0; --c-nature:#23a04a; --c-light:#e5a400; --c-dark:#7a3fe0; --c-spark:#06a8c2; --c-normal:#7c8591;
   --c-slayer:#d6336c; --c-mage:#9c36b5; --c-marksman:#e67700; --c-vanguard:#1864ab; --c-support:#2b8a3e;
   --c-dano:#e03131; --c-tanque:#1971c2; --c-suporte:#0c8599; --c-cura:#2f9e44;
-  --f-display:"Chakra Petch","Segoe UI",system-ui,sans-serif;
-  --f-body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --shadow:0 2px 0 rgba(26,33,64,.06),0 8px 24px -12px rgba(26,33,64,.18);
+  --f-display:"Fredoka","Trebuchet MS",system-ui,sans-serif;
+  --f-body:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;
   color-scheme:light;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#0e0f17; --panel:#171927; --panel-2:#1f2233; --fg:#e9eaf3; --muted:#9a9eb8; --line:#2c3047;
-  --accent:#8f7bff; --accent-ink:#0e0f17; --accent-soft:#2a2350;
-  --warn:#ffc266; --warn-bg:#3a2a10; --ok:#5fd6a0; --ok-bg:#12352a; --bad:#ff8a95; --bad-bg:#3d1820;
-  --hp:#5fd6a0; --atk:#ff6b74; --abil:#ff9a4d; --crit:#ffd54a; --dodge:#4fd1e0; --spd:#b3b7cf;
-  --r-rare:#5fa2ff; --r-epic:#b77cff; --r-leg:#f2c14e; --r-myth:#ff6b74; --r-cosmic:#ff6ee8; --r-unk:#8d91a8;
+  --bg:#0c1124; --bg-2:#10173a; --panel:#151d3d; --panel-2:#1c2650; --fg:#eef1ff; --muted:#a0aad3; --line:#2a3668;
+  --accent:#8e78ff; --accent-2:#ff6fb6; --accent-ink:#0c1124; --accent-soft:#2b2766;
+  --warn:#ffc266; --warn-bg:#3a2b12; --ok:#5fd6a0; --ok-bg:#12382c; --bad:#ff8a95; --bad-bg:#40192a;
+  --hp:#5fd6a0; --atk:#ff6b7c; --abil:#ff9a4d; --crit:#ffd54a; --dodge:#4fd1e0; --spd:#b3bbdf; --farm:#c49bff; --team:#7ab4ff;
+  --r-rare:#5fa2ff; --r-epic:#b77cff; --r-leg:#f5c542; --r-myth:#ff6b7c; --r-cosmic:#ff6ee8; --r-unk:#8d91a8; --t-myth:#a5e05a;
   --t-sp:#ff6b7f; --t-s:#ffa04d; --t-a:#f5cf3a; --t-b:#5fcf7a; --t-c:#62a8f0;
+  --c-fire:#ff7a33; --c-water:#4ea6ff; --c-nature:#45c76c; --c-light:#ffc928; --c-dark:#a679ff; --c-spark:#2fd3ea; --c-normal:#a3abb8;
+  --shadow:0 2px 0 rgba(0,0,0,.25),0 10px 28px -14px rgba(0,0,0,.6);
   color-scheme:dark}}
 :root[data-theme="dark"]{
-  --bg:#0e0f17; --panel:#171927; --panel-2:#1f2233; --fg:#e9eaf3; --muted:#9a9eb8; --line:#2c3047;
-  --accent:#8f7bff; --accent-ink:#0e0f17; --accent-soft:#2a2350;
-  --warn:#ffc266; --warn-bg:#3a2a10; --ok:#5fd6a0; --ok-bg:#12352a; --bad:#ff8a95; --bad-bg:#3d1820;
-  --hp:#5fd6a0; --atk:#ff6b74; --abil:#ff9a4d; --crit:#ffd54a; --dodge:#4fd1e0; --spd:#b3b7cf;
-  --r-rare:#5fa2ff; --r-epic:#b77cff; --r-leg:#f2c14e; --r-myth:#ff6b74; --r-cosmic:#ff6ee8; --r-unk:#8d91a8;
+  --bg:#0c1124; --bg-2:#10173a; --panel:#151d3d; --panel-2:#1c2650; --fg:#eef1ff; --muted:#a0aad3; --line:#2a3668;
+  --accent:#8e78ff; --accent-2:#ff6fb6; --accent-ink:#0c1124; --accent-soft:#2b2766;
+  --warn:#ffc266; --warn-bg:#3a2b12; --ok:#5fd6a0; --ok-bg:#12382c; --bad:#ff8a95; --bad-bg:#40192a;
+  --hp:#5fd6a0; --atk:#ff6b7c; --abil:#ff9a4d; --crit:#ffd54a; --dodge:#4fd1e0; --spd:#b3bbdf; --farm:#c49bff; --team:#7ab4ff;
+  --r-rare:#5fa2ff; --r-epic:#b77cff; --r-leg:#f5c542; --r-myth:#ff6b7c; --r-cosmic:#ff6ee8; --r-unk:#8d91a8; --t-myth:#a5e05a;
   --t-sp:#ff6b7f; --t-s:#ffa04d; --t-a:#f5cf3a; --t-b:#5fcf7a; --t-c:#62a8f0;
+  --c-fire:#ff7a33; --c-water:#4ea6ff; --c-nature:#45c76c; --c-light:#ffc928; --c-dark:#a679ff; --c-spark:#2fd3ea; --c-normal:#a3abb8;
+  --shadow:0 2px 0 rgba(0,0,0,.25),0 10px 28px -14px rgba(0,0,0,.6);
   color-scheme:dark}
 :root[data-theme="gray"]{
-  --bg:#33363d; --panel:#3d4048; --panel-2:#484c55; --fg:#f2f3f6; --muted:#c4c7d1; --line:#575b66;
-  --accent:#a394ff; --accent-ink:#1d1b2e; --accent-soft:#4a4766;
+  --bg:#2f3238; --bg-2:#34383f; --panel:#3b3f47; --panel-2:#454a53; --fg:#f2f3f6; --muted:#c3c7d1; --line:#545965;
+  --accent:#a394ff; --accent-2:#ff8cc4; --accent-ink:#1d1b2e; --accent-soft:#4a4766;
   --warn:#ffd08a; --warn-bg:#55462c; --ok:#7fe0b5; --ok-bg:#2d5245; --bad:#ffa3ab; --bad-bg:#5c3239;
-  --hp:#7fe0b5; --atk:#ff8a92; --abil:#ffb07a; --crit:#ffe07a; --dodge:#7fdde8; --spd:#cfd2dc;
-  --r-rare:#7ab4ff; --r-epic:#c495ff; --r-leg:#f5cd6a; --r-myth:#ff8a92; --r-cosmic:#ff8cee; --r-unk:#a7abbf;
+  --hp:#7fe0b5; --atk:#ff8a92; --abil:#ffb07a; --crit:#ffe07a; --dodge:#7fdde8; --spd:#cfd2dc; --farm:#cfa8ff; --team:#8fc0ff;
+  --r-rare:#7ab4ff; --r-epic:#c495ff; --r-leg:#f5cd6a; --r-myth:#ff8a92; --r-cosmic:#ff8cee; --r-unk:#a7abbf; --t-myth:#b2e070;
   --t-sp:#ff7d8f; --t-s:#ffad62; --t-a:#f7d54f; --t-b:#72d68b; --t-c:#78b5f2;
+  --c-fire:#ff8a4a; --c-water:#62b0ff; --c-nature:#5ccf7c; --c-light:#ffd24a; --c-dark:#b48cff; --c-spark:#4fdcee; --c-normal:#b3b9c4;
+  --shadow:0 2px 0 rgba(0,0,0,.2),0 10px 26px -14px rgba(0,0,0,.5);
   color-scheme:dark}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:15px;line-height:1.5}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:15px;line-height:1.5;font-weight:600}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--panel)}
-.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0}
-h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.15}
-h1{font-size:clamp(24px,4vw,32px);font-weight:700}
-h2{font-size:22px;font-weight:700}
-h3{font-size:16px;font-weight:700}
+.wrap{max-width:1160px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.12;font-weight:700}
+h2{font-size:26px} h3{font-size:18px}
 p{margin:0}
 a{color:var(--accent)}
 .num{font-family:var(--f-display);font-variant-numeric:tabular-nums}
 .muted{color:var(--muted)} .small{font-size:13px}
-header.top{background:var(--panel);position:sticky;top:env(safe-area-inset-top,0px);z-index:5;box-shadow:0 1px 0 var(--line)}
-header.top::after{content:"";display:block;height:3px;background:linear-gradient(90deg,var(--r-rare),var(--r-epic),var(--r-leg),var(--r-myth),var(--r-cosmic))}
-header.top .wrap{padding-block:12px 0;display:flex;flex-direction:column;gap:6px}
-.brand{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.brand h1{margin-right:2px}
+/* cabeçalho */
+header.top{background:var(--panel);position:sticky;top:env(safe-area-inset-top,0px);z-index:5;box-shadow:0 1px 0 var(--line),0 6px 20px -16px rgba(0,0,0,.35)}
+header.top .wrap{padding-block:12px 10px;display:flex;flex-direction:column;gap:10px}
+.brand{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{width:44px;height:44px;border-radius:14px;background:conic-gradient(from 200deg,var(--c-fire),var(--c-light),var(--c-nature),var(--c-spark),var(--c-water),var(--c-dark),var(--c-fire));display:grid;place-items:center;box-shadow:inset 0 -3px 0 rgba(0,0,0,.18)}
+.logo svg{width:26px;height:26px}
+.brand h1{font-size:clamp(22px,3.4vw,30px);letter-spacing:.2px}
+.brand h1 span{color:var(--accent)}
+.brand .by{font-family:var(--f-display);font-size:13px;font-weight:600;color:var(--muted);background:var(--panel-2);border-radius:999px;padding:2px 10px}
 .prefs{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
-.prefs select{width:auto;padding:5px 8px;font-size:13px}
-.brand h1 span{background:linear-gradient(90deg,var(--accent),var(--r-cosmic));-webkit-background-clip:text;background-clip:text;color:transparent}
-.brand .by{font-family:var(--f-display);font-size:13px;font-weight:600;color:var(--muted)}
-.tabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+.prefs select{width:auto;padding:6px 10px;font-size:13px;border-radius:999px}
+.tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
 .tabs::-webkit-scrollbar{display:none}
-.tabs button{border:0;border-radius:0;background:none;color:var(--muted);font-family:var(--f-display);font-weight:700;font-size:15px;padding:10px 14px;border-bottom:3px solid transparent;white-space:nowrap}
-.tabs button[aria-selected="true"]{color:var(--fg);border-bottom-color:var(--accent)}
-.tabs button:hover{color:var(--fg)}
-main{padding-block:22px 10px}
-.view{display:flex;flex-direction:column;gap:16px}
-.lede{color:var(--muted);max-width:76ch}
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:14px;min-width:0}
-.calc-top{display:grid;grid-template-columns:112px minmax(0,1fr);gap:16px;align-items:start}
+@media (min-width:900px){.tabs{flex-wrap:wrap;overflow:visible}}
+.tabs button{display:inline-flex;align-items:center;gap:7px;border:2px solid transparent;border-radius:999px;background:var(--panel-2);color:var(--muted);font-family:var(--f-display);font-weight:600;font-size:15px;padding:7px 14px;white-space:nowrap;transition:background .15s,color .15s,transform .15s}
+.tabs button svg{width:17px;height:17px;flex:none}
+.tabs button:hover{color:var(--fg);transform:translateY(-1px)}
+.tabs button[aria-selected="true"]{background:var(--tc,var(--accent));color:#fff;box-shadow:0 3px 0 rgba(0,0,0,.18)}
+main{padding-block:30px 10px}
+.view{display:flex;flex-direction:column;gap:18px}
+.vhead{display:flex;flex-direction:column;gap:6px}
+.vhead h2{display:flex;align-items:center;gap:10px}
+.vhead h2::before{content:"";width:10px;height:26px;border-radius:6px;background:var(--tc,var(--accent))}
+.lede{color:var(--muted);max-width:78ch;font-weight:600}
+.panel{background:var(--panel);border:2px solid var(--line);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:14px;min-width:0;box-shadow:var(--shadow)}
+.calc-top{display:grid;grid-template-columns:120px minmax(0,1fr);gap:18px;align-items:start}
 @media (max-width:560px){.calc-top{grid-template-columns:1fr}}
-.portrait{width:112px;height:112px;border-radius:14px;border:3px solid var(--rc,var(--line));overflow:hidden;background:var(--panel-2);display:grid;place-items:center;flex:none}
+.portrait{width:120px;height:120px;border-radius:18px;border:4px solid var(--rc,var(--line));overflow:hidden;background:var(--panel-2);display:grid;place-items:center;flex:none;box-shadow:0 4px 0 color-mix(in srgb,var(--rc,var(--line)) 45%,transparent)}
 .portrait img{width:100%;height:100%;object-fit:cover;display:block}
 .ini{font-family:var(--f-display);font-weight:700;color:var(--rc,var(--muted));font-size:30px}
 .pick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:end}
@@ -103,187 +116,254 @@ main{padding-block:22px 10px}
 @media (max-width:440px){.pick{grid-template-columns:1fr}}
 .ctrl{display:flex;flex-wrap:wrap;gap:12px;align-items:end}
 .ctrl label{min-width:150px;flex:1}
-label{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--muted);font-weight:600;min-width:0}
+label{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--muted);font-weight:700;min-width:0}
 input,select,button,textarea{font:inherit;font-size:15px}
-input[type=number],input[type=text],select,textarea{background:var(--panel-2);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;width:100%;font-variant-numeric:tabular-nums}
+input[type=number],input[type=text],select,textarea{background:var(--panel-2);color:var(--fg);border:2px solid var(--line);border-radius:12px;padding:8px 11px;width:100%;font-variant-numeric:tabular-nums;font-weight:700}
+input:hover,select:hover{border-color:color-mix(in srgb,var(--accent) 40%,var(--line))}
 textarea{resize:vertical;min-height:70px}
 input[type=file]{font-size:14px;color:var(--fg)}
 select:disabled,button:disabled{opacity:.45}
 input[type=range]{width:100%;accent-color:var(--accent)}
 .lvrow{display:flex;gap:10px;align-items:center}
-.lvrow input[type=number]{width:70px;flex:none}
-input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible,summary:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.seg{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
-.seg button{flex:1;border:0;border-radius:0;background:var(--panel-2);color:var(--fg);padding:8px 10px;font-family:var(--f-display);font-weight:700;cursor:pointer}
+.lvrow input[type=number]{width:72px;flex:none}
+input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible,summary:focus-visible,textarea:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.seg{display:flex;border:2px solid var(--line);border-radius:12px;overflow:hidden;background:var(--panel-2)}
+.seg button{flex:1;border:0;border-radius:0;background:transparent;color:var(--fg);padding:8px 10px;font-family:var(--f-display);font-weight:600;cursor:pointer}
 .seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
-.seg.big{max-width:420px}
-button{cursor:pointer;border-radius:8px;padding:8px 14px;border:1px solid var(--line);background:var(--panel-2);color:var(--fg);font-weight:600}
-button.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.seg.big{max-width:440px}
+button{cursor:pointer;border-radius:12px;padding:8px 15px;border:2px solid var(--line);background:var(--panel-2);color:var(--fg);font-weight:800;font-family:var(--f-body)}
+button.primary{background:var(--accent);color:var(--accent-ink);border-color:transparent;box-shadow:0 3px 0 color-mix(in srgb,var(--accent) 55%,#000)}
+button.primary:active{transform:translateY(2px);box-shadow:none}
 .btnrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.check{flex-direction:row;align-items:center;gap:8px;color:var(--fg);font-weight:500}
+.check{flex-direction:row;align-items:center;gap:8px;color:var(--fg);font-weight:700}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
-.pill{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;font-family:var(--f-display);letter-spacing:.03em;border-radius:999px;padding:2px 10px;color:#fff;background:var(--pc,var(--muted));white-space:nowrap}
-.pill.out{background:none;color:var(--pc,var(--muted));border:1.5px solid var(--pc,var(--line))}
+.pill{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;font-family:var(--f-display);letter-spacing:.02em;border-radius:999px;padding:2px 10px;color:#fff;background:var(--pc,var(--muted));white-space:nowrap}
+.pill.out{background:none;color:var(--pc,var(--muted));border:2px solid var(--pc,var(--line))}
 .pill.light{color:#2a2000}
 .result{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
 @media (max-width:720px){.result{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.stat{background:var(--panel-2);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:2px;min-width:0;border-top:3px solid var(--sc,transparent)}
-.stat .k{font-size:12.5px;color:var(--muted);font-weight:600}
-.stat .v{font-family:var(--f-display);font-size:26px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.1;overflow-wrap:anywhere;color:var(--sc,var(--fg))}
+.stat{background:var(--panel-2);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:2px;min-width:0;border:2px solid transparent;border-left:5px solid var(--sc,var(--line))}
+.stat .k{font-size:12.5px;color:var(--muted);font-weight:800}
+.stat .v{font-family:var(--f-display);font-size:28px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.1;overflow-wrap:anywhere;color:var(--sc,var(--fg))}
 .stat .s{font-size:12.5px;color:var(--muted)}
 .stat.hp{--sc:var(--hp)} .stat.atk{--sc:var(--atk)} .stat.ab{--sc:var(--abil)} .stat.cr{--sc:var(--crit)} .stat.dg{--sc:var(--dodge)} .stat.sp{--sc:var(--spd)}
-.stat.big{background:var(--accent);border-top-color:var(--accent)} .stat.big .k,.stat.big .s,.stat.big .v{color:var(--accent-ink)}
-.result.sm .stat .v{font-size:20px}
-.gain{background:var(--accent-soft);border-radius:10px;padding:12px 14px;font-size:14.5px}
+.stat.big{background:linear-gradient(135deg,var(--accent),var(--accent-2));border-left-color:transparent} .stat.big .k,.stat.big .s,.stat.big .v{color:#fff}
+.result.sm .stat .v{font-size:21px}
+.gain{background:var(--accent-soft);border-radius:14px;padding:12px 14px;font-size:14.5px}
 .gain b{font-family:var(--f-display)}
-.warn{border-left:4px solid var(--warn);background:var(--warn-bg);padding:10px 14px;border-radius:8px;font-size:14px}
-.note{border-left:4px solid var(--accent);background:var(--accent-soft);padding:12px 14px;border-radius:8px;font-size:14.5px}
-details{background:var(--panel-2);border-radius:10px;padding:10px 14px}
-summary{cursor:pointer;font-weight:600;font-size:14px}
+.warn{border-left:5px solid var(--warn);background:var(--warn-bg);padding:10px 14px;border-radius:12px;font-size:14px}
+.note{border-left:5px solid var(--accent);background:var(--accent-soft);padding:12px 14px;border-radius:12px;font-size:14.5px}
+details{background:var(--panel-2);border-radius:14px;padding:10px 14px;border:2px solid var(--line)}
+summary{cursor:pointer;font-weight:800;font-size:14px}
 details[open] summary{margin-bottom:10px}
-.formula{font-family:var(--f-display);font-size:15px;background:var(--panel);border-radius:8px;padding:10px 12px;overflow-x:auto}
+.formula{font-family:var(--f-display);font-size:15px;background:var(--panel);border-radius:10px;padding:10px 12px;overflow-x:auto}
 .mults{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px;margin-top:10px}
 .mults .stat{background:var(--panel)}
 .mults .stat .v{font-size:19px}
 ul.plain{margin:10px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:4px;font-size:13.5px;color:var(--muted)}
-.cmpgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
-@media (max-width:820px){.cmpgrid{grid-template-columns:1fr}}
-.cmpgrid .pick{grid-template-columns:1fr 1fr}
-.cmpcol{display:flex;flex-direction:column;gap:12px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;border-top:4px solid var(--rc,var(--line))}
-.cmpcol .head{display:flex;gap:12px;align-items:center}
-.cmpcol .portrait{width:72px;height:72px;border-radius:12px}
-.vs td.win{color:var(--ok);font-weight:700}
-.vs td.lose{color:var(--muted)}
-.diff{font-size:12px;font-weight:700;border-radius:999px;padding:1px 8px;background:var(--ok-bg);color:var(--ok)}
-.diff.neg{background:var(--bad-bg);color:var(--bad)}
-.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+/* comparar */
+.cmpgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.cmpcol{display:flex;flex-direction:column;gap:10px;background:var(--panel);border:2px solid var(--line);border-radius:18px;padding:14px;border-top:6px solid var(--rc,var(--line));box-shadow:var(--shadow);position:relative}
+.cmpcol .head{display:flex;gap:10px;align-items:center}
+.cmpcol .portrait{width:64px;height:64px;border-radius:14px;border-width:3px}
+.cmpcol .pick{grid-template-columns:1fr 1fr}
+.cmpcol .pick label:first-child{grid-column:1/-1}
+.cmpcol .rm{position:absolute;top:8px;right:8px;padding:2px 9px;border-radius:999px;font-size:13px}
+.addcol{display:grid;place-items:center;min-height:220px;border:3px dashed var(--line);border-radius:18px;background:none;color:var(--muted);font-family:var(--f-display);font-size:18px}
+.addcol:hover{border-color:var(--accent);color:var(--accent)}
+.vs td.win{color:var(--ok);font-weight:800}
+.vs td.lose{color:var(--bad)}
+.vs td .mb{display:block;height:6px;border-radius:4px;background:var(--line);margin-top:4px;overflow:hidden}
+.vs td .mb i{display:block;height:100%;background:var(--accent);border-radius:4px}
+.vs td.win .mb i{background:var(--ok)}
+/* tabelas */
+.tbl-wrap{overflow-x:auto;border:2px solid var(--line);border-radius:16px;background:var(--panel);box-shadow:var(--shadow)}
 table{border-collapse:collapse;width:100%;font-size:14px}
-th,td{text-align:left;padding:8px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
-th{font-family:var(--f-display);font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);background:var(--panel-2);white-space:nowrap}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font-family:var(--f-display);font-size:13px;font-weight:600;color:var(--muted);background:var(--panel-2);white-space:nowrap}
 tr:last-child td{border-bottom:0}
+tbody tr:hover td{background:color-mix(in srgb,var(--accent) 6%,transparent)}
 td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;font-family:var(--f-display);white-space:nowrap}
 th.sort{cursor:pointer} th.sort[aria-sort]{color:var(--fg)}
-.rk{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:8px;font-family:var(--f-display);font-weight:700;background:var(--panel-2)}
+.rk{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:10px;font-family:var(--f-display);font-weight:700;background:var(--panel-2)}
 tbody tr:nth-child(1) .rk{background:#f5c518;color:#2a2000} tbody tr:nth-child(2) .rk{background:#c9ced6;color:#1d2026} tbody tr:nth-child(3) .rk{background:#d9895b;color:#2a1405}
 .who{display:flex;align-items:center;gap:10px;min-width:190px}
-.mini{width:36px;height:36px;border-radius:8px;flex:none;border:2px solid var(--rc,var(--line));overflow:hidden;background:var(--panel-2);display:grid;place-items:center}
+.mini{width:40px;height:40px;border-radius:11px;flex:none;border:3px solid var(--rc,var(--line));overflow:hidden;background:var(--panel-2);display:grid;place-items:center}
 .mini img{width:100%;height:100%;object-fit:cover}
 .mini .ini{font-size:13px}
-.rar{display:inline-block;font-family:var(--f-display);font-weight:700;font-size:11px;letter-spacing:.06em;text-transform:uppercase;padding:1px 7px;border-radius:4px;border:1.5px solid currentColor;white-space:nowrap;color:var(--rc)}
+.rar{display:inline-block;font-family:var(--f-display);font-weight:600;font-size:11.5px;padding:0 8px;border-radius:999px;border:2px solid currentColor;white-space:nowrap;color:var(--rc)}
 .rare{--rc:var(--r-rare)}.epic{--rc:var(--r-epic)}.leg{--rc:var(--r-leg)}.myth{--rc:var(--r-myth)}.cosmic{--rc:var(--r-cosmic)}.unk{--rc:var(--r-unk)}
 .bars{display:flex;flex-direction:column;gap:3px;min-width:110px}
-.bar{height:7px;border-radius:4px;min-width:2px}
+.bar{height:8px;border-radius:5px;min-width:2px}
 .bar.d{background:var(--atk)} .bar.h{background:var(--hp)}
+/* personagens */
 .fgroups{display:flex;flex-direction:column;gap:10px}
 .fgroup{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-.fgroup .lab{font-family:var(--f-display);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);width:82px}
-.fchip{border-radius:999px;padding:4px 12px;font-size:13px;font-weight:700;font-family:var(--f-display);background:none;color:var(--pc);border:1.5px solid var(--pc)}
+.fgroup .lab{font-family:var(--f-display);font-size:13px;font-weight:600;color:var(--muted);width:86px}
+.fchip{border-radius:999px;padding:4px 13px;font-size:13px;font-weight:600;font-family:var(--f-display);background:none;color:var(--pc);border:2px solid var(--pc)}
 .fchip[aria-pressed="true"]{background:var(--pc);color:#fff}
 .fchip.light[aria-pressed="true"]{color:#2a2000}
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:14px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
-.card .hd{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;align-items:center;padding:14px;background:linear-gradient(135deg,color-mix(in srgb,var(--rc) 22%,transparent),transparent 70%);border-bottom:1px solid var(--line)}
-.card .portrait{width:64px;height:64px;border-radius:12px;border-width:2px}
-.card .portrait .ini{font-size:18px}
-.card .nm{display:flex;flex-direction:column;gap:4px;min-width:0}
-.card .nm h3{font-size:17px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:16px}
+.card{background:var(--panel);border:2px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;min-width:0;box-shadow:var(--shadow);transition:transform .15s}
+.card:hover{transform:translateY(-2px)}
+.card .hd{display:grid;grid-template-columns:72px minmax(0,1fr);gap:14px;align-items:center;padding:14px;background:linear-gradient(135deg,color-mix(in srgb,var(--rc) 26%,transparent),transparent 75%);border-bottom:2px solid var(--line)}
+.card .portrait{width:72px;height:72px;border-radius:16px;border-width:3px}
+.card .portrait .ini{font-size:20px}
+.card .nm{display:flex;flex-direction:column;gap:5px;min-width:0}
+.card .nm h3{font-size:19px}
 .card .alias{font-size:13px;color:var(--muted)}
-.card .body{padding:12px 14px 14px;display:flex;flex-direction:column;gap:10px}
+.card .body{padding:12px 14px 16px;display:flex;flex-direction:column;gap:11px}
 .card .base{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
-.card .base div{display:flex;flex-direction:column;font-size:11px;color:var(--muted);background:var(--panel-2);border-radius:8px;padding:6px 8px}
-.card .base b{font-family:var(--f-display);font-size:17px}
+.card .base div{display:flex;flex-direction:column;font-size:11.5px;color:var(--muted);background:var(--panel-2);border-radius:12px;padding:7px 9px}
+.card .base b{font-family:var(--f-display);font-size:18px}
 .card .base .h b{color:var(--hp)} .card .base .d b{color:var(--atk)} .card .base .a b{color:var(--abil)}
-.sec{border-left:3px solid var(--secc);padding:2px 0 2px 10px;display:flex;flex-direction:column;gap:2px}
-.sec .lab{font-family:var(--f-display);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.09em;color:var(--secc)}
+.sec{border-left:4px solid var(--secc);padding:2px 0 2px 11px;display:flex;flex-direction:column;gap:2px}
+.sec .lab{font-family:var(--f-display);font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--secc)}
 .sec p{font-size:14px}
 .sec.ab{--secc:var(--abil)} .sec.pa{--secc:var(--r-epic)} .sec.get{--secc:var(--r-rare)} .sec.tip{--secc:var(--hp)}
-.trait-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
-.tier-box{background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--rc);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:10px}
-.tier-box h3{display:flex;justify-content:space-between;align-items:baseline}
-.tier-box ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px;font-size:14px}
-.tier-box li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;align-items:center}
-.tier-box li img{width:44px;height:44px;border-radius:8px;display:block}
-.tier-box li span.e{display:block;font-size:12.5px;color:var(--muted)}
-.tier-box li.c span.e{color:var(--fg)}
+/* traits */
+.tguide{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.tguide .g{background:var(--panel);border:2px solid var(--line);border-radius:16px;padding:12px 14px;border-top:5px solid var(--gc);box-shadow:var(--shadow);display:flex;flex-direction:column;gap:8px}
+.tguide .g h3{font-size:16px;color:var(--gc)}
+.tguide .g .ics{display:flex;gap:6px;flex-wrap:wrap}
+.tguide .g .ics img{width:38px;height:38px}
+.tgroup{display:flex;flex-direction:column;gap:10px}
+.tgroup>header{display:flex;align-items:center;gap:10px}
+.tgroup>header h3{font-size:22px;color:var(--rc)}
+.tgroup.myth,.tcard.myth{--rc:var(--t-myth)}
+.tgroup>header .num{font-size:13px;color:var(--muted)}
+.tcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px}
+.tcard{background:var(--panel);border:2px solid var(--line);border-radius:18px;padding:12px;display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;align-items:start;box-shadow:var(--shadow);border-left:6px solid var(--rc)}
+.tcard img{width:64px;height:64px;display:block}
+.tcard h4{margin:0;font-family:var(--f-display);font-size:18px;font-weight:600;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.tcard .chance{font-family:var(--f-display);font-size:12px;color:var(--muted);font-weight:600}
+.tcard .eff{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.eff span{font-size:12.5px;font-weight:800;border-radius:9px;padding:2px 8px;background:color-mix(in srgb,var(--ec) 16%,transparent);color:var(--ec);border:1.5px solid color-mix(in srgb,var(--ec) 40%,transparent)}
+.ek-hp{--ec:var(--hp)}.ek-pow{--ec:var(--atk)}.ek-ab{--ec:var(--abil)}.ek-crit{--ec:var(--crit)}.ek-dodge{--ec:var(--dodge)}.ek-spd{--ec:var(--spd)}.ek-farm{--ec:var(--farm)}.ek-team{--ec:var(--team)}.ek-def{--ec:var(--c-water)}.ek-neg{--ec:var(--bad)}.ek-sp{--ec:var(--accent)}
+.tcard .ex{font-size:13px;color:var(--muted);margin-top:6px}
+.tcard .best{display:flex;gap:5px;margin-top:6px;flex-wrap:wrap}
+/* tier list */
 .tl{display:flex;flex-direction:column;gap:8px}
-.tl-row{display:grid;grid-template-columns:72px minmax(0,1fr);background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden;min-height:84px}
-.tl-row.drop{outline:2px dashed var(--accent);outline-offset:-2px}
-.tl-label{display:grid;place-items:center;font-family:var(--f-display);font-weight:700;font-size:26px;color:#fff;cursor:pointer;border:0;border-radius:0;padding:0}
+.tl-row{display:grid;grid-template-columns:76px minmax(0,1fr);background:var(--panel);border:2px solid var(--line);border-radius:16px;overflow:hidden;min-height:92px}
+.tl-row.drop{outline:3px dashed var(--accent);outline-offset:-3px}
+.tl-label{display:grid;place-items:center;font-family:var(--f-display);font-weight:700;font-size:30px;color:#fff;cursor:pointer;border:0;border-radius:0;padding:0;text-shadow:0 2px 0 rgba(0,0,0,.2)}
 .tl-items{display:flex;flex-wrap:wrap;gap:8px;padding:8px;align-content:flex-start}
-.chip{display:flex;flex-direction:column;align-items:center;gap:3px;width:74px;cursor:grab;background:none;border:2px solid transparent;border-radius:10px;padding:3px;color:var(--fg)}
-.chip .mini{width:58px;height:58px;border-radius:10px}
-.chip span{font-size:10.5px;line-height:1.15;text-align:center;font-weight:600}
+.chip{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;width:78px;cursor:grab;background:none;border:2px solid transparent;border-radius:12px;padding:3px;color:var(--fg)}
+.chip .mini{width:60px;height:60px;border-radius:14px}
+.chip span.nm{font-size:10.5px;line-height:1.15;text-align:center;font-weight:800}
 .chip.sel{border-color:var(--accent);background:var(--accent-soft)}
+.chip .adv{position:absolute;top:0;right:4px;font-family:var(--f-display);font-size:11px;font-weight:700;border-radius:999px;padding:0 6px;color:#fff;background:var(--ok)}
+.chip .adv.bad{background:var(--bad)}
+.mapbar{display:flex;gap:8px;flex-wrap:wrap}
+.mapbtn{border-radius:999px;padding:7px 14px;font-family:var(--f-display);font-weight:600;border:2px solid var(--mc,var(--line));color:var(--mc,var(--fg));background:var(--panel)}
+.mapbtn[aria-pressed="true"]{background:var(--mc,var(--accent));color:#fff}
+/* team maker */
 .teamrow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
 @media (max-width:560px){.teamrow{gap:6px}}
-.tile{position:relative;aspect-ratio:1/1;border-radius:14px;border:3px solid var(--rc,var(--line));background:var(--panel-2);overflow:hidden;padding:0;display:block;width:100%}
+.tile{position:relative;aspect-ratio:1/1;border-radius:18px;border:4px solid var(--rc,var(--line));background:var(--panel-2);overflow:hidden;padding:0;display:block;width:100%;box-shadow:0 4px 0 color-mix(in srgb,var(--rc,var(--line)) 40%,transparent)}
 .tile img.face{width:100%;height:100%;object-fit:cover;display:block}
-.tile .plus{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--f-display);font-size:34px;color:var(--muted)}
-.tile .lv{position:absolute;left:6px;top:6px;background:rgba(0,0,0,.65);color:#ffd54a;font-family:var(--f-display);font-weight:700;font-size:12px;padding:1px 6px;border-radius:6px}
-.tile .st{position:absolute;right:6px;top:4px;color:#ffd54a;font-size:14px;text-shadow:0 1px 2px #000}
+.tile .plus{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--f-display);font-size:36px;color:var(--muted)}
+.tile .lv{position:absolute;left:6px;top:6px;background:rgba(0,0,0,.65);color:#ffd54a;font-family:var(--f-display);font-weight:700;font-size:12px;padding:1px 7px;border-radius:8px}
+.tile .st{position:absolute;right:6px;top:4px;color:#ffd54a;font-size:15px;text-shadow:0 1px 2px #000}
 .tile .tr{position:absolute;left:5px;bottom:5px;display:flex;gap:3px}
-.tile .tr img{width:22%;min-width:18px;max-width:28px;border-radius:5px}
-.tile.sel{outline:3px solid var(--accent);outline-offset:2px}
-.tilename{font-family:var(--f-display);font-weight:700;font-size:12.5px;text-align:center;margin-top:4px;line-height:1.15;overflow-wrap:anywhere}
+.tile .tr img{width:24%;min-width:18px;max-width:30px}
+.tile.sel{outline:4px solid var(--accent);outline-offset:2px}
+.tilename{font-family:var(--f-display);font-weight:600;font-size:13px;text-align:center;margin-top:5px;line-height:1.15;overflow-wrap:anywhere}
 .editor{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px}
 @media (max-width:760px){.editor{grid-template-columns:1fr}}
 .editor .fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .editor .fields .wide{grid-column:1/-1}
 .mstats{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-content:start}
-.mstats .stat .v{font-size:20px}
+.mstats .stat .v{font-size:21px}
 .syn{display:flex;flex-direction:column;gap:6px}
-.syn div.okk{font-size:14px;padding:8px 12px;border-radius:8px;background:var(--ok-bg)}
-.syn div.bad{font-size:14px;padding:8px 12px;border-radius:8px;background:var(--warn-bg)}
-.combos{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px}
-.combo{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--cc,var(--accent));border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.syn div.okk{font-size:14px;padding:9px 12px;border-radius:12px;background:var(--ok-bg)}
+.syn div.bad{font-size:14px;padding:9px 12px;border-radius:12px;background:var(--warn-bg)}
+.foe{display:grid;grid-template-columns:repeat(5,minmax(0,130px));gap:10px}
+@media (max-width:640px){.foe{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.foe .tile{border-color:var(--ec,var(--line))}
+.foe select{font-size:13px;padding:6px 8px;margin-top:6px}
+.mx td,.mx th{text-align:center}
+.mx td.x2{background:var(--ok-bg);color:var(--ok);font-weight:800;font-family:var(--f-display)}
+.mx td.r2{background:var(--bad-bg);color:var(--bad);font-weight:800;font-family:var(--f-display)}
+.mx td.both{background:linear-gradient(135deg,var(--ok-bg) 50%,var(--bad-bg) 50%);font-weight:800;font-family:var(--f-display)}
+.mx th .mini,.mx td .mini{margin:auto}
+/* inimigos */
+.egrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:12px}
+.ecard{display:flex;flex-direction:column;align-items:center;gap:6px;background:var(--panel);border:2px solid var(--line);border-radius:18px;padding:10px 8px;box-shadow:var(--shadow);cursor:pointer;color:var(--fg);font-weight:700}
+.ecard img{width:84px;height:84px;border-radius:14px;border:3px solid var(--ec);object-fit:cover}
+.ecard .en{font-family:var(--f-display);font-size:13.5px;text-align:center;line-height:1.15}
+.ecard.sel{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft),var(--shadow)}
+.boss{font-family:var(--f-display);font-size:11px;font-weight:700;color:#fff;background:var(--atk);border-radius:999px;padding:0 8px}
+.edetail{display:grid;grid-template-columns:150px minmax(0,1fr);gap:18px}
+@media (max-width:640px){.edetail{grid-template-columns:1fr}}
+.edetail .big{width:150px;height:150px;border-radius:20px;border:5px solid var(--ec);object-fit:cover}
+.clist{display:flex;flex-wrap:wrap;gap:8px}
+.cmini{display:flex;align-items:center;gap:8px;background:var(--panel-2);border-radius:14px;padding:5px 10px 5px 5px;font-size:13.5px;font-weight:800}
+.cmini .mini{width:36px;height:36px}
+.cmini .x{font-family:var(--f-display);font-size:12px;color:#fff;border-radius:999px;padding:0 7px;background:var(--ok)}
+.cmini .x.bad{background:var(--bad)}
+/* elementos */
+.ecycle{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.elcard{background:var(--panel);border:2px solid var(--line);border-radius:18px;padding:14px;border-top:6px solid var(--ec);box-shadow:var(--shadow);display:flex;flex-direction:column;gap:6px}
+.elcard h3{color:var(--ec);display:flex;align-items:center;gap:8px}
+.elcard p{font-size:14px}
+.elcard .gd{color:var(--ok)} .elcard .bd{color:var(--bad)}
+.echart th,.echart td{text-align:center;padding:8px 6px}
+.echart td.x2{background:var(--ok-bg);color:var(--ok);font-family:var(--f-display);font-weight:700;font-size:16px}
+.echart td.x1{color:var(--muted)}
+.ebadge{display:inline-flex;align-items:center;gap:5px;font-family:var(--f-display);font-weight:600;font-size:13px;border-radius:999px;padding:2px 10px;color:#fff;background:var(--ec)}
+.ebadge.light{color:#2a2000}
+.ewheel{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-family:var(--f-display);font-size:15px}
+.ewheel .arr{color:var(--muted);font-size:18px}
+/* combos */
+.combos{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}
+.combo{background:var(--panel);border:2px solid var(--line);border-top:6px solid var(--cc,var(--accent));border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:10px;box-shadow:var(--shadow)}
 .combo .faces{display:flex;gap:6px;flex-wrap:wrap}
-.combo .faces .mini{width:52px;height:52px;border-radius:10px}
+.combo .faces .mini{width:54px;height:54px;border-radius:14px}
 .combo p{font-size:14px}
 .combo .tr{display:flex;gap:6px;align-items:center;font-size:13px;color:var(--muted)}
-.combo .tr img{width:26px;height:26px;border-radius:6px}
+.combo .tr img{width:28px;height:28px}
+/* colabore */
 .form{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
 .form .wide{grid-column:1/-1}
 .req{color:var(--bad)}
-.drop-print{border:2px dashed var(--line);border-radius:10px;padding:14px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;background:var(--panel-2)}
-.drop-print img{max-height:140px;max-width:100%;border-radius:8px;border:1px solid var(--line)}
-.sub{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;background:var(--panel-2);border-radius:10px;padding:10px;align-items:start}
-.sub img{width:96px;height:96px;object-fit:cover;border-radius:8px;cursor:zoom-in;border:1px solid var(--line)}
+.drop-print{border:3px dashed var(--line);border-radius:14px;padding:14px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;background:var(--panel-2)}
+.drop-print img{max-height:140px;max-width:100%;border-radius:10px;border:1px solid var(--line)}
+.sub{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;background:var(--panel-2);border-radius:14px;padding:10px;align-items:start}
+.sub img{width:96px;height:96px;object-fit:cover;border-radius:10px;cursor:zoom-in;border:1px solid var(--line)}
 .sub .meta{display:flex;flex-direction:column;gap:4px;font-size:13.5px;min-width:0;overflow-wrap:anywhere}
-.status{font-size:11.5px;font-weight:700;font-family:var(--f-display);border-radius:999px;padding:1px 9px;text-transform:uppercase;letter-spacing:.06em}
+.status{font-size:11.5px;font-weight:700;font-family:var(--f-display);border-radius:999px;padding:1px 9px}
 .status.pendente{background:var(--warn-bg);color:var(--warn)} .status.aprovado{background:var(--ok-bg);color:var(--ok)} .status.recusado{background:var(--bad-bg);color:var(--bad)}
-.discord{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:linear-gradient(135deg,#5865f2,#7983f5);color:#fff;border-radius:12px;padding:16px 18px}
-.discord .ic{width:44px;height:44px;flex:none}
+.discord{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:linear-gradient(135deg,#5865f2,#8a7cff);color:#fff;border-radius:18px;padding:16px 18px;box-shadow:var(--shadow)}
+.discord .ic{width:46px;height:46px;flex:none}
 .discord .tx{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}
-.discord .tx b{font-family:var(--f-display);font-size:20px;user-select:all}
+.discord .tx b{font-family:var(--f-display);font-size:22px;user-select:all}
 .discord .tx span{font-size:13.5px;opacity:.92}
-.discord button{background:#fff;color:#3c45c4;border-color:#fff;font-weight:700}
+.discord button{background:#fff;color:#3c45c4;border-color:#fff}
 .zoom{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.8);display:grid;place-items:center;padding:20px}
 .zoom img{max-width:100%;max-height:100%;border-radius:8px}
-footer{padding-block:24px 40px;color:var(--muted);font-size:13px;border-top:1px solid var(--line);margin-top:24px}
+footer{padding-block:26px 44px;color:var(--muted);font-size:13px;margin-top:28px;background:var(--bg-2);border-top:2px solid var(--line)}
 footer .wrap{display:flex;flex-direction:column;gap:10px}
-footer .formula{background:var(--panel-2);font-size:13.5px;color:var(--fg)}
+footer .formula{background:var(--panel);font-size:13.5px;color:var(--fg)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 
 <header class="top">
   <div class="wrap">
-    <div class="brand"><h1><span>Anime Champions Wiki</span></h1><span class="by">by Notery</span><div class="prefs"><select id="selLang" aria-label="Idioma"><option value="pt">PT · Português</option><option value="en">EN · English</option></select><select id="selTheme" aria-label="Tema"><option value="light">☀ Claro</option><option value="dark">☾ Escuro</option><option value="gray">◐ Cinza</option></select></div></div>
-    <nav class="tabs" role="tablist" aria-label="Seções">
-      <button role="tab" data-v="calculadora">Calculadora</button>
-      <button role="tab" data-v="ranking">Ranking</button>
-      <button role="tab" data-v="personagens">Personagens</button>
-      <button role="tab" data-v="traits">Traits</button>
-      <button role="tab" data-v="tierlist">Tier List</button>
-      <button role="tab" data-v="time">Team Maker</button>
-      <button role="tab" data-v="combos">Combos</button>
-      <button role="tab" data-v="colabore">Colabore</button>
-    </nav>
+    <div class="brand">
+      <div class="logo" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="#fff" d="M12 2l2.6 6.3 6.8.6-5.2 4.5 1.6 6.6L12 16.6 6.2 20l1.6-6.6L2.6 8.9l6.8-.6z"/></svg></div>
+      <h1><span>Anime Champions</span> Wiki</h1><span class="by">by Notery</span>
+      <div class="prefs"><select id="selLang" aria-label="Idioma"><option value="pt">PT · Português</option><option value="en">EN · English</option></select><select id="selTheme" aria-label="Tema"><option value="light">☀ Claro</option><option value="dark">☾ Escuro</option><option value="gray">◐ Cinza</option></select></div>
+    </div>
+    <nav class="tabs" role="tablist" aria-label="Seções" id="tabs"></nav>
   </div>
 </header>
 
 <main class="wrap">
 
 <section class="view" id="v-calculadora" role="tabpanel">
-  <div class="seg big" id="segMode" role="group" aria-label="Modo"><button type="button" data-v="0" aria-pressed="true">Um boneco</button><button type="button" data-v="1" aria-pressed="false">Comparar dois</button></div>
+  <div class="vhead"><h2>Calculadora</h2><p class="lede">Escolha um boneco, o nível, as estrelas e as traits para ver os status reais. Ou compare até 5 bonecos lado a lado.</p></div>
+  <div class="seg big" id="segMode" role="group" aria-label="Modo"><button type="button" data-v="0" aria-pressed="true">Um boneco</button><button type="button" data-v="1" aria-pressed="false">Comparar</button></div>
   <div class="panel" id="single">
     <div class="calc-top">
       <div class="portrait" id="A-face"></div>
@@ -313,15 +393,14 @@ footer .formula{background:var(--panel-2);font-size:13.5px;color:var(--fg)}
     </details>
   </div>
   <div id="compare" hidden>
-    <div class="cmpgrid">
-      <div class="cmpcol" id="A2-col"><div class="head"><div class="portrait" id="A2-face"></div><div class="chips" id="A2-info"></div></div><div class="pick" id="A2-pick"></div></div>
-      <div class="cmpcol" id="B-col"><div class="head"><div class="portrait" id="B-face"></div><div class="chips" id="B-info"></div></div><div class="pick" id="B-pick"></div></div>
-    </div>
+    <div class="cmpgrid" id="cmpCols"></div>
     <div class="tbl-wrap" style="margin-top:14px"><table class="vs" id="cmpTable"></table></div>
+    <p class="small muted" style="margin-top:8px">Verde = melhor da linha, vermelho = pior. A barra mostra cada valor em relação ao maior.</p>
   </div>
 </section>
 
 <section class="view" id="v-ranking" role="tabpanel" hidden>
+  <div class="vhead"><h2>Ranking</h2><p class="lede">Todos os bonecos nas mesmas condições. Clique no título de uma coluna para ordenar.</p></div>
   <div class="panel">
     <div class="ctrl">
       <label>Nível<input id="rLvl" type="number" min="1" max="200" value="50"></label>
@@ -329,14 +408,16 @@ footer .formula{background:var(--panel-2);font-size:13.5px;color:var(--fg)}
       <label>Shiny<select id="rSh"><option value="0">Não</option><option value="1">Sim ✦</option></select></label>
       <label>Trait em todos<select id="rT" class="tsel"></select></label>
       <label>Raridade<select id="rRar"><option value="">Todas</option><option value="cosmic">Cósmico</option><option value="myth">Mítico</option><option value="leg">Lendário</option><option value="epic">Épico</option><option value="rare">Raro</option></select></label>
+      <label>Contra o mapa<select id="rMap"><option value="">Nenhum (dano puro)</option></select></label>
       <label>Ordenar por<select id="rSort"><option value="tot">Dano/s total</option><option value="dps">DPS (ataque)</option><option value="hp">Vida</option><option value="ab">Habilidade</option></select></label>
     </div>
   </div>
   <div class="tbl-wrap"><table id="rank"></table></div>
-  <p class="small muted">Dano/s total = DPS + dano da habilidade ÷ recarga. Bonecos de cura ficam no fim do ranking de dano.</p>
+  <p class="small muted">Dano/s total = DPS + dano da habilidade ÷ recarga. Com um mapa escolhido, o dano já conta o dobro contra os inimigos de elemento fraco. Bonecos de cura ficam no fim do ranking de dano.</p>
 </section>
 
 <section class="view" id="v-personagens" role="tabpanel" hidden>
+  <div class="vhead"><h2>Personagens</h2><p class="lede">Status no Lv 1, habilidade, passiva e onde conseguir cada boneco.</p></div>
   <div class="panel">
     <label>Buscar<input id="q" type="text" placeholder="nome, personagem, passiva…"></label>
     <div class="fgroups" id="fgroups"></div>
@@ -355,17 +436,21 @@ footer .formula{background:var(--panel-2);font-size:13.5px;color:var(--fg)}
 </section>
 
 <section class="view" id="v-traits" role="tabpanel" hidden>
-  <p class="lede">O que cada trait muda e a chance de sair na máquina de Trait Reroll (muda um pouco por boneco, porque algumas só aparecem em certas classes). "Poder" aumenta ataque e habilidade; "poder de habilidade" só a habilidade. O slot 2 abre com 2★.</p>
-  <div class="trait-grid" id="traitGrid"></div>
+  <div class="vhead"><h2>Traits</h2><p class="lede">Traits são bônus sorteados na máquina de Trait Reroll (Champion City). Todo boneco tem 1 espaço; com 2★ abre o segundo. "Poder" aumenta ataque e habilidade; "poder de habilidade" só a habilidade. Os bônus de traits diferentes somam entre si.</p></div>
+  <div class="tguide" id="tguide"></div>
+  <div id="traitGrid" style="display:flex;flex-direction:column;gap:22px"></div>
 </section>
 
 <section class="view" id="v-tierlist" role="tabpanel" hidden>
-  <p class="lede">Tier list baseada nos status, passivas e combos. Arraste os bonecos entre as linhas para montar a sua (no celular: toque no boneco e depois na letra da linha). Fica salva neste navegador.</p>
+  <div class="vhead"><h2>Tier List</h2><p class="lede">Escolha o mapa: a tier muda conforme o elemento dos inimigos de cada lugar. Arraste os bonecos entre as linhas para montar a sua (no celular: toque no boneco e depois na letra da linha). Fica salva neste navegador.</p></div>
+  <div class="mapbar" id="tlMaps"></div>
+  <p class="small muted" id="tlNote"></p>
   <div class="btnrow"><button type="button" id="tlReset">Voltar para a tier list original</button><button type="button" id="tlCopy">Copiar como texto</button><span class="small muted" id="tlMsg" role="status"></span></div>
   <div class="tl" id="tl"></div>
 </section>
 
 <section class="view" id="v-time" role="tabpanel" hidden>
+  <div class="vhead"><h2>Team Maker</h2><p class="lede">Monte seu time de até 5 e, embaixo, o time inimigo: a tabela mostra quem dá ou leva o dobro de dano.</p></div>
   <div class="teamrow" id="teamrow"></div>
   <div class="panel">
     <div class="editor">
@@ -389,48 +474,70 @@ footer .formula{background:var(--panel-2);font-size:13.5px;color:var(--fg)}
     <label class="check small"><input type="checkbox" id="tmClone" checked> Contar o clone do Wood Sage</label>
   </div>
   <div class="syn" id="tmSyn"></div>
+  <div class="panel">
+    <h3>Time inimigo</h3>
+    <div class="ctrl"><label>Preencher com um mapa<select id="foeMap"><option value="">Escolher inimigos um por um</option></select></label></div>
+    <div class="foe" id="foeRow"></div>
+    <div class="tbl-wrap"><table class="mx" id="foeMx"></table></div>
+    <div class="syn" id="foeSyn"></div>
+  </div>
 </section>
 
 <section class="view" id="v-combos" role="tabpanel" hidden>
-  <p class="lede">Combinações que funcionam bem juntas. Clique em "Montar no time" para levar o combo ao Team Maker e ver quanto ele dá.</p>
+  <div class="vhead"><h2>Combos</h2><p class="lede">Combinações que funcionam bem juntas. Clique em "Montar no time" para levar o combo ao Team Maker e ver quanto ele dá.</p></div>
   <div class="combos" id="comboGrid"></div>
 </section>
 
+<section class="view" id="v-inimigos" role="tabpanel" hidden>
+  <div class="vhead"><h2>Inimigos</h2><p class="lede">Escolha um mapa e clique num inimigo para ver quais bonecos dão o dobro de dano nele e quais levam o dobro.</p></div>
+  <div class="mapbar" id="enMaps"></div>
+  <p class="small muted" id="enNote"></p>
+  <div class="egrid" id="enGrid"></div>
+  <div class="panel" id="enDetail"></div>
+</section>
+
+<section class="view" id="v-elementos" role="tabpanel" hidden>
+  <div class="vhead"><h2>Elementos</h2><p class="lede">Quem tem vantagem dá o dobro de dano. Quem está em desvantagem recebe o dobro. Normal não tem vantagem nem fraqueza.</p></div>
+  <div class="panel"><h3>O ciclo</h3><div class="ewheel" id="ewheel"></div></div>
+  <div class="tbl-wrap"><table class="echart" id="echart"></table></div>
+  <p class="small muted">Linha = quem ataca, coluna = quem recebe. ×2 = dano dobrado.</p>
+  <div class="ecycle" id="ecards"></div>
+</section>
+
 <section class="view" id="v-colabore" role="tabpanel" hidden>
+  <div class="vhead"><h2>Colabore</h2></div>
   <div class="note"><b>Ajude a completar a wiki.</b> Achou um boneco novo do update que ainda não está aqui, ou um dado que está errado? Mande o print no Discord abaixo; depois de conferido, ele entra no site para todo mundo.</div>
   <div class="discord"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M20.3 4.4A19.6 19.6 0 0 0 15.4 3l-.6 1.3a18 18 0 0 0-5.6 0L8.6 3a19.5 19.5 0 0 0-4.9 1.5C.6 9.1-.3 13.6.1 18.1a19.7 19.7 0 0 0 6 3l1.3-2.1a12.8 12.8 0 0 1-2-1l.5-.4a14 14 0 0 0 12.2 0l.5.4c-.6.4-1.3.7-2 1l1.3 2.1a19.6 19.6 0 0 0 6-3c.5-5.2-.8-9.7-3.6-13.7ZM8 15.4c-1.2 0-2.2-1.1-2.2-2.5S6.8 10.4 8 10.4s2.2 1.1 2.2 2.5-1 2.5-2.2 2.5Zm8 0c-1.2 0-2.2-1.1-2.2-2.5s1-2.5 2.2-2.5 2.2 1.1 2.2 2.5-1 2.5-2.2 2.5Z"/></svg><div class="tx"><span>Fale direto comigo no Discord (mensagem privada)</span><b id="dcName">notery_</b><span>Mande os prints de bonecos novos, correções ou sugestões para a wiki.</span></div><button type="button" id="dcCopy">Copiar usuário</button><span class="small" id="dcMsg" role="status" style="color:#fff"></span></div>
   <div class="warn" id="colabOff" hidden data-static>O formulário abaixo só funciona com a página aberta no claude.ai, com login e com permissão de contribuir. Se o botão de enviar estiver desligado, mande o print direto no Discord: <b>notery_</b>.</div>
   <div class="seg big" id="segForm" role="group" aria-label="Tipo de envio"><button type="button" data-v="novo" aria-pressed="true">Boneco novo</button><button type="button" data-v="correcao" aria-pressed="false">Corrigir dado</button></div>
-
   <div class="panel" id="formNovo">
     <h3>Boneco novo</h3>
     <div class="form">
-      <label class="wide">Nome do boneco <span class="req">*</span><input id="nN" type="text" maxlength="60"></label>
+      <label class="wide">Nome do boneco *<input id="nN" type="text" maxlength="60"></label>
       <label>Raridade<select id="nR"><option value="cosmic">Cósmico</option><option value="myth" selected>Mítico</option><option value="leg">Lendário</option><option value="epic">Épico</option><option value="rare">Raro</option><option value="secret">Secreto</option></select></label>
       <label>Elemento<select id="nE"><option>Fire</option><option>Water</option><option>Nature</option><option>Light</option><option>Dark</option><option>Spark</option><option>Normal</option><option>Outro</option></select></label>
       <label>Classe<select id="nC"><option>Slayer</option><option>Mage</option><option>Marksman</option><option>Vanguard</option><option>Support</option><option>Outra</option></select></label>
-      <label>Nível no print <span class="req">*</span><input id="nL" type="number" min="1" value="1"></label>
+      <label>Nível no print *<input id="nL" type="number" min="1" value="1"></label>
       <label>Estrelas<select id="nSt"><option>0</option><option>1</option><option>2</option></select></label>
       <label>Shiny<select id="nSh"><option value="0">Não</option><option value="1">Sim</option></select></label>
       <label>Trait 1<select id="nT1" class="tsel"></select></label>
       <label>Trait 2<select id="nT2" class="tsel"></select></label>
-      <label>Vida (HP) <span class="req">*</span><input id="nHp" type="number" min="0" step="any"></label>
-      <label>Ataque (DPS) <span class="req">*</span><input id="nDps" type="number" min="0" step="any"></label>
+      <label>Vida (HP) *<input id="nHp" type="number" min="0" step="any"></label>
+      <label>Ataque (DPS) *<input id="nDps" type="number" min="0" step="any"></label>
       <label>Nome da habilidade<input id="nAbN" type="text" maxlength="60"></label>
       <label>Dano da habilidade<input id="nAb" type="number" min="0" step="any"></label>
       <label>Recarga (s)<input id="nCd" type="number" min="0" step="any"></label>
       <label class="wide">Passiva e observações<textarea id="nObs" maxlength="600"></textarea></label>
     </div>
-    <div class="drop-print"><label>Print do card <span class="req">*</span><input id="nPrint" type="file" accept="image/*"></label><img id="nPrev" alt="Prévia do print" hidden></div>
+    <div class="drop-print"><label>Print do card *<input id="nPrint" type="file" accept="image/*"></label><img id="nPrev" alt="Prévia do print" hidden></div>
     <div class="btnrow"><button type="button" class="primary" id="nSend">Enviar para revisão</button><span class="small" id="nMsg" role="status"></span></div>
   </div>
-
   <div class="panel" id="formCor" hidden>
     <h3>Corrigir dado de um boneco</h3>
     <div class="form">
-      <label class="wide">Boneco <span class="req">*</span><select id="cB"></select></label>
-      <label>O que está errado <span class="req">*</span><select id="cF"><option>Vida</option><option>DPS</option><option>Dano da habilidade</option><option>Recarga</option><option>Passiva</option><option>Elemento ou classe</option><option>Imagem</option><option>Outro</option></select></label>
-      <label>Valor certo <span class="req">*</span><input id="cV" type="text" maxlength="120"></label>
+      <label class="wide">Boneco *<select id="cB"></select></label>
+      <label>O que está errado *<select id="cF"><option>Vida</option><option>DPS</option><option>Dano da habilidade</option><option>Recarga</option><option>Passiva</option><option>Elemento ou classe</option><option>Imagem</option><option>Outro</option></select></label>
+      <label>Valor certo *<input id="cV" type="text" maxlength="120"></label>
       <label>Nível no print<input id="cL" type="number" min="1" value="1"></label>
       <label>Estrelas<select id="cSt"><option>0</option><option>1</option><option>2</option></select></label>
       <label>Shiny<select id="cSh"><option value="0">Não</option><option value="1">Sim</option></select></label>
@@ -438,15 +545,10 @@ footer .formula{background:var(--panel-2);font-size:13.5px;color:var(--fg)}
       <label>Trait 2<select id="cT2" class="tsel"></select></label>
       <label class="wide">Explique o erro<textarea id="cObs" maxlength="600"></textarea></label>
     </div>
-    <div class="drop-print"><label>Print que mostra o dado certo <span class="req">*</span><input id="cPrint" type="file" accept="image/*"></label><img id="cPrev" alt="Prévia do print" hidden></div>
+    <div class="drop-print"><label>Print que mostra o dado certo *<input id="cPrint" type="file" accept="image/*"></label><img id="cPrev" alt="Prévia do print" hidden></div>
     <div class="btnrow"><button type="button" class="primary" id="cSend">Enviar correção</button><span class="small" id="cMsg" role="status"></span></div>
   </div>
-
-  <div class="panel">
-    <h3>Seus envios</h3>
-    <div id="myList" class="syn"><p class="small muted">Nenhum envio ainda.</p></div>
-  </div>
-
+  <div class="panel"><h3>Seus envios</h3><div id="myList" class="syn"><p class="small muted">Nenhum envio ainda.</p></div></div>
   <div class="panel" id="inbox" hidden>
     <h3>Envios recebidos (só o dono da wiki vê)</h3>
     <p class="small muted">Aprove ou recuse cada envio. Para colocar os aprovados no site, peça ao Claude: "adicione os envios aprovados da wiki".</p>
@@ -467,7 +569,7 @@ footer .formula{background:var(--panel-2);font-size:13.5px;color:var(--fg)}
 <footer>
   <div class="wrap">
     <div class="formula">status = base Lv 1 × 2<sup>(nível − 1) ÷ 10</sup> × shiny (×1,25) × estrelas (1 + 0,25 por ★) × (1 + traits)</div>
-    <p class="num">31 bonecos · 38 traits · atualizado com o update de 28/11/2026</p>
+    <p class="num">31 bonecos · 38 traits · 39 inimigos · atualizado com o update de 28/11/2026</p>
     <p>Os números podem mudar um pouco de conta para conta por causa da conquista que aumenta em 5% o poder dos seus personagens. Tentamos deixar o erro o menor possível.</p>
     <p>Página de fã, sem ligação com o desenvolvedor. Os números podem mudar a cada update.</p>
   </div>
@@ -639,6 +741,73 @@ const PAT=[
  [/^([^:]+): (.+)$/,m=>{const parts=m[2].split(" + ");if(!parts.some(p=>EN[p]||TRW[p.replace(/ I{1,3}$/,"")]))return null;return m[1]+": "+parts.map(p=>EN[p]||trName(p)).join(" + ")}]
 ];
 let LANG="pt";try{LANG=localStorage.getItem("acx-lang")==="en"?"en":"pt"}catch(e){}
+// ---------- traduções do redesign (mapas, inimigos, elementos, comparar, traits) ----------
+Object.assign(EN,{
+"Escolha um boneco, o nível, as estrelas e as traits para ver os status reais. Ou compare até 5 bonecos lado a lado.":"Pick a champion, level, stars and traits to see the real stats. Or compare up to 5 champions side by side.",
+"+ Adicionar boneco":"+ Add champion","Remover da comparação":"Remove from comparison",
+"Verde = melhor da linha, vermelho = pior. A barra mostra cada valor em relação ao maior.":"Green = best in the row, red = worst. The bar shows each value against the highest.",
+"31 bonecos · 38 traits · 39 inimigos · atualizado com o update de 28/11/2026":"31 champions · 38 traits · 39 enemies · updated for the 11/28/2026 update",
+"Status no Lv 1, habilidade, passiva e onde conseguir cada boneco.":"Lv 1 stats, ability, passive and where to get each champion.",
+"Todos os bonecos nas mesmas condições. Clique no título de uma coluna para ordenar.":"Every champion under the same conditions. Click a column header to sort.",
+"Contra o mapa":"Against map","Nenhum (dano puro)":"None (raw damage)",
+"Dano/s total = DPS + dano da habilidade ÷ recarga. Com um mapa escolhido, o dano já conta o dobro contra os inimigos de elemento fraco. Bonecos de cura ficam no fim do ranking de dano.":"Total dmg/s = DPS + ability damage ÷ cooldown. With a map picked, damage already counts double against enemies of a weaker element. Healers go to the bottom of the damage ranking.",
+"Escolha o mapa: a tier muda conforme o elemento dos inimigos de cada lugar. Arraste os bonecos entre as linhas para montar a sua (no celular: toque no boneco e depois na letra da linha). Fica salva neste navegador.":"Pick the map: the tier changes with the element of each place's enemies. Drag champions between rows to build yours (on mobile: tap the champion, then the row letter). It's saved in this browser.",
+"Geral":"Overall",
+"Todos os inimigos são Normal: nenhum elemento tem vantagem aqui. Vale o dano puro.":"All enemies are Normal: no element has an edge here. Raw damage is what counts.",
+"Quase todos são Água; só o Marine Cannoneer é Fogo. Faísca dá o dobro de dano aqui; Fogo leva o dobro.":"Almost all are Water; only the Marine Cannoneer is Fire. Spark deals double damage here; Fire takes double.",
+"Cada ninja tem o elemento no nome (Fire = Fogo, Lightning = Faísca, Sand = Natureza, Water = Água). O Snake Ninja é Natureza. Leve elementos variados.":"Each ninja has its element in its name (Fire, Lightning = Spark, Sand = Nature, Water). Snake Ninja is Nature. Bring a mix of elements.",
+"Todos são Trevas: Luz dá o dobro de dano, mas também leva o dobro. Trevas contra Trevas é neutro.":"All are Dark: Light deals double damage but also takes double. Dark vs Dark is neutral.",
+"Monte seu time de até 5 e, embaixo, o time inimigo: a tabela mostra quem dá ou leva o dobro de dano.":"Build your team of up to 5 and, below, the enemy team: the table shows who deals or takes double damage.",
+"Time inimigo":"Enemy team","Preencher com um mapa":"Fill from a map","Escolher inimigos um por um":"Pick enemies one by one","Dano/s efetivo":"Effective dmg/s","Chefe":"Boss",
+"Escolha um mapa ou pelo menos um inimigo para ver a tabela.":"Pick a map or at least one enemy to see the table.",
+"Dano/s do time contra esses inimigos:":"Team dmg/s against these enemies:","(sem vantagem de elemento).":"(no element advantage).",
+"Inimigos Normal não têm fraqueza: escolha pelo dano puro.":"Normal enemies have no weakness: pick by raw damage.",
+"Inimigos":"Enemies","Elementos":"Elements",
+"Escolha um mapa e clique num inimigo para ver quais bonecos dão o dobro de dano nele e quais levam o dobro.":"Pick a map and click an enemy to see which champions deal double damage to it and which take double.",
+"Dão o dobro de dano nele":"Deal double damage to it","Levam o dobro de dano dele":"Take double damage from it",
+"Nenhum boneco desse elemento.":"No champion of that element.","Nenhum.":"None.",
+"Normal não tem fraqueza: nenhum elemento dá dano extra nele. Use o seu maior dano puro.":"Normal has no weakness: no element deals extra damage to it. Use your highest raw damage.",
+"Enfrentar no Team Maker":"Face it in the Team Maker",
+"Quem tem vantagem dá o dobro de dano. Quem está em desvantagem recebe o dobro. Normal não tem vantagem nem fraqueza.":"The side with the advantage deals double damage; the side at a disadvantage takes double. Normal has no advantage or weakness.",
+"O ciclo":"The cycle","(quem está à esquerda dá o dobro em quem está à direita)":"(each one deals double to the one on its right)",
+"Luz e Trevas dão o dobro um no outro.":"Light and Dark deal double to each other.","Ataca ↓ / Recebe →":"Attacks ↓ / Receives →",
+"Linha = quem ataca, coluna = quem recebe. ×2 = dano dobrado.":"Row = attacker, column = defender. ×2 = double damage.",
+"Sem forças nem fraquezas: causa e recebe dano normal.":"No strengths or weaknesses: deals and takes normal damage.",
+"Pirate Town (inimigos de Água)":"Pirate Town (Water enemies)","Curse City (inimigos de Trevas)":"Curse City (Dark enemies)",
+"Quase todos os Marines são Água: bonecos de Faísca dão o dobro de dano neles. Evite Fogo, que leva o dobro.":"Almost every Marine is Water: Spark champions deal double damage to them. Avoid Fire, which takes double.",
+"Todos são Trevas: Luz dá o dobro de dano, mas também leva o dobro. Por isso o tanque com escudo e a cura do Wood Sage fazem diferença.":"All are Dark: Light deals double damage but also takes double. That's why the shield tank and Wood Sage's healing matter.",
+"Nome do boneco":"Champion name","Vida (HP)":"HP","Print do card":"Card screenshot",
+"Traits são bônus sorteados na máquina de Trait Reroll (Champion City). Todo boneco tem 1 espaço; com 2★ abre o segundo. \"Poder\" aumenta ataque e habilidade; \"poder de habilidade\" só a habilidade. Os bônus de traits diferentes somam entre si.":"Traits are bonuses rolled at the Trait Reroll machine (Champion City). Every champion has 1 slot; 2★ opens the second. \"Power\" raises attack and ability; \"ability power\" only the ability. Bonuses from different traits add together.",
+"Teleporta até o alvo":"Teleports to the target","Imune a Stun":"Immune to Stun","Não pode ser arremessado":"Can't be knocked back","25% de chance de Bleed no básico":"25% chance to Bleed on basic attacks","A habilidade atordoa (Stun)":"Ability stuns","Burn de 50% do poder de habilidade por 6 s":"Burn for 50% of ability power over 6 s","Curas removem um debuff":"Heals remove a debuff","Escudo de 4 s ao curar com vida cheia":"4 s shield when healing at full HP","Atrai os inimigos":"Draws enemies in","Energizado ao esquivar":"Energized on dodge",
+"Nova no update de 28/11.":"New in the 11/28 update.","Ideal para quem vive de ataque básico (Solo Hunter, Lightning Assassin).":"Best on basic-attack champions (Solo Hunter, Lightning Assassin).",
+"Só 1 por time. Era +100% antes do update e ficou mais rara.":"Only 1 per team. It was +100% before the update and got rarer.","Antes do update dava +80% de vida.":"Gave +80% HP before the update.",
+"Ótima em quem aplica Burn ou Bleed.":"Great on champions that apply Burn or Bleed.","Antes dava +40% de poder.":"Used to give +40% power.",
+"Para quem bate mais no ataque básico do que na habilidade.":"For champions that hit harder with basic attacks than abilities.","Um segundo Commander no time não soma. Coloque num suporte.":"A second Commander doesn't stack. Put it on a support.",
+"A recarga fica 3× maior. Visto só em Magos.":"Cooldown becomes 3× longer. Only seen on Mages.","Não muda status; só ajuda a invocar.":"Doesn't change stats; only helps summoning.",
+"Muito boa em raid e chefe de mapa.":"Very good in raids and against map bosses.","Liga combos de alvo atordoado (Traitor Ninja, Executor).":"Enables stunned-target combos (Traitor Ninja, Executioner).",
+"Honoured One no maior dano, Champion no segundo. Lightspeed em quem vive de ataque básico.":"Honoured One on your top damage, Champion on the second. Lightspeed on basic-attack champions.",
+"Giant ainda é a melhor (vida + poder + imune a Stun); Resistente III fica perto.":"Giant is still the best (HP + power + Stun immunity); Tough III is close.",
+"Commander num suporte (só 1 conta). Apoiador em quem cura.":"Commander on a support (only 1 counts). Supporter on a healer.",
+"Não mudam status: servem para invocar, upar e juntar Gold.":"They don't change stats: they help summoning, leveling and Gold.",
+"Farm":"Farm","Mira Certeira":"Deadeye","Demônio Carmesim":"Crimson Demon"
+});
+const EFF_EN={"Vida":"HP","Poder":"Power","Poder do básico":"Basic attack power","Vel. de ataque":"Attack speed","Vel. de movimento":"Move speed","Poder de habilidade":"Ability power","Vel. de habilidade":"Ability speed","Crítico":"Crit chance","Dano crítico":"Crit damage","Esquiva":"Dodge","Dano ao longo do tempo":"Damage over time","Duração de status":"Status duration","Duração de debuff":"Debuff duration","Tamanho":"Size","Dano do time":"Team damage","Dano em chefes":"Damage vs bosses","Dano em atordoado":"Damage vs stunned","Dano em lento":"Damage vs slowed","XP por abate":"XP per kill","Gold por abate":"Gold per kill","Sorte de invocação":"Summon luck"};
+const elsEN=s=>s.split(", ").map(x=>EN[x]||x).join(", ");
+PAT.unshift(
+ [/^([+−-][\d,]+(?:%|×)) (.+)$/,m=>EFF_EN[m[2]]?m[1].replace(",",".")+" "+EFF_EN[m[2]]:null],
+ [/^(\d+),(\d+)%( no total)?$/,m=>m[1]+"."+m[2]+"%"+(m[3]?" total":"")],[/^(\d+)% no total$/,m=>m[1]+"% total"],
+ [/^(.+) \*$/,m=>{const r=EN[m[1]]||trText(m[1]);return r?r+" *":null}],
+ [/^leva ×(.+)$/,m=>"takes ×"+m[1].replace(",",".")],[/^Inimigo (\d)$/,m=>"Enemy "+m[1]],
+ [/^\(\+(\d+)% com vantagem de elemento\)\.$/,m=>"(+"+m[1]+"% from element advantage)."],
+ [/^Levam o dobro de dano de algum inimigo: (.+)\.$/,m=>"Take double damage from some enemy: "+m[1]+"."],
+ [/^Boas opções fora do time contra esses inimigos: (.+)\.$/,m=>"Good picks outside the team against these enemies: "+m[1]+"."],
+ [/^Elemento: (.+)\. Ordem: maior dano\/s no Lv 50, 2★\.$/,m=>"Element: "+elsEN(m[1])+". Sorted by highest dmg/s at Lv 50, 2★."],
+ [/^Elemento: (.+)\.$/,m=>"Element: "+elsEN(m[1])+"."],
+ [/^Forte contra (.+): causa 2× de dano\.$/,m=>"Strong vs "+elsEN(m[1])+": deals 2× damage."],
+ [/^Fraco contra (.+): recebe 2× de dano\.$/,m=>"Weak vs "+elsEN(m[1])+": takes 2× damage."],
+ [/^(\d+) bonecos · (\d+) inimigos$/,m=>m[1]+" champions · "+m[2]+" enemies"],
+ [/^Melhores para (.+)$/,m=>"Best for "+(EN[m[1]]||m[1])]
+);
 function trText(s){const k=s.trim();if(!k)return null;if(EN[k]!==undefined)return EN[k];for(const [re,f] of PAT){const m=k.match(re);if(m){const r=f(m);if(r)return r}}return null}
 const I18N_ATTRS=["placeholder","title","aria-label","alt"];
 const TXT=new WeakMap();
@@ -658,6 +827,7 @@ let I18N_BUSY=false;
 function i18nAll(){I18N_BUSY=true;i18nNode(document.body);I18N_BUSY=false}
 new MutationObserver(ms=>{if(LANG!=="en"||I18N_BUSY)return;I18N_BUSY=true;ms.forEach(m=>{if(m.type==="characterData")i18nNode(m.target);else if(m.type==="attributes")i18nNode(m.target);else m.addedNodes.forEach(i18nNode)});I18N_BUSY=false})
  .observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:I18N_ATTRS});
+
 
 const DB=[
  {"n":"Wood Sage","a":"Hashirama","r":"cosmic","el":"Nature","cl":"Support","role":"Suporte","icon":"wood-sage","b":{"hp":330.1,"dps":9.1,"ab":26.1,"cd":5,"heal":true,"healUnsure":true,"spd":16,"abn":"Wood Cells (cura a cada 5 s)","src":"card Lv 41 após o update (Executor)"},"ab":"Wood Clone: cria um clone de madeira mais fraco do próximo aliado do time. Recarrega 30 s depois que o clone cai; 4 s de conjuração.","pa":"Wood Cells: cura ele e os aliados próximos a cada 5 s. 1★: quando o clone cai, cura o resto do time (7.518 no card visto).","get":"Banner Wood Sage (Land of Ninjas), garantido em 10.000","note":"Coloque o seu maior dano logo à direita dele: o clone copia esse boneco (mais fraco que o original). Com 1★ o clone cura o time ao cair."},
@@ -693,39 +863,91 @@ const DB=[
  {"n":"Elf Archer","a":"","r":"rare","el":"Nature","cl":"Marksman","role":"Dano","icon":"elf-archer","b":{"hp":81,"dps":4,"ab":53,"cd":12,"spd":16,"abn":"Chuva de Flechas","src":"Índice do jogo, Lv 1 (após o update)"},"ab":"Chuva de Flechas: dano, recarga 12 s.","pa":"","get":"Banners de mapa","note":"Sem passiva desde o update de 28/11."}
 ];
 
+// ---------- elementos, mapas e inimigos ----------
+const ELEMS=["Fire","Water","Spark","Nature","Light","Dark","Normal"];
+const BEATS={Fire:["Nature"],Water:["Fire"],Spark:["Water"],Nature:["Spark"],Light:["Dark"],Dark:["Light"],Normal:[]};
+const emult=(att,def)=>(BEATS[att]||[]).includes(def)?2:1;
+const MAPS=[
+ {id:"blue",n:"Blue Planet",c:"--c-normal",note:"Todos os inimigos são Normal: nenhum elemento tem vantagem aqui. Vale o dano puro."},
+ {id:"pirate",n:"Pirate Town",c:"--c-water",note:"Quase todos são Água; só o Marine Cannoneer é Fogo. Faísca dá o dobro de dano aqui; Fogo leva o dobro."},
+ {id:"ninja",n:"Land of Ninjas",c:"--c-nature",note:"Cada ninja tem o elemento no nome (Fire = Fogo, Lightning = Faísca, Sand = Natureza, Water = Água). O Snake Ninja é Natureza. Leve elementos variados."},
+ {id:"curse",n:"Curse City",c:"--c-dark",note:"Todos são Trevas: Luz dá o dobro de dano, mas também leva o dobro. Trevas contra Trevas é neutro."}
+];
+const ENEMIES=[
+ ["blue","Alien Recruit","Normal"],["blue","Alien Gunner","Normal"],["blue","Alien Warrior","Normal"],["blue","Alien Brute","Normal"],["blue","Alien General","Normal"],["blue","Galactic Emperor","Normal",1],
+ ["pirate","Marine Grunt","Water"],["pirate","Marine Medic","Water"],["pirate","Marine Rifleman","Water"],["pirate","Marine Cannoneer","Fire"],["pirate","Marine Officer","Water"],["pirate","Marine Lieutenant","Water",1],["pirate","Marine Captain","Water",1],
+ ["ninja","Fire Kunoichi","Fire"],["ninja","Fire Shinobi","Fire"],["ninja","Lightning Kunoichi","Spark"],["ninja","Lightning Shinobi","Spark"],["ninja","Sand Kunoichi","Nature"],["ninja","Sand Shinobi","Nature"],["ninja","Water Kunoichi","Water"],["ninja","Water Shinobi","Water"],["ninja","Fire Jonin","Fire"],["ninja","Lightning Jonin","Spark"],["ninja","Sand Jonin","Nature"],["ninja","Water Jonin","Water"],["ninja","Sealed Fire Master","Fire",1],["ninja","Sealed Lightning Master","Spark",1],["ninja","Sealed Sand Master","Nature",1],["ninja","Sealed Water Master","Water",1],["ninja","Snake Ninja","Nature",1],
+ ["curse","Bound Spirit","Dark"],["curse","Cursed Spirit","Dark"],["curse","Vessel","Dark"],["curse","Weeping Bud","Dark"],["curse","Malformed Curse","Dark"],["curse","Veiled Spirit","Dark"],["curse","Veil Vessel","Dark"],["curse","Spirit User","Dark",1],["curse","Curse King","Dark",1]
+].map(([m,n,el,boss])=>({m,n,el,boss:!!boss,img:"enemies/"+n.toLowerCase().replace(/[^a-z0-9]+/g,"-")+".webp"}));
+
 const TR={
  none:{n:"Sem trait"},
- honoured:{n:"Honoured One (Cósmico)",hp:120,pow:120,once:true,ic:"honoured.webp"},
- giant:{n:"Giant (Mítico)",hp:50,pow:30,ic:"giant.webp"},
- draconic:{n:"Draconic (Mítico)",pow:40,ic:"draconic.webp"},
- deadeye:{n:"Mira Certeira (Mítico)",pow:25,crit:5,critDmg:200,ic:"deadeye-myth.svg"},
- champion:{n:"Champion (Cósmico)",hp:70,pow:70,ic:"champion.webp"},
- lightspeed:{n:"Lightspeed (Cósmico)",basic:200,ic:"lightspeed.webp"},
- boxer:{n:"Boxer (Mítico)",basic:130,ab:-30,ic:"boxer.webp"},
- crimson:{n:"Demônio Carmesim (Mítico)",ab:400,spd:-0.667,ic:"crimson.webp"},
- commander:{n:"Commander (Mítico, +30% time)",team:30,ic:"commander.webp"},
- lucky:{n:"Lucky (Mítico)",ic:"lucky-myth.svg"},
- strong3:{n:"Forte III (Lendário)",pow:30,ic:"strong-leg.webp"},
- tough3:{n:"Resistente III (Lendário)",hp:40,ic:"tough-leg.webp"},
- taunt:{n:"Provocar (Lendário)",hp:30,ic:"taunt.webp"},
- sorc3:{n:"Feiticeiro III (Lendário)",ab:35,spd:0.30,ic:"sorcerer-leg.webp"},
- tactical:{n:"Tático (Lendário)",pow:15,ic:"tactical-leg.svg"},
- barbed:{n:"Farpado (Lendário)",pow:15,ic:"barbed-leg.svg"},
- concussive:{n:"Concussivo (Lendário)",pow:15,ic:"concussive-leg.svg"},
- searing:{n:"Escaldante (Lendário)",pow:15,ic:"searing.webp"},
- supporter:{n:"Apoiador (Lendário)",pow:15,ic:"supporter.webp"},
- executioner:{n:"Executor (Lendário)",pow:15,ic:"executioner-leg.svg"},
- acc3:{n:"Preciso III (Lendário)",crit:20,ic:"accurate-leg.webp"},agile3:{n:"Ágil III (Lendário)",dodge:20,ic:"agile-leg.svg"},genius3:{n:"Gênio III (Lendário)",ic:"genius-leg.svg"},rich3:{n:"Rico III (Lendário)",ic:"rich-leg.svg"},
- strong2:{n:"Forte II (Épico)",pow:20,ic:"strong-epic.webp"},tough2:{n:"Resistente II (Épico)",hp:20,ic:"tough-epic.webp"},sorc2:{n:"Feiticeiro II (Épico)",ab:20,spd:0.18,ic:"sorcerer-epic.webp"},acc2:{n:"Preciso II (Épico)",crit:12,ic:"accurate-epic.webp"},agile2:{n:"Ágil II (Épico)",dodge:10,ic:"agile-epic.svg"},genius2:{n:"Gênio II (Épico)",ic:"genius-epic.svg"},rich2:{n:"Rico II (Épico)",ic:"rich-epic.svg"},
- strong1:{n:"Forte I (Raro)",pow:10,ic:"strong-rare.webp"},tough1:{n:"Resistente I (Raro)",hp:10,ic:"tough-rare.webp"},sorc1:{n:"Feiticeiro I (Raro)",ab:10,spd:0.10,ic:"sorcerer-rare.webp"},acc1:{n:"Preciso I (Raro)",crit:7,ic:"accurate-rare.webp"},agile1:{n:"Ágil I (Raro)",dodge:5,ic:"agile-rare.svg"},genius1:{n:"Gênio I (Raro)",ic:"genius-rare.svg"},rich1:{n:"Rico I (Raro)",ic:"rich-rare.svg"}
+ honoured:{n:"Honoured One (Cósmico)",hp:120,pow:120,once:true,ic:"ti/honoured-cosmic.png"},
+ champion:{n:"Champion (Cósmico)",hp:70,pow:70,ic:"ti/champion-cosmic.png"},
+ lightspeed:{n:"Lightspeed (Cósmico)",basic:200,ic:"ti/lightspeed-cosmic.png"},
+ giant:{n:"Giant (Mítico)",hp:50,pow:30,ic:"ti/giant-myth.png"},
+ draconic:{n:"Draconic (Mítico)",pow:40,ic:"ti/draconic-myth.png"},
+ deadeye:{n:"Mira Certeira (Mítico)",pow:25,crit:5,critDmg:200,ic:"ti/deadeye-myth.png"},
+ boxer:{n:"Boxer (Mítico)",basic:130,ab:-30,ic:"ti/boxer-myth.png"},
+ crimson:{n:"Demônio Carmesim (Mítico)",ab:400,spd:-0.667,ic:"ti/crimson-myth.png"},
+ commander:{n:"Commander (Mítico, +30% time)",team:30,ic:"ti/commander-myth.png"},
+ lucky:{n:"Lucky (Mítico)",ic:"ti/lucky-myth.png"},
+ strong3:{n:"Forte III (Lendário)",pow:30,ic:"ti/strong-leg.png"},
+ tough3:{n:"Resistente III (Lendário)",hp:40,ic:"ti/tough-leg.png"},
+ taunt:{n:"Provocar (Lendário)",hp:30,ic:"ti/taunt-leg.png"},
+ sorc3:{n:"Feiticeiro III (Lendário)",ab:35,spd:0.30,ic:"ti/sorcerer-leg.png"},
+ tactical:{n:"Tático (Lendário)",pow:15,ic:"ti/tactical-leg.png"},
+ barbed:{n:"Farpado (Lendário)",pow:15,ic:"ti/barbed-leg.png"},
+ concussive:{n:"Concussivo (Lendário)",pow:15,ic:"ti/concussive-leg.png"},
+ searing:{n:"Escaldante (Lendário)",pow:15,ic:"ti/searing-leg.png"},
+ supporter:{n:"Apoiador (Lendário)",pow:15,ic:"ti/supporter-leg.png"},
+ executioner:{n:"Executor (Lendário)",pow:15,ic:"ti/executioner-leg.png"},
+ acc3:{n:"Preciso III (Lendário)",crit:20,ic:"ti/accurate-leg.png"},agile3:{n:"Ágil III (Lendário)",dodge:20,ic:"ti/agile-leg.png"},genius3:{n:"Gênio III (Lendário)",ic:"ti/genius-leg.png"},rich3:{n:"Rico III (Lendário)",ic:"ti/rich-leg.png"},
+ strong2:{n:"Forte II (Épico)",pow:20,ic:"ti/strong-epic.png"},tough2:{n:"Resistente II (Épico)",hp:20,ic:"ti/tough-epic.png"},sorc2:{n:"Feiticeiro II (Épico)",ab:20,spd:0.18,ic:"ti/sorcerer-epic.png"},acc2:{n:"Preciso II (Épico)",crit:12,ic:"ti/accurate-epic.png"},agile2:{n:"Ágil II (Épico)",dodge:10,ic:"ti/agile-epic.png"},genius2:{n:"Gênio II (Épico)",ic:"ti/genius-epic.png"},rich2:{n:"Rico II (Épico)",ic:"ti/rich-epic.png"},
+ strong1:{n:"Forte I (Raro)",pow:10,ic:"ti/strong-rare.png"},tough1:{n:"Resistente I (Raro)",hp:10,ic:"ti/tough-rare.png"},sorc1:{n:"Feiticeiro I (Raro)",ab:10,spd:0.10,ic:"ti/sorcerer-rare.png"},acc1:{n:"Preciso I (Raro)",crit:7,ic:"ti/accurate-rare.png"},agile1:{n:"Ágil I (Raro)",dodge:5,ic:"ti/agile-rare.png"},genius1:{n:"Gênio I (Raro)",ic:"ti/genius-rare.png"},rich1:{n:"Rico I (Raro)",ic:"ti/rich-rare.png"}
 };
+// traits em cartões: [chave, nome, chance, efeitos [texto,tipo], observação, bom para]
 const TRAITS=[
- {t:"Cósmico",r:"cosmic",tot:"0,1%",each:"Champion 0,04% · Lightspeed 0,04–0,05% · Honoured One 0,02%",list:[["Champion","+70% de vida, +70% de poder (nova no update de 28/11)","champion"],["Lightspeed","+100% de poder do ataque básico, +100% de velocidade de ataque, +100% de velocidade de movimento, teleporta até o alvo em combate (nova)","lightspeed"],["Honoured One","+120% de vida e +120% de poder (update: era +100%). Só 1 por time. Ficou mais rara (0,02%)","honoured"]]},
- {t:"Mítico",r:"myth",tot:"1%",each:"0,18% cada (Lucky 0,09%)",list:[["Giant","+50% de vida (update: era +80%), +30% de poder, +50% de tamanho, −35% de duração de debuff, imune a Stun, não pode ser arremessado","giant"],["Draconic","+100% de dano ao longo do tempo (Burn, Bleed…), +40% de poder, +50% de duração dos status que aplica","draconic"],["Mira Certeira (Deadeye)","+5% de chance de crítico, +200% de dano crítico, +25% de poder (update: era +40% de poder)","deadeye"],["Boxer","+100% de poder do ataque básico, +30% de velocidade de ataque, −30% de poder de habilidade","boxer"],["Commander","+30% de dano do time; um segundo Commander não soma","commander"],["Demônio Carmesim","+400% de poder de habilidade, −66,7% de velocidade de habilidade (recarga ×3). Visto só em Magos","crimson"],["Lucky","+0,25× de sorte de invocação","lucky"]]},
- {t:"Lendário",r:"leg",tot:"4%",each:"0,29–0,31% cada",list:[["Forte III","+30% de poder","strong3"],["Resistente III","+40% de vida, −35% de duração de debuff","tough3"],["Provocar","+30% de vida, −50% de duração de debuff, atrai os inimigos","taunt"],["Feiticeiro III","+35% de poder de habilidade, +30% de velocidade de habilidade","sorc3"],["Preciso III","+20% de chance de crítico","acc3"],["Ágil III","+20% de esquiva, +40% de velocidade de movimento, Energizado ao esquivar","agile3"],["Tático","+15% de poder, +50% de dano contra chefes","tactical"],["Farpado","+15% de poder, 25% de chance de Bleed no ataque básico","barbed"],["Concussivo","+15% de poder, a habilidade atordoa (Stun)","concussive"],["Escaldante","+15% de poder, habilidades aplicam Burn de 50% do poder de habilidade por 6 s","searing"],["Apoiador","+15% de poder, curas removem um debuff (Curse primeiro) e cura que enche a vida dá escudo de 4 s","supporter"],["Gênio III","+300% de XP por abate","genius3"],["Rico III","+15% de Gold por abate","rich3"],["Executor","+15% de poder, +30% de dano contra alvo atordoado (Stun), +30% de dano contra alvo lento (Slow)","executioner"]]},
- {t:"Épico",r:"epic",tot:"24,98%",each:"3,57% cada",list:[["Forte II","+20% de poder","strong2"],["Resistente II","+20% de vida, −25% de duração de debuff","tough2"],["Feiticeiro II","+20% de poder de habilidade, +18% de velocidade de habilidade","sorc2"],["Preciso II","+12% de chance de crítico","acc2"],["Ágil II","+10% de esquiva, +25% de velocidade de movimento, Energizado ao esquivar","agile2"],["Gênio II","+150% de XP por abate","genius2"],["Rico II","+10% de Gold por abate","rich2"]]},
- {t:"Raro",r:"rare",tot:"69,93%",each:"9,99% cada",list:[["Forte I","+10% de poder","strong1"],["Resistente I","+10% de vida, −15% de duração de debuff em você","tough1"],["Feiticeiro I","+10% de poder de habilidade, +10% de velocidade de habilidade","sorc1"],["Preciso I","+7% de chance de crítico","acc1"],["Ágil I","+5% de esquiva, +15% de velocidade de movimento, Energizado ao esquivar","agile1"],["Gênio I","+50% de XP por abate","genius1"],["Rico I","+5% de Gold por abate","rich1"]]}
+ {t:"Cósmico",r:"cosmic",tot:"0,1% no total",list:[
+  ["champion","Champion","0,04%",[["+70% Vida","hp"],["+70% Poder","pow"]],"Nova no update de 28/11.",["Dano","Tanque"]],
+  ["lightspeed","Lightspeed","0,05%",[["+100% Poder do básico","pow"],["+100% Vel. de ataque","spd"],["+100% Vel. de movimento","spd"],["Teleporta até o alvo","sp"]],"Ideal para quem vive de ataque básico (Solo Hunter, Lightning Assassin).",["Dano"]],
+  ["honoured","Honoured One","0,02%",[["+120% Vida","hp"],["+120% Poder","pow"]],"Só 1 por time. Era +100% antes do update e ficou mais rara.",["Dano"]]]},
+ {t:"Mítico",r:"myth",tot:"1% no total",list:[
+  ["giant","Giant","0,18%",[["+50% Vida","hp"],["+30% Poder","pow"],["+50% Tamanho","sp"],["−35% Duração de debuff","def"],["Imune a Stun","def"],["Não pode ser arremessado","def"]],"Antes do update dava +80% de vida.",["Tanque"]],
+  ["draconic","Draconic","0,18%",[["+100% Dano ao longo do tempo","ab"],["+40% Poder","pow"],["+50% Duração de status","sp"]],"Ótima em quem aplica Burn ou Bleed.",["Dano"]],
+  ["deadeye","Mira Certeira","0,18%",[["+5% Crítico","crit"],["+200% Dano crítico","crit"],["+25% Poder","pow"]],"Antes dava +40% de poder.",["Dano"]],
+  ["boxer","Boxer","0,18%",[["+100% Poder do básico","pow"],["+30% Vel. de ataque","spd"],["−30% Poder de habilidade","neg"]],"Para quem bate mais no ataque básico do que na habilidade.",["Dano"]],
+  ["commander","Commander","0,18%",[["+30% Dano do time","team"]],"Um segundo Commander no time não soma. Coloque num suporte.",["Suporte"]],
+  ["crimson","Demônio Carmesim","0,18%",[["+400% Poder de habilidade","ab"],["−66,7% Vel. de habilidade","neg"]],"A recarga fica 3× maior. Visto só em Magos.",["Dano"]],
+  ["lucky","Lucky","0,09%",[["+0,25× Sorte de invocação","farm"]],"Não muda status; só ajuda a invocar.",["Farm"]]]},
+ {t:"Lendário",r:"leg",tot:"4% no total",list:[
+  ["strong3","Forte III","0,31%",[["+30% Poder","pow"]],"",["Dano"]],
+  ["tough3","Resistente III","0,31%",[["+40% Vida","hp"],["−35% Duração de debuff","def"]],"",["Tanque"]],
+  ["taunt","Provocar","0,31%",[["+30% Vida","hp"],["−50% Duração de debuff","def"],["Atrai os inimigos","sp"]],"",["Tanque"]],
+  ["sorc3","Feiticeiro III","0,31%",[["+35% Poder de habilidade","ab"],["+30% Vel. de habilidade","spd"]],"",["Dano"]],
+  ["acc3","Preciso III","0,31%",[["+20% Crítico","crit"]],"",["Dano"]],
+  ["agile3","Ágil III","0,31%",[["+20% Esquiva","dodge"],["+40% Vel. de movimento","spd"],["Energizado ao esquivar","sp"]],"",["Tanque"]],
+  ["tactical","Tático","0,31%",[["+15% Poder","pow"],["+50% Dano em chefes","pow"]],"Muito boa em raid e chefe de mapa.",["Dano"]],
+  ["barbed","Farpado","0,31%",[["+15% Poder","pow"],["25% de chance de Bleed no básico","ab"]],"",["Dano"]],
+  ["concussive","Concussivo","0,31%",[["+15% Poder","pow"],["A habilidade atordoa (Stun)","sp"]],"Liga combos de alvo atordoado (Traitor Ninja, Executor).",["Dano","Suporte"]],
+  ["searing","Escaldante","0,31%",[["+15% Poder","pow"],["Burn de 50% do poder de habilidade por 6 s","ab"]],"",["Dano"]],
+  ["supporter","Apoiador","0,31%",[["+15% Poder","pow"],["Curas removem um debuff","sp"],["Escudo de 4 s ao curar com vida cheia","def"]],"",["Suporte"]],
+  ["executioner","Executor","0,31%",[["+15% Poder","pow"],["+30% Dano em atordoado","pow"],["+30% Dano em lento","pow"]],"",["Dano"]],
+  ["genius3","Gênio III","0,31%",[["+300% XP por abate","farm"]],"",["Farm"]],
+  ["rich3","Rico III","0,31%",[["+15% Gold por abate","farm"]],"",["Farm"]]]},
+ {t:"Épico",r:"epic",tot:"24,98% no total",list:[
+  ["strong2","Forte II","3,57%",[["+20% Poder","pow"]],"",["Dano"]],["tough2","Resistente II","3,57%",[["+20% Vida","hp"],["−25% Duração de debuff","def"]],"",["Tanque"]],
+  ["sorc2","Feiticeiro II","3,57%",[["+20% Poder de habilidade","ab"],["+18% Vel. de habilidade","spd"]],"",["Dano"]],["acc2","Preciso II","3,57%",[["+12% Crítico","crit"]],"",["Dano"]],
+  ["agile2","Ágil II","3,57%",[["+10% Esquiva","dodge"],["+25% Vel. de movimento","spd"],["Energizado ao esquivar","sp"]],"",["Tanque"]],["genius2","Gênio II","3,57%",[["+150% XP por abate","farm"]],"",["Farm"]],["rich2","Rico II","3,57%",[["+10% Gold por abate","farm"]],"",["Farm"]]]},
+ {t:"Raro",r:"rare",tot:"69,93% no total",list:[
+  ["strong1","Forte I","9,99%",[["+10% Poder","pow"]],"",["Dano"]],["tough1","Resistente I","9,99%",[["+10% Vida","hp"],["−15% Duração de debuff","def"]],"",["Tanque"]],
+  ["sorc1","Feiticeiro I","9,99%",[["+10% Poder de habilidade","ab"],["+10% Vel. de habilidade","spd"]],"",["Dano"]],["acc1","Preciso I","9,99%",[["+7% Crítico","crit"]],"",["Dano"]],
+  ["agile1","Ágil I","9,99%",[["+5% Esquiva","dodge"],["+15% Vel. de movimento","spd"],["Energizado ao esquivar","sp"]],"",["Tanque"]],["genius1","Gênio I","9,99%",[["+50% XP por abate","farm"]],"",["Farm"]],["rich1","Rico I","9,99%",[["+5% Gold por abate","farm"]],"",["Farm"]]]}
 ];
+const TGUIDE=[["Dano","--atk",["honoured","champion","lightspeed","strong3","executioner"],"Honoured One no maior dano, Champion no segundo. Lightspeed em quem vive de ataque básico."],
+ ["Tanque","--c-water",["giant","tough3","taunt"],"Giant ainda é a melhor (vida + poder + imune a Stun); Resistente III fica perto."],
+ ["Suporte","--hp",["commander","supporter","concussive"],"Commander num suporte (só 1 conta). Apoiador em quem cura."],
+ ["Farm","--farm",["lucky","genius3","rich3"],"Não mudam status: servem para invocar, upar e juntar Gold."]];
 const TIERS=[["S+","--t-sp"],["S","--t-s"],["A","--t-a"],["B","--t-b"],["C","--t-c"]];
 const TL_DEFAULT={
  "S+":["Fire Devil","Wood Sage","Solo Hunter","Awakened Sorcerer"],
@@ -745,6 +967,8 @@ const COMBOS=[
  {k:"Dupla",c:"--c-water",title:"Muralha",m:["Water Hashira","Symbol of Peace"],d:"O escudo do Water Hashira protege o time por 4,5 s e apaga Burn; o Symbol of Peace reduz em 12% (22% com 1★) todo dano que o time recebe.",t:{"Water Hashira":["giant","tough3"],"Symbol of Peace":["taunt","none"]}},
  {k:"Trio",c:"--c-light",title:"Vida sempre cheia",m:["First King","Water Goddess","Wood Sage"],d:"O First King dá +50% de dano acima de 90% de vida (e +15% ao time com 1★). A Aqua cura a cada 8 s e o Wood Sage a cada 5 s, mantendo todo mundo lá em cima."},
  {k:"Time",c:"--r-cosmic",title:"Time de raid (cósmicos)",m:["Water Hashira","Wood Sage","Fire Devil","Awakened Sorcerer","Water Goddess"],d:"Tanque com escudo no time, Wood Sage clonando o Fire Devil, Awakened Sorcerer para o golpe enorme no boss e Aqua curando.",t:{"Fire Devil":["honoured","strong3"],"Awakened Sorcerer":["crimson","champion"],"Water Goddess":["commander","none"],"Water Hashira":["giant","tough3"]}},
+ {k:"Time",c:"--c-water",title:"Pirate Town (inimigos de Água)",m:["Water Hashira","Traitor Ninja","Lightning Assassin","Sniper","Water Goddess"],d:"Quase todos os Marines são Água: bonecos de Faísca dão o dobro de dano neles. Evite Fogo, que leva o dobro.",t:{"Traitor Ninja":["deadeye","executioner"],"Water Goddess":["commander","none"]}},
+ {k:"Time",c:"--c-dark",title:"Curse City (inimigos de Trevas)",m:["Water Hashira","First King","Awakened Sorcerer","Soulbreaker","Wood Sage"],d:"Todos são Trevas: Luz dá o dobro de dano, mas também leva o dobro. Por isso o tanque com escudo e a cura do Wood Sage fazem diferença.",t:{"First King":["honoured","none"],"Awakened Sorcerer":["crimson","none"]}},
  {k:"Time",c:"--r-myth",title:"Time só de míticos",m:["Water Hashira","Sand Ninja","Traitor Ninja","Sage Ninja","Water Goddess"],d:"Escudo no time, Gaara atordoando para o Sasuke critar, Naruto como maior dano mítico e Aqua curando.",t:{"Traitor Ninja":["deadeye","executioner"],"Sage Ninja":["strong3","sorc3"],"Water Goddess":["commander","none"]}},
  {k:"Time",c:"--r-leg",title:"Começo de jogo (lendários)",m:["Berserker","Medical Ninja","Gum Gum Pirate","Young Assassin"],d:"Lendários não têm mais passiva, então vale quem tem mais status: Berserker para tanque, Tsunade para cura e Gum Gum Pirate + Young Assassin para dano."},
  {k:"Traits",c:"--accent",title:"Onde colocar cada trait",m:["Fire Devil","Solo Hunter","Lightning Assassin","Water Goddess","Awakened Sorcerer"],d:"Honoured One (+120%) no seu maior dano, só 1 por time. Champion (+70%) no segundo maior. Lightspeed em quem vive de ataque básico. Commander num suporte (só 1 conta). Demônio Carmesim no Awakened Sorcerer. O Giant caiu para +50% de vida: no tanque, Resistente III (+40%) fica perto.",t:{"Fire Devil":["honoured","none"],"Solo Hunter":["champion","none"],"Lightning Assassin":["lightspeed","none"],"Water Goddess":["commander","none"],"Awakened Sorcerer":["crimson","none"]}}
@@ -755,18 +979,30 @@ const ELC={Fire:["Fogo","--c-fire"],Water:["Água","--c-water"],Nature:["Naturez
 const CLC={Slayer:["Slayer","--c-slayer"],Mage:["Mago","--c-mage"],Marksman:["Atirador","--c-marksman"],Vanguard:["Vanguarda","--c-vanguard"],Support:["Suporte","--c-support"]};
 const ROC={Dano:"--c-dano",Tanque:"--c-tanque",Suporte:"--c-suporte",Cura:"--c-cura"};
 const ROL={Dano:"Dano",Tanque:"Tanque",Suporte:"Apoio",Cura:"Cura"};
+const TABS=[["calculadora","Calculadora","--accent",'<path d="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm2 4v3h10V7zm0 6v2h2v-2zm4 0v2h2v-2zm4 0v6h2v-6zm-8 4v2h2v-2zm4 0v2h2v-2z"/>'],
+ ["ranking","Ranking","--t-s",'<path d="M4 20V10h4v10zm6 0V4h4v16zm6 0v-7h4v7z"/>'],
+ ["personagens","Personagens","--r-cosmic",'<path d="M12 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10zm0 2c-4.4 0-8 2.2-8 5v2h16v-2c0-2.8-3.6-5-8-5z"/>'],
+ ["traits","Traits","--r-leg",'<path d="M12 2l3 6.5 7 .8-5.2 4.8 1.5 7L12 17.6 5.7 21l1.5-7L2 9.3l7-.8z"/>'],
+ ["tierlist","Tier List","--t-sp",'<path d="M3 5h4v4H3zm6 0h12v4H9zM3 11h4v4H3zm6 0h8v4H9zm-6 6h4v4H3zm6 0h5v4H9z"/>'],
+ ["time","Team Maker","--c-nature",'<path d="M8 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm8 0a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM8 13c-3.3 0-7 1.7-7 4v3h14v-3c0-2.3-3.7-4-7-4zm8 0c-.6 0-1.3.1-2 .2 1.2.9 2 2.1 2 3.8v3h7v-3c0-2.2-3.6-4-7-4z"/>'],
+ ["combos","Combos","--c-spark",'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>'],
+ ["inimigos","Inimigos","--atk",'<path d="M12 2C6.5 2 3 6 3 10.5c0 2.5 1.2 4.6 3 6V20h3v-2h2v2h2v-2h2v2h3v-3.5c1.8-1.4 3-3.5 3-6C21 6 17.5 2 12 2zm-3.5 11a2 2 0 1 1 0-4 2 2 0 0 1 0 4zm7 0a2 2 0 1 1 0-4 2 2 0 0 1 0 4z"/>'],
+ ["elementos","Elementos","--c-fire",'<path d="M12 2c1 4 6 6 6 11a6 6 0 0 1-12 0c0-3 2-4.5 3-6 0 2 1 3 2 3 0-3-1-5 1-8z"/>'],
+ ["colabore","Colabore","--c-water",'<path d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H8l-5 4V6a2 2 0 0 1 1-2z"/>']];
 
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const numv=id=>{const v=parseFloat($(id).value);return isFinite(v)?v:0};
-function fmt(v,d){if(!isFinite(v))return"—";const a=Math.abs(v);for(const[x,s]of[[1e12,"T"],[1e9,"B"],[1e6,"M"]])if(a>=x)return(v/x).toLocaleString(LANG==="en"?"en-US":"pt-BR",{maximumFractionDigits:2})+s;return v.toLocaleString(LANG==="en"?"en-US":"pt-BR",{maximumFractionDigits:d==null?0:d})}
+function fmt(v,d){if(!isFinite(v))return"—";const loc=LANG==="en"?"en-US":"pt-BR";const a=Math.abs(v);for(const[x,s]of[[1e12,"T"],[1e9,"B"],[1e6,"M"]])if(a>=x)return(v/x).toLocaleString(loc,{maximumFractionDigits:2})+s;return v.toLocaleString(loc,{maximumFractionDigits:d==null?0:d})}
 const initials=n=>n.split(/\s+/).filter(w=>/^[A-Za-zÀ-ú]/.test(w)).slice(0,2).map(w=>w[0]).join("").toUpperCase();
 const imgOf=c=>c.icon?'<img src="icons/'+c.icon+'.webp" alt="" loading="lazy">':'<span class="ini">'+esc(initials(c.n))+'</span>';
 function face(c,cls){return '<div class="'+cls+' '+(c.r||"unk")+'">'+imgOf(c)+'</div>'}
 function pill(label,color,out,light){return '<span class="pill'+(out?' out':'')+(light&&!out?' light':'')+'" style="--pc:var('+color+')">'+esc(label)+'</span>'}
-function infoChips(c){return pill(RAR[c.r],RARC[c.r]||"--r-unk")+(c.role?pill(ROL[c.role]||c.role,ROC[c.role]):"")+(ELC[c.el]?pill(ELC[c.el][0],ELC[c.el][1],false,ELC[c.el][2]):"")+(CLC[c.cl]?pill(CLC[c.cl][0],CLC[c.cl][1]):"")}
+const elPill=(el,out)=>ELC[el]?pill(ELC[el][0],ELC[el][1],out,ELC[el][2]):"";
+function infoChips(c){return pill(RAR[c.r],RARC[c.r]||"--r-unk")+(c.role?pill(ROL[c.role]||c.role,ROC[c.role]):"")+elPill(c.el)+(CLC[c.cl]?pill(CLC[c.cl][0],CLC[c.cl][1]):"")}
 const store={get(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
 
+// ---------- fórmula ----------
 const lvlF=L=>Math.pow(2,(Math.max(1,L)-1)/10);
 const starF=s=>1+0.25*s, shF=s=>s?1.25:1;
 function traitSum(ids,skipOnce){const seen=new Set(),o={hp:0,pow:0,basic:0,ab:0,spd:0,team:0,crit:0,dodge:0,critDmg:0};ids.forEach(id=>{const t=TR[id];if(!t||id==="none")return;if(t.once&&(seen.has(id)||(skipOnce&&skipOnce.has(id))))return;seen.add(id);Object.keys(o).forEach(k=>o[k]+=t[k]||0)});return o}
@@ -777,6 +1013,10 @@ function stats(c,L,st,sh,ids,opt){opt=opt||{};const b=c.b,f=lvlF(L)*starF(st)*sh
   const cd=b.cd?b.cd/Math.max(0.25,1+t.spd)*((b.cdStar&&st>=1)?b.cdStar:1):0;
   return{hp,dps,ab,cd,tot:dps+(b.heal||!cd||!b.ab?0:ab/cd),crit:(b.crit||0)+t.crit,dodge:(b.dodge||0)+t.dodge,critDmg:t.critDmg+((b.starCritDmg&&st>=1)?b.starCritDmg:0),spd:b.spd||0}}
 const byName=n=>DB.find(c=>c.n===n);
+// multiplicador médio de dano de um elemento contra os inimigos de um mapa
+const mapEnemies=id=>ENEMIES.filter(e=>e.m===id);
+function mapMult(el,id){const es=mapEnemies(id);if(!es.length)return 1;return es.reduce((s,e)=>s+emult(el,e.el),0)/es.length}
+function mapRisk(el,id){const es=mapEnemies(id);if(!es.length)return 1;return es.reduce((s,e)=>s+emult(e.el,el),0)/es.length}
 
 function fillTraits(sel){Object.entries(TR).forEach(([k,t])=>{const o=document.createElement("option");o.value=k;o.textContent=t.n;sel.appendChild(o)})}
 function champOptions(sel,withEmpty){const cur=sel.value;sel.innerHTML=withEmpty?'<option value="">— vazio —</option>':"";const groups={};
@@ -785,16 +1025,20 @@ function champOptions(sel,withEmpty){const cur=sel.value;sel.innerHTML=withEmpty
   if([...sel.options].some(o=>o.value===cur))sel.value=cur}
 function segBind(id,cb){const bs=document.querySelectorAll("#"+id+" button");bs.forEach(b=>b.addEventListener("click",()=>{bs.forEach(x=>x.setAttribute("aria-pressed",String(x===b)));cb(b.dataset.v)}))}
 
-const VIEWS=["calculadora","ranking","personagens","traits","tierlist","time","combos","colabore"];
+// ---------- abas ----------
+const VIEWS=TABS.map(t=>t[0]);
+$("tabs").innerHTML=TABS.map(([v,l,c,ic])=>'<button role="tab" data-v="'+v+'" style="--tc:var('+c+')"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor">'+ic+'</g></svg><span>'+l+'</span></button>').join("");
 function show(v){if(!VIEWS.includes(v))v="calculadora";VIEWS.forEach(x=>{$("v-"+x).hidden=x!==v});document.querySelectorAll(".tabs button").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.v===v)));
-  ({ranking:renderRank,personagens:renderCards,tierlist:renderTL,time:renderTeam,combos:renderCombos}[v]||(()=>{}))();}
+  const tc=TABS.find(t=>t[0]===v)[2];$("v-"+v).style.setProperty("--tc","var("+tc+")");
+  ({ranking:renderRank,personagens:renderCards,tierlist:renderTL,time:renderTeam,combos:renderCombos,inimigos:renderEnemies}[v]||(()=>{}))();}
 document.querySelectorAll(".tabs button").forEach(b=>b.addEventListener("click",()=>{if(location.hash!=="#"+b.dataset.v)location.hash=b.dataset.v;else show(b.dataset.v);window.scrollTo(0,0)}));
 window.addEventListener("hashchange",()=>show(location.hash.slice(1)));
 
 // ---------- calculadora ----------
 const CFG={};
-function buildPick(k,def){
-  $(k+"-pick").innerHTML=
+function buildPick(k,def,host){
+  const el=host||$(k+"-pick");
+  el.innerHTML=
    '<label>Boneco<select id="'+k+'-champ"></select></label>'+
    '<label>Nível<span class="lvrow"><input id="'+k+'-lr" type="range" min="1" max="50" value="50" aria-label="Nível (deslizar)"><input id="'+k+'-l" type="number" min="1" max="200" value="50" aria-label="Nível"></span></label>'+
    '<label>Estrelas (★)<span class="seg" id="'+k+'-st" role="group" aria-label="Estrelas"><button type="button" data-v="0" aria-pressed="true">0★</button><button type="button" data-v="1" aria-pressed="false">1★</button><button type="button" data-v="2" aria-pressed="false">2★</button></span></label>'+
@@ -809,7 +1053,8 @@ function buildPick(k,def){
 }
 function readCfg(k){const s=CFG[k];const c=byName($(k+"-champ").value)||DB[0];const L=Math.max(1,Math.floor(numv(k+"-l"))||1);
   $(k+"-t2").disabled=s.st<2;const ids=[$(k+"-t1").value,s.st>=2?$(k+"-t2").value:"none"];
-  $(k+"-face").className="portrait "+c.r;$(k+"-face").innerHTML=imgOf(c);$(k+"-info").innerHTML=infoChips(c);
+  const f=$(k+"-face");if(f){f.className="portrait "+c.r;f.innerHTML=imgOf(c)}const inf=$(k+"-info");if(inf)inf.innerHTML=infoChips(c);
+  const col=$(k+"-col");if(col)col.className="cmpcol "+c.r;
   return{c,L,st:s.st,sh:s.sh,ids,s:stats(c,L,s.st,s.sh,ids)}}
 let mode=0;
 segBind("segMode",v=>{mode=+v;$("single").hidden=mode===1;$("compare").hidden=mode!==1;renderCalc()});
@@ -827,38 +1072,53 @@ function renderCalc(){
     '<div class="stat sp"><span class="k">Velocidade</span><span class="v">'+(r.spd||"—")+'</span><span class="s">de movimento</span></div>'+
     '<div class="stat"><span class="k">Recarga da habilidade</span><span class="v">'+(r.cd?fmt(r.cd,1)+' s':'—')+'</span><span class="s">'+(c.b.cd&&Math.abs(r.cd-c.b.cd)>0.01?'base '+fmt(c.b.cd,1)+' s':'sem mudança')+'</span></div>';
   $("gain").innerHTML="Do nível "+A.L+" para o "+(A.L+1)+": <b>+"+fmt(nx.hp-r.hp)+"</b> de vida e <b>+"+fmt(nx.dps-r.dps,1)+"</b> de DPS. Com 10 níveis a mais (Lv "+(A.L+10)+"): <b>"+fmt(p10.hp)+"</b> de vida e <b>"+fmt(p10.dps)+"</b> de DPS.";
-  const notes=[];if(c.r!=="cosmic"&&c.r!=="myth")notes.push("Desde o update de 28/11, bonecos lendários ou abaixo não têm passiva.");if(c.b.abUnsure)notes.push("O dano da habilidade deste boneco ainda não fechou entre os prints (mudou no update de 28/11).");if(c.b.dpsUnsure)notes.push("O DPS deste boneco ainda é do card antigo; a vida e a habilidade já são do update de 28/11.");
+  const notes=[];if(c.r!=="cosmic"&&c.r!=="myth")notes.push("Desde o update de 28/11, bonecos lendários ou abaixo não têm passiva.");
+  if(c.b.abUnsure)notes.push("O dano da habilidade deste boneco ainda não fechou entre os prints (mudou no update de 28/11).");
   if(c.b.heal&&A.L>1)notes.push("A cura cresce mais rápido que a vida; o valor mostrado deve sair abaixo do real.");
   if(A.ids.includes("commander"))notes.push("Commander dá +30% de dano ao time todo; isso não aparece no card. Veja no Team Maker.");
   $("warn").hidden=!notes.length;$("warn").innerHTML=notes.map(n=>"<span>"+esc(n)+"</span>").join(" ");
 }
+// comparar: até 5 colunas
+let CMP=store.get("acx-cmp-v1",["Traitor Ninja","Bounty Hunter","Fire Devil"]);if(!Array.isArray(CMP)||!CMP.length)CMP=["Traitor Ninja","Bounty Hunter"];CMP=CMP.slice(0,5);
+let cmpSeq=0;
+function buildCompare(){
+  const host=$("cmpCols");host.innerHTML="";const keys=[];
+  CMP.forEach((n,i)=>{const k="C"+(cmpSeq++);keys.push(k);const col=document.createElement("div");col.className="cmpcol";col.id=k+"-col";
+    col.innerHTML='<div class="head"><div class="portrait" id="'+k+'-face"></div><div class="chips" id="'+k+'-info"></div></div><div class="pick" id="'+k+'-pick"></div>'+(CMP.length>2?'<button type="button" class="rm" data-i="'+i+'" aria-label="Remover da comparação">×</button>':'');
+    host.appendChild(col);buildPick(k,byName(n)?n:DB[0].n);$(k+"-champ").addEventListener("input",()=>{CMP[i]=$(k+"-champ").value;store.set("acx-cmp-v1",CMP)})});
+  if(CMP.length<5){const add=document.createElement("button");add.type="button";add.className="addcol";add.id="cmpAdd";add.textContent="+ Adicionar boneco";host.appendChild(add)}
+  host.dataset.keys=keys.join(",");
+}
+$("cmpCols").addEventListener("click",e=>{const rm=e.target.closest(".rm");if(rm){CMP.splice(+rm.dataset.i,1);store.set("acx-cmp-v1",CMP);buildCompare();renderCompare();return}
+  if(e.target.closest("#cmpAdd")){const used=new Set(CMP);const nx=DB.find(c=>!used.has(c.n));CMP.push(nx?nx.n:DB[0].n);store.set("acx-cmp-v1",CMP);buildCompare();renderCompare()}});
 function renderCompare(){
-  const A=readCfg("A2"),B=readCfg("B");
-  $("A2-col").className="cmpcol "+A.c.r;$("B-col").className="cmpcol "+B.c.r;
+  const keys=($("cmpCols").dataset.keys||"").split(",").filter(Boolean);const R=keys.map(readCfg);
   const rows=[["Vida","hp",0,1],["DPS (ataque)","dps",1,1],["Dano da habilidade","ab",0,1],["Recarga (s)","cd",1,-1],["Dano/s total","tot",0,1],["Chance de crítico (%)","crit",1,1],["Dano crítico extra (%)","critDmg",0,1],["Esquiva (%)","dodge",1,1],["Velocidade","spd",0,1]];
-  let h='<thead><tr><th>Status</th><th class="n">'+esc(A.c.n)+'</th><th class="n">'+esc(B.c.n)+'</th><th class="n">'+esc(A.c.n)+' vs. '+esc(B.c.n)+'</th></tr></thead><tbody>';
-  rows.forEach(([lab,k,d,dir])=>{let a=A.s[k],b=B.s[k];if(k==="tot"){if(A.c.b.heal)a=NaN;if(B.c.b.heal)b=NaN}if(k==="ab"){if(!A.c.b.ab)a=NaN;if(!B.c.b.ab)b=NaN}if(k==="cd"){if(!a)a=NaN;if(!b)b=NaN}
-    let ca="",cb="",df="—";if(isFinite(a)&&isFinite(b)&&a!==b){const aw=dir>0?a>b:a<b;ca=aw?"win":"lose";cb=aw?"lose":"win";if(b){const p=(a/b-1)*100;df='<span class="diff'+(aw?'':' neg')+'">'+(p>=0?'+':'')+fmt(p,1)+'%</span>'}}
-    h+='<tr><td>'+lab+'</td><td class="n '+ca+'">'+(isFinite(a)?fmt(a,d):"—")+'</td><td class="n '+cb+'">'+(isFinite(b)?fmt(b,d):"—")+'</td><td class="n">'+df+'</td></tr>'});
+  let h='<thead><tr><th>Status</th>'+R.map(x=>'<th class="n"><div class="who" style="justify-content:flex-end;min-width:0">'+esc(x.c.n)+face(x.c,"mini")+'</div></th>').join("")+'</tr></thead><tbody>';
+  rows.forEach(([lab,k,d,dir])=>{const vals=R.map(x=>{let v=x.s[k];if(k==="tot"&&x.c.b.heal)v=NaN;if(k==="ab"&&!x.c.b.ab)v=NaN;if(k==="cd"&&!v)v=NaN;return v});
+    const fin=vals.filter(isFinite);const best=fin.length?(dir>0?Math.max(...fin):Math.min(...fin)):NaN,worst=fin.length?(dir>0?Math.min(...fin):Math.max(...fin)):NaN,mx=fin.length?Math.max(...fin):1;
+    h+='<tr><td>'+lab+'</td>'+vals.map(v=>{const cls=!isFinite(v)||fin.length<2||best===worst?"":v===best?"win":v===worst?"lose":"";return '<td class="n '+cls+'">'+(isFinite(v)?fmt(v,d):"—")+(isFinite(v)&&mx>0?'<span class="mb"><i style="width:'+(v/mx*100).toFixed(1)+'%"></i></span>':'')+'</td>'}).join("")+'</tr>'});
   $("cmpTable").innerHTML=h+'</tbody>';
 }
 
 // ---------- ranking ----------
+MAPS.forEach(m=>{const o=document.createElement("option");o.value=m.id;o.textContent=m.n;$("rMap").appendChild(o)});
 function renderRank(){
-  const L=Math.max(1,Math.floor(numv("rLvl"))||1),st=+$("rSt").value,sh=+$("rSh").value,ids=[$("rT").value],fr=$("rRar").value,key=$("rSort").value;
-  const rows=DB.filter(c=>!fr||c.r===fr).map(c=>({c,s:stats(c,L,st,sh,ids)}));
+  const L=Math.max(1,Math.floor(numv("rLvl"))||1),st=+$("rSt").value,sh=+$("rSh").value,ids=[$("rT").value],fr=$("rRar").value,key=$("rSort").value,mp=$("rMap").value;
+  const rows=DB.filter(c=>!fr||c.r===fr).map(c=>{const s=stats(c,L,st,sh,ids);if(mp){const m=mapMult(c.el,mp);s.dps*=m;s.ab*=c.b.heal?1:m;s.tot*=m;s.mm=m;s.rk=mapRisk(c.el,mp)}return{c,s}});
   rows.sort((a,b)=>{const va=key==="tot"&&a.c.b.heal?-1:a.s[key],vb=key==="tot"&&b.c.b.heal?-1:b.s[key];return vb-va});
   const mD=Math.max(...rows.map(x=>x.c.b.heal?0:x.s.tot),1),mH=Math.max(...rows.map(x=>x.s.hp),1);
   const th=(k,l)=>'<th class="n sort"'+(k===key?' aria-sort="descending"':'')+' data-k="'+k+'">'+l+(k===key?' ▼':'')+'</th>';
   let h='<thead><tr><th>#</th><th>Boneco</th><th>Tipo</th>'+th("hp","Vida")+th("dps","DPS")+th("ab","Habilidade")+th("tot","Dano/s total")+'<th>Dano · Vida</th></tr></thead><tbody>';
   rows.forEach((x,i)=>{const b=x.c.b,c=x.c;
-    h+='<tr><td><span class="rk">'+(i+1)+'</span></td><td><div class="who">'+face(c,"mini")+'<span><b>'+esc(c.n)+'</b><br><span class="rar '+c.r+'">'+RAR[c.r]+'</span></span></div></td>'+
-    '<td><div class="chips">'+(ELC[c.el]?pill(ELC[c.el][0],ELC[c.el][1],false,ELC[c.el][2]):"")+(CLC[c.cl]?pill(CLC[c.cl][0],CLC[c.cl][1],true):"")+'</div></td>'+
+    const adv=mp?(x.s.mm>1?' <span class="pill" style="--pc:var(--ok)">×'+fmt(x.s.mm,2)+'</span>':'')+(x.s.rk>1?' <span class="pill" style="--pc:var(--bad)">leva ×'+fmt(x.s.rk,2)+'</span>':''):'';
+    h+='<tr><td><span class="rk">'+(i+1)+'</span></td><td><div class="who">'+face(c,"mini")+'<span><b>'+esc(c.n)+'</b><br><span class="rar '+c.r+'">'+RAR[c.r]+'</span>'+adv+'</span></div></td>'+
+    '<td><div class="chips">'+elPill(c.el)+(CLC[c.cl]?pill(CLC[c.cl][0],CLC[c.cl][1],true):"")+'</div></td>'+
     '<td class="n" style="color:var(--hp)">'+fmt(x.s.hp)+'</td><td class="n" style="color:var(--atk)">'+fmt(x.s.dps)+'</td><td class="n">'+(b.ab?fmt(x.s.ab)+(b.heal?' <span class="muted small">cura</span>':''):'<span class="muted">escudo</span>')+(x.s.cd?'<br><span class="muted small">'+fmt(x.s.cd,1)+' s</span>':'')+'</td>'+
     '<td class="n"><b>'+(b.heal?"—":fmt(x.s.tot))+'</b></td><td><div class="bars"><div class="bar d" style="width:'+(b.heal?0:x.s.tot/mD*100).toFixed(1)+'%"></div><div class="bar h" style="width:'+(x.s.hp/mH*100).toFixed(1)+'%"></div></div></td></tr>'});
   $("rank").innerHTML=h+'</tbody>';
 }
-["rLvl","rSt","rSh","rT","rRar","rSort"].forEach(id=>$(id).addEventListener("input",renderRank));
+["rLvl","rSt","rSh","rT","rRar","rSort","rMap"].forEach(id=>$(id).addEventListener("input",renderRank));
 $("rank").addEventListener("click",e=>{const t=e.target.closest("th[data-k]");if(!t)return;$("rSort").value=t.dataset.k;renderRank()});
 
 // ---------- personagens ----------
@@ -868,7 +1128,7 @@ $("fgroups").innerHTML=FG.map(([lab,key,opts])=>'<div class="fgroup"><span class
 $("fgroups").addEventListener("click",e=>{const b=e.target.closest(".fchip");if(!b)return;const k=b.dataset.k;FILT[k]=FILT[k]===b.dataset.v?"":b.dataset.v;
   document.querySelectorAll('.fchip[data-k="'+k+'"]').forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.v===FILT[k])));renderCards()});
 $("q").addEventListener("input",renderCards);
-function tierOf(n){const tl=getTL();for(const [t] of TIERS)if((tl[t]||[]).includes(n))return t;return""}
+function tierOf(n){const tl=getTL("geral");for(const [t] of TIERS)if((tl[t]||[]).includes(n))return t;return""}
 const tierColor=t=>(TIERS.find(x=>x[0]===t)||[0,"--line"])[1];
 function splitName(s){const i=s.indexOf(":");return i>0&&i<40?'<b>'+esc(s.slice(0,i))+'</b> <span>— '+esc(s.slice(i+1).trim())+'</span>':esc(s)}
 function renderCards(){
@@ -888,37 +1148,89 @@ function renderCards(){
 }
 
 // ---------- traits ----------
-$("traitGrid").innerHTML=TRAITS.map(t=>'<div class="tier-box '+t.r+'"><h3><span class="rar">'+t.t+'</span><span class="num">'+t.tot+'</span></h3><p class="small muted">'+t.each+'</p><ul>'+t.list.map(x=>'<li class="'+(x[3]?"":"c")+'"><img src="traits/'+TR[x[2]].ic+'" alt=""><span><b>'+esc(x[0])+'</b><span class="e">'+esc(x[1])+'</span></span></li>').join("")+'</ul></div>').join("");
+const ROLEC={Dano:"--c-dano",Tanque:"--c-tanque",Suporte:"--c-suporte",Farm:"--farm"};
+$("tguide").innerHTML=TGUIDE.map(([n,c,ks,d])=>'<div class="g" style="--gc:var('+c+')"><h3>Melhores para '+n+'</h3><div class="ics">'+ks.map(k=>'<img src="'+TR[k].ic+'" alt="'+esc(TR[k].n)+'" title="'+esc(TR[k].n)+'">').join("")+'</div><p class="small">'+esc(d)+'</p></div>').join("");
+$("traitGrid").innerHTML=TRAITS.map(g=>'<section class="tgroup '+g.r+'"><header><h3>'+g.t+'</h3><span class="num">'+g.tot+'</span></header><div class="tcards">'+
+  g.list.map(([k,n,ch,eff,ex,best])=>'<article class="tcard '+g.r+'"><img src="'+TR[k].ic+'" alt=""><div><h4><span>'+esc(n)+'</span><span class="chance">'+ch+'</span></h4><div class="eff">'+eff.map(([t,ty])=>'<span class="ek-'+ty+'">'+esc(t)+'</span>').join("")+'</div>'+
+    (ex?'<p class="ex">'+esc(ex)+'</p>':'')+'<div class="best">'+best.map(b=>pill(b,ROLEC[b],true)).join("")+'</div></div></article>').join("")+'</div></section>').join("");
 
-// ---------- tier list ----------
-function getTL(){const s=store.get("acx-tier-v2",null);const tl=s&&typeof s==="object"?s:JSON.parse(JSON.stringify(TL_DEFAULT));
+// ---------- tier list por mapa ----------
+let TLMAP="geral";
+function rawTL(map){const all=store.get("acx-tier-v3",{});return all&&all[map]?all[map]:null}
+function autoTL(map){const base=getTL("geral");if(map==="geral")return base;
+  const score={};TIERS.forEach(([t],i)=>(base[t]||[]).forEach(n=>score[n]=5-i));
+  const out={};TIERS.forEach(([t])=>out[t]=[]);
+  DB.forEach(c=>{let s=score[c.n]||1;const off=mapMult(c.el,map),def=mapRisk(c.el,map);
+    if(c.role==="Dano")s+=(off>=1.5?1:0)-(def>=1.5?1:0);else s-=(def>=1.5?1:0);
+    s=Math.max(1,Math.min(5,Math.round(s)));out[TIERS[5-s][0]].push(c.n)});return out}
+function getTL(map){map=map||TLMAP;const s=map==="geral"?(rawTL("geral")||store.get("acx-tier-v2",null)):rawTL(map);const tl=s&&typeof s==="object"?JSON.parse(JSON.stringify(s)):(map==="geral"?JSON.parse(JSON.stringify(TL_DEFAULT)):autoTL(map));
   const all=new Set(Object.values(tl).flat());DB.forEach(c=>{if(!all.has(c.n))(tl.C=tl.C||[]).push(c.n)});return tl}
+function saveTL(tl){const all=store.get("acx-tier-v3",{})||{};all[TLMAP]=tl;store.set("acx-tier-v3",all)}
 let selChip=null;
-function moveTo(name,tier){const tl=getTL();Object.keys(tl).forEach(k=>tl[k]=tl[k].filter(n=>n!==name));(tl[tier]=tl[tier]||[]).push(name);store.set("acx-tier-v2",tl);selChip=null;renderTL()}
-function renderTL(){const tl=getTL();
+function moveTo(name,tier){const tl=getTL();Object.keys(tl).forEach(k=>tl[k]=tl[k].filter(n=>n!==name));(tl[tier]=tl[tier]||[]).push(name);saveTL(tl);selChip=null;renderTL()}
+function renderTL(){
+  $("tlMaps").innerHTML=[["geral","Geral","--accent"]].concat(MAPS.map(m=>[m.id,m.n,m.c])).map(([id,n,c])=>'<button type="button" class="mapbtn" style="--mc:var('+c+')" data-m="'+id+'" aria-pressed="'+(id===TLMAP)+'">'+esc(n)+'</button>').join("");
+  const M=MAPS.find(m=>m.id===TLMAP);$("tlNote").textContent=M?M.note:"";
+  const tl=getTL();
   $("tl").innerHTML=TIERS.map(([t,col])=>'<div class="tl-row" data-t="'+t+'"><button type="button" class="tl-label" style="background:var('+col+')" data-t="'+t+'" aria-label="Mover para '+t+'">'+t+'</button><div class="tl-items">'+
-    (tl[t]||[]).map(n=>{const c=DB.find(x=>x.n===n);if(!c)return"";return '<button type="button" class="chip'+(selChip===n?' sel':'')+'" draggable="true" data-n="'+esc(n)+'" title="'+esc(WHY[n]||c.note||n)+'">'+face(c,"mini")+'<span>'+esc(n)+'</span></button>'}).join("")+'</div></div>').join("");
+    (tl[t]||[]).map(n=>{const c=DB.find(x=>x.n===n);if(!c)return"";let badge="";if(M){const o=mapMult(c.el,TLMAP),d=mapRisk(c.el,TLMAP);badge=o>=1.5?'<span class="adv">×2</span>':d>=1.5?'<span class="adv bad">⚠</span>':""}
+      return '<button type="button" class="chip'+(selChip===n?' sel':'')+'" draggable="true" data-n="'+esc(n)+'" title="'+esc(WHY[n]||c.note||n)+'">'+badge+face(c,"mini")+'<span class="nm">'+esc(n)+'</span></button>'}).join("")+'</div></div>').join("");
 }
+$("tlMaps").addEventListener("click",e=>{const b=e.target.closest(".mapbtn");if(!b)return;TLMAP=b.dataset.m;selChip=null;$("tlMsg").textContent="";renderTL()});
 $("tl").addEventListener("dragstart",e=>{const c=e.target.closest(".chip");if(c){e.dataTransfer.setData("text/plain",c.dataset.n);e.dataTransfer.effectAllowed="move"}});
 $("tl").addEventListener("dragover",e=>{const r=e.target.closest(".tl-row");if(r){e.preventDefault();document.querySelectorAll(".tl-row.drop").forEach(x=>x!==r&&x.classList.remove("drop"));r.classList.add("drop")}});
 $("tl").addEventListener("dragleave",e=>{const r=e.target.closest(".tl-row");if(r&&!r.contains(e.relatedTarget))r.classList.remove("drop")});
 $("tl").addEventListener("drop",e=>{const r=e.target.closest(".tl-row");if(!r)return;e.preventDefault();const n=e.dataTransfer.getData("text/plain");if(n)moveTo(n,r.dataset.t)});
 $("tl").addEventListener("click",e=>{const chip=e.target.closest(".chip");if(chip){selChip=selChip===chip.dataset.n?null:chip.dataset.n;renderTL();$("tlMsg").textContent=selChip?"Agora toque na letra da linha para mover "+selChip+".":"";return}
   const lab=e.target.closest(".tl-label");if(lab&&selChip){const n=selChip;moveTo(n,lab.dataset.t);$("tlMsg").textContent=n+" movido para "+lab.dataset.t+"."}});
-$("tlReset").addEventListener("click",()=>{store.del("acx-tier-v2");selChip=null;renderTL();$("tlMsg").textContent="Tier list original restaurada."});
-$("tlCopy").addEventListener("click",()=>{const tl=getTL();const txt=TIERS.map(([t])=>t+": "+(tl[t]||[]).join(", ")).join("\n");
+$("tlReset").addEventListener("click",()=>{const all=store.get("acx-tier-v3",{})||{};delete all[TLMAP];store.set("acx-tier-v3",all);if(TLMAP==="geral")store.del("acx-tier-v2");selChip=null;renderTL();$("tlMsg").textContent="Tier list original restaurada."});
+$("tlCopy").addEventListener("click",()=>{const tl=getTL();const M=MAPS.find(m=>m.id===TLMAP);const txt=(M?M.n:"Geral")+"\n"+TIERS.map(([t])=>t+": "+(tl[t]||[]).join(", ")).join("\n");
   const fallback=()=>{let ta=$("tlTxt");if(!ta){ta=document.createElement("textarea");ta.id="tlTxt";ta.rows=6;ta.readOnly=true;$("tl").before(ta)}ta.value=txt;ta.select();$("tlMsg").textContent="Selecione e copie o texto abaixo."};
   if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(()=>{$("tlMsg").textContent="Copiado."},fallback);else fallback()});
+
+// ---------- inimigos ----------
+let ENMAP="blue",ENSEL=null;
+function enemyBest(e){const L=50,st=2;return DB.map(c=>({c,s:stats(c,L,st,0,["none"]),o:emult(c.el,e.el),d:emult(e.el,c.el)}))}
+function renderEnemies(){
+  $("enMaps").innerHTML=MAPS.map(m=>'<button type="button" class="mapbtn" style="--mc:var('+m.c+')" data-m="'+m.id+'" aria-pressed="'+(m.id===ENMAP)+'">'+esc(m.n)+'</button>').join("");
+  const M=MAPS.find(m=>m.id===ENMAP);$("enNote").textContent=M.note;
+  const es=mapEnemies(ENMAP);if(!ENSEL||ENSEL.m!==ENMAP)ENSEL=es[0];
+  $("enGrid").innerHTML=es.map((e,i)=>'<button type="button" class="ecard'+(e===ENSEL?' sel':'')+'" data-i="'+ENEMIES.indexOf(e)+'" style="--ec:var('+ELC[e.el][1]+')"><img src="'+e.img+'" alt="" loading="lazy"><span class="en">'+esc(e.n)+'</span><span class="chips">'+elPill(e.el)+(e.boss?'<span class="boss">Chefe</span>':'')+'</span></button>').join("");
+  const e=ENSEL,list=enemyBest(e).filter(x=>!x.c.b.heal),good=list.filter(x=>x.o>1).sort((a,b)=>b.s.tot-a.s.tot),bad=DB.filter(c=>emult(e.el,c.el)>1);
+  const cm=(c,x,cls)=>'<span class="cmini">'+face(c,"mini")+esc(c.n)+(x?'<span class="x'+(cls?' '+cls:'')+'">'+x+'</span>':'')+'</span>';
+  const strongEl=ELEMS.filter(a=>emult(a,e.el)>1),weakEl=ELEMS.filter(a=>emult(e.el,a)>1);
+  $("enDetail").style.setProperty("--ec","var("+ELC[e.el][1]+")");
+  $("enDetail").innerHTML='<div class="edetail"><img class="big" src="'+e.img+'" alt=""><div style="display:flex;flex-direction:column;gap:12px;min-width:0"><div><h3 style="font-size:24px">'+esc(e.n)+'</h3><div class="chips" style="margin-top:6px">'+elPill(e.el)+(e.boss?'<span class="boss">Chefe</span>':'')+pill(M.n,M.c,true)+'</div></div>'+
+   (strongEl.length?'<div><h3 style="color:var(--ok)">Dão o dobro de dano nele</h3><p class="small muted">Elemento: '+strongEl.map(a=>ELC[a][0]).join(", ")+'. Ordem: maior dano/s no Lv 50, 2★.</p><div class="clist" style="margin-top:6px">'+(good.length?good.map(x=>cm(x.c,"×2")).join(""):'<span class="muted">Nenhum boneco desse elemento.</span>')+'</div></div>':'<div class="note">Normal não tem fraqueza: nenhum elemento dá dano extra nele. Use o seu maior dano puro.</div>')+
+   (weakEl.length?'<div><h3 style="color:var(--bad)">Levam o dobro de dano dele</h3><p class="small muted">Elemento: '+weakEl.map(a=>ELC[a][0]).join(", ")+'.</p><div class="clist" style="margin-top:6px">'+(bad.length?bad.map(c=>cm(c,"⚠","bad")).join(""):'<span class="muted">Nenhum.</span>')+'</div></div>':'')+
+   '<div class="btnrow"><button type="button" class="primary" id="enToTeam">Enfrentar no Team Maker</button></div></div></div>';
+}
+$("enMaps").addEventListener("click",e=>{const b=e.target.closest(".mapbtn");if(!b)return;ENMAP=b.dataset.m;ENSEL=null;renderEnemies()});
+$("enGrid").addEventListener("click",e=>{const b=e.target.closest(".ecard");if(!b)return;ENSEL=ENEMIES[+b.dataset.i];renderEnemies();$("enDetail").scrollIntoView({behavior:"smooth",block:"nearest"})});
+$("enDetail").addEventListener("click",e=>{if(!e.target.closest("#enToTeam"))return;FOE=[ENSEL.n,"","","",""];store.set("acx-foe-v1",FOE);$("foeMap").value="";location.hash="time"});
+
+// ---------- elementos ----------
+(function(){
+  const cyc=["Fire","Nature","Spark","Water"];
+  $("ewheel").innerHTML=cyc.map((a,i)=>'<span class="ebadge'+(ELC[a][2]?' light':'')+'" style="--ec:var('+ELC[a][1]+')">'+ELC[a][0]+'</span><span class="arr">→</span>').join("")+'<span class="ebadge" style="--ec:var('+ELC.Fire[1]+')">'+ELC.Fire[0]+'</span><span class="small muted" style="margin:0 10px">(quem está à esquerda dá o dobro em quem está à direita)</span>'+
+   '<span class="ebadge light" style="--ec:var('+ELC.Light[1]+')">'+ELC.Light[0]+'</span><span class="arr">⇄</span><span class="ebadge" style="--ec:var('+ELC.Dark[1]+')">'+ELC.Dark[0]+'</span><span class="small muted" style="margin-left:10px">Luz e Trevas dão o dobro um no outro.</span>';
+  let h='<thead><tr><th>Ataca ↓ / Recebe →</th>'+ELEMS.map(d=>'<th>'+elPill(d)+'</th>').join("")+'</tr></thead><tbody>';
+  ELEMS.forEach(a=>{h+='<tr><th>'+elPill(a)+'</th>'+ELEMS.map(d=>{const m=emult(a,d);return '<td class="'+(m>1?"x2":"x1")+'">'+(m>1?"×2":"×1")+'</td>'}).join("")+'</tr>'});
+  $("echart").innerHTML=h+'</tbody>';
+  $("ecards").innerHTML=ELEMS.map(a=>{const st=ELEMS.filter(d=>emult(a,d)>1),wk=ELEMS.filter(d=>emult(d,a)>1),n=DB.filter(c=>c.el===a).length,ens=ENEMIES.filter(e=>e.el===a).length;
+    return '<article class="elcard" style="--ec:var('+ELC[a][1]+')"><h3>'+ELC[a][0]+'</h3>'+(st.length?'<p class="gd">Forte contra '+st.map(d=>ELC[d][0]).join(", ")+': causa 2× de dano.</p>':'<p class="muted">Sem forças nem fraquezas: causa e recebe dano normal.</p>')+(wk.length?'<p class="bd">Fraco contra '+wk.map(d=>ELC[d][0]).join(", ")+': recebe 2× de dano.</p>':'')+'<p class="small muted">'+n+' bonecos · '+ens+' inimigos</p></article>'}).join("");
+})();
 
 // ---------- team maker ----------
 const EMPTY=()=>({n:"",L:50,st:0,sh:0,t1:"none",t2:"none"});
 let team=store.get("acx-team-v2",null);
 if(!Array.isArray(team)||team.length!==5)team=[
  {n:"Water Hashira",L:50,st:2,sh:0,t1:"giant",t2:"tough3"},
- {n:"Untouchable Sorcerer",L:50,st:2,sh:0,t1:"crimson",t2:"none"},
  {n:"Wood Sage",L:50,st:1,sh:0,t1:"none",t2:"none"},
- {n:"Traitor Ninja",L:50,st:2,sh:0,t1:"honoured",t2:"strong3"},
+ {n:"Fire Devil",L:50,st:2,sh:0,t1:"honoured",t2:"strong3"},
+ {n:"Awakened Sorcerer",L:50,st:2,sh:0,t1:"crimson",t2:"champion"},
  {n:"Water Goddess",L:50,st:2,sh:0,t1:"commander",t2:"none"}];
+let FOE=store.get("acx-foe-v1",null);if(!Array.isArray(FOE)||FOE.length!==5)FOE=["","","","",""];
 let edI=0;
 function saveTeam(){store.set("acx-team-v2",team)}
 function computeTeam(){
@@ -948,7 +1260,7 @@ function renderTeam(){
   const R=computeTeam();
   $("teamrow").innerHTML=R.mem.map((x,i)=>{const m=x.m;
     if(!x.c)return '<div><button type="button" class="tile unk'+(i===edI?' sel':'')+'" data-i="'+i+'" aria-label="Escolher boneco do slot '+(i+1)+'"><span class="plus">+</span></button><div class="tilename muted">Slot '+(i+1)+'</div></div>';
-    const tr=[m.t1,m.st>=2?m.t2:"none"].filter(k=>k&&k!=="none"&&TR[k]&&TR[k].ic).map(k=>'<img src="traits/'+TR[k].ic+'" alt="'+esc(TR[k].n)+'">').join("");
+    const tr=[m.t1,m.st>=2?m.t2:"none"].filter(k=>k&&k!=="none"&&TR[k]&&TR[k].ic).map(k=>'<img src="'+TR[k].ic+'" alt="'+esc(TR[k].n)+'">').join("");
     return '<div><button type="button" class="tile '+x.c.r+(i===edI?' sel':'')+'" data-i="'+i+'" aria-label="Editar '+esc(x.c.n)+'">'+(x.c.icon?'<img class="face" src="icons/'+x.c.icon+'.webp" alt="">':'<span class="plus ini">'+esc(initials(x.c.n))+'</span>')+
       '<span class="lv">Lv '+(m.L||1)+'</span>'+(m.st?'<span class="st">'+"★".repeat(m.st)+'</span>':'')+'<span class="tr">'+tr+'</span></button><div class="tilename">'+(m.sh?'✦ ':'')+esc(x.c.n)+'</div></div>'}).join("");
   const m=team[edI],x=R.mem[edI];
@@ -969,17 +1281,48 @@ function renderTeam(){
   if(R.cond&&R.fk&&R.fk.m.st>=1)syn.push("First King 1★: +15% de dano do time com aliados acima de 90% de vida.");
   if(R.cloneOf)syn.push("Wood Sage clona "+R.cloneOf+" (o próximo boneco à direita dele).");
   else if(has("Wood Sage"))bad.push("Coloque um boneco à direita do Wood Sage: ele clona quem está ali.");
-  if(has("Sand Ninja")&&has("Traitor Ninja"))syn.push("Sand Ninja 1★ atordoa: Traitor Ninja 1★ ganha +50% de chance de crítico na habilidade.");if(R.allIds.includes("executioner")&&has("Sand Ninja"))syn.push("Executor: +30% de dano contra os alvos atordoados pela Sand Tomb.");if(has("Water Hashira"))syn.push("Water Hashira: escudo de 4,5 s no time todo a cada 20 s.");if(has("Symbol of Peace"))syn.push("Symbol of Peace: o time recebe −12% de dano (−22% com 1★).");if(has("Bounty Hunter")&&R.mem.some(x=>x.c&&x.c.b.heal))syn.push("Bounty Hunter + cura: ele sobrevive ao Last Stand se for curado nos 15 s.");
+  if(has("Sand Ninja")&&has("Traitor Ninja"))syn.push("Sand Ninja 1★ atordoa: Traitor Ninja 1★ ganha +50% de chance de crítico na habilidade.");
+  if(R.allIds.includes("executioner")&&has("Sand Ninja"))syn.push("Executor: +30% de dano contra os alvos atordoados pela Sand Tomb.");
+  if(has("Water Hashira"))syn.push("Water Hashira: escudo de 4,5 s no time todo a cada 20 s.");
+  if(has("Symbol of Peace"))syn.push("Symbol of Peace: o time recebe −12% de dano (−22% com 1★).");
+  if(has("Bounty Hunter")&&R.mem.some(x=>x.c&&x.c.b.heal))syn.push("Bounty Hunter + cura: ele sobrevive ao Last Stand se for curado nos 15 s.");
   if(has("Bounty Hunter")&&has("Demon Fighter"))syn.push("Bleed do Zoro (1★): Demon Fighter 1★ dá +50% de dano em quem sangra.");
   if(has("Sage Ninja")&&has("Lightning Assassin"))syn.push("Sage Ninja deixa o Lightning Assassin Energizado.");
-  
   if(has("Flame Pirate")&&(has("Fire Devil")||R.allIds.includes("draconic")||R.allIds.includes("searing")))syn.push("Burn em dobro: Flame Pirate 1★ dá +100% de dano de Burn ao time.");
   if(R.hoExtra)bad.push("Mais de um Honoured One no time: só o primeiro conta.");
   if(R.allIds.filter(k=>k==="commander").length>1)bad.push("Dois Commanders: o segundo não soma.");
   if(n&&!R.mem.some(x=>x.c&&x.c.b.heal))bad.push("Sem cura: considere Water Goddess, Medical Ninja ou Wood Sage.");
   if(n&&!R.mem.some(x=>x.c&&x.c.cl==="Vanguard"))bad.push("Sem tanque (Vanguarda).");
   $("tmSyn").innerHTML=syn.map(s=>'<div class="okk">'+esc(s)+'</div>').join("")+bad.map(s=>'<div class="bad">'+esc(s)+'</div>').join("");
+  renderFoe(R);
 }
+// time inimigo
+MAPS.forEach(m=>{const o=document.createElement("option");o.value=m.id;o.textContent=m.n;$("foeMap").appendChild(o)});
+function foeSel(i){const s=document.createElement("select");s.dataset.i=i;s.setAttribute("aria-label","Inimigo "+(i+1));s.innerHTML='<option value="">— vazio —</option>'+MAPS.map(m=>'<optgroup label="'+esc(m.n)+'">'+mapEnemies(m.id).map(e=>'<option>'+esc(e.n)+'</option>').join("")+'</optgroup>').join("");s.value=FOE[i]||"";return s}
+function renderFoe(R){
+  const row=$("foeRow");row.innerHTML="";
+  FOE.forEach((n,i)=>{const e=ENEMIES.find(x=>x.n===n);const w=document.createElement("div");
+    w.innerHTML='<div class="tile" style="--ec:var('+(e?ELC[e.el][1]:"--line")+')">'+(e?'<img class="face" src="'+e.img+'" alt="">'+(e.boss?'<span class="lv" style="color:#fff;background:var(--atk)">Chefe</span>':''):'<span class="plus">?</span>')+'</div>';
+    w.appendChild(foeSel(i));if(e){const p=document.createElement("div");p.style.marginTop="4px";p.innerHTML=elPill(e.el);w.appendChild(p)}row.appendChild(w)});
+  const foes=FOE.map(n=>ENEMIES.find(x=>x.n===n)).filter(Boolean);const mine=R.mem.filter(x=>x.c);
+  if(!foes.length||!mine.length){$("foeMx").innerHTML='<tbody><tr><td class="muted">Escolha um mapa ou pelo menos um inimigo para ver a tabela.</td></tr></tbody>';$("foeSyn").innerHTML="";return}
+  let h='<thead><tr><th></th>'+foes.map(e=>'<th><img src="'+e.img+'" alt="" style="width:40px;height:40px;border-radius:10px;border:3px solid var('+ELC[e.el][1]+')"><br><span class="small">'+esc(e.n)+'</span></th>').join("")+'<th>Dano/s efetivo</th></tr></thead><tbody>';
+  let total=0,base=0;
+  mine.forEach(x=>{const i=R.mem.indexOf(x),s=R.res[i];const ms=foes.map(e=>emult(x.c.el,e.el)),rs=foes.map(e=>emult(e.el,x.c.el));
+    const avg=ms.reduce((a,b)=>a+b,0)/ms.length;const eff=x.c.b.heal?0:s.tot*avg;total+=eff;base+=x.c.b.heal?0:s.tot;
+    h+='<tr><th><div class="who" style="min-width:150px">'+face(x.c,"mini")+'<span>'+esc(x.c.n)+'<br>'+elPill(x.c.el)+'</span></div></th>'+foes.map((e,j)=>{const o=ms[j],d=rs[j];const cls=o>1&&d>1?"both":o>1?"x2":d>1?"r2":"";return '<td class="'+cls+'">'+(o>1&&d>1?"×2 / ⚠":o>1?"×2":d>1?"⚠ ×2":"—")+'</td>'}).join("")+'<td class="n">'+(x.c.b.heal?'<span class="muted">cura</span>':fmt(eff))+'</td></tr>'});
+  $("foeMx").innerHTML=h+'</tbody>';
+  const out=[];const gain=base?total/base:1;
+  out.push('<div class="okk">Dano/s do time contra esses inimigos: <b>'+fmt(total)+'</b> ('+(gain>1?"+"+fmt((gain-1)*100,0)+"% com vantagem de elemento":"sem vantagem de elemento")+').</div>');
+  const risky=mine.filter(x=>foes.some(e=>emult(e.el,x.c.el)>1)).map(x=>x.c.n);
+  if(risky.length)out.push('<div class="bad">Levam o dobro de dano de algum inimigo: '+esc(risky.join(", "))+'.</div>');
+  const elsFoe=[...new Set(foes.map(e=>e.el))];const good=DB.filter(c=>!R.names.has(c.n)&&!c.b.heal&&foes.filter(e=>emult(c.el,e.el)>1).length>=Math.ceil(foes.length/2)).sort((a,b)=>b.b.dps-a.b.dps).slice(0,5).map(c=>c.n);
+  if(good.length)out.push('<div class="okk">Boas opções fora do time contra esses inimigos: '+esc(good.join(", "))+'.</div>');
+  else if(elsFoe.every(el=>el==="Normal"))out.push('<div class="okk">Inimigos Normal não têm fraqueza: escolha pelo dano puro.</div>');
+  $("foeSyn").innerHTML=out.join("");
+}
+$("foeRow").addEventListener("change",e=>{const s=e.target.closest("select[data-i]");if(!s)return;FOE[+s.dataset.i]=s.value;$("foeMap").value="";store.set("acx-foe-v1",FOE);renderTeam()});
+$("foeMap").addEventListener("change",()=>{const id=$("foeMap").value;if(!id)return;const es=mapEnemies(id);const pick=es.filter(e=>e.boss).slice(0,2).concat(es.filter(e=>!e.boss)).slice(0,5);FOE=[0,1,2,3,4].map(i=>pick[i]?pick[i].n:"");store.set("acx-foe-v1",FOE);renderTeam()});
 $("teamrow").addEventListener("click",e=>{const t=e.target.closest(".tile");if(!t)return;edI=+t.dataset.i;renderTeam();if(!team[edI].n)$("edChamp").focus()});
 function edSet(k,v){team[edI][k]=v;saveTeam();renderTeam()}
 $("edChamp").addEventListener("input",()=>{const v=$("edChamp").value;if(!v){team[edI]=EMPTY();saveTeam();renderTeam();return}edSet("n",v)});
@@ -996,7 +1339,7 @@ $("tmClear").addEventListener("click",()=>{team=team.map(EMPTY);edI=0;saveTeam()
 // ---------- combos ----------
 function renderCombos(){
   $("comboGrid").innerHTML=COMBOS.map((cb,i)=>{const mem=cb.m.map(byName).filter(Boolean);
-    const trs=cb.t?Object.entries(cb.t).map(([n,ts])=>'<div class="tr">'+ts.filter(k=>k!=="none").map(k=>'<img src="traits/'+TR[k].ic+'" alt="" title="'+esc(TR[k].n)+'">').join("")+'<span>'+esc(n)+': '+ts.filter(k=>k!=="none").map(k=>TR[k].n.replace(/ \(.*\)/,"")).join(" + ")+'</span></div>').join(""):"";
+    const trs=cb.t?Object.entries(cb.t).map(([n,ts])=>'<div class="tr">'+ts.filter(k=>k!=="none").map(k=>'<img src="'+TR[k].ic+'" alt="" title="'+esc(TR[k].n)+'">').join("")+'<span>'+esc(n)+': '+ts.filter(k=>k!=="none").map(k=>TR[k].n.replace(/ \(.*\)/,"")).join(" + ")+'</span></div>').join(""):"";
     return '<article class="combo" style="--cc:var('+cb.c+')"><span class="pill" style="--pc:var('+cb.c+');align-self:flex-start">'+cb.k+'</span><h3>'+esc(cb.title)+'</h3><div class="faces">'+mem.map(c=>face(c,"mini")).join("")+'</div><p class="small muted">'+mem.map(c=>esc(c.n)).join(" + ")+'</p><p>'+esc(cb.d)+'</p>'+trs+'<div class="btnrow"><button type="button" class="primary" data-c="'+i+'">Montar no time</button></div></article>'}).join("");
 }
 $("comboGrid").addEventListener("click",e=>{const b=e.target.closest("button[data-c]");if(!b)return;const cb=COMBOS[+b.dataset.c];
@@ -1085,20 +1428,17 @@ document.addEventListener("click",e=>{const im=e.target.closest("img[data-zoom]"
 // ---------- idioma e tema: controles ----------
 function curView(){const v=location.hash.slice(1);return VIEWS.includes(v)?v:"calculadora"}
 function setLang(v){LANG=v==="en"?"en":"pt";try{localStorage.setItem("acx-lang",LANG)}catch(e){}
-  document.documentElement.lang=LANG==="en"?"en":"pt-BR";
-  $("selLang").value=LANG;
+  document.documentElement.lang=LANG==="en"?"en":"pt-BR";$("selLang").value=LANG;
   i18nAll();renderCalc();show(curView());if(LANG==="en")i18nAll()}
 $("selLang").addEventListener("change",()=>setLang($("selLang").value));
-function setTheme(v,save){document.documentElement.setAttribute("data-theme",v);if(save){try{localStorage.setItem("acx-theme",v)}catch(e){}}
-  $("selTheme").value=v}
+function setTheme(v,save){document.documentElement.setAttribute("data-theme",v);if(save){try{localStorage.setItem("acx-theme",v)}catch(e){}}$("selTheme").value=v}
 $("selTheme").addEventListener("change",()=>setTheme($("selTheme").value,true));
 (()=>{let s=null;try{s=localStorage.getItem("acx-theme")}catch(e){}
-  if(s)setTheme(s,false);else{const cur=document.documentElement.getAttribute("data-theme");const eff=cur==="light"||cur==="dark"?cur:(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");
-    $("selTheme").value=eff}})();
+  if(s)setTheme(s,false);else{const cur=document.documentElement.getAttribute("data-theme");$("selTheme").value=cur==="light"||cur==="dark"?cur:(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}})();
 // ---------- modo site (GitHub Pages) ----------
 if(!window.claude){["segForm","formNovo","formCor","myList","inbox"].forEach(id=>{const el=$(id);if(el){const p=el.closest(".panel")||el;p.hidden=true}});$("colabOff").innerHTML="Mande o print do card (de preferência do <b>Índice</b> do jogo, no Lv 1) direto na DM do Discord <b>notery_</b>, dizendo o nível, as estrelas, se é shiny e as traits do boneco.";$("colabOff").hidden=false;}
 // ---------- início ----------
-buildPick("A","Traitor Ninja");buildPick("A2","Traitor Ninja");buildPick("B","Bounty Hunter");
+buildPick("A","Traitor Ninja");buildCompare();
 renderCalc();show(location.hash.slice(1));
 if(LANG==="en"){$("selLang").value="en";document.documentElement.lang="en";i18nAll()}
 })();
