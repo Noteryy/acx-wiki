@@ -26,8 +26,8 @@
 <style>
 /* Layout: wiki de jogo — cabeçalho com marca e abas em pílulas; cada aba é uma ferramenta em cartões arredondados, como a interface do próprio jogo. */
 :root{
-  --bg:#edf2fb; --bg-2:#e3eaf7; --panel:#ffffff; --panel-2:#f3f6fc; --fg:#1a2140; --muted:#5b6588; --line:#d6deef;
-  --accent:#6a45ff; --accent-2:#ff4fa3; --accent-ink:#ffffff; --accent-soft:#ebe5ff;
+  --bg:#e6e8ec; --bg-2:#dcdfe4; --panel:#ffffff; --panel-2:#eef0f3; --fg:#15161a; --muted:#4a4f5a; --line:#d2d6dd;
+  --accent:#5b3df5; --accent-2:#e83e8c; --accent-ink:#ffffff; --accent-soft:#e9e6fb;
   --warn:#9a5b00; --warn-bg:#fff2d6; --ok:#0f7a4a; --ok-bg:#d9f6e8; --bad:#b42335; --bad-bg:#fde2e6;
   --hp:#16a05a; --atk:#e0344a; --abil:#f06a10; --crit:#c99600; --dodge:#0b93a8; --spd:#5b6588; --farm:#8a4fd8; --team:#2f74d0;
   --r-rare:#2f74d0; --r-epic:#8a3fd1; --r-leg:#d08f00; --r-myth:#e0344a; --r-cosmic:#c42bb0; --r-unk:#7b7f93;
@@ -36,34 +36,34 @@
   --c-fire:#ef5a0c; --c-water:#1b7fe0; --c-nature:#23a04a; --c-light:#e5a400; --c-dark:#7a3fe0; --c-spark:#06a8c2; --c-normal:#7c8591;
   --c-slayer:#d6336c; --c-mage:#9c36b5; --c-marksman:#e67700; --c-vanguard:#1864ab; --c-support:#2b8a3e;
   --c-dano:#e03131; --c-tanque:#1971c2; --c-suporte:#0c8599; --c-cura:#2f9e44;
-  --shadow:0 2px 0 rgba(26,33,64,.06),0 8px 24px -12px rgba(26,33,64,.18);
+  --shadow:0 1px 0 rgba(20,22,30,.05),0 6px 18px -12px rgba(20,22,30,.2);
   --f-display:"Fredoka","Trebuchet MS",system-ui,sans-serif;
   --f-body:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;
   color-scheme:light;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#0c1124; --bg-2:#10173a; --panel:#151d3d; --panel-2:#1c2650; --fg:#eef1ff; --muted:#a0aad3; --line:#2a3668;
-  --accent:#8e78ff; --accent-2:#ff6fb6; --accent-ink:#0c1124; --accent-soft:#2b2766;
-  --warn:#ffc266; --warn-bg:#3a2b12; --ok:#5fd6a0; --ok-bg:#12382c; --bad:#ff8a95; --bad-bg:#40192a;
+  --bg:#111214; --bg-2:#16171b; --panel:#1c1d22; --panel-2:#26282e; --fg:#f1f2f4; --muted:#a9adb6; --line:#2e3037;
+  --accent:#9a86ff; --accent-2:#ff6fb6; --accent-ink:#111214; --accent-soft:#2a2838;
+  --warn:#e8ad45; --warn-bg:#2e2617; --ok:#5fd6a0; --ok-bg:#16291f; --bad:#ff7d8a; --bad-bg:#33191e;
   --hp:#5fd6a0; --atk:#ff6b7c; --abil:#ff9a4d; --crit:#ffd54a; --dodge:#4fd1e0; --spd:#b3bbdf; --farm:#c49bff; --team:#7ab4ff;
   --r-rare:#5fa2ff; --r-epic:#b77cff; --r-leg:#f5c542; --r-myth:#ff6b7c; --r-cosmic:#ff6ee8; --r-unk:#8d91a8; --t-myth:#a5e05a;
   --t-sp:#ff6b7f; --t-s:#ffa04d; --t-a:#f5cf3a; --t-b:#5fcf7a; --t-c:#62a8f0;
   --c-fire:#ff7a33; --c-water:#4ea6ff; --c-nature:#45c76c; --c-light:#ffc928; --c-dark:#a679ff; --c-spark:#2fd3ea; --c-normal:#a3abb8;
-  --shadow:0 2px 0 rgba(0,0,0,.25),0 10px 28px -14px rgba(0,0,0,.6);
+  --shadow:0 1px 0 rgba(0,0,0,.4),0 10px 26px -16px rgba(0,0,0,.8);
   color-scheme:dark}}
 :root[data-theme="dark"]{
-  --bg:#0c1124; --bg-2:#10173a; --panel:#151d3d; --panel-2:#1c2650; --fg:#eef1ff; --muted:#a0aad3; --line:#2a3668;
-  --accent:#8e78ff; --accent-2:#ff6fb6; --accent-ink:#0c1124; --accent-soft:#2b2766;
-  --warn:#ffc266; --warn-bg:#3a2b12; --ok:#5fd6a0; --ok-bg:#12382c; --bad:#ff8a95; --bad-bg:#40192a;
+  --bg:#111214; --bg-2:#16171b; --panel:#1c1d22; --panel-2:#26282e; --fg:#f1f2f4; --muted:#a9adb6; --line:#2e3037;
+  --accent:#9a86ff; --accent-2:#ff6fb6; --accent-ink:#111214; --accent-soft:#2a2838;
+  --warn:#e8ad45; --warn-bg:#2e2617; --ok:#5fd6a0; --ok-bg:#16291f; --bad:#ff7d8a; --bad-bg:#33191e;
   --hp:#5fd6a0; --atk:#ff6b7c; --abil:#ff9a4d; --crit:#ffd54a; --dodge:#4fd1e0; --spd:#b3bbdf; --farm:#c49bff; --team:#7ab4ff;
   --r-rare:#5fa2ff; --r-epic:#b77cff; --r-leg:#f5c542; --r-myth:#ff6b7c; --r-cosmic:#ff6ee8; --r-unk:#8d91a8; --t-myth:#a5e05a;
   --t-sp:#ff6b7f; --t-s:#ffa04d; --t-a:#f5cf3a; --t-b:#5fcf7a; --t-c:#62a8f0;
   --c-fire:#ff7a33; --c-water:#4ea6ff; --c-nature:#45c76c; --c-light:#ffc928; --c-dark:#a679ff; --c-spark:#2fd3ea; --c-normal:#a3abb8;
-  --shadow:0 2px 0 rgba(0,0,0,.25),0 10px 28px -14px rgba(0,0,0,.6);
+  --shadow:0 1px 0 rgba(0,0,0,.4),0 10px 26px -16px rgba(0,0,0,.8);
   color-scheme:dark}
 :root[data-theme="gray"]{
-  --bg:#2f3238; --bg-2:#34383f; --panel:#3b3f47; --panel-2:#454a53; --fg:#f2f3f6; --muted:#c3c7d1; --line:#545965;
-  --accent:#a394ff; --accent-2:#ff8cc4; --accent-ink:#1d1b2e; --accent-soft:#4a4766;
+  --bg:#2b2d32; --bg-2:#303238; --panel:#383a41; --panel-2:#43464e; --fg:#f2f3f5; --muted:#c9ccd3; --line:#4a4d55;
+  --accent:#a99bff; --accent-2:#ff8cc4; --accent-ink:#2b2d32; --accent-soft:#484a5c;
   --warn:#ffd08a; --warn-bg:#55462c; --ok:#7fe0b5; --ok-bg:#2d5245; --bad:#ffa3ab; --bad-bg:#5c3239;
   --hp:#7fe0b5; --atk:#ff8a92; --abil:#ffb07a; --crit:#ffe07a; --dodge:#7fdde8; --spd:#cfd2dc; --farm:#cfa8ff; --team:#8fc0ff;
   --r-rare:#7ab4ff; --r-epic:#c495ff; --r-leg:#f5cd6a; --r-myth:#ff8a92; --r-cosmic:#ff8cee; --r-unk:#a7abbf; --t-myth:#b2e070;
@@ -497,6 +497,22 @@ body{background-image:radial-gradient(color-mix(in srgb,var(--fg) 7%,transparent
 .achrow>div:first-child{flex:1 1 280px;min-width:0}
 .achrow b{font-family:var(--f-display);font-size:15.5px}
 #achSeg button{min-width:36px}
+/* início no estilo novo: painéis planos, títulos simples */
+.gpanel{border:1px solid var(--line)!important;box-shadow:var(--shadow)!important;padding:14px 16px 16px!important;border-radius:16px!important}
+.gbar{margin:0 0 10px!important;padding:0!important;background:none!important;color:var(--fg)!important;-webkit-text-stroke:0!important;text-align:left!important;border:0!important;font-size:20px!important;letter-spacing:0!important}
+.gnav{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:18px 20px!important;padding:0!important}
+@media (max-width:760px){.gnav{grid-template-columns:1fr!important}}
+.lgroup h4{margin:0 0 8px;font-family:var(--f-display);font-size:13px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);display:flex;align-items:center;gap:8px}
+.lgroup h4::before{content:"";width:4px;height:14px;border-radius:3px;background:var(--tc)}
+.lrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 8px}
+.ntile .nbox{max-width:68px!important;border-radius:18px!important;margin-bottom:2px!important}
+.ntile b{font-size:14px!important}.ntile small{font-size:11.5px!important}
+.ntile small{max-width:170px}
+.panel,.raidcard,.abrow,.sq,.tbl-wrap,.fannote{border-width:1px!important}
+.btl .alt{display:inline-flex;align-items:center;gap:6px;color:var(--muted);font-size:13px}
+.btl .alt .tfx{font-weight:700}
+:root[data-theme="dark"] body,:root[data-theme="gray"] body{background-image:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme]) body{background-image:none}}
 /* navegação: abas em texto com sublinhado + mini abas */
 .tabs{gap:2px 16px!important;border-bottom:1px solid var(--line);padding-bottom:0!important}
 .tabs button{background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:8px 2px 10px!important;color:var(--muted);font-size:15.5px!important;position:relative;transform:none!important}
@@ -711,7 +727,7 @@ footer .formula{background:var(--panel);font-size:13.5px;color:var(--fg)}
     <div class="bn-txt">
       <span class="bn-tag">Wiki de fã · Roblox</span>
       <h2>Anime Champions <em>Wiki</em></h2>
-      <p>Status, tier list, traits, combos e inimigos do Anime Champions X, tudo calculado a partir de prints do jogo.</p>
+      <p>Status, tier list, traits, habilidades, raids e inimigos do Anime Champions X, tudo calculado a partir de prints do jogo.</p>
       <div class="bn-chips"><span>Update 0.5</span><span>31 bonecos</span><span>38 traits</span><span>39 inimigos</span></div>
     </div>
     <span class="bn-stk" aria-hidden="true">by Notery</span>
@@ -1634,6 +1650,15 @@ PAT.unshift(
  [/^(Dupla|Trio|Quarteto|Time) · (.+)$/,m=>({Dupla:"Duo",Trio:"Trio",Quarteto:"Quartet",Time:"Team"}[m[1]])+" · "+m[2]],
  [/^[a-zà-ú0-9+−].+$/,m=>{const a=EN["— "+m[0]];return a?a.replace(/^— /,""):null}]
 );
+// ---------- traduções: traits por função ----------
+Object.assign(EN,{"ou":"or",
+"Champion na 1★. Com 2★: Champion + Champion no mundo; na raid, Champion + Giant, que deixa imune a atordoamento dos chefes. Resistente III é a opção lendária.":"Champion at 1★. At 2★: Champion + Champion in worlds; in raids, Champion + Giant, which makes him immune to boss stuns. Tough III is the legendary option.",
+"Commander na 1★ (+30% de dano no time todo; só 1 conta por time). Com 2★, Champion + Commander: mais cura e vida sem perder o bônus do time.":"Commander at 1★ (+30% damage for the whole team; only 1 counts per team). At 2★, Champion + Commander: more healing and HP while keeping the team bonus.",
+"Lightspeed é a melhor para quase todo dano: dobra o poder e a velocidade do básico. Quem passa muito tempo conjurando a habilidade (Sage Ninja, Untouchable Sorcerer, Gum Gum Pirate) rende mais com Champion na 1★. Com 2★, Lightspeed + Lightspeed. Honoured One só 1 por time; Tático na raid.":"Lightspeed is the best for almost every damage dealer: it doubles basic attack power and speed. Champions who spend a long time casting their ability (Sage Ninja, Untouchable Sorcerer, Gum Gum Pirate) do better with Champion at 1★. At 2★, Lightspeed + Lightspeed. Honoured One is 1 per team; Tactical in raids.",
+"Commander (+30% no time) num suporte; com 2★, Champion + Commander.":"Commander (+30% team) on a support; at 2★, Champion + Commander.",
+"Champion no tanque; na raid, Champion + Giant (imune a atordoamento).":"Champion on the tank; in raids, Champion + Giant (stun immune).",
+"Calculado pelo mesmo modelo da tier list, contando a função do boneco (dano, tanque ou suporte). \"ou\" aparece quando outra opção fica a menos de 10% da melhor. Passe o mouse (ou segure o dedo) na trait para ver o efeito.":"Calculated with the same model as the tier list, taking the champion's role into account (damage, tank or support). \"or\" shows when another option is within 10% of the best. Hover (or long-press) a trait to see its effect.",
+"Status, tier list, traits, habilidades, raids e inimigos do Anime Champions X, tudo calculado a partir de prints do jogo.":"Stats, tier list, traits, abilities, raids and enemies for Anime Champions X, all calculated from in-game screenshots."});
 function trText(s){const k=s.trim();if(!k)return null;if(EN[k]!==undefined)return EN[k];for(const [re,f] of PAT){const m=k.match(re);if(m){const r=f(m);if(r)return r}}return null}
 const I18N_ATTRS=["placeholder","title","aria-label","alt"];
 const TXT=new WeakMap();
@@ -1804,9 +1829,9 @@ const TRAITS=[
   ["sorc1","Feiticeiro I","9,99%",[["+10% Poder de habilidade","ab"],["+10% Vel. de habilidade","spd"]],"",["Dano"]],["acc1","Preciso I","9,99%",[["+7% Crítico","crit"]],"",["Dano"]],
   ["agile1","Ágil I","9,99%",[["+5% Esquiva","dodge"],["+15% Vel. de movimento","spd"],["Energizado ao esquivar","sp"]],"",["Tanque"]],["genius1","Gênio I","9,99%",[["+50% XP por abate","farm"]],"",["Farm"]],["rich1","Rico I","9,99%",[["+5% Gold por abate","farm"]],"",["Farm"]]]}
 ];
-const TGUIDE=[["Dano","--atk",["lightspeed","honoured","boxer","champion","tactical"],"Lightspeed é a melhor para quase todo dano: dobra o poder e a velocidade do básico (4× o DPS do básico). Com 2★ dá para repetir: Lightspeed + Lightspeed é o maior dano para quem vive de básico. Honoured One só 1 por time; Tático na raid."],
- ["Tanque","--c-water",["champion","giant","tough3","taunt"],"Champion e Giant (vida + poder); Giant ainda deixa imune a Stun. Resistente III é a opção lendária."],
- ["Suporte","--hp",["champion","commander","supporter"],"Champion aumenta a cura e a vida; com 2★ junte Commander (+30% no time, só 1 conta)."],
+const TGUIDE=[["Dano","--atk",["lightspeed","honoured","boxer","champion","tactical"],"Lightspeed é a melhor para quase todo dano: dobra o poder e a velocidade do básico. Quem passa muito tempo conjurando a habilidade (Sage Ninja, Untouchable Sorcerer, Gum Gum Pirate) rende mais com Champion na 1★. Com 2★, Lightspeed + Lightspeed. Honoured One só 1 por time; Tático na raid."],
+ ["Tanque","--c-water",["champion","giant","tough3","taunt"],"Champion na 1★. Com 2★: Champion + Champion no mundo; na raid, Champion + Giant, que deixa imune a atordoamento dos chefes. Resistente III é a opção lendária."],
+ ["Suporte","--hp",["commander","champion","supporter"],"Commander na 1★ (+30% de dano no time todo; só 1 conta por time). Com 2★, Champion + Commander: mais cura e vida sem perder o bônus do time."],
  ["Farm","--farm",["lucky","genius3","rich3"],"Não mudam status: servem para invocar, upar e juntar Gold."]];
 const TIERS=[["S+","--t-sp"],["S","--t-s"],["A","--t-a"],["B","--t-b"],["C","--t-c"]];
 const TL_OFF={
@@ -1820,7 +1845,7 @@ const TL_OFF={
 };
 const RAID_MAPS=["pirate","curse"];
 const TL_TIPS={
- geral:["Honoured One (+120%) no seu maior dano; só 1 por time.","Champion (+70%) no segundo maior dano.","Commander (+30% no time) num suporte, como Water Goddess.","Giant ou Resistente III no tanque.","Lightspeed é a melhor trait para quase todo boneco de dano: o básico dá 4× mais dano por segundo.","Champion e Lightspeed podem repetir no mesmo boneco (2★); só a Honoured One é limitada a 1 por time."],
+ geral:["Honoured One (+120%) no seu maior dano; só 1 por time.","Champion (+70%) no segundo maior dano.","Commander (+30% no time) num suporte; com 2★, Champion + Commander.","Champion no tanque; na raid, Champion + Giant (imune a atordoamento).","Lightspeed é a melhor trait para quase todo boneco de dano: o básico dá 4× mais dano por segundo.","Champion e Lightspeed podem repetir no mesmo boneco (2★); só a Honoured One é limitada a 1 por time."],
  blue:["Todos os inimigos são Normal: nenhum elemento ajuda nem atrapalha. Vale o dano puro.","Honoured One no Solo Hunter (maior dano/s) e Lightspeed no resto do time de dano.","Champion no tanque e no suporte: vida e poder juntos."],
  pirate:["Leve bonecos de Faísca: Traitor Ninja, Lightning Assassin e Sniper dão o dobro nos Marines.","Fogo leva o dobro: se usar o Fire Devil, conte com a esquiva dele e com o escudo do Water Hashira.","Lightspeed no Lightning Assassin: o básico acerta 2 alvos e fica 4× mais forte."],
  "pirate-raid":["Raid é contra chefe: Tático (+50% em chefes) vira a melhor trait lendária.","Sand Ninja 1★ com Concussivo atordoa o chefe e o Traitor Ninja 1★ ganha +50% de crítico.","Executor no Traitor Ninja: +30% contra atordoado.","Awakened Sorcerer esvazia a guarda do chefe num golpe; Untouchable Sorcerer 1★ quebra guarda 2× mais rápido."],
@@ -2027,8 +2052,9 @@ window.addEventListener("hashchange",()=>show(location.hash.slice(1)));
 // ---------- lobby ----------
 const LOBBY={calculadora:"Status reais por nível, estrela, shiny e traits.",ranking:"Quem dá mais dano e tem mais vida.",personagens:"Os 31 bonecos, habilidades e passivas.",traits:"Todas as traits e para quem servem.",tierlist:"Tier oficial e da comunidade.",time:"Monte o time contra os inimigos.",combos:"Duplas, trios, quartetos e times.",inimigos:"Inimigos, vida, chefes e drops.",raids:"Níveis, modificadores, recompensas e loja.",habilidades:"Habilidade e passiva de cada boneco.",elementos:"Quem dá o dobro em quem.",update:"Quem subiu e quem desceu.",colabore:"Mande prints e correções."};
 const NAVI={"habilidades":"<path d=\"M12 3l2 5.5 5.5.5-4.2 3.6 1.4 5.6L12 15.2 7.3 18.2l1.4-5.6L4.5 9l5.5-.5z\"/><path d=\"M19 3v3M17.5 4.5h3\"/>","raids":"<path d=\"M4 21V10h3v3h3v-3h4v3h3v-3h3v11\"/><path d=\"M10 21v-4a2 2 0 0 1 4 0v4M12 10V3l5 2-5 2\"/>","calculadora":"<rect x=\"5\" y=\"2.5\" width=\"14\" height=\"19\" rx=\"3\"/><rect x=\"8\" y=\"5.5\" width=\"8\" height=\"4\" rx=\"1\"/><path d=\"M8.5 13h.01M12 13h.01M15.5 13h.01M8.5 16.5h.01M12 16.5h.01M15.5 16.5h.01\"/>","ranking":"<path d=\"M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z\"/><path d=\"M7 6H4.5a2.5 2.5 0 0 0 3 4M17 6h2.5a2.5 2.5 0 0 1-3 4\"/>","personagens":"<circle cx=\"12\" cy=\"8\" r=\"4\"/><path d=\"M4 21a8 8 0 0 1 16 0\"/>","traits":"<path d=\"m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z\"/>","tierlist":"<rect x=\"3\" y=\"4\" width=\"5\" height=\"4\" rx=\"1\"/><rect x=\"3\" y=\"10\" width=\"5\" height=\"4\" rx=\"1\"/><rect x=\"3\" y=\"16\" width=\"5\" height=\"4\" rx=\"1\"/><path d=\"M11 6h10M11 12h7M11 18h4\"/>","time":"<circle cx=\"9\" cy=\"8\" r=\"3.5\"/><path d=\"M2.5 20a6.5 6.5 0 0 1 13 0\"/><circle cx=\"17\" cy=\"9\" r=\"2.5\"/><path d=\"M17 14a4.5 4.5 0 0 1 4.5 6\"/>","combos":"<path d=\"M13 2 4 14h7l-1 8 9-12h-7z\"/>","inimigos":"<path d=\"M12 3a8 8 0 0 0-8 8c0 3 1.5 5 3.5 6v3.5h9V17c2-1 3.5-3 3.5-6a8 8 0 0 0-8-8z\"/><circle cx=\"9\" cy=\"11.5\" r=\"1.6\"/><circle cx=\"15\" cy=\"11.5\" r=\"1.6\"/><path d=\"M10.5 20.5V18M13.5 20.5V18\"/>","elementos":"<path d=\"M12 2.5c3.5 4 6.5 6.8 6.5 11a6.5 6.5 0 0 1-13 0c0-2.8 1.5-4.8 3-6.5.6 1.8 1.6 2.8 2.8 3.2-.3-2.6.1-5 .7-7.7z\"/>","update":"<path d=\"M3.5 12a8.5 8.5 0 1 0 2.6-6.1L3.5 8.5\"/><path d=\"M3.5 3.5v5h5M12 7.5V12l3 2\"/>","colabore":"<path d=\"M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v9a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 4v-4h0A1.5 1.5 0 0 1 4 15.5z\"/><path d=\"M12 13.5c-2.6-1.6-3.8-2.9-3.8-4.3a1.9 1.9 0 0 1 3.8-.4 1.9 1.9 0 0 1 3.8.4c0 1.4-1.2 2.7-3.8 4.3z\"/>"};
-$("lobby").innerHTML=TABS.filter(t=>t[0]!=="inicio"&&t[0]!=="update").map(([v,l])=>{const g=GTILE[v]||["#888","#555",""];
-  return '<a class="ntile" href="#'+v+'" style="--ga:'+g[0]+';--gb:'+g[1]+'"><span class="nbox"><svg viewBox="0 0 24 24" aria-hidden="true">'+(NAVI[v]||"")+'</svg></span><b>'+l+'</b><small>'+(LOBBY[v]||"")+'</small></a>'}).join("");
+const lobbyTile=([v,l])=>{const g=GTILE[v]||["#888","#555",""];
+  return '<a class="ntile" href="#'+v+'" style="--ga:'+g[0]+';--gb:'+g[1]+'"><span class="nbox"><svg viewBox="0 0 24 24" aria-hidden="true">'+(NAVI[v]||"")+'</svg></span><b>'+l+'</b><small>'+(LOBBY[v]||"")+'</small></a>'};
+$("lobby").innerHTML=GROUPS.filter(G=>G[0]!=="inicio").map(G=>'<div class="lgroup" style="--tc:var('+G[2]+')"><h4>'+G[1]+'</h4><div class="lrow">'+G[3].map(v=>lobbyTile([v,TABS.find(x=>x[0]===v)[1]])).join("")+'</div></div>').join("");
 // atalhos de teclado (como no jogo)
 document.addEventListener("keydown",e=>{if(e.ctrlKey||e.metaKey||e.altKey||e.repeat)return;const el=document.activeElement;if(el&&(/^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName)||el.isContentEditable))return;
   const k=e.key.toUpperCase();const v=Object.keys(GTILE).find(x=>GTILE[x][2]===k);if(v&&VIEWS.includes(v)){location.hash=v}});
@@ -2164,7 +2190,8 @@ function trList(ids){ids=(ids||[]).filter(k=>k&&TR[k]);if(!ids.length)return '<s
 function champHTML(c){const b=c.b,t=tierOf(c.n),ev=EVOLVES.find(e=>e.from===c.n||e.to===c.n);
   const S=[0,1,2].map(st=>stats(c,50,st,0,["none"],{ach:ACH}));
   const row=(lab,k,d)=>'<tr><td>'+lab+'</td><td class="n">'+(k==="ab"&&!b.ab?"—":fmt(k==="hp"?b.hp:k==="dps"?b.dps:b.ab,1))+'</td>'+S.map(s=>'<td class="n">'+(k==="ab"&&!b.ab?"—":fmt(s[k],d))+'</td>').join("")+'</tr>';
-  const BT=[["Mundo · 1★",bestTraits(c,"neutro",false,1)],["Mundo · 2★",bestTraits(c,"neutro",false,2)],["Raid · 2★",bestTraits(c,"neutro",true,2)]];
+  const alt=(raid,s)=>{const R=traitRank(c,"neutro",raid,s),b=R[0][0];const o=R.find(([ids])=>ids.join()!==b.join()&&!(ids.every(k=>b.includes(k))));return o&&o[1]>=R[0][1]*0.9?o[0]:null};
+  const BT=[["Mundo · 1★",bestTraits(c,"neutro",false,1),alt(false,1)],["Mundo · 2★",bestTraits(c,"neutro",false,2),alt(false,2)],["Raid · 2★",bestTraits(c,"neutro",true,2),alt(true,2)]];
   const cbs=COMBOS.map((x,i)=>[x,i]).filter(([x])=>x.m.some(m=>m[0]===c.n));
   const pals={};cbs.forEach(([x])=>x.m.forEach(m=>{if(m[0]!==c.n){(pals[m[0]]=pals[m[0]]||[]).push(x.title)}}));
   const palL=Object.entries(pals).sort((a,b)=>b[1].length-a[1].length).slice(0,8);
@@ -2173,7 +2200,7 @@ function champHTML(c){const b=c.b,t=tierOf(c.n),ev=EVOLVES.find(e=>e.from===c.n|
    (c.ab?'<section><h4>Habilidade</h4><p>'+splitName(c.ab)+'</p>'+abMeta(b)+'</section>':'')+
    '<section><h4>Passiva</h4>'+(c.pa?'<p>'+splitName(c.pa)+'</p>':'<p class="muted">Sem passiva: lendários e abaixo perderam a passiva no update de 28/11.</p>')+'</section>'+
    (ev?'<section><h4>Evolução</h4>'+evoHTML(ev,c.n)+'</section>':'')+
-   '<section><h4>Melhores traits</h4><ul class="btl">'+BT.map(([l,ids])=>'<li><span class="lab">'+l+'</span>'+trList(ids)+'</li>').join("")+'</ul><p class="small muted">Calculado pelo mesmo modelo da tier list. Passe o mouse (ou segure o dedo) na trait para ver o efeito.</p></section>'+
+   '<section><h4>Melhores traits</h4><ul class="btl">'+BT.map(([l,ids,a])=>'<li><span class="lab">'+l+'</span>'+trList(ids)+(a?'<span class="alt">ou '+trList(a)+'</span>':'')+'</li>').join("")+'</ul><p class="small muted">Calculado pelo mesmo modelo da tier list, contando a função do boneco (dano, tanque ou suporte). "ou" aparece quando outra opção fica a menos de 10% da melhor. Passe o mouse (ou segure o dedo) na trait para ver o efeito.</p></section>'+
    '<section><h4>Melhores times e combos</h4>'+(cbs.length?'<div class="cbl">'+cbs.map(([x,i])=>comboItem(x,i,c.n)).join("")+'</div><p class="small muted">Toque num combo para ver como ele funciona.</p>':'<p class="muted">Ainda não tem combo com esse boneco.</p>')+'</section>'+
    (palL.length?'<section><h4>Combina com</h4><div class="clist">'+palL.map(([n,l])=>{const cc=byName(n);return '<a class="cmini" href="#personagens/'+slug(n)+'" title="'+esc(l.join(", "))+'">'+face(cc,"mini")+esc(n)+'<span class="x">'+l.length+'</span></a>'}).join("")+'</div><p class="small muted">Número = em quantos combos eles aparecem juntos.</p></section>':'')+
    '<section><h4>Onde pegar</h4><p>'+esc(c.get)+'</p>'+(c.note?'<h4>Dica</h4><p>'+esc(c.note)+'</p>':'')+'</section>'+
@@ -2314,14 +2341,17 @@ function evalChamp(c,mapId,raid,s,ids){
   const x={raid},p=Object.assign({dps:1,ab:1,dmg:1,surv:0,prot:0,heal:1,util:0,notes:[]},(PASV[c.n]||(()=>({})))(s,x));
   const st=stats(c,50,s,0,ids.length?ids:["none"]);
   if(raid&&ids.includes("tactical"))p.dmg*=1.5;
-  if(ids.includes("commander"))p.util+=0.35;
+  if(ids.includes("commander"))p.cmd=0.6;
+  if(ids.includes("taunt")&&colOf(c)===1)p.prot+=0.2;
+  if(ids.includes("giant"))p.surv+=raid?0.35:0.05;
   if(ids.includes("supporter")&&c.b.heal)p.util+=0.05;
   const foes=mapId==="neutro"?[]:ENEMIES.filter(e=>e.m===mapId&&(!raid||e.boss));
   const off=foes.length?foes.reduce((a,e)=>a+emult(c.el,e.el),0)/foes.length:1;
   const risk=foes.length?foes.reduce((a,e)=>a+emult(e.el,c.el),0)/foes.length:1;
   const aoe=!raid&&isAoe(c)?1.4:1;
   const abPS=c.b.heal||!c.b.ab||!st.cd?0:st.ab/st.cd;
-  const dmg=(st.dps*p.dps+abPS*p.ab*aoe)*p.dmg*off;
+  const up=c.b.cast&&c.b.cd?1-Math.min(0.6,c.b.cast/c.b.cd):1;
+  const dmg=(st.dps*p.dps*up+abPS*p.ab*aoe)*p.dmg*off;
   const healPS=c.b.heal&&st.cd?st.ab/st.cd*p.heal:0;
   const ehp=st.hp*(1+p.surv)/risk;
   return{c,st,off,risk,dmg,healPS,ehp,p,aoe,ids}
@@ -2330,16 +2360,19 @@ function evalChamp(c,mapId,raid,s,ids){
 function traitMetric(e,b){const col=colOf(e.c);
   if(col===1)return e.ehp*(1+e.p.prot)/(b.ehp*(1+b.p.prot));
   if(col===0)return 0.72*e.dmg/(b.dmg||1)+0.28*e.ehp/b.ehp;
-  const dw=e.c.b.heal||b.p.util>=0.5?0.09:0.35;
-  return (b.healPS?0.6*e.healPS/b.healPS:0)+0.2*e.ehp/b.ehp+(b.dmg?dw*e.dmg/b.dmg:0)+(e.p.util-b.p.util)*1.2}
+  const dw=e.c.b.heal||b.p.util>=0.5?0.09:0.2;
+  return (b.healPS?0.6*e.healPS/b.healPS:0)+0.2*e.ehp/b.ehp+(b.dmg?dw*e.dmg/b.dmg:0)+(e.p.util-b.p.util+(e.p.cmd||0))*1.2}
 const BTCACHE={};
+function traitRank(c,mapId,raid,s){const b=evalChamp(c,mapId,raid,s,[]),L=[];
+  TRC.forEach(a=>{if(s>=2)TRC.forEach(z=>{if(z>a||(z===a&&TDUP.has(a)))L.push([[a,z],traitMetric(evalChamp(c,mapId,raid,s,[a,z]),b)])});else L.push([[a],traitMetric(evalChamp(c,mapId,raid,s,[a]),b)])});
+  return L.sort((x,y)=>y[1]-x[1])}
 function bestTraits(c,mapId,raid,s){const id=c.n+"|"+mapId+"|"+raid+"|"+s;if(BTCACHE[id])return BTCACHE[id];
   const b=evalChamp(c,mapId,raid,s,[]);let best=[],bv=-1;
   const tryIds=ids=>{const v=traitMetric(evalChamp(c,mapId,raid,s,ids),b);if(v>bv){bv=v;best=ids}};
   TRC.forEach(a=>{if(s>=2)TRC.forEach(z=>{if(z>a||(z===a&&TDUP.has(a)))tryIds([a,z])});else tryIds([a])});
   return BTCACHE[id]=best}
 // pontuação de um contexto (mapa + modo)
-const TCUT=[["S+",0.8],["S",0.6],["A",0.42],["B",0.25],["C",-1]];
+const TCUT=[["S+",0.8],["S",0.65],["A",0.45],["B",0.28],["C",-1]];
 function scoreCtx(mapId,raid,s,withTr){
   const E=DB.map(c=>evalChamp(c,mapId,raid,s,withTr?bestTraits(c,mapId,raid,s):[]));
   const mx=(f,col)=>Math.max(...E.filter(e=>col==null||colOf(e.c)===col).map(f),1e-9);
@@ -2356,7 +2389,7 @@ function scoreAll(mapId,raid,s,withTr){
   if(mapId!=="geral")return scoreCtx(mapId,raid,s,withTr);
   const runs=CTXS.map(([m,r,w])=>({w,E:scoreCtx(m,r,s,withTr)}));const W=runs.reduce((a,r)=>a+r.w,0);
   const E=scoreCtx("neutro",false,s,withTr);
-  E.forEach((e,i)=>{e.score=runs.reduce((a,r)=>a+r.w*r.E[i].rel,0)/W;e.useful=runs.filter(r=>r.E[i].rel>=0.42).length;e.usefulRaid=runs.filter(r=>r.w>1&&r.E[i].rel>=0.42).length});
+  E.forEach((e,i)=>{e.score=runs.reduce((a,r)=>a+r.w*r.E[i].rel,0)/W;e.useful=runs.filter(r=>r.E[i].rel>=0.45).length;e.usefulRaid=runs.filter(r=>r.w>1&&r.E[i].rel>=0.45).length});
   [0,1,2].forEach(col=>{const g=E.filter(e=>colOf(e.c)===col);const m=Math.max(...g.map(e=>e.score));g.forEach(e=>{e.rel=e.score/m;e.tier=TCUT.find(([,v])=>e.rel>=v)[0]})});
   return E}
 
