@@ -285,6 +285,15 @@ tbody tr:nth-child(1) .rk{background:#f5c518;color:#2a2000} tbody tr:nth-child(2
 .mrow>span{display:grid;place-items:center;height:36px;border-radius:9px;color:#fff;font-family:var(--f-display);font-weight:700;font-size:14px}
 .mrow>div{display:flex;flex-wrap:wrap;gap:4px}
 .mrow .mini{width:34px;height:34px;border-radius:9px;border-width:2px}
+/* traits nos bonecos da tier */
+.chip .tri{position:absolute;left:4px;top:38px;display:flex;gap:1px;pointer-events:none}
+.chip .tri img{width:20px;height:20px;filter:drop-shadow(0 1px 1px rgba(0,0,0,.6))}
+.tg.sm .tfx{position:relative;display:block}
+.tg.sm .tfx .tri{position:absolute;left:-2px;bottom:-3px;display:flex;gap:0}
+.tg.sm .tfx .tri img{width:13px;height:13px}
+@media (max-width:640px){.chip .tri{top:24px}.chip .tri img{width:15px;height:15px}}
+.edtr{display:flex;flex-wrap:wrap;gap:10px;align-items:end;background:var(--panel-2);border-radius:12px;padding:10px 12px}
+.edtr label{min-width:170px}
 /* traits: bonecos indicados */
 .fits{margin-top:8px;display:flex;flex-direction:column;gap:5px}
 .fits .lab{font-size:12px;font-weight:800;color:var(--muted)}
@@ -505,7 +514,8 @@ footer .formula{background:var(--panel);font-size:13.5px;color:var(--fg)}
       <label>Nível<input id="rLvl" type="number" min="1" max="200" value="50"></label>
       <label>Estrelas<select id="rSt"><option value="0">0★</option><option value="1">1★</option><option value="2">2★</option></select></label>
       <label>Shiny<select id="rSh"><option value="0">Não</option><option value="1">Sim ✦</option></select></label>
-      <label>Trait em todos<select id="rT" class="tsel"></select></label>
+      <label>Trait 1 em todos<select id="rT" class="tsel"></select></label>
+      <label>Trait 2 (só com 2★)<select id="rT2" class="tsel"></select></label>
       <label>Raridade<select id="rRar"><option value="">Todas</option><option value="cosmic">Cósmico</option><option value="myth">Mítico</option><option value="leg">Lendário</option><option value="epic">Épico</option><option value="rare">Raro</option></select></label>
       <label class="check" style="align-self:end"><input type="checkbox" id="rPas" checked> Contar passivas e área</label>
       <label>Contra o mapa<select id="rMap"><option value="">Nenhum (dano puro)</option></select></label>
@@ -545,7 +555,7 @@ footer .formula{background:var(--panel);font-size:13.5px;color:var(--fg)}
   <div class="vhead"><h2>Tier List</h2><p class="lede">A tier list oficial é calculada para cada mapa, modo e ascensão: dano bruto no Lv 50, vantagem de elemento contra os inimigos do mapa, passivas que ativam em cada estrela, escudos e cura. Toque num boneco para ver a conta.</p></div>
   <div class="seg big" id="tlSrc" role="group" aria-label="Qual tier list"><button type="button" data-v="off" aria-pressed="true">Oficial do site</button><button type="button" data-v="com" aria-pressed="false">Da comunidade</button></div>
   <div class="mapbar" id="tlMaps"></div>
-  <div class="tlmode"><div class="seg" id="tlMode" role="group" aria-label="Modo"><button type="button" data-v="world" aria-pressed="true">World</button><button type="button" data-v="raid" aria-pressed="false">Raid</button></div><div class="seg" id="tlStar" role="group" aria-label="Ascensão"><button type="button" data-v="0" aria-pressed="false">0★</button><button type="button" data-v="1" aria-pressed="true">1★</button><button type="button" data-v="2" aria-pressed="false">2★</button></div><span class="small muted" id="tlModeNote"></span></div>
+  <div class="tlmode"><div class="seg" id="tlMode" role="group" aria-label="Modo"><button type="button" data-v="world" aria-pressed="true">World</button><button type="button" data-v="raid" aria-pressed="false">Raid</button></div><div class="seg" id="tlStar" role="group" aria-label="Ascensão"><button type="button" data-v="0" aria-pressed="false">0★</button><button type="button" data-v="1" aria-pressed="true">1★</button><button type="button" data-v="2" aria-pressed="false">2★</button></div><label class="check small"><input type="checkbox" id="tlTr" checked> Com as melhores traits</label><span class="small muted" id="tlModeNote"></span></div>
   <p class="small muted" id="tlNote"></p>
   <div id="tlOffBox" style="display:flex;flex-direction:column;gap:14px">
   <div class="tlwrap"><div id="tl"></div><div class="panel tltips" id="tlTips"></div></div>
@@ -558,7 +568,8 @@ footer .formula{background:var(--panel);font-size:13.5px;color:var(--fg)}
     <div class="panel" id="tlEd" hidden>
       <h3>Publicar a minha tier list</h3>
       <div class="ctrl"><label>Título<input id="edTitle" type="text" maxlength="60" placeholder="Ex.: Minha tier de raid"></label><label>Mapa<select id="edMap"></select></label><label>Modo<select id="edMode"><option value="world">World</option><option value="raid">Raid</option></select></label></div>
-      <p class="small muted">Começa igual à oficial. Arraste os bonecos entre as linhas (no celular: toque no boneco e depois na letra da linha).</p>
+      <p class="small muted">Começa igual à oficial, já com as traits recomendadas. Arraste os bonecos entre as linhas (no celular: toque no boneco e depois na letra da linha). Toque num boneco para trocar as traits dele.</p>
+      <div class="edtr" id="edTr" hidden></div>
       <div id="edTl"></div>
       <div class="btnrow"><button type="button" class="primary" id="edPub">Publicar</button><button type="button" id="edCancel">Cancelar</button><span class="small" id="edMsg" role="status"></span></div>
     </div>
@@ -1083,6 +1094,15 @@ Object.assign(EN,{
 "habilidade em área (+40%)":"area ability (+40%)"
 });
 PAT.unshift([/^passiva ×(.+)$/,m=>"passive ×"+m[1]]);
+// ---------- traduções: traits na tier, Geral por versatilidade ----------
+Object.assign(EN,{
+"Com as melhores traits":"With the best traits","Trait 1 em todos":"Trait 1 on all","Trait 2 (só com 2★)":"Trait 2 (2★ only)",
+"Começa igual à oficial, já com as traits recomendadas. Arraste os bonecos entre as linhas (no celular: toque no boneco e depois na letra da linha). Toque num boneco para trocar as traits dele.":"Starts the same as the official one, with the recommended traits already set. Drag champions between rows (on mobile: tap the champion, then the row letter). Tap a champion to change its traits.",
+"Para mudar a linha, toque na letra dela.":"To change its row, tap the row letter.",
+"A Geral junta todos os modos: média das notas nos 4 mundos e nas 2 raids, com as raids pesando 1,75×. Quem serve em mais modos fica mais alto.":"Overall combines every mode: the average score across the 4 worlds and 2 raids, with raids weighing 1.75×. Champions useful in more modes rank higher.",
+"As traits mostradas são a melhor combinação calculada para cada boneco neste mapa e estrela (2 traits com 2★). Honoured One fica de fora porque só 1 conta por time: coloque no seu maior dano.":"The traits shown are the best combination calculated for each champion on this map and star (2 traits at 2★). Honoured One is left out because only 1 counts per team: put it on your top damage dealer.",
+"Como calculamos: cada coluna compara os bonecos com o melhor da própria coluna. Dano: 72% dano/s (Lv 50, com elemento, passivas e área) e 28% vida efetiva, porque quem tem mais vida fica mais tempo batendo. Tanque: vida efetiva e proteção ao time (escudos e redução de dano). Suporte e cura: cura por segundo, vida, utilidade (clone, atordoamento, buffs) e dano.":"How we calculate: each column compares champions with the best in that column. Damage: 72% dmg/s (Lv 50, with element, passives and area) and 28% effective HP, because champions with more HP stay alive hitting longer. Tank: effective HP and team protection (shields and damage reduction). Support & healer: healing per second, HP, utility (clone, stun, buffs) and damage."
+});
 function trText(s){const k=s.trim();if(!k)return null;if(EN[k]!==undefined)return EN[k];for(const [re,f] of PAT){const m=k.match(re);if(m){const r=f(m);if(r)return r}}return null}
 const I18N_ATTRS=["placeholder","title","aria-label","alt"];
 const TXT=new WeakMap();
@@ -1404,8 +1424,8 @@ function renderCompare(){
 
 // ---------- ranking ----------
 MAPS.forEach(m=>{const o=document.createElement("option");o.value=m.id;o.textContent=m.n;$("rMap").appendChild(o)});
-function renderRank(){
-  const L=Math.max(1,Math.floor(numv("rLvl"))||1),st=+$("rSt").value,sh=+$("rSh").value,ids=[$("rT").value],fr=$("rRar").value,key=$("rSort").value,mp=$("rMap").value;
+function renderRank(){$("rT2").disabled=+$("rSt").value<2;
+  const L=Math.max(1,Math.floor(numv("rLvl"))||1),st=+$("rSt").value,sh=+$("rSh").value,ids=[$("rT").value,st>=2?$("rT2").value:"none"],fr=$("rRar").value,key=$("rSort").value,mp=$("rMap").value;
   const pas=$("rPas").checked;
   const rows=DB.filter(c=>!fr||c.r===fr).map(c=>{const s=stats(c,L,st,sh,ids);
     if(pas&&!c.b.heal){const p=Object.assign({dps:1,ab:1,dmg:1,notes:[]},(PASV[c.n]||(()=>({})))(st,{raid:false})),aoe=isAoe(c)?1.4:1,abPS=c.b.ab&&s.cd?s.ab/s.cd:0;
@@ -1423,7 +1443,7 @@ function renderRank(){
     '<td class="n"><b>'+(b.heal?"—":fmt(x.s.tot))+'</b></td><td><div class="bars"><div class="bar d" style="width:'+(b.heal?0:x.s.tot/mD*100).toFixed(1)+'%"></div><div class="bar h" style="width:'+(x.s.hp/mH*100).toFixed(1)+'%"></div></div></td></tr>'});
   $("rank").innerHTML=h+'</tbody>';
 }
-["rLvl","rSt","rSh","rT","rRar","rSort","rMap","rPas"].forEach(id=>$(id).addEventListener("input",renderRank));
+["rLvl","rSt","rSh","rT","rT2","rRar","rSort","rMap","rPas"].forEach(id=>$(id).addEventListener("input",renderRank));
 $("rank").addEventListener("click",e=>{const t=e.target.closest("th[data-k]");if(!t)return;$("rSort").value=t.dataset.k;renderRank()});
 
 // ---------- personagens ----------
@@ -1509,11 +1529,8 @@ function renderUpdate(){const R=updRows();
 segBind("updFilt",v=>{UPDF=v;renderUpdate()});
 
 // ---------- modelo de valor ----------
-// Modelo de valor dos bonecos (dano bruto + elemento + passivas por estrela + escudos/cura).
-// Usado no site (colado no tpl) e testado aqui no node.
+// Modelo de valor dos bonecos (dano bruto + vida + elemento + passivas por estrela + escudos/cura + traits).
 // PASV[nome](s, ctx) -> {dps, ab, dmg, surv, prot, heal, util, notes:[]}
-//  dps/ab/dmg: multiplicadores de dano; surv: sobrevivência própria (+%); prot: proteção do time (tanque, +%);
-//  heal: multiplicador de cura; util: valor extra para o time (0..1); ctx.raid: modo raid
 const PASV={
  "Fire Devil":(s,x)=>({surv:s>=1?0.5:0.3,dmg:1.05,notes:[s>=1?"50% de esquiva e teleporte (1★)":"30% de esquiva","queima quem erra o ataque nele"]}),
  "Solo Hunter":(s,x)=>({surv:0.25,notes:["sombras seguram dano"]}),
@@ -1539,11 +1556,18 @@ const PASV={
  "Priestess":(s,x)=>({heal:1.0,notes:[]})
 };
 const isAoe=c=>/área/i.test(c.ab||"");
-// valor de um boneco. mapId: "geral" ou id do mapa; raid: bool; s: estrelas
-function evalChamp(c,mapId,raid,s){
+const colOf=c=>c.role==="Tanque"?1:c.role==="Dano"?0:2;
+// traits que o modelo considera para recomendar (Honoured One fica de fora: só 1 por time)
+const TRC=["champion","lightspeed","giant","draconic","deadeye","boxer","commander","crimson","strong3","tough3","taunt","sorc3","tactical","supporter"];
+// valor de um boneco. mapId: id do mapa ou "neutro"; raid: bool; s: estrelas; ids: traits
+function evalChamp(c,mapId,raid,s,ids){
+  ids=(ids||[]).filter(k=>k&&k!=="none");
   const x={raid},p=Object.assign({dps:1,ab:1,dmg:1,surv:0,prot:0,heal:1,util:0,notes:[]},(PASV[c.n]||(()=>({})))(s,x));
-  const st=stats(c,50,s,0,["none"]);
-  const foes=mapId==="geral"?[]:ENEMIES.filter(e=>e.m===mapId&&(!raid||e.boss));
+  const st=stats(c,50,s,0,ids.length?ids:["none"]);
+  if(raid&&ids.includes("tactical"))p.dmg*=1.5;
+  if(ids.includes("commander"))p.util+=0.35;
+  if(ids.includes("supporter")&&c.b.heal)p.util+=0.05;
+  const foes=mapId==="neutro"?[]:ENEMIES.filter(e=>e.m===mapId&&(!raid||e.boss));
   const off=foes.length?foes.reduce((a,e)=>a+emult(c.el,e.el),0)/foes.length:1;
   const risk=foes.length?foes.reduce((a,e)=>a+emult(e.el,c.el),0)/foes.length:1;
   const aoe=!raid&&isAoe(c)?1.4:1;
@@ -1551,25 +1575,44 @@ function evalChamp(c,mapId,raid,s){
   const dmg=(st.dps*p.dps+abPS*p.ab*aoe)*p.dmg*off;
   const healPS=c.b.heal&&st.cd?st.ab/st.cd*p.heal:0;
   const ehp=st.hp*(1+p.surv)/risk;
-  return{c,st,off,risk,dmg,healPS,ehp,p,aoe}
+  return{c,st,off,risk,dmg,healPS,ehp,p,aoe,ids}
 }
-// pontuação por coluna (função) e tier relativo ao melhor da coluna
+// métrica de escolha de trait (comparando o boneco com ele mesmo sem trait)
+function traitMetric(e,b){const col=colOf(e.c);
+  if(col===1)return e.ehp*(1+e.p.prot)/(b.ehp*(1+b.p.prot));
+  if(col===0)return 0.72*e.dmg/(b.dmg||1)+0.28*e.ehp/b.ehp;
+  const dw=e.c.b.heal||b.p.util>=0.5?0.09:0.35;
+  return (b.healPS?0.6*e.healPS/b.healPS:0)+0.2*e.ehp/b.ehp+(b.dmg?dw*e.dmg/b.dmg:0)+(e.p.util-b.p.util)*1.2}
+const BTCACHE={};
+function bestTraits(c,mapId,raid,s){const id=c.n+"|"+mapId+"|"+raid+"|"+s;if(BTCACHE[id])return BTCACHE[id];
+  const b=evalChamp(c,mapId,raid,s,[]);let best=[],bv=-1;
+  const tryIds=ids=>{const v=traitMetric(evalChamp(c,mapId,raid,s,ids),b);if(v>bv){bv=v;best=ids}};
+  TRC.forEach(a=>{if(s>=2)TRC.forEach(z=>{if(z>a)tryIds([a,z])});else tryIds([a])});
+  return BTCACHE[id]=best}
+// pontuação de um contexto (mapa + modo)
 const TCUT=[["S+",0.8],["S",0.6],["A",0.42],["B",0.25],["C",-1]];
-function colOf(c){return c.role==="Tanque"?1:c.role==="Dano"?0:2}
-function scoreAll(mapId,raid,s){
-  const E=DB.map(c=>evalChamp(c,mapId,raid,s));
-  const maxD=Math.max(...E.filter(e=>colOf(e.c)===0).map(e=>e.dmg)),maxH=Math.max(...E.map(e=>e.healPS)),maxT=Math.max(...E.filter(e=>colOf(e.c)===1).map(e=>e.ehp*(1+e.p.prot)));
+function scoreCtx(mapId,raid,s,withTr){
+  const E=DB.map(c=>evalChamp(c,mapId,raid,s,withTr?bestTraits(c,mapId,raid,s):[]));
+  const mx=(f,col)=>Math.max(...E.filter(e=>col==null||colOf(e.c)===col).map(f),1e-9);
+  const maxD=mx(e=>e.dmg,0),maxE0=mx(e=>e.ehp,0),maxT=mx(e=>e.ehp*(1+e.p.prot),1),maxH=mx(e=>e.healPS),maxE2=mx(e=>e.ehp,2);
   E.forEach(e=>{const col=colOf(e.c);
-    if(col===0)e.score=e.dmg*(1+0.35*Math.min(e.p.surv,0.6))/(1+0.25*(e.risk-1))/maxD;
+    if(col===0)e.score=(0.72*e.dmg/maxD+0.28*e.ehp/maxE0)/(1+0.15*(e.risk-1));
     else if(col===1)e.score=e.ehp*(1+e.p.prot)/maxT;
-    else e.score=(e.healPS?0.75*e.healPS/maxH:0)+0.6*e.dmg/maxD+e.p.util*1.2;
-    if(col!==0)e.score+=col===0?0:0;
-  });
+    else e.score=(e.healPS?0.6*e.healPS/maxH:0)+0.2*e.ehp/maxE2+0.35*e.dmg/maxD+e.p.util*1.2;});
+  [0,1,2].forEach(col=>{const g=E.filter(e=>colOf(e.c)===col);const m=Math.max(...g.map(e=>e.score));g.forEach(e=>{e.rel=e.score/m;e.tier=TCUT.find(([,v])=>e.rel>=v)[0]})});
+  return E}
+// contextos do jogo para a tier Geral: mundos pesam 1, raids pesam 1,75
+const CTXS=[["blue",false,1],["pirate",false,1],["ninja",false,1],["curse",false,1],["pirate",true,1.75],["curse",true,1.75]];
+function scoreAll(mapId,raid,s,withTr){
+  if(mapId!=="geral")return scoreCtx(mapId,raid,s,withTr);
+  const runs=CTXS.map(([m,r,w])=>({w,E:scoreCtx(m,r,s,withTr)}));const W=runs.reduce((a,r)=>a+r.w,0);
+  const E=scoreCtx("neutro",false,s,withTr);
+  E.forEach((e,i)=>{e.score=runs.reduce((a,r)=>a+r.w*r.E[i].rel,0)/W;e.useful=runs.filter(r=>r.E[i].rel>=0.42).length;e.usefulRaid=runs.filter(r=>r.w>1&&r.E[i].rel>=0.42).length});
   [0,1,2].forEach(col=>{const g=E.filter(e=>colOf(e.c)===col);const m=Math.max(...g.map(e=>e.score));g.forEach(e=>{e.rel=e.score/m;e.tier=TCUT.find(([,v])=>e.rel>=v)[0]})});
   return E}
 
 // ---------- tier list oficial ----------
-let TLMAP="geral",TLMODE="world",TLSTAR=1;const TLCACHE={};
+let TLMAP="geral",TLMODE="world",TLSTAR=1,TLTR=true;const TLCACHE={};
 const tlKey=()=>TLMAP+(TLMODE==="raid"&&RAID_MAPS.includes(TLMAP)?"-raid":"");
 const TCOLS=[["Dano","--c-dano",["Dano"],'<path d="M20 2l2 2-11 11 2 2-2 2-2-2-3 3-2-2 3-3-2-2 2-2 2 2z"/>'],
  ["Tanque","--c-tanque",["Tanque"],'<path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z"/>'],
@@ -1578,13 +1621,18 @@ function tierGrid(tl,chip,labelBtn,small){
   return '<div class="tg'+(small?' sm':'')+'"><div class="tg-head"><span></span>'+TCOLS.map(([n,c,,ic])=>'<b style="--hc:var('+c+')"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor">'+ic+'</g></svg>'+n+'</b>').join("")+'</div>'+
   TIERS.map(([t,col])=>'<div class="tg-row tl-row" data-t="'+t+'">'+(labelBtn?'<button type="button" class="tl-label" style="background:var('+col+')" data-t="'+t+'" aria-label="Mover para '+t+'">'+t+'</button>':'<div class="tl-label" style="background:var('+col+')">'+t+'</div>')+
     TCOLS.map(([,,roles])=>'<div class="tg-cell">'+(tl[t]||[]).filter(n=>{const c=byName(n);return c&&roles.includes(c.role)}).map(n=>chip(n,byName(n))).join("")+'</div>').join("")+'</div>').join("")+'</div>'}
-function tlEval(k,s){k=k||"geral";s=s==null?TLSTAR:s;const id=k+"|"+s;if(!TLCACHE[id]){const raid=k.endsWith("-raid");TLCACHE[id]=scoreAll(k.replace("-raid",""),raid,s)}return TLCACHE[id]}
+function tlEval(k,s,tr){k=k||"geral";s=s==null?TLSTAR:s;tr=tr==null?TLTR:tr;const id=k+"|"+s+"|"+tr;if(!TLCACHE[id]){const raid=k.endsWith("-raid");TLCACHE[id]=scoreAll(k.replace("-raid",""),raid,s,tr)}return TLCACHE[id]}
+const trIcons=ids=>(ids||[]).filter(x=>TR[x]&&TR[x].ic).length?'<span class="tri">'+ids.filter(x=>TR[x]&&TR[x].ic).map(x=>'<img src="'+TR[x].ic+'" alt="">').join("")+'</span>':"";
+const trNames=ids=>(ids||[]).filter(x=>TR[x]&&x!=="none").map(x=>TR[x].n.replace(/ \(.*\)/,"")).join(" + ");
+function recTraits(n,k,s){const e=tlEval(k,s,true).find(x=>x.c.n===n);return e?e.ids:[]}
 function getTL(k,s){const E=tlEval(k,s),tl={};TIERS.forEach(([t])=>tl[t]=E.filter(e=>e.tier===t).sort((a,b)=>b.rel-a.rel).map(e=>e.c.n));return tl}
-function whyOf(e){const en=LANG==="en",T=s=>en&&EN[s]||s,c=e.c,col=colOf(c),bits=[];
+function whyOf(e){const en=LANG==="en",T=s=>en&&(EN[s]||trText(s))||s,c=e.c,col=colOf(c),bits=[];
   if(col===1)bits.push((en?"effective HP ":"vida efetiva ")+fmt(e.ehp)+(e.p.prot?(en?" · protects the team (+":" · protege o time (+")+fmt(e.p.prot*100,0)+"%)":""));
   else if(c.b.heal)bits.push((en?"heals ":"cura ")+fmt(e.healPS,1)+"/s");
   if(col!==1&&e.dmg)bits.push((en?"dmg/s ":"dano/s ")+fmt(e.dmg));
   if(e.off>1)bits.push("×"+fmt(e.off,2)+(en?" element bonus":" de elemento"));if(e.risk>1)bits.push((en?"takes ×":"leva ×")+fmt(e.risk,2));if(e.aoe>1)bits.push(en?"area ability":"habilidade em área");
+  if(e.ids&&e.ids.length)bits.push((en?"traits: ":"traits: ")+trNames(e.ids).split(" + ").map(T).join(" + "));
+  if(e.useful!=null)bits.push(en?"useful in "+e.useful+" of 6 modes ("+e.usefulRaid+" of 2 raids)":"útil em "+e.useful+" de 6 modos ("+e.usefulRaid+" de 2 raids)");
   return bits.join(" · ")+(e.p.notes.length?(en?". Passives: ":". Passivas: ")+e.p.notes.map(T).join("; ")+".":".")+(en?" Score ":" Nota ")+fmt(e.rel*100,0)+(en?"/100 in its column.":"/100 na coluna.")}
 function renderTL(){
   if(!RAID_MAPS.includes(TLMAP))TLMODE="world";
@@ -1595,13 +1643,14 @@ function renderTL(){
   document.querySelectorAll("#tlStar button").forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset.v===TLSTAR)));
   const k=tlKey(),tl=getTL(k),EV={};tlEval(k).forEach(e=>EV[e.c.n]=e);
   $("tl").innerHTML=tierGrid(tl,(n,c)=>{const e=EV[n];let badge="";if(M&&e){badge=e.off>=1.5?'<span class="adv">×2</span>':e.risk>=1.5?'<span class="adv bad">⚠</span>':""}
-      return '<button type="button" class="chip" data-n="'+esc(n)+'" title="'+esc(e?whyOf(e):n)+'">'+badge+face(c,"mini")+'<span class="nm">'+esc(n)+'</span></button>'});
+      return '<button type="button" class="chip" data-n="'+esc(n)+'" title="'+esc(e?whyOf(e):n)+'">'+badge+face(c,"mini")+(TLTR&&e?trIcons(e.ids):"")+'<span class="nm">'+esc(n)+'</span></button>'});
   if(TLSRC==="com")loadCom();renderOffLike();
-  $("tlTips").innerHTML='<h3>'+(TLMODE==="raid"?"Traits e dicas para a Raid":"Traits e dicas para este mapa")+'</h3><ul>'+(TL_TIPS[k]||TL_TIPS.geral).concat([STAR_TIP[TLSTAR]]).map(s=>'<li>'+esc(s)+'</li>').join("")+'</ul><p class="small muted">Como calculamos: cada coluna compara os bonecos com o melhor da própria coluna. Dano: dano/s no Lv 50 com elemento, passivas e área, com um bônus para quem sobrevive mais. Tanque: vida efetiva e proteção ao time (escudos e redução de dano). Suporte e cura: cura por segundo, utilidade (clone, atordoamento, buffs) e dano.</p>'+(M?'<p class="small muted">×2 = dá o dobro de dano na maioria dos inimigos daqui. ⚠ = leva o dobro.</p>':'');
+  $("tlTips").innerHTML='<h3>'+(TLMODE==="raid"?"Traits e dicas para a Raid":"Traits e dicas para este mapa")+'</h3><ul>'+(TLMAP==="geral"?["A Geral junta todos os modos: média das notas nos 4 mundos e nas 2 raids, com as raids pesando 1,75×. Quem serve em mais modos fica mais alto."]:[]).concat(TL_TIPS[k]||TL_TIPS.geral,[STAR_TIP[TLSTAR]],TLTR?["As traits mostradas são a melhor combinação calculada para cada boneco neste mapa e estrela (2 traits com 2★). Honoured One fica de fora porque só 1 conta por time: coloque no seu maior dano."]:[]).map(s=>'<li>'+esc(s)+'</li>').join("")+'</ul><p class="small muted">Como calculamos: cada coluna compara os bonecos com o melhor da própria coluna. Dano: 72% dano/s (Lv 50, com elemento, passivas e área) e 28% vida efetiva, porque quem tem mais vida fica mais tempo batendo. Tanque: vida efetiva e proteção ao time (escudos e redução de dano). Suporte e cura: cura por segundo, vida, utilidade (clone, atordoamento, buffs) e dano.</p>'+(M?'<p class="small muted">×2 = dá o dobro de dano na maioria dos inimigos daqui. ⚠ = leva o dobro.</p>':'');
 }
 $("tlMaps").addEventListener("click",e=>{const b=e.target.closest(".mapbtn");if(!b)return;TLMAP=b.dataset.m;$("tlMsg").textContent="";renderTL()});
 segBind("tlMode",v=>{TLMODE=v;renderTL()});
 segBind("tlStar",v=>{TLSTAR=+v;renderTL()});
+$("tlTr").addEventListener("change",()=>{TLTR=$("tlTr").checked;renderTL()});
 const STAR_TIP=["Sem estrela (0★): as passivas de 1★ não contam. Sand Ninja não atordoa, Bounty Hunter não aplica Bleed e Symbol of Peace reduz só 12%.","Com 1★: liberam as passivas de estrela. Sand Ninja atordoa, Untouchable Sorcerer tem −25% de recarga, Symbol of Peace reduz 22% e First King dá +15% ao time.","Com 2★: +50% de status em relação ao 0★ e abre a 2ª trait. As passivas são as mesmas do 1★."];
 $("tl").addEventListener("click",e=>{const chip=e.target.closest(".chip");if(!chip)return;const ev=tlEval(tlKey()).find(x=>x.c.n===chip.dataset.n);$("tlMsg").textContent=chip.dataset.n+": "+(ev?whyOf(ev):"")});
 $("tlCopy").addEventListener("click",()=>{const k=tlKey(),tl=getTL(k);const M=MAPS.find(m=>m.id===TLMAP);const txt="Tier List Oficial — "+(M?M.n:"Geral")+(k.endsWith("-raid")?" (Raid)":TLMAP!=="geral"?" (World)":"")+"\n"+TIERS.map(([t])=>t+": "+(tl[t]||[]).join(", ")).join("\n");
@@ -1611,6 +1660,8 @@ $("tlCopy").addEventListener("click",()=>{const k=tlKey(),tl=getTL(k);const M=MA
 // ---------- tier list da comunidade ----------
 let TLSRC="off",EDTL=null,edSel=null;const LIKED=new Set();
 segBind("tlSrc",v=>{TLSRC=v;$("tlOffBox").hidden=v!=="off";$("tlComBox").hidden=v!=="com";if(v==="com")loadCom()});
+function okTr(o){const out={};if(o&&typeof o==="object")Object.keys(o).forEach(n=>{if(byName(n)&&Array.isArray(o[n])){const v=o[n].filter(k=>typeof k==="string"&&TR[k]&&k!=="none").slice(0,2);if(v.length)out[n]=v}});return out}
+let EDTR={};
 function okTiers(o){const out={};TIERS.forEach(([t])=>{const a=o&&Array.isArray(o[t])?o[t]:[];out[t]=a.filter(n=>typeof n==="string"&&byName(n))});return out}
 async function renderOffLike(){const b=$("tlLike");if(!fbMods){b.hidden=true;return}b.hidden=false;const F=fbMods.fs,D=fbMods.D,k=tlKey();
   try{const s=await F.getDoc(F.doc(D,"oficial",k));b.querySelector("span").textContent=(s.exists()&&+s.data().likes)||0;
@@ -1623,13 +1674,13 @@ async function toggleLike(col,id){if(!fbMods)return;if(!FB.user){fbLogin();retur
 function comCard(x,i){const mine=FB.user&&x.uid===FB.user.uid,k=x.col+"/"+x.id,tl=okTiers(x.tiers);
   return '<article class="tcom'+(x.oficial?' off':'')+'"><header><span class="rk">'+(i+1)+'</span><div><b>'+esc(String(x.titulo||"Sem título").slice(0,60))+'</b>'+(x.oficial?' <span class="pill" style="--pc:var(--accent)">Oficial</span>':'')+'<br><span class="small muted">por '+esc(String(x.autor||"jogador").slice(0,40))+'</span></div>'+
     '<button type="button" class="like'+(LIKED.has(k)?' on':'')+'" data-like="'+x.col+'" data-id="'+esc(x.id)+'" aria-label="Curtir">♥ <span>'+(Math.max(0,+x.likes||0))+'</span></button>'+
-    ((mine||IS_OWNER)&&!x.oficial?'<button type="button" data-del="'+esc(x.id)+'">Apagar</button>':'')+'</header>'+tierGrid(tl,(n,c)=>'<span title="'+esc(n)+'">'+face(c,"mini")+'</span>',false,true)+'</article>'}
+    ((mine||IS_OWNER)&&!x.oficial?'<button type="button" data-del="'+esc(x.id)+'">Apagar</button>':'')+'</header>'+tierGrid(tl,(n,c)=>{const tr=okTr(x.traits)[n];return '<span class="tfx" title="'+esc(n+(tr?" — "+trNames(tr):""))+'">'+face(c,"mini")+(tr?trIcons(tr):"")+'</span>'},false,true)+'</article>'}
 async function loadCom(){const box=$("tlList");
   if(!fbMods){box.innerHTML='<p class="muted">A tier list da comunidade funciona no site animechampionswiki.com.br.</p>';$("tlPubBtn").disabled=true;return}
   box.innerHTML='<p class="small muted">Carregando…</p>';const F=fbMods.fs,D=fbMods.D,k=tlKey();
   try{const [q,of]=await Promise.all([F.getDocs(F.query(F.collection(D,"tiers"),F.where("chave","==",k))),F.getDoc(F.doc(D,"oficial",k))]);
     const list=q.docs.map(d=>Object.assign({},d.data(),{id:d.id,col:"tiers"}));
-    list.push({id:k,col:"oficial",oficial:true,titulo:"Tier List Oficial do Site",autor:"Anime Champions Wiki",tiers:getTL(k),likes:(of.exists()&&+of.data().likes)||0});
+    list.push({id:k,col:"oficial",oficial:true,titulo:"Tier List Oficial do Site",autor:"Anime Champions Wiki",tiers:getTL(k),traits:TLTR?Object.fromEntries(tlEval(k).map(e=>[e.c.n,e.ids])):{},likes:(of.exists()&&+of.data().likes)||0});
     if(FB.user)await Promise.all(list.map(x=>F.getDoc(F.doc(D,x.col,x.id,"likes",FB.user.uid)).then(s=>{const kk=x.col+"/"+x.id;if(s.exists())LIKED.add(kk);else LIKED.delete(kk)},()=>{})));
     list.sort((a,b)=>(+b.likes||0)-(+a.likes||0)||(a.oficial?-1:b.oficial?1:0));
     box.innerHTML=list.slice(0,60).map(comCard).join("")}catch(e){box.innerHTML='<p class="small muted">Não consegui carregar as tier lists.</p>'}}
@@ -1640,9 +1691,13 @@ $("tlLike").addEventListener("click",async()=>{$("tlLike").disabled=true;try{awa
 $("edMap").innerHTML='<option value="geral">Geral</option>'+MAPS.map(m=>'<option value="'+m.id+'">'+esc(m.n)+'</option>').join("");
 const edKey=()=>$("edMap").value+($("edMode").value==="raid"&&RAID_MAPS.includes($("edMap").value)?"-raid":"");
 function edSync(){const raid=RAID_MAPS.includes($("edMap").value);$("edMode").querySelector('[value="raid"]').disabled=!raid;if(!raid)$("edMode").value="world"}
-function renderEd(){$("edTl").innerHTML=tierGrid(EDTL,(n,c)=>'<button type="button" class="chip'+(edSel===n?' sel':'')+'" draggable="true" data-n="'+esc(n)+'">'+face(c,"mini")+'<span class="nm">'+esc(n)+'</span></button>',true)}
+function renderEd(){$("edTl").innerHTML=tierGrid(EDTL,(n,c)=>'<button type="button" class="chip'+(edSel===n?' sel':'')+'" draggable="true" data-n="'+esc(n)+'">'+face(c,"mini")+trIcons(EDTR[n])+'<span class="nm">'+esc(n)+'</span></button>',true);
+  const tb=$("edTr");if(!edSel){tb.hidden=true;return}tb.hidden=false;const cur=EDTR[edSel]||[];
+  tb.innerHTML='<b class="small">'+esc(edSel)+'</b><label>Trait 1<select data-tr="0"></select></label><label>Trait 2<select data-tr="1"></select></label><span class="small muted">Para mudar a linha, toque na letra dela.</span>';
+  tb.querySelectorAll("select").forEach((s,i)=>{fillTraits(s);s.value=cur[i]||"none"})}
+$("edTr").addEventListener("change",e=>{const s=e.target.closest("select[data-tr]");if(!s||!edSel)return;const v=[...$("edTr").querySelectorAll("select")].map(x=>x.value).filter(x=>x!=="none");if(v.length)EDTR[edSel]=v;else delete EDTR[edSel];renderEd()});
 function edMove(n,t){Object.keys(EDTL).forEach(k=>EDTL[k]=EDTL[k].filter(x=>x!==n));(EDTL[t]=EDTL[t]||[]).push(n);edSel=null;renderEd()}
-$("tlPubBtn").addEventListener("click",()=>{if(!fbMods)return;if(!FB.user){fbLogin();return}$("edMap").value=TLMAP;$("edMode").value=TLMODE;edSync();EDTL=getTL(edKey());edSel=null;$("edMsg").textContent="";$("tlEd").hidden=false;renderEd()});
+$("tlPubBtn").addEventListener("click",()=>{if(!fbMods)return;if(!FB.user){fbLogin();return}$("edMap").value=TLMAP;$("edMode").value=TLMODE;edSync();EDTL=getTL(edKey());EDTR={};tlEval(edKey(),TLSTAR,true).forEach(e=>{if(e.ids&&e.ids.length)EDTR[e.c.n]=e.ids.slice()});edSel=null;$("edMsg").textContent="";$("tlEd").hidden=false;renderEd()});
 $("edMap").addEventListener("change",edSync);
 $("edCancel").addEventListener("click",()=>{$("tlEd").hidden=true});
 $("edTl").addEventListener("dragstart",e=>{const c=e.target.closest(".chip");if(c){e.dataTransfer.setData("text/plain",c.dataset.n);e.dataTransfer.effectAllowed="move"}});
@@ -1652,9 +1707,9 @@ $("edTl").addEventListener("drop",e=>{const r=e.target.closest(".tl-row");if(!r)
 $("edTl").addEventListener("click",e=>{const chip=e.target.closest(".chip");if(chip){edSel=edSel===chip.dataset.n?null:chip.dataset.n;renderEd();return}const lab=e.target.closest(".tl-label");if(lab&&edSel)edMove(edSel,lab.dataset.t)});
 $("edPub").addEventListener("click",async()=>{if(!fbMods)return;if(!FB.user){fbLogin();return}const titulo=$("edTitle").value.trim().slice(0,60);
   if(!titulo){$("edMsg").textContent="Dê um título para a sua tier list.";return}
-  const k=edKey(),data={uid:FB.user.uid,autor:String(FB.user.displayName||"jogador").slice(0,40),titulo,chave:k,mapa:$("edMap").value,modo:k.endsWith("-raid")?"raid":"world",tiers:okTiers(EDTL),likes:0,em:new Date().toISOString()};
+  const k=edKey(),data={uid:FB.user.uid,autor:String(FB.user.displayName||"jogador").slice(0,40),titulo,chave:k,mapa:$("edMap").value,modo:k.endsWith("-raid")?"raid":"world",tiers:okTiers(EDTL),traits:okTr(EDTR),likes:0,em:new Date().toISOString()};
   $("edPub").disabled=true;$("edMsg").textContent="Publicando…";
-  try{await fbMods.fs.addDoc(fbMods.fs.collection(fbMods.D,"tiers"),data);$("tlEd").hidden=true;$("edTitle").value="";TLMAP=data.mapa;TLMODE=data.modo;renderTL()}
+  try{try{await fbMods.fs.addDoc(fbMods.fs.collection(fbMods.D,"tiers"),data)}catch(e1){if(e1&&e1.code==="permission-denied"&&data.traits){delete data.traits;await fbMods.fs.addDoc(fbMods.fs.collection(fbMods.D,"tiers"),data)}else throw e1}$("tlEd").hidden=true;$("edTitle").value="";TLMAP=data.mapa;TLMODE=data.modo;renderTL()}
   catch(e){$("edMsg").textContent="Não consegui publicar ("+((e&&e.code)||"erro")+")."}finally{$("edPub").disabled=false}});
 
 // ---------- inimigos ----------
