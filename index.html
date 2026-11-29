@@ -14,7 +14,7 @@
 <meta property="og:description" content="Calculadora, ranking, tier list, traits e Team Maker do Anime Champions X.">
 <meta property="og:url" content="https://animechampionswiki.com.br/">
 <meta property="og:image" content="https://animechampionswiki.com.br/icons/fire-devil.webp">
-<link rel="icon" href="icons/fire-devil.webp">
+<link rel="icon" href="icons/fire-devil.webp"><script>window.ACX_FB={"apiKey":"AIzaSyB-dlFTqWxr6WYJg69eFZ_arr4e0cX60e0","authDomain":"acxwiki.firebaseapp.com","projectId":"acxwiki","storageBucket":"acxwiki.firebasestorage.app","messagingSenderId":"77319528901","appId":"1:77319528901:web:99140d66c677197fff2bac"};</script>
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
 </head>
 <body>
@@ -269,6 +269,22 @@ tbody tr:nth-child(1) .rk{background:#f5c518;color:#2a2000} tbody tr:nth-child(2
 .lcard img.art{position:absolute;right:-12px;bottom:-12px;width:96px;height:96px;border-radius:24px;object-fit:cover;opacity:.9;transform:rotate(-8deg);border:4px solid rgba(255,255,255,.55)}
 .lcard.wide{grid-column:span 2}
 @media (max-width:520px){.lcard.wide{grid-column:auto}}
+/* conta e comunidade */
+.acct{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--panel);border:2px solid var(--line);border-radius:14px;padding:10px 14px}
+.acct code{font-size:12px;background:var(--panel-2);border-radius:6px;padding:1px 6px;user-select:all}
+.tcoms{display:flex;flex-direction:column;gap:12px}
+.tcom{background:var(--panel);border:2px solid var(--line);border-radius:18px;padding:12px 14px;display:flex;flex-direction:column;gap:10px;box-shadow:var(--shadow)}
+.tcom.off{border-color:var(--accent)}
+.tcom header{display:flex;align-items:center;gap:12px}
+.tcom header>div{flex:1;min-width:0}
+.tcom header b{font-family:var(--f-display);font-size:17px}
+.like{border-radius:999px;font-family:var(--f-display);color:var(--bad);border-color:color-mix(in srgb,var(--bad) 40%,var(--line))}
+.like.on{background:var(--bad);color:#fff;border-color:var(--bad)}
+.mtl{display:flex;flex-direction:column;gap:4px}
+.mrow{display:grid;grid-template-columns:38px minmax(0,1fr);gap:6px;align-items:center}
+.mrow>span{display:grid;place-items:center;height:36px;border-radius:9px;color:#fff;font-family:var(--f-display);font-weight:700;font-size:14px}
+.mrow>div{display:flex;flex-wrap:wrap;gap:4px}
+.mrow .mini{width:34px;height:34px;border-radius:9px;border-width:2px}
 /* tier list */
 .tlwrap{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:16px;align-items:start}
 @media (max-width:860px){.tlwrap{grid-template-columns:1fr}}
@@ -480,12 +496,28 @@ footer .formula{background:var(--panel);font-size:13.5px;color:var(--fg)}
 </section>
 
 <section class="view" id="v-tierlist" role="tabpanel" hidden>
-  <div class="vhead"><h2>Tier List Oficial</h2><p class="lede">A tier list oficial do site, montada pelo elemento dos inimigos de cada mapa, pelos combos e pelas traits que mais rendem em cada modo. Escolha o mapa e o modo; passe o mouse (ou toque) num boneco para ver o motivo.</p></div>
+  <div class="vhead"><h2>Tier List</h2><p class="lede">A tier list oficial do site, montada pelo elemento dos inimigos de cada mapa, pelos combos e pelas traits que mais rendem em cada modo. Escolha o mapa e o modo; passe o mouse (ou toque) num boneco para ver o motivo.</p></div>
+  <div class="seg big" id="tlSrc" role="group" aria-label="Qual tier list"><button type="button" data-v="off" aria-pressed="true">Oficial do site</button><button type="button" data-v="com" aria-pressed="false">Da comunidade</button></div>
   <div class="mapbar" id="tlMaps"></div>
   <div class="tlmode"><div class="seg" id="tlMode" role="group" aria-label="Modo"><button type="button" data-v="world" aria-pressed="true">World</button><button type="button" data-v="raid" aria-pressed="false">Raid</button></div><span class="small muted" id="tlModeNote"></span></div>
   <p class="small muted" id="tlNote"></p>
+  <div id="tlOffBox" style="display:flex;flex-direction:column;gap:14px">
   <div class="tlwrap"><div class="tl" id="tl"></div><div class="panel tltips" id="tlTips"></div></div>
-  <div class="btnrow"><button type="button" id="tlCopy">Copiar como texto</button><span class="small muted" id="tlMsg" role="status"></span></div>
+  <div class="btnrow"><button type="button" class="like" id="tlLike" hidden>♥ <span>0</span></button><button type="button" id="tlCopy">Copiar como texto</button><span class="small muted" id="tlMsg" role="status"></span></div>
+  </div>
+  <div id="tlComBox" hidden style="display:flex;flex-direction:column;gap:14px">
+    <p class="small muted">Tier lists montadas pelos jogadores para este mapa e modo, da mais curtida para a menos curtida. A oficial do site também entra na votação.</p>
+    <div class="acct" hidden></div>
+    <div class="btnrow"><button type="button" class="primary" id="tlPubBtn">+ Publicar a minha tier list</button></div>
+    <div class="panel" id="tlEd" hidden>
+      <h3>Publicar a minha tier list</h3>
+      <div class="ctrl"><label>Título<input id="edTitle" type="text" maxlength="60" placeholder="Ex.: Minha tier de raid"></label><label>Mapa<select id="edMap"></select></label><label>Modo<select id="edMode"><option value="world">World</option><option value="raid">Raid</option></select></label></div>
+      <p class="small muted">Começa igual à oficial. Arraste os bonecos entre as linhas (no celular: toque no boneco e depois na letra da linha).</p>
+      <div class="tl" id="edTl"></div>
+      <div class="btnrow"><button type="button" class="primary" id="edPub">Publicar</button><button type="button" id="edCancel">Cancelar</button><span class="small" id="edMsg" role="status"></span></div>
+    </div>
+    <div class="tcoms" id="tlList"></div>
+  </div>
 </section>
 
 <section class="view" id="v-time" role="tabpanel" hidden>
@@ -545,9 +577,10 @@ footer .formula{background:var(--panel);font-size:13.5px;color:var(--fg)}
 
 <section class="view" id="v-colabore" role="tabpanel" hidden>
   <div class="vhead"><h2>Colabore</h2></div>
-  <div class="note"><b>Ajude a completar a wiki.</b> Achou um boneco novo do update que ainda não está aqui, ou um dado que está errado? Mande o print no Discord abaixo; depois de conferido, ele entra no site para todo mundo.</div>
+  <div class="note"><b>Ajude a completar a wiki.</b> Achou um boneco novo do update que ainda não está aqui, ou um dado que está errado? Mande o print. O envio vai para a revisão do dono da wiki; se for aprovado, ele entra no site para todo mundo.</div>
   <div class="discord"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M20.3 4.4A19.6 19.6 0 0 0 15.4 3l-.6 1.3a18 18 0 0 0-5.6 0L8.6 3a19.5 19.5 0 0 0-4.9 1.5C.6 9.1-.3 13.6.1 18.1a19.7 19.7 0 0 0 6 3l1.3-2.1a12.8 12.8 0 0 1-2-1l.5-.4a14 14 0 0 0 12.2 0l.5.4c-.6.4-1.3.7-2 1l1.3 2.1a19.6 19.6 0 0 0 6-3c.5-5.2-.8-9.7-3.6-13.7ZM8 15.4c-1.2 0-2.2-1.1-2.2-2.5S6.8 10.4 8 10.4s2.2 1.1 2.2 2.5-1 2.5-2.2 2.5Zm8 0c-1.2 0-2.2-1.1-2.2-2.5s1-2.5 2.2-2.5 2.2 1.1 2.2 2.5-1 2.5-2.2 2.5Z"/></svg><div class="tx"><span>Fale direto comigo no Discord (mensagem privada)</span><b id="dcName">notery_</b><span>Mande os prints de bonecos novos, correções ou sugestões para a wiki.</span></div><button type="button" id="dcCopy">Copiar usuário</button><span class="small" id="dcMsg" role="status" style="color:#fff"></span></div>
-  <div class="warn" id="colabOff" hidden data-static>O formulário abaixo só funciona com a página aberta no claude.ai, com login e com permissão de contribuir. Se o botão de enviar estiver desligado, mande o print direto no Discord: <b>notery_</b>.</div>
+  <div class="warn" id="colabOff" hidden data-static>Se o envio não funcionar, mande o print direto no Discord: <b>notery_</b>.</div>
+  <div class="acct" hidden></div>
   <div class="seg big" id="segForm" role="group" aria-label="Tipo de envio"><button type="button" data-v="novo" aria-pressed="true">Boneco novo</button><button type="button" data-v="correcao" aria-pressed="false">Corrigir dado</button></div>
   <div class="panel" id="formNovo">
     <h3>Boneco novo</h3>
@@ -575,13 +608,14 @@ footer .formula{background:var(--panel);font-size:13.5px;color:var(--fg)}
     <h3>Corrigir dado de um boneco</h3>
     <div class="form">
       <label class="wide">Boneco *<select id="cB"></select></label>
-      <label>O que está errado *<select id="cF"><option>Vida</option><option>DPS</option><option>Dano da habilidade</option><option>Recarga</option><option>Passiva</option><option>Elemento ou classe</option><option>Imagem</option><option>Outro</option></select></label>
-      <label>Valor certo *<input id="cV" type="text" maxlength="120"></label>
+      <label>O que está errado *<select id="cF"><option>Vida</option><option>DPS</option><option>Dano da habilidade</option><option>Recarga</option><option>Passiva</option><option>Habilidade (texto)</option><option>Elemento ou classe</option><option>Imagem</option><option>Outro</option></select></label>
+      <label>Valor certo<input id="cV" type="text" maxlength="120"></label>
       <label>Nível no print<input id="cL" type="number" min="1" value="1"></label>
       <label>Estrelas<select id="cSt"><option>0</option><option>1</option><option>2</option></select></label>
       <label>Shiny<select id="cSh"><option value="0">Não</option><option value="1">Sim</option></select></label>
       <label>Trait 1<select id="cT1" class="tsel"></select></label>
       <label>Trait 2<select id="cT2" class="tsel"></select></label>
+      <p class="wide small muted">Para corrigir vida, DPS, habilidade ou recarga: mande o print e o valor certo, com nível, estrelas, shiny e traits do print. Para passiva, basta o print.</p>
       <label class="wide">Explique o erro<textarea id="cObs" maxlength="600"></textarea></label>
     </div>
     <div class="drop-print"><label>Print que mostra o dado certo *<input id="cPrint" type="file" accept="image/*"></label><img id="cPrev" alt="Prévia do print" hidden></div>
@@ -751,10 +785,10 @@ const EN={
 "Lendários não têm mais passiva, então vale quem tem mais status: Berserker para tanque, Tsunade para cura e Gum Gum Pirate + Young Assassin para dano.":"Legendaries no longer have passives, so pick by stats: Berserker to tank, Tsunade to heal and Gum Gum Pirate + Young Assassin for damage.",
 "Honoured One (+120%) no seu maior dano, só 1 por time. Champion (+70%) no segundo maior. Lightspeed em quem vive de ataque básico. Commander num suporte (só 1 conta). Demônio Carmesim no Awakened Sorcerer. O Giant caiu para +50% de vida: no tanque, Resistente III (+40%) fica perto.":"Honoured One (+120%) on your top damage dealer, only 1 per team. Champion (+70%) on the second. Lightspeed on basic-attack champions. Commander on a support (only 1 counts). Crimson Demon on Awakened Sorcerer. Giant dropped to +50% HP: on the tank, Tough III (+40%) is close.",
 // colabore
-"Ajude a completar a wiki.":"Help complete the wiki.","Achou um boneco novo do update que ainda não está aqui, ou um dado que está errado? Mande o print no Discord abaixo; depois de conferido, ele entra no site para todo mundo.":"Found a new champion from an update that isn't here yet, or wrong data? Send a screenshot. It goes to the wiki owner for review; if approved, it's added for everyone.",
+"Ajude a completar a wiki.":"Help complete the wiki.","Achou um boneco novo do update que ainda não está aqui, ou um dado que está errado? Mande o print. O envio vai para a revisão do dono da wiki; se for aprovado, ele entra no site para todo mundo.":"Found a new champion from an update that isn't here yet, or wrong data? Send a screenshot. It goes to the wiki owner for review; if approved, it's added for everyone.",
 "Achou um boneco novo do update que ainda não está aqui, ou um dado que está errado? Mande o print no Discord abaixo; depois de conferido, ele entra no site para todo mundo.":"Found a new champion from an update that isn't here yet, or wrong data? Send the screenshot on Discord below; once checked, it's added for everyone.",
 "Fale direto comigo no Discord (mensagem privada)":"Message me directly on Discord (DM)","Mande os prints de bonecos novos, correções ou sugestões para a wiki.":"Send screenshots of new champions, corrections or suggestions for the wiki.","Copiar usuário":"Copy username","Copiado!":"Copied!","Selecionado: aperte Ctrl+C.":"Selected: press Ctrl+C.",
-"O formulário abaixo só funciona com a página aberta no claude.ai, com login e com permissão de contribuir. Se o botão de enviar estiver desligado, mande o print direto no Discord:":"The form below only works when the page is open on claude.ai, signed in and with contributor access. If the send button is disabled, send the screenshot directly on Discord:",
+"Se o envio não funcionar, mande o print direto no Discord:":"The form below only works when the page is open on claude.ai, signed in and with contributor access. If the send button is disabled, send the screenshot directly on Discord:",
 "Mande o print do card (de preferência do":"Send the card screenshot (preferably from the","do jogo, no Lv 1) direto na DM do Discord":"in game, at Lv 1) directly by Discord DM to",", dizendo o nível, as estrelas, se é shiny e as traits do boneco.":", saying the champion's level, stars, whether it's shiny and its traits.",
 "Tipo de envio":"Submission type","Boneco novo":"New champion","Corrigir dado":"Fix data","Corrigir dado de um boneco":"Fix a champion's data","Nome do boneco":"Champion name","Nível no print":"Level in screenshot","Vida (HP)":"HP","Nome da habilidade":"Ability name","Passiva e observações":"Passive and notes","Print do card":"Card screenshot","Prévia do print":"Screenshot preview","Enviar para revisão":"Send for review","O que está errado":"What's wrong","Valor certo":"Correct value","Explique o erro":"Explain the error","Print que mostra o dado certo":"Screenshot showing the correct data","Enviar correção":"Send correction",
 "Elemento ou classe":"Element or class","Imagem":"Image","Outro":"Other","Outra":"Other","Recarga":"Cooldown","Seus envios":"Your submissions","Nenhum envio ainda.":"No submissions yet.","Envios recebidos (só o dono da wiki vê)":"Received submissions (only the wiki owner sees this)","Aprove ou recuse cada envio. Para colocar os aprovados no site, peça ao Claude: \"adicione os envios aprovados da wiki\".":"Approve or reject each submission. To add the approved ones to the site, ask Claude: \"add the approved wiki submissions\".","Atualizar":"Refresh",
@@ -906,6 +940,26 @@ Object.assign(EN,{
 "Os chefes da Pirate Town são de Água: Faísca dá o dobro. Sand Ninja 1★ atordoa o chefe e o Traitor Ninja 1★ crita na Lança de Raio. Tático dá +50% de dano em chefes.":"Pirate Town's bosses are Water: Spark deals double. Sand Ninja 1★ stuns the boss and Traitor Ninja 1★ crits with Lightning Spear. Tactical gives +50% damage vs bosses.",
 "Os chefes são Trevas: First King e Awakened Sorcerer dão o dobro com golpes enormes. Como Luz também leva o dobro, o escudo do Water Hashira e a redução do Symbol of Peace seguram o time, e a Aqua mantém a vida acima de 90% para o First King.":"The bosses are Dark: First King and Awakened Sorcerer deal double with huge hits. Since Light also takes double, Water Hashira's shield and Symbol of Peace's reduction keep the team alive, and Aqua keeps HP above 90% for First King."
 });
+// ---------- traduções: nuvem (Firebase), comunidade ----------
+Object.assign(EN,{
+"Qual tier list":"Which tier list","Oficial do site":"Site official","Da comunidade":"Community",
+"Tier lists montadas pelos jogadores para este mapa e modo, da mais curtida para a menos curtida. A oficial do site também entra na votação.":"Tier lists made by players for this map and mode, from most to least liked. The site's official one is in the vote too.",
+"+ Publicar a minha tier list":"+ Publish my tier list","Publicar a minha tier list":"Publish my tier list","Título":"Title","Ex.: Minha tier de raid":"E.g. My raid tier","Mapa":"Map","Modo":"Mode",
+"Começa igual à oficial. Arraste os bonecos entre as linhas (no celular: toque no boneco e depois na letra da linha).":"Starts the same as the official one. Drag champions between rows (on mobile: tap the champion, then the row letter).",
+"Publicar":"Publish","Cancelar":"Cancel","Publicando…":"Publishing…","Dê um título para a sua tier list.":"Give your tier list a title.",
+"Curtir":"Like","Apagar":"Delete","Oficial":"Official","Tier List Oficial do Site":"Site Official Tier List","Sem título":"Untitled","Carregando…":"Loading…",
+"A tier list da comunidade funciona no site animechampionswiki.com.br.":"The community tier list works on animechampionswiki.com.br.",
+"Não consegui carregar as tier lists.":"Couldn't load the tier lists.",
+"Entrar com Google":"Sign in with Google","Sair":"Sign out","Seu ID:":"Your ID:",
+"Precisa entrar para enviar correções, publicar tier list e curtir.":"Sign in to send corrections, publish tier lists and like.",
+"Entre com o Google para enviar.":"Sign in with Google to send.","Entre com o Google para ver seus envios.":"Sign in with Google to see your submissions.",
+"O envio não está disponível aqui. Mande o print no Discord: notery_.":"Sending isn't available here. Send the screenshot on Discord: notery_.",
+"Habilidade (texto)":"Ability (text)","Valor certo":"Correct value",
+"Para corrigir vida, DPS, habilidade ou recarga: mande o print e o valor certo, com nível, estrelas, shiny e traits do print. Para passiva, basta o print.":"To fix HP, DPS, ability or cooldown: send the screenshot and the correct value, with the level, stars, shiny and traits shown. For a passive, the screenshot is enough.",
+"Se o envio não funcionar, mande o print direto no Discord:":"If sending doesn't work, send the screenshot straight to Discord:",
+"Apagar esta tier list? Não dá para desfazer.":"Delete this tier list? This can't be undone."
+});
+PAT.unshift([/^Conectado como$/,()=>"Signed in as"],[/^por (.+)$/,m=>"by "+m[1]],[/^Não consegui publicar \((.+)\)\.$/,m=>"Couldn't publish ("+m[1]+")."]);
 function trText(s){const k=s.trim();if(!k)return null;if(EN[k]!==undefined)return EN[k];for(const [re,f] of PAT){const m=k.match(re);if(m){const r=f(m);if(r)return r}}return null}
 const I18N_ATTRS=["placeholder","title","aria-label","alt"];
 const TXT=new WeakMap();
@@ -1290,6 +1344,7 @@ function renderTL(){
   $("tl").innerHTML=TIERS.map(([t,col])=>'<div class="tl-row" data-t="'+t+'"><div class="tl-label" style="background:var('+col+')">'+t+'</div><div class="tl-items">'+
     (tl[t]||[]).map(n=>{const c=byName(n);if(!c)return"";let badge="";if(M){const o=mapMult(c.el,TLMAP),d=mapRisk(c.el,TLMAP);badge=o>=1.5?'<span class="adv">×2</span>':d>=1.5?'<span class="adv bad">⚠</span>':""}
       return '<button type="button" class="chip" data-n="'+esc(n)+'" title="'+esc(WHY[n]||WHY_X[n]||c.note||n)+'">'+badge+face(c,"mini")+'<span class="nm">'+esc(n)+'</span></button>'}).join("")+'</div></div>').join("");
+  if(TLSRC==="com")loadCom();renderOffLike();
   $("tlTips").innerHTML='<h3>'+(TLMODE==="raid"?"Traits e dicas para a Raid":"Traits e dicas para este mapa")+'</h3><ul>'+(TL_TIPS[k]||TL_TIPS.geral).map(s=>'<li>'+esc(s)+'</li>').join("")+'</ul>'+(M?'<p class="small muted">×2 = dá o dobro de dano na maioria dos inimigos daqui. ⚠ = leva o dobro.</p>':'');
 }
 $("tlMaps").addEventListener("click",e=>{const b=e.target.closest(".mapbtn");if(!b)return;TLMAP=b.dataset.m;$("tlMsg").textContent="";renderTL()});
@@ -1298,6 +1353,57 @@ $("tl").addEventListener("click",e=>{const chip=e.target.closest(".chip");if(!ch
 $("tlCopy").addEventListener("click",()=>{const k=tlKey(),tl=getTL(k);const M=MAPS.find(m=>m.id===TLMAP);const txt="Tier List Oficial — "+(M?M.n:"Geral")+(k.endsWith("-raid")?" (Raid)":TLMAP!=="geral"?" (World)":"")+"\n"+TIERS.map(([t])=>t+": "+(tl[t]||[]).join(", ")).join("\n");
   const fallback=()=>{let ta=$("tlTxt");if(!ta){ta=document.createElement("textarea");ta.id="tlTxt";ta.rows=6;ta.readOnly=true;$("tl").before(ta)}ta.value=txt;ta.select();$("tlMsg").textContent="Selecione e copie o texto abaixo."};
   if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(()=>{$("tlMsg").textContent="Copiado."},fallback);else fallback()});
+
+// ---------- tier list da comunidade ----------
+let TLSRC="off",EDTL=null,edSel=null;const LIKED=new Set();
+segBind("tlSrc",v=>{TLSRC=v;$("tlOffBox").hidden=v!=="off";$("tlComBox").hidden=v!=="com";if(v==="com")loadCom()});
+function okTiers(o){const out={};TIERS.forEach(([t])=>{const a=o&&Array.isArray(o[t])?o[t]:[];out[t]=a.filter(n=>typeof n==="string"&&byName(n))});return out}
+async function renderOffLike(){const b=$("tlLike");if(!fbMods){b.hidden=true;return}b.hidden=false;const F=fbMods.fs,D=fbMods.D,k=tlKey();
+  try{const s=await F.getDoc(F.doc(D,"oficial",k));b.querySelector("span").textContent=(s.exists()&&+s.data().likes)||0;
+    if(FB.user){const l=await F.getDoc(F.doc(D,"oficial",k,"likes",FB.user.uid));if(l.exists())LIKED.add("oficial/"+k);else LIKED.delete("oficial/"+k)}
+    b.classList.toggle("on",LIKED.has("oficial/"+k))}catch(e){}}
+async function toggleLike(col,id){if(!fbMods)return;if(!FB.user){fbLogin();return}
+  const F=fbMods.fs,D=fbMods.D,ref=F.doc(D,col,id),lk=F.doc(D,col,id,"likes",FB.user.uid),k=col+"/"+id,b=F.writeBatch(D);
+  if(LIKED.has(k)){b.delete(lk);b.update(ref,{likes:F.increment(-1)});await b.commit();LIKED.delete(k)}
+  else{b.set(lk,{em:new Date().toISOString()});if(col==="oficial")b.set(ref,{likes:F.increment(1)},{merge:true});else b.update(ref,{likes:F.increment(1)});await b.commit();LIKED.add(k)}}
+function comCard(x,i){const mine=FB.user&&x.uid===FB.user.uid,k=x.col+"/"+x.id,tl=okTiers(x.tiers);
+  return '<article class="tcom'+(x.oficial?' off':'')+'"><header><span class="rk">'+(i+1)+'</span><div><b>'+esc(String(x.titulo||"Sem título").slice(0,60))+'</b>'+(x.oficial?' <span class="pill" style="--pc:var(--accent)">Oficial</span>':'')+'<br><span class="small muted">por '+esc(String(x.autor||"jogador").slice(0,40))+'</span></div>'+
+    '<button type="button" class="like'+(LIKED.has(k)?' on':'')+'" data-like="'+x.col+'" data-id="'+esc(x.id)+'" aria-label="Curtir">♥ <span>'+(Math.max(0,+x.likes||0))+'</span></button>'+
+    ((mine||IS_OWNER)&&!x.oficial?'<button type="button" data-del="'+esc(x.id)+'">Apagar</button>':'')+'</header><div class="mtl">'+
+    TIERS.map(([t,col])=>'<div class="mrow"><span style="background:var('+col+')">'+t+'</span><div>'+tl[t].map(n=>'<span title="'+esc(n)+'">'+face(byName(n),"mini")+'</span>').join("")+'</div></div>').join("")+'</div></article>'}
+async function loadCom(){const box=$("tlList");
+  if(!fbMods){box.innerHTML='<p class="muted">A tier list da comunidade funciona no site animechampionswiki.com.br.</p>';$("tlPubBtn").disabled=true;return}
+  box.innerHTML='<p class="small muted">Carregando…</p>';const F=fbMods.fs,D=fbMods.D,k=tlKey();
+  try{const [q,of]=await Promise.all([F.getDocs(F.query(F.collection(D,"tiers"),F.where("chave","==",k))),F.getDoc(F.doc(D,"oficial",k))]);
+    const list=q.docs.map(d=>Object.assign({},d.data(),{id:d.id,col:"tiers"}));
+    list.push({id:k,col:"oficial",oficial:true,titulo:"Tier List Oficial do Site",autor:"Anime Champions Wiki",tiers:getTL(k),likes:(of.exists()&&+of.data().likes)||0});
+    if(FB.user)await Promise.all(list.map(x=>F.getDoc(F.doc(D,x.col,x.id,"likes",FB.user.uid)).then(s=>{const kk=x.col+"/"+x.id;if(s.exists())LIKED.add(kk);else LIKED.delete(kk)},()=>{})));
+    list.sort((a,b)=>(+b.likes||0)-(+a.likes||0)||(a.oficial?-1:b.oficial?1:0));
+    box.innerHTML=list.slice(0,60).map(comCard).join("")}catch(e){box.innerHTML='<p class="small muted">Não consegui carregar as tier lists.</p>'}}
+$("tlList").addEventListener("click",async e=>{const lb=e.target.closest("[data-like]");if(lb){lb.disabled=true;try{await toggleLike(lb.dataset.like,lb.dataset.id)}catch(err){}lb.disabled=false;loadCom();return}
+  const db=e.target.closest("[data-del]");if(db&&fbMods&&confirm((s=>LANG==="en"&&EN[s]||s)("Apagar esta tier list? Não dá para desfazer."))){try{await fbMods.fs.deleteDoc(fbMods.fs.doc(fbMods.D,"tiers",db.dataset.del))}catch(err){}loadCom()}});
+$("tlLike").addEventListener("click",async()=>{$("tlLike").disabled=true;try{await toggleLike("oficial",tlKey())}catch(e){}$("tlLike").disabled=false;renderOffLike()});
+// editor
+$("edMap").innerHTML='<option value="geral">Geral</option>'+MAPS.map(m=>'<option value="'+m.id+'">'+esc(m.n)+'</option>').join("");
+const edKey=()=>$("edMap").value+($("edMode").value==="raid"&&RAID_MAPS.includes($("edMap").value)?"-raid":"");
+function edSync(){const raid=RAID_MAPS.includes($("edMap").value);$("edMode").querySelector('[value="raid"]').disabled=!raid;if(!raid)$("edMode").value="world"}
+function renderEd(){$("edTl").innerHTML=TIERS.map(([t,col])=>'<div class="tl-row" data-t="'+t+'"><button type="button" class="tl-label" style="background:var('+col+')" data-t="'+t+'" aria-label="Mover para '+t+'">'+t+'</button><div class="tl-items">'+
+  (EDTL[t]||[]).map(n=>{const c=byName(n);return c?'<button type="button" class="chip'+(edSel===n?' sel':'')+'" draggable="true" data-n="'+esc(n)+'">'+face(c,"mini")+'<span class="nm">'+esc(n)+'</span></button>':""}).join("")+'</div></div>').join("")}
+function edMove(n,t){Object.keys(EDTL).forEach(k=>EDTL[k]=EDTL[k].filter(x=>x!==n));(EDTL[t]=EDTL[t]||[]).push(n);edSel=null;renderEd()}
+$("tlPubBtn").addEventListener("click",()=>{if(!fbMods)return;if(!FB.user){fbLogin();return}$("edMap").value=TLMAP;$("edMode").value=TLMODE;edSync();EDTL=getTL(edKey());edSel=null;$("edMsg").textContent="";$("tlEd").hidden=false;renderEd()});
+$("edMap").addEventListener("change",edSync);
+$("edCancel").addEventListener("click",()=>{$("tlEd").hidden=true});
+$("edTl").addEventListener("dragstart",e=>{const c=e.target.closest(".chip");if(c){e.dataTransfer.setData("text/plain",c.dataset.n);e.dataTransfer.effectAllowed="move"}});
+$("edTl").addEventListener("dragover",e=>{const r=e.target.closest(".tl-row");if(r){e.preventDefault();document.querySelectorAll("#edTl .tl-row.drop").forEach(x=>x!==r&&x.classList.remove("drop"));r.classList.add("drop")}});
+$("edTl").addEventListener("dragleave",e=>{const r=e.target.closest(".tl-row");if(r&&!r.contains(e.relatedTarget))r.classList.remove("drop")});
+$("edTl").addEventListener("drop",e=>{const r=e.target.closest(".tl-row");if(!r)return;e.preventDefault();const n=e.dataTransfer.getData("text/plain");if(n)edMove(n,r.dataset.t)});
+$("edTl").addEventListener("click",e=>{const chip=e.target.closest(".chip");if(chip){edSel=edSel===chip.dataset.n?null:chip.dataset.n;renderEd();return}const lab=e.target.closest(".tl-label");if(lab&&edSel)edMove(edSel,lab.dataset.t)});
+$("edPub").addEventListener("click",async()=>{if(!fbMods)return;if(!FB.user){fbLogin();return}const titulo=$("edTitle").value.trim().slice(0,60);
+  if(!titulo){$("edMsg").textContent="Dê um título para a sua tier list.";return}
+  const k=edKey(),data={uid:FB.user.uid,autor:String(FB.user.displayName||"jogador").slice(0,40),titulo,chave:k,mapa:$("edMap").value,modo:k.endsWith("-raid")?"raid":"world",tiers:okTiers(EDTL),likes:0,em:new Date().toISOString()};
+  $("edPub").disabled=true;$("edMsg").textContent="Publicando…";
+  try{await fbMods.fs.addDoc(fbMods.fs.collection(fbMods.D,"tiers"),data);$("tlEd").hidden=true;$("edTitle").value="";TLMAP=data.mapa;TLMODE=data.modo;renderTL()}
+  catch(e){$("edMsg").textContent="Não consegui publicar ("+((e&&e.code)||"erro")+")."}finally{$("edPub").disabled=false}});
 
 // ---------- inimigos ----------
 let ENMAP="blue",ENSEL=null;
@@ -1463,7 +1569,7 @@ $("dcCopy").addEventListener("click",()=>{const done=()=>{$("dcMsg").textContent
 document.querySelectorAll(".tsel").forEach(fillTraits);
 champOptions($("cB"));
 segBind("segForm",v=>{$("formNovo").hidden=v!=="novo";$("formCor").hidden=v!=="correcao"});
-let DBX=null,UID=null,IS_OWNER=false;
+let DBX=null,UID=null,IS_OWNER=false,CLOUD=null;
 const PRINT={n:null,c:null};
 async function compress(file){
   if(!file||!/^image\//.test(file.type))throw new Error("Escolha um arquivo de imagem.");
@@ -1480,7 +1586,8 @@ bindPrint("nPrint","nPrev","n","nMsg");bindPrint("cPrint","cPrev","c","cMsg");
 const safeImg=s=>typeof s==="string"&&/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(s)?s:"";
 async function send(kind){
   const msg=kind==="novo"?"nMsg":"cMsg";const say=t=>{$(msg).textContent=t};
-  if(!DBX||!UID){say("O envio não está disponível aqui: abra a wiki no claude.ai com login.");return}
+  if(!CLOUD){say("O envio não está disponível aqui. Mande o print no Discord: notery_.");return}
+  if(CLOUD==="fb"&&!FB.user){say("Entre com o Google para enviar.");fbLogin();return}
   let item;
   if(kind==="novo"){
     const nome=$("nN").value.trim(),hp=numv("nHp"),dps=numv("nDps");
@@ -1490,20 +1597,20 @@ async function send(kind){
       trait1:$("nT1").value,trait2:$("nT2").value,vida:hp,dps,habilidade:$("nAbN").value.trim(),danoHab:numv("nAb"),recarga:numv("nCd"),obs:$("nObs").value.trim(),print:PRINT.n};
   }else{
     const v=$("cV").value.trim();
-    if(!v){say("Escreva o valor certo.");return}
+    const soPrint=["Passiva","Habilidade (texto)","Imagem"].includes($("cF").value);
+    if(!v&&!soPrint){say("Escreva o valor certo.");return}
     if(!PRINT.c){say("Anexe o print que mostra o dado certo: ele é obrigatório.");return}
     item={tipo:"correcao",nome:$("cB").value,campo:$("cF").value,valor:v,nivel:Math.max(1,Math.floor(numv("cL"))||1),estrelas:+$("cSt").value,shiny:+$("cSh").value,trait1:$("cT1").value,trait2:$("cT2").value,obs:$("cObs").value.trim(),print:PRINT.c};
   }
   item.status="pendente";item.em=new Date().toISOString();
   const btn=$(kind==="novo"?"nSend":"cSend");btn.disabled=true;say("Enviando…");
   try{
-    await DBX.collection("envios/"+UID+"/itens").add(item);
-    await DBX.doc("envios/"+UID).set({ultimo:item.em});
+    await cloudAdd(item);
     say("Enviado para revisão. Obrigado!");
     if(kind==="novo"){["nN","nHp","nDps","nAbN","nAb","nCd","nObs"].forEach(id=>$(id).value="");$("nPrint").value="";$("nPrev").hidden=true;PRINT.n=null}
     else{["cV","cObs"].forEach(id=>$(id).value="");$("cPrint").value="";$("cPrev").hidden=true;PRINT.c=null}
     loadMine();if(IS_OWNER)loadInbox();
-  }catch(e){say(e&&e.code==="permission_denied"?"Você não tem permissão para enviar. Peça acesso de Contribuidor a quem compartilhou a wiki.":"Não consegui enviar ("+((e&&e.code)||"erro")+"). Tente de novo.")}
+  }catch(e){say(e&&(e.code==="permission_denied"||e.code==="permission-denied")?"Você não tem permissão para enviar. Peça acesso de Contribuidor a quem compartilhou a wiki.":"Não consegui enviar ("+((e&&e.code)||"erro")+"). Tente de novo.")}
   finally{btn.disabled=false}
 }
 $("nSend").addEventListener("click",()=>send("novo"));$("cSend").addEventListener("click",()=>send("correcao"));
@@ -1511,29 +1618,61 @@ function subHTML(d,id,owner,uid){d=d||{};const img=safeImg(d.print);const st=["p
   const title=d.tipo==="novo"?"Boneco novo: "+esc(d.nome):"Correção: "+esc(d.nome)+" — "+esc(d.campo);
   const det=d.tipo==="novo"?esc(RAR[d.raridade]||d.raridade)+" · "+esc(d.elemento)+" · "+esc(d.classe)+" · Lv "+esc(d.nivel)+" · "+esc(d.estrelas)+"★"+(d.shiny?" · shiny":"")+" · vida "+esc(d.vida)+" · DPS "+esc(d.dps)+(d.habilidade?" · "+esc(d.habilidade)+" "+esc(d.danoHab||""):"")
     :"Valor certo: <b>"+esc(d.valor)+"</b> · print no Lv "+esc(d.nivel)+" · "+esc(d.estrelas)+"★"+(d.shiny?" · shiny":"");
-  return '<div class="sub">'+(img?'<img src="'+img+'" alt="Print enviado" data-zoom>':'<span></span>')+'<div class="meta"><div><span class="status '+st+'">'+st+'</span> <b>'+title+'</b></div><div class="small">'+det+'</div>'+(d.obs?'<div class="small muted">'+esc(d.obs)+'</div>':'')+'<div class="small muted">'+esc(d.em?new Date(d.em).toLocaleString("pt-BR"):"")+'</div>'+
+  return '<div class="sub">'+(img?'<img src="'+img+'" alt="Print enviado" data-zoom>':'<span></span>')+'<div class="meta"><div><span class="status '+st+'">'+st+'</span> <b>'+title+'</b></div><div class="small">'+det+'</div>'+(d.obs?'<div class="small muted">'+esc(d.obs)+'</div>':'')+'<div class="small muted">'+(owner&&d.autor?esc(d.autor)+' · ':'')+esc(d.em?new Date(d.em).toLocaleString("pt-BR"):"")+'</div>'+
     (owner?'<div class="btnrow"><button type="button" data-act="aprovado" data-u="'+esc(uid)+'" data-id="'+esc(id)+'">Aprovar</button><button type="button" data-act="recusado" data-u="'+esc(uid)+'" data-id="'+esc(id)+'">Recusar</button><button type="button" data-act="apagar" data-u="'+esc(uid)+'" data-id="'+esc(id)+'">Apagar</button></div>':'')+'</div></div>'}
-async function loadMine(){if(!DBX||!UID)return;try{const q=await DBX.collection("envios/"+UID+"/itens").orderBy("em","desc").limit(50).get();
-  $("myList").innerHTML=q.docs.length?q.docs.map(d=>subHTML(d.data(),d.id,false)).join(""):'<p class="small muted">Nenhum envio ainda.</p>'}catch(e){$("myList").innerHTML='<p class="small muted">Não consegui carregar seus envios.</p>'}}
-async function loadInbox(){if(!DBX)return;$("inMsg").textContent="Carregando…";
-  try{const users=await DBX.collection("envios").get();const all=[];
-    for(const u of users.docs){const q=await DBX.collection("envios/"+u.id+"/itens").get();q.docs.forEach(d=>all.push({u:u.id,id:d.id,d:d.data()||{}}))}
+async function cloudAdd(item){
+  if(CLOUD==="claude"){await DBX.collection("envios/"+UID+"/itens").add(item);await DBX.doc("envios/"+UID).set({ultimo:item.em});return}
+  const F=fbMods.fs;item.uid=FB.user.uid;item.autor=String(FB.user.displayName||"").slice(0,40);await F.addDoc(F.collection(fbMods.D,"correcoes"),item)}
+async function cloudMine(){
+  if(CLOUD==="claude"){const q=await DBX.collection("envios/"+UID+"/itens").orderBy("em","desc").limit(50).get();return q.docs.map(d=>({id:d.id,u:UID,d:d.data()||{}}))}
+  if(!FB.user)return null;const F=fbMods.fs;const q=await F.getDocs(F.query(F.collection(fbMods.D,"correcoes"),F.where("uid","==",FB.user.uid)));
+  return q.docs.map(d=>({id:d.id,u:FB.user.uid,d:d.data()||{}})).sort((a,b)=>String(b.d.em).localeCompare(String(a.d.em)))}
+async function cloudAll(){
+  if(CLOUD==="claude"){const users=await DBX.collection("envios").get();const all=[];for(const u of users.docs){const q=await DBX.collection("envios/"+u.id+"/itens").get();q.docs.forEach(d=>all.push({u:u.id,id:d.id,d:d.data()||{}}))}return all}
+  const F=fbMods.fs;const q=await F.getDocs(F.collection(fbMods.D,"correcoes"));return q.docs.map(d=>({u:String((d.data()||{}).uid||""),id:d.id,d:d.data()||{}}))}
+function cloudSet(u,id,act){
+  if(CLOUD==="claude"){const ref=DBX.doc("envios/"+u+"/itens/"+id);return act==="apagar"?ref.delete():ref.update({status:act})}
+  const F=fbMods.fs,ref=F.doc(fbMods.D,"correcoes",id);return act==="apagar"?F.deleteDoc(ref):F.updateDoc(ref,{status:act})}
+async function loadMine(){if(!CLOUD)return;try{const l=await cloudMine();
+  $("myList").innerHTML=l===null?'<p class="small muted">Entre com o Google para ver seus envios.</p>':l.length?l.map(x=>subHTML(x.d,x.id,false)).join(""):'<p class="small muted">Nenhum envio ainda.</p>'}catch(e){$("myList").innerHTML='<p class="small muted">Não consegui carregar seus envios.</p>'}}
+async function loadInbox(){if(!CLOUD)return;$("inMsg").textContent="Carregando…";
+  try{const all=await cloudAll();
     all.sort((a,b)=>(a.d.status==="pendente"?0:1)-(b.d.status==="pendente"?0:1)||String(b.d.em).localeCompare(String(a.d.em)));
     $("inList").innerHTML=all.length?all.map(x=>subHTML(x.d,x.id,true,x.u)).join(""):'<p class="small muted">Nenhum envio recebido ainda.</p>';
     $("inMsg").textContent=all.filter(x=>x.d.status==="pendente").length+" pendente(s)"}catch(e){$("inMsg").textContent="Não consegui carregar os envios."}}
 $("inRefresh").addEventListener("click",loadInbox);
-$("inList").addEventListener("click",async e=>{const b=e.target.closest("button[data-act]");if(!b||!DBX)return;const ref=DBX.doc("envios/"+b.dataset.u+"/itens/"+b.dataset.id);
-  b.disabled=true;try{if(b.dataset.act==="apagar")await ref.delete();else await ref.update({status:b.dataset.act});loadInbox()}catch(err){$("inMsg").textContent="Não consegui salvar."}});
+$("inList").addEventListener("click",async e=>{const b=e.target.closest("button[data-act]");if(!b||!CLOUD)return;
+  b.disabled=true;try{await cloudSet(b.dataset.u,b.dataset.id,b.dataset.act);loadInbox()}catch(err){$("inMsg").textContent="Não consegui salvar."}});
 document.addEventListener("click",e=>{const im=e.target.closest("img[data-zoom]");if(!im)return;const z=document.createElement("div");z.className="zoom";const big=document.createElement("img");big.alt="Print ampliado";big.src=im.src;z.appendChild(big);z.addEventListener("click",()=>z.remove());document.body.appendChild(z)});
+// ---------- Firebase (só no site público) ----------
+const FB={user:null};let fbMods=null;
+async function fbInit(){
+  if(fbMods)return true;if(!window.ACX_FB||!window.ACX_FB.projectId)return false;
+  try{const b="https://www.gstatic.com/firebasejs/10.12.2/";
+    const [app,auth,fst]=await Promise.all([import(b+"firebase-app.js"),import(b+"firebase-auth.js"),import(b+"firebase-firestore.js")]);
+    const a=app.initializeApp(window.ACX_FB);fbMods={auth,fs:fst,A:auth.getAuth(a),D:fst.getFirestore(a)};
+    auth.onAuthStateChanged(fbMods.A,u=>{FB.user=u||null;fbAuthChanged()});return true}catch(e){fbMods=null;return false}}
+async function fbLogin(){if(!fbMods)return;try{await fbMods.auth.signInWithPopup(fbMods.A,new fbMods.auth.GoogleAuthProvider())}catch(e){}}
+function acctHTML(){const u=FB.user;return u?'<span class="small">Conectado como <b>'+esc(String(u.displayName||"jogador").slice(0,40))+'</b></span><button type="button" data-fb="out">Sair</button><span class="small muted">Seu ID: <code>'+esc(u.uid)+'</code></span>'
+  :'<button type="button" class="primary" data-fb="in">Entrar com Google</button><span class="small muted">Precisa entrar para enviar correções, publicar tier list e curtir.</span>'}
+function fbAuthChanged(){
+  document.querySelectorAll(".acct").forEach(el=>{el.hidden=false;el.innerHTML=acctHTML()});
+  IS_OWNER=false;$("inbox").hidden=true;loadMine();
+  if(FB.user)cloudAll().then(()=>{IS_OWNER=true;$("inbox").hidden=false;loadInbox()},()=>{});
+  if(TLSRC==="com")loadCom();renderOffLike();}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-fb]");if(!b||!fbMods)return;if(b.dataset.fb==="in")fbLogin();else fbMods.auth.signOut(fbMods.A)});
 (async()=>{
   const off=()=>{$("colabOff").hidden=false;["nSend","cSend"].forEach(id=>$(id).disabled=true)};
-  if(!window.claude||typeof window.claude.use!=="function"){off();return}
-  try{const [db,user]=await Promise.all([window.claude.use("db"),window.claude.use("user")]);
-    if(!db||!user){off();return}
-    DBX=db;UID=await user.id();if(!UID){off();return}
-    IS_OWNER=(await user.isOwner())||false;
-    loadMine();if(IS_OWNER){$("inbox").hidden=false;loadInbox()}
-  }catch(e){off()}
+  if(window.claude&&typeof window.claude.use==="function"){
+    try{const [db,user]=await Promise.all([window.claude.use("db"),window.claude.use("user")]);
+      if(!db||!user){off();return}
+      DBX=db;UID=await user.id();if(!UID){off();return}CLOUD="claude";
+      IS_OWNER=(await user.isOwner())||false;
+      loadMine();if(IS_OWNER){$("inbox").hidden=false;loadInbox()}
+    }catch(e){off()}
+    return}
+  if(await fbInit()){CLOUD="fb";return}
+  off();
 })();
 
 // ---------- idioma e tema: controles ----------
@@ -1547,7 +1686,7 @@ $("selTheme").addEventListener("change",()=>setTheme($("selTheme").value,true));
 (()=>{let s=null;try{s=localStorage.getItem("acx-theme")}catch(e){}
   if(s)setTheme(s,false);else{const cur=document.documentElement.getAttribute("data-theme");$("selTheme").value=cur==="light"||cur==="dark"?cur:(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}})();
 // ---------- modo site (GitHub Pages) ----------
-if(!window.claude){["segForm","formNovo","formCor","myList","inbox"].forEach(id=>{const el=$(id);if(el){const p=el.closest(".panel")||el;p.hidden=true}});$("colabOff").innerHTML="Mande o print do card (de preferência do <b>Índice</b> do jogo, no Lv 1) direto na DM do Discord <b>notery_</b>, dizendo o nível, as estrelas, se é shiny e as traits do boneco.";$("colabOff").hidden=false;}
+if(!window.claude&&!window.ACX_FB){["segForm","formNovo","formCor","myList","inbox"].forEach(id=>{const el=$(id);if(el){const p=el.closest(".panel")||el;p.hidden=true}});$("colabOff").innerHTML="Mande o print do card (de preferência do <b>Índice</b> do jogo, no Lv 1) direto na DM do Discord <b>notery_</b>, dizendo o nível, as estrelas, se é shiny e as traits do boneco.";$("colabOff").hidden=false;}
 // ---------- início ----------
 buildPick("A","Traitor Ninja");buildCompare();
 renderCalc();show(location.hash.slice(1));
