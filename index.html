@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Anime Champions Wiki — calculadora, tier list e status | Anime Champions X</title>
-<meta name="description" content="Wiki do Anime Champions X (Roblox): calculadora de status, ranking de dano, todos os personagens com passivas e habilidades, traits com chances, tier list oficial por mapa (World e Raid), inimigos e elementos, Team Maker com time inimigo e combos. Atualizado com o update de 28/11/2026.">
+<meta name="description" content="Wiki do Anime Champions X (Roblox): calculadora de status, ranking de dano, todos os personagens com passivas e habilidades, traits com chances, tier list oficial por mapa (World e Raid), raids com níveis e recompensas, vida dos inimigos, evoluções, Team Maker com time inimigo e combos. Atualizado com o update de 28/11/2026.">
 <meta name="keywords" content="Anime Champions X, ACX, Roblox, wiki, tier list, traits, calculadora, status, personagens, combos">
 <meta name="author" content="Notery">
 <meta name="google-site-verification" content="v5KhJ69SzE4epPp-u-VwlJmtnL0cOdc0gibh9Wigyao">
@@ -13,8 +13,9 @@
 <meta property="og:title" content="Anime Champions Wiki by Notery">
 <meta property="og:description" content="Calculadora, ranking, tier list, traits e Team Maker do Anime Champions X.">
 <meta property="og:url" content="https://animechampionswiki.com.br/">
-<meta property="og:image" content="https://animechampionswiki.com.br/icons/fire-devil.webp">
-<link rel="icon" href="icons/fire-devil.webp"><script>window.ACX_FB={"apiKey":"AIzaSyB-dlFTqWxr6WYJg69eFZ_arr4e0cX60e0","authDomain":"acxwiki.firebaseapp.com","projectId":"acxwiki","storageBucket":"acxwiki.firebasestorage.app","messagingSenderId":"77319528901","appId":"1:77319528901:web:99140d66c677197fff2bac"};</script>
+<meta property="og:image" content="https://animechampionswiki.com.br/logo/logo-wiki.png">
+<link rel="icon" type="image/png" href="logo/logo-64.png">
+<link rel="apple-touch-icon" href="logo/logo-180.png"><script>window.ACX_FB={"apiKey":"AIzaSyB-dlFTqWxr6WYJg69eFZ_arr4e0cX60e0","authDomain":"acxwiki.firebaseapp.com","projectId":"acxwiki","storageBucket":"acxwiki.firebasestorage.app","messagingSenderId":"77319528901","appId":"1:77319528901:web:99140d66c677197fff2bac"};</script>
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
 </head>
 <body>
@@ -496,6 +497,75 @@ body{background-image:radial-gradient(color-mix(in srgb,var(--fg) 7%,transparent
 .achrow>div:first-child{flex:1 1 280px;min-width:0}
 .achrow b{font-family:var(--f-display);font-size:15.5px}
 #achSeg button{min-width:36px}
+/* raids */
+.raidcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px}
+.raidcard{background:var(--panel);border:2px solid var(--line);border-top:5px solid var(--mc);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--shadow)}
+.raidcard .art{width:100%;aspect-ratio:575/410;object-fit:cover;display:block;background:#101634}
+.raidcard .rb{padding:14px 16px;display:flex;flex-direction:column;gap:12px}
+.mods{list-style:none;margin:6px 0 4px;padding:0;display:flex;flex-direction:column;gap:6px}
+.mods li{display:flex;flex-direction:column;background:var(--panel-2);border-radius:12px;padding:8px 10px;border-left:4px solid var(--atk)}
+.mods li span{font-size:13.5px;color:var(--muted);font-weight:600}
+.rhead{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.rhead h3{margin-right:auto}
+.rhead .seg button{white-space:nowrap}
+.rsel{display:flex!important;flex-direction:row!important;align-items:center;gap:8px;font-weight:800;font-size:14px}.rsel select{width:auto}
+#raidTable img,.sitem img,.cost img{width:22px;height:22px;border-radius:6px;vertical-align:middle}
+#raidTable th img{margin-right:4px}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:16px;align-items:start}
+.shop{display:flex;flex-direction:column;gap:8px}
+.sitem{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--panel-2);border-radius:12px;padding:8px 10px}
+.sitem>img,.sitem>.noic{width:40px;height:40px;border-radius:10px}
+.sitem>div{display:flex;flex-direction:column;min-width:0}
+.sitem .price{font-family:var(--f-display);font-weight:700;display:flex;gap:5px;align-items:center;white-space:nowrap}
+.noic{display:inline-grid;place-items:center;background:var(--accent-soft);color:var(--accent);font-weight:900;border-radius:8px;width:22px;height:22px}
+.btn{display:inline-flex;align-items:center;gap:6px;border-radius:12px;padding:8px 14px;border:2px solid var(--line);background:var(--panel-2);color:var(--fg);font-weight:800;text-decoration:none;font-size:14px}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:transparent}
+a.cmini{text-decoration:none;color:var(--fg)}
+/* vida dos inimigos */
+.ecard .ehp{font-size:11.5px;font-weight:800;color:var(--hp)}
+.hprow{display:grid;grid-template-columns:repeat(auto-fill,minmax(70px,1fr));gap:6px;margin-top:8px}
+.hprow span{display:flex;flex-direction:column;background:var(--panel);border-radius:10px;padding:5px 8px;border:2px solid transparent}
+.hprow span.on{border-color:var(--hp)}
+.hprow small{font-size:11px;color:var(--muted);font-weight:700}.hprow b{font-family:var(--f-display);font-variant-numeric:tabular-nums}
+/* evoluções */
+.evos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.evo{background:var(--panel-2);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:8px}
+.evp{display:flex;align-items:center;gap:8px}
+.evp a{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--fg);font-weight:800;min-width:0;flex:1;border-radius:12px;padding:4px}
+.evp a.cur{background:var(--accent-soft)}
+.evp a span{display:flex;flex-direction:column;line-height:1.15;font-size:14px}.evp small{font-size:11.5px;color:var(--muted)}
+.evp .arr{font-family:var(--f-display);font-size:22px;color:var(--accent)}
+.evc{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.evc .lab,.btl .lab{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);min-width:78px}
+.cost{display:inline-flex;align-items:center;gap:5px;background:var(--panel);border-radius:999px;padding:3px 10px 3px 4px;font-size:13px;font-weight:700}
+/* ficha do personagem */
+.card[data-open]{cursor:pointer}.card[data-open]:hover{transform:translateY(-2px)}
+.card .more{margin-top:auto;align-self:flex-start;background:none;border:0;padding:4px 0;color:var(--accent);font-family:var(--f-display);font-weight:700}
+.cdlg{width:min(760px,calc(100vw - 20px));max-height:calc(100dvh - 30px);padding:0;border:2px solid var(--line);border-radius:22px;background:var(--panel);color:var(--fg);box-shadow:var(--pop,0 20px 50px rgba(0,0,0,.35));overflow:auto}
+.cdlg::backdrop{background:rgba(10,14,30,.55)}
+.cdh{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;padding:16px;background:linear-gradient(135deg,color-mix(in srgb,var(--rc) 28%,transparent),transparent 70%);border-bottom:2px solid var(--line);position:sticky;top:0;z-index:2;background-color:var(--panel)}
+.cdh .portrait{width:96px;height:96px}
+.cdh h3{font-size:24px}.cdh .alias{color:var(--muted);font-weight:700;font-size:13px}
+.cdh .chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.cdh .x{align-self:start;width:38px;height:38px;padding:0;font-size:22px;line-height:1;border-radius:12px}
+.cdb{padding:6px 16px 18px;display:flex;flex-direction:column}
+.cdb section{padding:12px 0;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:6px}
+.cdb h4{font-family:var(--f-display);font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:0}
+.cdb p{margin:0}.cdb .btnrow{margin-top:14px}
+.cst td,.cst th{padding:6px 10px}
+.btl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.btl li{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.btl .tfx{display:inline-flex;align-items:center;gap:6px;font-weight:800;cursor:help}
+.btl .tfx img{width:24px;height:24px}
+.cbl{display:flex;flex-direction:column;gap:6px}
+.cbi{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:center;background:var(--panel-2);border-radius:12px;padding:8px 10px}
+.cbi .fc{display:flex;gap:3px}.cbi .fc .mini{width:30px;height:30px;border-width:2px;border-radius:8px}
+.cbi button{padding:5px 10px;font-size:13px}
+@media (max-width:560px){.cbi{grid-template-columns:minmax(0,1fr) auto}.cbi .fc{grid-column:1/-1;order:3}.cdh .portrait{width:72px;height:72px}.cdh h3{font-size:20px}}
+/* logo */
+.brand .logo{width:48px;height:48px;flex:none;filter:drop-shadow(0 2px 0 rgba(16,22,52,.25))}
+.home{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit}
+.copied{position:sticky;top:0;z-index:50;background:#b42335;color:#fff;padding:10px 14px;text-align:center;font-weight:800}
+.copied a{color:#fff}
 /* combos */
 .combos{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}
 .combo{background:var(--panel);border:2px solid var(--line);border-top:6px solid var(--cc,var(--accent));border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:10px;box-shadow:var(--shadow)}
@@ -570,7 +640,7 @@ footer .formula{background:var(--panel);font-size:13.5px;color:var(--fg)}
 <header class="top">
   <div class="wrap">
     <div class="brand">
-      <a class="home" href="#inicio" aria-label="Início"><h1><span>Anime Champions</span> Wiki</h1></a><span class="by">by Notery</span>
+      <a class="home" href="#inicio" aria-label="Início"><img class="logo" src="logo/logo-96.webp" alt="" width="48" height="48"><h1><span>Anime Champions</span> Wiki</h1></a><span class="by">by Notery</span>
       <div class="prefs"><select id="selLang" aria-label="Idioma"><option value="pt">PT · Português</option><option value="en">EN · English</option></select><select id="selTheme" aria-label="Tema"><option value="light">☀ Claro</option><option value="dark">☾ Escuro</option><option value="gray">◐ Cinza</option></select></div>
     </div>
     <nav class="tabs" role="tablist" aria-label="Seções" id="tabs"></nav>
@@ -669,13 +739,15 @@ footer .formula{background:var(--panel);font-size:13.5px;color:var(--fg)}
     <div class="fgroups" id="fgroups"></div>
   </div>
   <p class="small muted" id="fcount"></p>
+  <div class="panel evopanel"><h3>Evoluções</h3><div class="evos" id="evos"></div><p class="small muted">Evoluir zera as estrelas. A 2ª trait fica guardada e volta a funcionar quando ele chega em 2★.</p></div>
   <div class="cards" id="cards"></div>
+  <dialog class="cdlg" id="cdlg" aria-labelledby="cdTitle"><div id="cdBody"></div></dialog>
   <details>
     <summary>Invocação, pity e evolução</summary>
     <ul class="plain">
-      <li>1 invocação: 100 Gems; 10 por 1.000 (900 com Hatch Lv 30). Garantido: Lendário em 60, Mítico em 400, Cósmico em 10.000.</li>
-      <li>Ascensão no Santuário (Champion City): pede cópias do boneco. Ki Warrior 1★→2★ pede 18 cópias; Killua e Solo Hunter pedem 2; Awakened Sorcerer 0★→1★ pede 4.</li>
-      <li>Evoluções: Young Assassin → Lightning Assassin; Ki Warrior (épico) → Awakened Ki Warrior; Untouchable Sorcerer → Awakened Sorcerer (100 Shattered Earring + 2,5M Gold).</li>
+      <li>Invocar ×15 custa 750 Gems. Garantido (pity): Lendário em 60, Mítico em 800, Cósmico em 20.000 invocações.</li>
+      <li>Ascensão (Ascender Campeão): pede cópias do boneco. Solo Hunter: 1 cópia para 1★ e 2 para 2★. Cada ★ dá +25% de vida, ataque e habilidade; 1★ liga o efeito de estrela da passiva e 2★ abre a 2ª vaga de trait.</li>
+      <li>Evoluções: veja o quadro "Evoluções" acima. Evoluir zera as estrelas; a 2ª trait fica guardada e volta em 2★.</li>
       <li>Elementos: com vantagem você dá o dobro de dano. Código RELEASE: 1.000 Gems + 2 Vouchers.</li>
     </ul>
   </details>
@@ -760,6 +832,28 @@ footer .formula{background:var(--panel);font-size:13.5px;color:var(--fg)}
   <p class="small muted" id="enNote"></p>
   <div class="egrid" id="enGrid"></div>
   <div class="panel" id="enDetail"></div>
+</section>
+
+<section class="view" id="v-raids" role="tabpanel" hidden>
+  <div class="vhead"><h2>Raids</h2><p class="lede">As duas raids do jogo, Marines e Curse City, se revezam. Veja os modificadores, a vida dos inimigos em cada nível, as recompensas e o que comprar com as medalhas.</p></div>
+  <div class="raidcards" id="raidCards"></div>
+  <div class="panel">
+    <div class="rhead"><h3>Níveis e recompensas</h3><div class="seg" id="raidSeg" role="group" aria-label="Raid"></div><label class="rsel">Vida de<select id="raidFoe"></select></label></div>
+    <div class="tbl-wrap"><table id="raidTable"></table></div>
+    <p class="small muted">Cada nível da raid sobe 5 níveis nos inimigos, e a vida deles dobra a cada 10 níveis (×1,41 por nível da raid). A conta usa a mesma fórmula que bateu com todos os prints de vida do mundo. Temos prints até o nível 11.</p>
+  </div>
+  <div class="rgrid">
+    <div class="panel"><h3>Como funciona</h3><ul class="plain">
+      <li>As raids se revezam: o relógio no card do jogo mostra quanto falta para ela sair.</li>
+      <li>Cada raid tem um baú grátis que volta de tempos em tempos (relógio "Baú grátis").</li>
+      <li>O menu mostra as suas Chaves de Raid. O Veil Vessel (Curse City) dá a chave em 0,5% dos abates.</li>
+      <li>Quanto maior o nível, mais Gems, Medalhas de Raid e Ouro.</li>
+      <li>Na raid vale mais quem bate em chefe: Tático (+50% contra chefes) e quem quebra a guarda (Awakened Sorcerer, Untouchable Sorcerer 1★).</li>
+      <li>Times prontos para cada raid estão na aba <a href="#combos">Combos</a>.</li>
+    </ul></div>
+    <div class="panel"><h3>Raid Merchant</h3><p class="small muted">Loja das Medalhas de Raid.</p><div class="shop" id="raidShop"></div>
+      <h3>Gold Merchant</h3><div class="shop" id="goldShop"></div></div>
+  </div>
 </section>
 
 <section class="view" id="v-elementos" role="tabpanel" hidden>
@@ -862,6 +956,7 @@ footer .formula{background:var(--panel);font-size:13.5px;color:var(--fg)}
     <p class="num">31 bonecos · 38 traits · 39 inimigos · atualizado com o update de 28/11/2026</p>
     <p>Os números podem mudar um pouco de conta para conta por causa da conquista que aumenta em 5% o poder dos seus personagens. Tentamos deixar o erro o menor possível.</p>
     <p>Página de fã, sem ligação com o desenvolvedor. Os números podem mudar a cada update.</p>
+    <p class="small">© 2026 Notery · animechampionswiki.com.br. Dados, textos e cálculos feitos por nós a partir de prints; copiar sem dar crédito não é permitido.</p>
   </div>
 </footer>
 
@@ -1398,6 +1493,65 @@ Object.assign(EN,{"Conquistas \"Bônus de Dano\"":"\"Damage Bonus\" achievements
 Object.assign(EN,{"Cura dos suportes":"Support healing","Cura por uso":"Heal per cast","Cura/s":"Heal/s","Quem recebe":"Who gets it","Cura do clone (1★)":"Clone heal (1★)","Outros":"Other",
 "Aliados próximos":"Nearby allies","Time":"Team","Aliado mais ferido":"Most injured ally",
 "Cura/s = cura por uso ÷ recarga, em cada aliado que recebe. Quem cura o time todo vale mais do que parece no número: a Water Goddess e a Priestess curam todos, o Wood Sage cura quem está perto e o Medical Ninja só o aliado mais ferido. A cura do clone do Wood Sage (1★) vem uma vez quando o clone cai.":"Heal/s = heal per cast ÷ cooldown, on each ally it reaches. Whole-team healers are worth more than the number shows: Water Goddess and Priestess heal everyone, Wood Sage heals whoever is nearby and Medical Ninja only the most injured ally. Wood Sage's clone heal (1★) happens once when the clone falls."});
+// ---------- traduções: raids, vida dos inimigos, evoluções, ficha ----------
+Object.assign(EN,{
+"Raids":"Raids","Níveis, modificadores, recompensas e loja.":"Levels, modifiers, rewards and shop.","Inimigos, vida, chefes e drops.":"Enemies, HP, bosses and drops.",
+"As duas raids do jogo, Marines e Curse City, se revezam. Veja os modificadores, a vida dos inimigos em cada nível, as recompensas e o que comprar com as medalhas.":"The game's two raids, Marines and Curse City, take turns. See the modifiers, enemy HP at each level, the rewards and what to buy with medals.",
+"Níveis e recompensas":"Levels and rewards","Vida de":"HP of","Inimigo":"Enemy","Medalhas":"Medals","Ouro":"Gold",
+"Cada nível da raid sobe 5 níveis nos inimigos, e a vida deles dobra a cada 10 níveis (×1,41 por nível da raid). A conta usa a mesma fórmula que bateu com todos os prints de vida do mundo. Temos prints até o nível 11.":"Each raid level adds 5 levels to the enemies, and their HP doubles every 10 levels (×1.41 per raid level). This uses the same formula that matched every world HP screenshot. We have screenshots up to level 11.",
+"Como funciona":"How it works",
+"As raids se revezam: o relógio no card do jogo mostra quanto falta para ela sair.":"Raids rotate: the timer on the in-game card shows how long until it leaves.",
+"Cada raid tem um baú grátis que volta de tempos em tempos (relógio \"Baú grátis\").":"Each raid has a free chest that comes back every so often (the \"Free chest\" timer).",
+"O menu mostra as suas Chaves de Raid. O Veil Vessel (Curse City) dá a chave em 0,5% dos abates.":"The menu shows your Raid Keys. Veil Vessel (Curse City) drops a key on 0.5% of kills.",
+"Quanto maior o nível, mais Gems, Medalhas de Raid e Ouro.":"The higher the level, the more Gems, Raid Medals and Gold.",
+"Na raid vale mais quem bate em chefe: Tático (+50% contra chefes) e quem quebra a guarda (Awakened Sorcerer, Untouchable Sorcerer 1★).":"In raids, boss damage matters most: Tactical (+50% vs bosses) and guard breakers (Awakened Sorcerer, Untouchable Sorcerer 1★).",
+"Times prontos para cada raid estão na aba":"Ready-made teams for each raid are in the","Raid Merchant":"Raid Merchant","Gold Merchant":"Gold Merchant","Loja das Medalhas de Raid.":"Raid Medal shop.",
+"Modificadores":"Modifiers","Pedir Reforços":"Call Reinforcements","Em Chamas":"On Fire","Cântico Maldito":"Cursed Chant","Tropas Frescas":"Fresh Troops",
+"Pelo nome: os inimigos chamam reforços, então vêm mais inimigos.":"By the name: enemies call reinforcements, so more enemies come.",
+"Pelo nome: o mapa pega fogo e queima o seu time aos poucos.":"By the name: the map catches fire and slowly burns your team.",
+"Pelo nome: uma maldição que enfraquece o seu time.":"By the name: a curse that weakens your team.",
+"Pelo nome: os inimigos entram descansados, com mais força ou reforço.":"By the name: enemies come in fresh, stronger or reinforced.",
+"O texto do modificador ainda não foi confirmado. Se tiver o print, mande na aba Colabore.":"The modifier text isn't confirmed yet. If you have a screenshot, send it in the Contribute tab.",
+"Melhores na raid (1★, com traits)":"Best in this raid (1★, with traits)","Dão o dobro:":"Deal double:","Levam o dobro:":"Take double:",
+"Summon Size II":"Summon Size II","Upgrade: invoca até 20 campeões de uma vez.":"Upgrade: summon up to 20 champions at once.",
+"Ficha de Traço":"Trait Token","Usada para re-rolar as traits.":"Used to reroll traits.",
+"Potencializador de Sorte ×1,5":"Luck Booster ×1.5","Potencializador de Sorte ×3":"Luck Booster ×3","Potencializador de Sorte ×10":"Luck Booster ×10","×1,5 de sorte em 10 puxadas de invocação.":"×1.5 luck for 10 summons.",
+"Shiny Token":"Shiny Token","Passa o shiny para outro campeão.":"Moves a shiny onto another champion.","Fruta Cósmica":"Cosmic Fruit","+1 nível no campeão.":"+1 level for the champion.",
+"Fruta Amaldiçoada":"Cursed Fruit","+12.500 XP (campeões até o Nv 40).":"+12,500 XP (champions up to Lv 40).","Habilidades Automáticas":"Auto Abilities","Os campeões usam as habilidades sozinhos.":"Champions use their abilities on their own.","Vaga no Time II":"Team Slot II","O time pode ter um quinto campeão.":"Your team can have a fifth champion.",
+"Fruta Alienígena":"Alien Fruit","Vale":"Voucher","Medalha de Raid":"Raid Medal","Chaves da Prisão":"Prison Keys","Moeda Fulminante":"Lightning Coin","Brinco Quebrado":"Broken Earring","Fragmento de Ki":"Ki Fragment",
+"Vida":"HP","No print:":"In the screenshot:","Ainda sem print da vida desse inimigo. Mande na aba Colabore.":"No HP screenshot for this enemy yet. Send one in the Contribute tab.",
+"Evoluções":"Evolutions","Evolução":"Evolution","Precisa":"Needs","Desbloqueia":"Unlocks","Domínio Infinito":"Infinite Domain","Blitz":"Blitz","Feixe de Ki":"Ki Beam",
+"Brinco Quebrado: baú do Spirit User (Curse City), 1–2 por baú.":"Broken Earring: Spirit User's chest (Curse City), 1–2 per chest.",
+"Moeda Fulminante: ainda não sabemos de onde vem. Se souber, mande print.":"Lightning Coin: we don't know where it comes from yet. If you do, send a screenshot.",
+"Fragmento de Ki: 0,1% por abate dos aliens do Blue Planet (o chefe não dá).":"Ki Fragment: 0.1% per kill on the Blue Planet aliens (not the boss).",
+"Evoluir zera as estrelas. A 2ª trait fica guardada e volta a funcionar quando ele chega em 2★.":"Evolving resets the stars. The 2nd trait is kept and works again once it reaches 2★.",
+"Evoluções: veja o quadro \"Evoluções\" acima. Evoluir zera as estrelas; a 2ª trait fica guardada e volta em 2★.":"Evolutions: see the \"Evolutions\" box above. Evolving resets the stars; the 2nd trait is kept and comes back at 2★.",
+"Invocar ×15 custa 750 Gems. Garantido (pity): Lendário em 60, Mítico em 800, Cósmico em 20.000 invocações.":"Summon ×15 costs 750 Gems. Pity: Legendary at 60, Mythic at 800, Cosmic at 20,000 summons.",
+"Ascensão (Ascender Campeão): pede cópias do boneco. Solo Hunter: 1 cópia para 1★ e 2 para 2★. Cada ★ dá +25% de vida, ataque e habilidade; 1★ liga o efeito de estrela da passiva e 2★ abre a 2ª vaga de trait.":"Ascension (Ascend Champion): needs copies of the champion. Solo Hunter: 1 copy for 1★ and 2 for 2★. Each ★ gives +25% HP, attack and ability; 1★ turns on the passive's star effect and 2★ opens the 2nd trait slot.",
+"Ver ficha completa ›":"Full profile ›","Fechar":"Close","Status":"Stats","Habilidade":"Ability","Passiva":"Passive","Melhores traits":"Best traits","Melhores times":"Best teams","Combina com":"Works well with","Onde pegar":"Where to get","Dica":"Tip",
+"Mundo · 1★":"World · 1★","Mundo · 2★":"World · 2★","Raid · 2★":"Raid · 2★","Montar":"Build",
+"Calculado pelo mesmo modelo da tier list. Passe o mouse (ou segure o dedo) na trait para ver o efeito.":"Calculated with the same model as the tier list. Hover (or long-press) a trait to see its effect.",
+"Ainda não tem combo com esse boneco.":"No combo with this champion yet.","Número = em quantos combos eles aparecem juntos.":"Number = how many combos they share.",
+"Abrir na calculadora":"Open in calculator","Ver na tier list":"See in tier list","Sem traits.":"No traits.",
+"Esta é uma cópia não oficial. A wiki original, sempre atualizada, é":"This is an unofficial copy. The original, always up-to-date wiki is",
+"© 2026 Notery · animechampionswiki.com.br. Dados, textos e cálculos feitos por nós a partir de prints; copiar sem dar crédito não é permitido.":"© 2026 Notery · animechampionswiki.com.br. Data, texts and calculations made by us from screenshots; copying without credit is not allowed.",
+"Conquistas de dano":"Damage achievements",
+"Lightspeed é a melhor para quase todo dano: dobra o poder e a velocidade do básico (4× o DPS do básico). Com 2★ dá para repetir: Lightspeed + Lightspeed é o maior dano para quem vive de básico. Honoured One só 1 por time; Tático na raid.":"Lightspeed is the best for almost every damage dealer: it doubles basic attack power and speed (4× basic DPS). At 2★ it can be repeated: Lightspeed + Lightspeed is the top damage for basic-attack champions. Honoured One is 1 per team; Tactical in raids.",
+"Nova no update de 28/11. Dá para repetir: duas no mesmo boneco somam (+140%).":"New in the 28/11 update. Can be repeated: two on the same champion stack (+140%).",
+"Ideal para quem vive de ataque básico. Dá para repetir: com 2★, duas Lightspeed no mesmo boneco somam (+200%).":"Ideal for basic-attack champions. Can be repeated: at 2★, two Lightspeeds on the same champion stack (+200%).",
+"Champion e Lightspeed podem repetir no mesmo boneco (2★); só a Honoured One é limitada a 1 por time.":"Champion and Lightspeed can be repeated on the same champion (2★); only Honoured One is limited to 1 per team."
+});
+const ELPT={"Fogo":"Fire","Água":"Water","Natureza":"Nature","Faísca":"Spark","Luz":"Light","Trevas":"Dark","Normal":"Normal"};
+PAT.unshift(
+ [/^Nível (\d+)$/,m=>"Level "+m[1]],
+ [/^Vida de (.+)$/,m=>"HP of "+m[1]],
+ [/^Time: (.+)$/,m=>"Team: "+((EN[m[1]])||m[1])],
+ [/^no Nv (\d+)\. A vida dobra a cada 10 níveis\.$/,m=>"at Lv "+m[1]+". HP doubles every 10 levels."],
+ [/^(.+) · (\d+) por semana$/,m=>{const a=EN[m[1]];return a?a+" · "+m[2]+" per week":null}],
+ [/^Sem traits, com (\d+) conquistas? de dano\. Recarga (.+)\.$/,m=>"No traits, with "+m[1]+" damage achievement"+(m[1]==="1"?"":"s")+". Cooldown "+m[2]+"."],
+ [/^Sem traits\. Recarga (.+)\.$/,m=>"No traits. Cooldown "+m[1]+"."],
+ [/^([A-Za-zÀ-ú]+(?:, [A-Za-zÀ-ú]+)*)\.$/,m=>{const p=m[1].split(", ");return p.every(x=>ELPT[x])?p.map(x=>ELPT[x]).join(", ")+".":null}]
+);
 function trText(s){const k=s.trim();if(!k)return null;if(EN[k]!==undefined)return EN[k];for(const [re,f] of PAT){const m=k.match(re);if(m){const r=f(m);if(r)return r}}return null}
 const I18N_ATTRS=["placeholder","title","aria-label","alt"];
 const TXT=new WeakMap();
@@ -1480,6 +1634,29 @@ const DROPS={
  "Spirit User":["chest",[["gems","100–200"],["earring","1–2"],["curse","6–10"],["gold","14.850–25.650"]]],
  "Curse King":["clear",[["curse","6–13"],["gold","14.850–25.650"]]]
 };
+Object.assign(ITEMS,{cosmic:["Fruta Cósmica","items/cosmic-fruit.png"],alien:["Fruta Alienígena","items/alien-fruit.png"],shiny:["Shiny Token","items/shiny-token.png"],voucher:["Vale","items/voucher.png"],medal:["Medalha de Raid","items/raid-medal.png"],prison:["Chaves da Prisão","items/prison-keys.png"],luck15:["Potencializador de Sorte ×1,5","items/luck-15.png"],luck3:["Potencializador de Sorte ×3","items/luck-3.png"],luck10:["Potencializador de Sorte ×10","items/luck-10.png"],thunder:["Moeda Fulminante","items/thunder-coin.png"],trtoken:["Ficha de Traço","items/trait-token.png"]});
+// vida dos inimigos: [nível no print, vida no print] (prints do mundo, update 0.5)
+// vida = base Lv 1 × 2^((nível − 1) ÷ 10): a mesma escala dos campeões, conferida entre prints do mesmo inimigo
+const EHP={"Alien Recruit":[1,70],"Alien Gunner":[1,113],"Alien Warrior":[1,140],"Alien Brute":[5,352],"Galactic Emperor":[10,1254],
+ "Marine Grunt":[11,503],"Marine Medic":[16,357],"Marine Rifleman":[16,369],"Marine Cannoneer":[14,443],"Marine Officer":[16,492],"Marine Lieutenant":[18,1729],"Marine Captain":[20,5468],
+ "Fire Kunoichi":[24,622],"Fire Shinobi":[26,909],"Lightning Kunoichi":[21,505],"Lightning Shinobi":[21,643],"Sand Kunoichi":[21,505],"Sand Shinobi":[24,791],"Water Kunoichi":[21,505],"Water Shinobi":[21,643],
+ "Fire Jonin":[26,1910],"Lightning Jonin":[29,2352],"Sand Jonin":[26,2074],"Water Jonin":[26,2037],"Snake Ninja":[30,15263],
+ "Bound Spirit":[31,1035],"Cursed Spirit":[34,1568],"Vessel":[34,1232],"Weeping Bud":[39,1743],"Malformed Curse":[36,8052],"Veil Vessel":[39,100113],"Spirit User":[39,48513]};
+const ehpAt=(n,L)=>{const h=EHP[n];return h?h[1]*Math.pow(2,(L-h[0])/10):NaN};
+// evoluções (prints da tela Evoluir Campeão)
+const EVOLVES=[
+ {from:"Untouchable Sorcerer",to:"Awakened Sorcerer",cost:[["earring","100"],["gold","2,5M"]],ab:"Domínio Infinito",where:"Brinco Quebrado: baú do Spirit User (Curse City), 1–2 por baú."},
+ {from:"Young Assassin",to:"Lightning Assassin",cost:[["thunder","1"],["gold","25K"]],ab:"Blitz",where:"Moeda Fulminante: ainda não sabemos de onde vem. Se souber, mande print."},
+ {from:"Ki Warrior",to:"Awakened Ki Warrior",cost:[["ki","1"]],ab:"Feixe de Ki",where:"Fragmento de Ki: 0,1% por abate dos aliens do Blue Planet (o chefe não dá)."}];
+// raids (menu Raids do jogo); os modificadores ainda não têm texto confirmado
+const RAIDS=[
+ {id:"pirate",n:"Marines",map:"Pirate Town",img:"raids/marines.webp",boss:"Marine Captain",mods:[["Pedir Reforços","Pelo nome: os inimigos chamam reforços, então vêm mais inimigos."],["Em Chamas","Pelo nome: o mapa pega fogo e queima o seu time aos poucos."]]},
+ {id:"curse",n:"Curse City",map:"Curse City",img:"raids/curse-city.webp",boss:"Spirit User",mods:[["Cântico Maldito","Pelo nome: uma maldição que enfraquece o seu time."],["Tropas Frescas","Pelo nome: os inimigos entram descansados, com mais força ou reforço."]]}];
+// [nível, nível do inimigo, gems, medalhas, ouro]
+const RAID_LV=[[1,20,320,50,"29.000"],[2,25,360,66,"70.000"],[3,30,400,84,"150K"],[4,35,440,108,"300K"],[5,40,480,142,"600K"],[6,45,500,176,"1,2M"],[7,50,520,210,"2,4M"],[8,55,540,244,"4,2M"],[9,60,560,278,"7,2M"],[10,65,580,312,"13M"],[11,70,600,346,"22M"]];
+// lojas: [ícone, nome, o que faz, preço, limite]
+const RAID_SHOP=[["","Summon Size II","Upgrade: invoca até 20 campeões de uma vez.","5.000",""],["trtoken","Ficha de Traço","Usada para re-rolar as traits.","10",""],["luck15","Potencializador de Sorte ×1,5","×1,5 de sorte em 10 puxadas de invocação.","100",""],["shiny","Shiny Token","Passa o shiny para outro campeão.","1.000","3 por semana"],["cosmic","Fruta Cósmica","+1 nível no campeão.","?","5 por semana"]];
+const GOLD_SHOP=[["curse","Fruta Amaldiçoada","+12.500 XP (campeões até o Nv 40).","2.500"],["","Habilidades Automáticas","Os campeões usam as habilidades sozinhos.","?"],["","Vaga no Time II","O time pode ter um quinto campeão.","?"]];
 
 const TR={
  none:{n:"Sem trait"},
@@ -1510,8 +1687,8 @@ const TR={
 // traits em cartões: [chave, nome, chance, efeitos [texto,tipo], observação, bom para]
 const TRAITS=[
  {t:"Cósmico",r:"cosmic",tot:"0,1% no total",list:[
-  ["champion","Champion","0,04%",[["+70% Vida","hp"],["+70% Poder","pow"]],"Nova no update de 28/11.",["Dano","Tanque"]],
-  ["lightspeed","Lightspeed","0,05%",[["+100% Poder do básico","pow"],["+100% Vel. de ataque","spd"],["+100% Vel. de movimento","spd"],["Teleporta até o alvo","sp"]],"Ideal para quem vive de ataque básico (Solo Hunter, Lightning Assassin).",["Dano"]],
+  ["champion","Champion","0,04%",[["+70% Vida","hp"],["+70% Poder","pow"]],"Nova no update de 28/11. Dá para repetir: duas no mesmo boneco somam (+140%).",["Dano","Tanque"]],
+  ["lightspeed","Lightspeed","0,04%",[["+100% Poder do básico","pow"],["+100% Vel. de ataque","spd"],["+100% Vel. de movimento","spd"],["Teleporta até o alvo","sp"]],"Ideal para quem vive de ataque básico. Dá para repetir: com 2★, duas Lightspeed no mesmo boneco somam (+200%).",["Dano"]],
   ["honoured","Honoured One","0,02%",[["+120% Vida","hp"],["+120% Poder","pow"]],"Só 1 por time. Era +100% antes do update e ficou mais rara.",["Dano"]]]},
  {t:"Mítico",r:"myth",tot:"1% no total",list:[
   ["giant","Giant","0,18%",[["+50% Vida","hp"],["+30% Poder","pow"],["+50% Tamanho","sp"],["−35% Duração de debuff","def"],["Imune a Stun","def"],["Não pode ser arremessado","def"]],"Antes do update dava +80% de vida.",["Tanque"]],
@@ -1545,7 +1722,7 @@ const TRAITS=[
   ["sorc1","Feiticeiro I","9,99%",[["+10% Poder de habilidade","ab"],["+10% Vel. de habilidade","spd"]],"",["Dano"]],["acc1","Preciso I","9,99%",[["+7% Crítico","crit"]],"",["Dano"]],
   ["agile1","Ágil I","9,99%",[["+5% Esquiva","dodge"],["+15% Vel. de movimento","spd"],["Energizado ao esquivar","sp"]],"",["Tanque"]],["genius1","Gênio I","9,99%",[["+50% XP por abate","farm"]],"",["Farm"]],["rich1","Rico I","9,99%",[["+5% Gold por abate","farm"]],"",["Farm"]]]}
 ];
-const TGUIDE=[["Dano","--atk",["lightspeed","honoured","boxer","champion","tactical"],"Lightspeed é a melhor para quase todo dano: dobra o poder e a velocidade do básico (4× o DPS do básico). Honoured One no maior dano; com 2★ junte Boxer ou Champion; Tático na raid."],
+const TGUIDE=[["Dano","--atk",["lightspeed","honoured","boxer","champion","tactical"],"Lightspeed é a melhor para quase todo dano: dobra o poder e a velocidade do básico (4× o DPS do básico). Com 2★ dá para repetir: Lightspeed + Lightspeed é o maior dano para quem vive de básico. Honoured One só 1 por time; Tático na raid."],
  ["Tanque","--c-water",["champion","giant","tough3","taunt"],"Champion e Giant (vida + poder); Giant ainda deixa imune a Stun. Resistente III é a opção lendária."],
  ["Suporte","--hp",["champion","commander","supporter"],"Champion aumenta a cura e a vida; com 2★ junte Commander (+30% no time, só 1 conta)."],
  ["Farm","--farm",["lucky","genius3","rich3"],"Não mudam status: servem para invocar, upar e juntar Gold."]];
@@ -1561,7 +1738,7 @@ const TL_OFF={
 };
 const RAID_MAPS=["pirate","curse"];
 const TL_TIPS={
- geral:["Honoured One (+120%) no seu maior dano; só 1 por time.","Champion (+70%) no segundo maior dano.","Commander (+30% no time) num suporte, como Water Goddess.","Giant ou Resistente III no tanque.","Lightspeed é a melhor trait para quase todo boneco de dano: o básico dá 4× mais dano por segundo."],
+ geral:["Honoured One (+120%) no seu maior dano; só 1 por time.","Champion (+70%) no segundo maior dano.","Commander (+30% no time) num suporte, como Water Goddess.","Giant ou Resistente III no tanque.","Lightspeed é a melhor trait para quase todo boneco de dano: o básico dá 4× mais dano por segundo.","Champion e Lightspeed podem repetir no mesmo boneco (2★); só a Honoured One é limitada a 1 por time."],
  blue:["Todos os inimigos são Normal: nenhum elemento ajuda nem atrapalha. Vale o dano puro.","Honoured One no Solo Hunter (maior dano/s) e Lightspeed no resto do time de dano.","Champion no tanque e no suporte: vida e poder juntos."],
  pirate:["Leve bonecos de Faísca: Traitor Ninja, Lightning Assassin e Sniper dão o dobro nos Marines.","Fogo leva o dobro: se usar o Fire Devil, conte com a esquiva dele e com o escudo do Water Hashira.","Lightspeed no Lightning Assassin: o básico acerta 2 alvos e fica 4× mais forte."],
  "pirate-raid":["Raid é contra chefe: Tático (+50% em chefes) vira a melhor trait lendária.","Sand Ninja 1★ com Concussivo atordoa o chefe e o Traitor Ninja 1★ ganha +50% de crítico.","Executor no Traitor Ninja: +30% contra atordoado.","Awakened Sorcerer esvazia a guarda do chefe num golpe; Untouchable Sorcerer 1★ quebra guarda 2× mais rápido."],
@@ -1686,6 +1863,7 @@ const TABS=[["inicio","Início","--accent-2",'<path d="M12 3l9 8h-3v9h-5v-6h-2v6
  ["time","Team Maker","--c-nature",'<path d="M8 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm8 0a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM8 13c-3.3 0-7 1.7-7 4v3h14v-3c0-2.3-3.7-4-7-4zm8 0c-.6 0-1.3.1-2 .2 1.2.9 2 2.1 2 3.8v3h7v-3c0-2.2-3.6-4-7-4z"/>'],
  ["combos","Combos","--c-spark",'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>'],
  ["inimigos","Inimigos","--atk",'<path d="M12 2C6.5 2 3 6 3 10.5c0 2.5 1.2 4.6 3 6V20h3v-2h2v2h2v-2h2v2h3v-3.5c1.8-1.4 3-3.5 3-6C21 6 17.5 2 12 2zm-3.5 11a2 2 0 1 1 0-4 2 2 0 0 1 0 4zm7 0a2 2 0 1 1 0-4 2 2 0 0 1 0 4z"/>'],
+ ["raids","Raids","--atk",'<path d="M3 21V9h4v3h3V9h4v3h3V9h4v12zM12 2v5l5-2z"/>'],
  ["elementos","Elementos","--c-fire",'<path d="M12 2c1 4 6 6 6 11a6 6 0 0 1-12 0c0-3 2-4.5 3-6 0 2 1 3 2 3 0-3-1-5 1-8z"/>'],
  ["update","Update Log","--t-a",'<path d="M13 3a9 9 0 1 0 8.9 10.3l-2-.3A7 7 0 1 1 13 5c1.9 0 3.6.8 4.9 2L15 10h7V3l-2.7 2.7A9 9 0 0 0 13 3zm-1 5v5.4l4.6 2.7 1-1.7-3.6-2.1V8z"/>'],
  ["colabore","Colabore","--c-water",'<path d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H8l-5 4V6a2 2 0 0 1 1-2z"/>']];
@@ -1743,20 +1921,22 @@ elementos:`<circle cx="32" cy="14" r="9" fill="#ff7a29" ${GO}/><circle cx="50" c
 update:`<path d="M16 12h30a6 6 0 0 1 6 6v34H22a6 6 0 0 1-6-6z" fill="#ffe8a3" ${GO}/><path d="M10 12a6 6 0 0 1 12 0v6H10z" fill="#d9a441" ${GO}/><path d="M22 52a6 6 0 0 1-12 0v-4h12" fill="#d9a441" ${GO}/><path d="M27 22h18M27 29h18M27 36h12" stroke="#a87b2a" stroke-width="3" stroke-linecap="round"/><circle cx="44" cy="46" r="7" fill="#e03131" ${GO}/><path d="m44 42 1.2 2.6 2.8.3-2.1 1.9.6 2.8-2.5-1.4-2.5 1.4.6-2.8-2.1-1.9 2.8-.3z" fill="#ffd43b"/>`,
 colabore:`<path d="M8 14a6 6 0 0 1 6-6h36a6 6 0 0 1 6 6v24a6 6 0 0 1-6 6H28l-12 11v-11h-2a6 6 0 0 1-6-6z" fill="#ff6fb1" ${GO}/><path d="M32 37c-8-5-12-9-12-14a6 6 0 0 1 12-2 6 6 0 0 1 12 2c0 5-4 9-12 14z" fill="#fff" ${GO} stroke-width="2.5"/>`
 };
+GICON.raids=`<path d="M32 5v16" stroke="#101634" stroke-width="3"/><path d="M33 5h15l-4 4.5 4 4.5H33z" fill="#ff4d6d" ${GO} stroke-width="2.5"/><path d="M8 30h48v26H8z" fill="#ff9f43" ${GO}/><path d="M8 30v-9h9v5h6v-5h9v5h6v-5h9v5h3v-5h6v9" fill="#ffb86b" ${GO}/><path d="M26 56V45a6 6 0 0 1 12 0v11z" fill="#8a4b1f" ${GO}/><rect x="13" y="36" width="7" height="8" rx="2" fill="#ffe08a" ${GO} stroke-width="2.5"/><rect x="44" y="36" width="7" height="8" rx="2" fill="#ffe08a" ${GO} stroke-width="2.5"/>`;
 // cor de fundo dos botões (como o menu do jogo) e tecla de atalho
-const GTILE={inicio:["#ff8a5b","#d9481e","H"],calculadora:["#8f6bff","#5a33d6","C"],ranking:["#ffb02e","#d77a00","R"],personagens:["#3aa8ff","#1764d6","P"],traits:["#ff6bb5","#d02f80","T"],tierlist:["#ff5f6d","#cc2a3d","L"],time:["#3ccf7a","#159a4f","M"],combos:["#27c4e0","#0b8aa8","B"],inimigos:["#9b5cff","#6326c9","I"],elementos:["#ff8f3a","#cf5a0d","E"],update:["#f5c437","#c58f00","U"],colabore:["#f25ca8","#b8236f","O"]};
+const GTILE={inicio:["#ff8a5b","#d9481e","H"],calculadora:["#8f6bff","#5a33d6","C"],ranking:["#ffb02e","#d77a00","R"],personagens:["#3aa8ff","#1764d6","P"],traits:["#ff6bb5","#d02f80","T"],tierlist:["#ff5f6d","#cc2a3d","L"],time:["#3ccf7a","#159a4f","M"],combos:["#27c4e0","#0b8aa8","B"],inimigos:["#9b5cff","#6326c9","I"],raids:["#ff7a45","#d2401b","D"],elementos:["#ff8f3a","#cf5a0d","E"],update:["#f5c437","#c58f00","U"],colabore:["#f25ca8","#b8236f","O"]};
 const gIcon=(v,cls)=>'<svg class="'+(cls||"gi")+'" viewBox="0 0 64 64" aria-hidden="true">'+(GICON[v]||"")+'</svg>';
 
 $("tabs").innerHTML=TABS.map(([v,l,c,ic])=>'<button role="tab" data-v="'+v+'" style="--tc:var('+c+')">'+(GICON[v]?'<svg class="tgi" viewBox="0 0 64 64" aria-hidden="true">'+GICON[v]+'</svg>':'<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor">'+ic+'</g></svg>')+'<span>'+l+'</span></button>').join("");
-function show(v){if(!VIEWS.includes(v))v="inicio";VIEWS.forEach(x=>{$("v-"+x).hidden=x!==v});document.querySelectorAll(".tabs button").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.v===v)));
+function show(v){const sub=(v||"").split("/")[1];v=(v||"").split("/")[0];if(!VIEWS.includes(v))v="inicio";if(v!=="personagens"&&typeof closeChamp==="function")closeChamp();VIEWS.forEach(x=>{$("v-"+x).hidden=x!==v});document.querySelectorAll(".tabs button").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.v===v)));
   const tc=TABS.find(t=>t[0]===v)[2];$("v-"+v).style.setProperty("--tc","var("+tc+")");
-  ({ranking:renderRank,personagens:renderCards,tierlist:renderTL,time:renderTeam,combos:renderCombos,inimigos:renderEnemies,update:renderUpdate}[v]||(()=>{}))();}
+  if(v==="personagens"&&sub)setTimeout(()=>openChamp(bySlug(sub)),0);
+  ({raids:renderRaids,ranking:renderRank,personagens:renderCards,tierlist:renderTL,time:renderTeam,combos:renderCombos,inimigos:renderEnemies,update:renderUpdate}[v]||(()=>{}))();}
 document.querySelectorAll(".tabs button").forEach(b=>b.addEventListener("click",()=>{if(location.hash!=="#"+b.dataset.v)location.hash=b.dataset.v;else show(b.dataset.v);window.scrollTo(0,0)}));
 window.addEventListener("hashchange",()=>show(location.hash.slice(1)));
 
 // ---------- lobby ----------
-const LOBBY={calculadora:"Status reais por nível, estrela, shiny e traits.",ranking:"Quem dá mais dano e tem mais vida.",personagens:"Os 31 bonecos, habilidades e passivas.",traits:"Todas as traits e para quem servem.",tierlist:"Tier oficial e da comunidade.",time:"Monte o time contra os inimigos.",combos:"Duplas, trios, quartetos e times.",inimigos:"Inimigos, chefes e drops.",elementos:"Quem dá o dobro em quem.",update:"Quem subiu e quem desceu.",colabore:"Mande prints e correções."};
-const NAVI={"calculadora":"<rect x=\"5\" y=\"2.5\" width=\"14\" height=\"19\" rx=\"3\"/><rect x=\"8\" y=\"5.5\" width=\"8\" height=\"4\" rx=\"1\"/><path d=\"M8.5 13h.01M12 13h.01M15.5 13h.01M8.5 16.5h.01M12 16.5h.01M15.5 16.5h.01\"/>","ranking":"<path d=\"M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z\"/><path d=\"M7 6H4.5a2.5 2.5 0 0 0 3 4M17 6h2.5a2.5 2.5 0 0 1-3 4\"/>","personagens":"<circle cx=\"12\" cy=\"8\" r=\"4\"/><path d=\"M4 21a8 8 0 0 1 16 0\"/>","traits":"<path d=\"m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z\"/>","tierlist":"<rect x=\"3\" y=\"4\" width=\"5\" height=\"4\" rx=\"1\"/><rect x=\"3\" y=\"10\" width=\"5\" height=\"4\" rx=\"1\"/><rect x=\"3\" y=\"16\" width=\"5\" height=\"4\" rx=\"1\"/><path d=\"M11 6h10M11 12h7M11 18h4\"/>","time":"<circle cx=\"9\" cy=\"8\" r=\"3.5\"/><path d=\"M2.5 20a6.5 6.5 0 0 1 13 0\"/><circle cx=\"17\" cy=\"9\" r=\"2.5\"/><path d=\"M17 14a4.5 4.5 0 0 1 4.5 6\"/>","combos":"<path d=\"M13 2 4 14h7l-1 8 9-12h-7z\"/>","inimigos":"<path d=\"M12 3a8 8 0 0 0-8 8c0 3 1.5 5 3.5 6v3.5h9V17c2-1 3.5-3 3.5-6a8 8 0 0 0-8-8z\"/><circle cx=\"9\" cy=\"11.5\" r=\"1.6\"/><circle cx=\"15\" cy=\"11.5\" r=\"1.6\"/><path d=\"M10.5 20.5V18M13.5 20.5V18\"/>","elementos":"<path d=\"M12 2.5c3.5 4 6.5 6.8 6.5 11a6.5 6.5 0 0 1-13 0c0-2.8 1.5-4.8 3-6.5.6 1.8 1.6 2.8 2.8 3.2-.3-2.6.1-5 .7-7.7z\"/>","update":"<path d=\"M3.5 12a8.5 8.5 0 1 0 2.6-6.1L3.5 8.5\"/><path d=\"M3.5 3.5v5h5M12 7.5V12l3 2\"/>","colabore":"<path d=\"M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v9a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 4v-4h0A1.5 1.5 0 0 1 4 15.5z\"/><path d=\"M12 13.5c-2.6-1.6-3.8-2.9-3.8-4.3a1.9 1.9 0 0 1 3.8-.4 1.9 1.9 0 0 1 3.8.4c0 1.4-1.2 2.7-3.8 4.3z\"/>"};
+const LOBBY={calculadora:"Status reais por nível, estrela, shiny e traits.",ranking:"Quem dá mais dano e tem mais vida.",personagens:"Os 31 bonecos, habilidades e passivas.",traits:"Todas as traits e para quem servem.",tierlist:"Tier oficial e da comunidade.",time:"Monte o time contra os inimigos.",combos:"Duplas, trios, quartetos e times.",inimigos:"Inimigos, vida, chefes e drops.",raids:"Níveis, modificadores, recompensas e loja.",elementos:"Quem dá o dobro em quem.",update:"Quem subiu e quem desceu.",colabore:"Mande prints e correções."};
+const NAVI={"raids":"<path d=\"M4 21V10h3v3h3v-3h4v3h3v-3h3v11\"/><path d=\"M10 21v-4a2 2 0 0 1 4 0v4M12 10V3l5 2-5 2\"/>","calculadora":"<rect x=\"5\" y=\"2.5\" width=\"14\" height=\"19\" rx=\"3\"/><rect x=\"8\" y=\"5.5\" width=\"8\" height=\"4\" rx=\"1\"/><path d=\"M8.5 13h.01M12 13h.01M15.5 13h.01M8.5 16.5h.01M12 16.5h.01M15.5 16.5h.01\"/>","ranking":"<path d=\"M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z\"/><path d=\"M7 6H4.5a2.5 2.5 0 0 0 3 4M17 6h2.5a2.5 2.5 0 0 1-3 4\"/>","personagens":"<circle cx=\"12\" cy=\"8\" r=\"4\"/><path d=\"M4 21a8 8 0 0 1 16 0\"/>","traits":"<path d=\"m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z\"/>","tierlist":"<rect x=\"3\" y=\"4\" width=\"5\" height=\"4\" rx=\"1\"/><rect x=\"3\" y=\"10\" width=\"5\" height=\"4\" rx=\"1\"/><rect x=\"3\" y=\"16\" width=\"5\" height=\"4\" rx=\"1\"/><path d=\"M11 6h10M11 12h7M11 18h4\"/>","time":"<circle cx=\"9\" cy=\"8\" r=\"3.5\"/><path d=\"M2.5 20a6.5 6.5 0 0 1 13 0\"/><circle cx=\"17\" cy=\"9\" r=\"2.5\"/><path d=\"M17 14a4.5 4.5 0 0 1 4.5 6\"/>","combos":"<path d=\"M13 2 4 14h7l-1 8 9-12h-7z\"/>","inimigos":"<path d=\"M12 3a8 8 0 0 0-8 8c0 3 1.5 5 3.5 6v3.5h9V17c2-1 3.5-3 3.5-6a8 8 0 0 0-8-8z\"/><circle cx=\"9\" cy=\"11.5\" r=\"1.6\"/><circle cx=\"15\" cy=\"11.5\" r=\"1.6\"/><path d=\"M10.5 20.5V18M13.5 20.5V18\"/>","elementos":"<path d=\"M12 2.5c3.5 4 6.5 6.8 6.5 11a6.5 6.5 0 0 1-13 0c0-2.8 1.5-4.8 3-6.5.6 1.8 1.6 2.8 2.8 3.2-.3-2.6.1-5 .7-7.7z\"/>","update":"<path d=\"M3.5 12a8.5 8.5 0 1 0 2.6-6.1L3.5 8.5\"/><path d=\"M3.5 3.5v5h5M12 7.5V12l3 2\"/>","colabore":"<path d=\"M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v9a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 4v-4h0A1.5 1.5 0 0 1 4 15.5z\"/><path d=\"M12 13.5c-2.6-1.6-3.8-2.9-3.8-4.3a1.9 1.9 0 0 1 3.8-.4 1.9 1.9 0 0 1 3.8.4c0 1.4-1.2 2.7-3.8 4.3z\"/>"};
 $("lobby").innerHTML=TABS.filter(t=>t[0]!=="inicio").map(([v,l])=>{const g=GTILE[v]||["#888","#555",""];
   return '<a class="ntile" href="#'+v+'" style="--ga:'+g[0]+';--gb:'+g[1]+'"><span class="nbox"><svg viewBox="0 0 24 24" aria-hidden="true">'+(NAVI[v]||"")+'</svg></span><b>'+l+'</b><small>'+(LOBBY[v]||"")+'</small></a>'}).join("");
 // atalhos de teclado (como no jogo)
@@ -1881,12 +2061,51 @@ function tierOf(n){const tl=getTL("geral",1);for(const [t] of TIERS)if((tl[t]||[
 const tierColor=t=>(TIERS.find(x=>x[0]===t)||[0,"--line"])[1];
 function splitName(s){const i=s.indexOf(":");return i>0&&i<40?'<b>'+esc(s.slice(0,i))+'</b> <span>— '+esc(s.slice(i+1).trim())+'</span>':esc(s)}
 function abMeta(b){if(!b)return"";const m=[];if(b.cast)m.push("Conjuração "+fmt(b.cast,1)+" s");if(b.hits>1)m.push(b.hits+" golpes");if(b.tgt)m.push(b.tgt);if(b.rng)m.push(b.rng);return m.length?'<p class="abm">'+m.map(esc).join(" · ")+'</p>':""}
-function renderCards(){
+const slug=n=>n.toLowerCase().replace(/[^a-z0-9]+/g,"-");
+const bySlug=s=>DB.find(c=>slug(c.n)===s);
+const itemIc=k=>k&&ITEMS[k]?'<img src="'+ITEMS[k][1]+'" alt="">':'<span class="noic">★</span>';
+function evoHTML(e,cur){const f=byName(e.from),to=byName(e.to);
+  return '<div class="evo"><div class="evp"><a href="#personagens/'+slug(e.from)+'" class="'+(cur===e.from?'cur':'')+'">'+face(f,"mini")+'<span>'+esc(e.from)+'<small>'+RAR[f.r]+'</small></span></a><span class="arr" aria-hidden="true">→</span><a href="#personagens/'+slug(e.to)+'" class="'+(cur===e.to?'cur':'')+'">'+face(to,"mini")+'<span>'+esc(e.to)+'<small>'+RAR[to.r]+'</small></span></a></div>'+
+    '<div class="evc"><span class="lab">Precisa</span>'+e.cost.map(([k,q])=>'<span class="cost">'+itemIc(k)+'<b>'+esc(q)+'</b> '+esc(ITEMS[k][0])+'</span>').join("")+'</div>'+
+    '<div class="evc"><span class="lab">Desbloqueia</span><span class="cost">✦ <b>'+esc(e.ab)+'</b></span></div><p class="small muted">'+esc(e.where)+'</p></div>'}
+function renderEvos(){$("evos").innerHTML=EVOLVES.map(e=>evoHTML(e)).join("")}
+function trList(ids){ids=(ids||[]).filter(k=>k&&TR[k]);if(!ids.length)return '<span class="muted">—</span>';
+  return '<span class="tfx" data-tip="1" data-tr="'+ids.join(",")+'">'+trIcons(ids)+'<span>'+esc(ids.map(k=>TR[k].n.replace(/ \(.*\)/,"")).join(" + "))+'</span></span>'}
+function champHTML(c){const b=c.b,t=tierOf(c.n),ev=EVOLVES.find(e=>e.from===c.n||e.to===c.n);
+  const S=[0,1,2].map(st=>stats(c,50,st,0,["none"],{ach:ACH}));
+  const row=(lab,k,d)=>'<tr><td>'+lab+'</td><td class="n">'+(k==="ab"&&!b.ab?"—":fmt(k==="hp"?b.hp:k==="dps"?b.dps:b.ab,1))+'</td>'+S.map(s=>'<td class="n">'+(k==="ab"&&!b.ab?"—":fmt(s[k],d))+'</td>').join("")+'</tr>';
+  const BT=[["Mundo · 1★",bestTraits(c,"neutro",false,1)],["Mundo · 2★",bestTraits(c,"neutro",false,2)],["Raid · 2★",bestTraits(c,"neutro",true,2)]];
+  const cbs=COMBOS.map((x,i)=>[x,i]).filter(([x])=>x.m.some(m=>m[0]===c.n));
+  const pals={};cbs.forEach(([x])=>x.m.forEach(m=>{if(m[0]!==c.n){(pals[m[0]]=pals[m[0]]||[]).push(x.title)}}));
+  const palL=Object.entries(pals).sort((a,b)=>b[1].length-a[1].length).slice(0,8);
+  return '<header class="cdh '+c.r+'">'+face(c,"portrait")+'<div class="nm"><h3 id="cdTitle">'+esc(c.n)+'</h3>'+(c.a?'<span class="alias">'+esc(c.a)+'</span>':'')+'<div class="chips">'+(t?'<span class="pill" style="--pc:var('+tierColor(t)+')">Tier '+t+'</span>':'')+infoChips(c)+'</div></div><button type="button" class="x" data-close aria-label="Fechar">×</button></header>'+
+   '<div class="cdb"><section><h4>Status</h4><div class="tbl-wrap"><table class="cst"><thead><tr><th></th><th class="n">Lv 1</th><th class="n">Lv 50 · 0★</th><th class="n">Lv 50 · 1★</th><th class="n">Lv 50 · 2★</th></tr></thead><tbody>'+row("Vida","hp",0)+row("DPS","dps",1)+row(b.heal?"Cura":"Habilidade","ab",0)+'</tbody></table></div><p class="small muted">Sem traits'+(ACH?', com '+ACH+' conquista'+(ACH>1?"s":"")+' de dano':'')+'. Recarga '+(b.cd?fmt(b.cd,1)+' s':'—')+'.</p></section>'+
+   (c.ab?'<section><h4>Habilidade</h4><p>'+splitName(c.ab)+'</p>'+abMeta(b)+'</section>':'')+
+   '<section><h4>Passiva</h4>'+(c.pa?'<p>'+splitName(c.pa)+'</p>':'<p class="muted">Sem passiva: lendários e abaixo perderam a passiva no update de 28/11.</p>')+'</section>'+
+   (ev?'<section><h4>Evolução</h4>'+evoHTML(ev,c.n)+'</section>':'')+
+   '<section><h4>Melhores traits</h4><ul class="btl">'+BT.map(([l,ids])=>'<li><span class="lab">'+l+'</span>'+trList(ids)+'</li>').join("")+'</ul><p class="small muted">Calculado pelo mesmo modelo da tier list. Passe o mouse (ou segure o dedo) na trait para ver o efeito.</p></section>'+
+   '<section><h4>Melhores times</h4>'+(cbs.length?'<div class="cbl">'+cbs.map(([x,i])=>'<div class="cbi"><div><b>'+esc(x.title)+'</b><span class="small muted"> · '+({dupla:"Dupla",trio:"Trio",quarteto:"Quarteto",time:"Time"}[x.g])+' · '+x.mode+'</span></div><div class="fc">'+x.m.map(m=>{const cc=byName(m[0]);return cc?face(cc,"mini"):""}).join("")+'</div><button type="button" data-cb="'+i+'">Montar</button></div>').join("")+'</div>':'<p class="muted">Ainda não tem combo com esse boneco.</p>')+'</section>'+
+   (palL.length?'<section><h4>Combina com</h4><div class="clist">'+palL.map(([n,l])=>{const cc=byName(n);return '<a class="cmini" href="#personagens/'+slug(n)+'" title="'+esc(l.join(", "))+'">'+face(cc,"mini")+esc(n)+'<span class="x">'+l.length+'</span></a>'}).join("")+'</div><p class="small muted">Número = em quantos combos eles aparecem juntos.</p></section>':'')+
+   '<section><h4>Onde pegar</h4><p>'+esc(c.get)+'</p>'+(c.note?'<h4>Dica</h4><p>'+esc(c.note)+'</p>':'')+'</section>'+
+   '<div class="btnrow"><a class="btn primary" href="#calculadora" data-fit="'+esc(c.n)+'">Abrir na calculadora</a><a class="btn" href="#tierlist">Ver na tier list</a></div></div>'}
+let CDOPEN="";
+function openChamp(c){if(!c)return;const d=$("cdlg");CDOPEN=c.n;$("cdBody").innerHTML=champHTML(c);if(!d.open){if(d.showModal)d.showModal();else d.setAttribute("open","")}d.scrollTop=0;
+  if(location.hash!=="#personagens/"+slug(c.n))history.replaceState(null,"","#personagens/"+slug(c.n))}
+function closeChamp(){const d=$("cdlg");if(d.open){if(d.close)d.close();else d.removeAttribute("open")}}
+$("cdlg").addEventListener("close",()=>{CDOPEN="";if(location.hash.startsWith("#personagens/"))history.replaceState(null,"","#personagens")});
+$("cdlg").addEventListener("click",e=>{if(e.target===$("cdlg")||e.target.closest("[data-close]")){closeChamp();return}
+  const a=e.target.closest("a[href^='#personagens/']");if(a){e.preventDefault();openChamp(bySlug(a.getAttribute("href").split("/")[1]));return}
+  const cb=e.target.closest("button[data-cb]");if(cb){const x=COMBOS[+cb.dataset.cb];closeChamp();const names=x.m.map(m=>m[0]);const keep=team.filter(m=>m.n&&!names.includes(m.n));
+    team=x.m.map(([n,s,t1,t2])=>({n,L:50,st:Math.max(s,t2?2:s),sh:0,t1:t1||"none",t2:t2||"none"})).concat(keep).slice(0,5);while(team.length<5)team.push(EMPTY());edI=0;saveTeam();location.hash="time";return}
+  if(e.target.closest("a[href^='#']"))closeChamp()});
+$("cards").addEventListener("click",e=>{const o=e.target.closest("[data-open]");if(!o||e.target.closest("a"))return;if(o.tagName!=="BUTTON"&&window.getSelection&&String(getSelection()).length)return;openChamp(byName(o.dataset.open))});
+$("evos").addEventListener("click",e=>{const a=e.target.closest("a[href^='#personagens/']");if(!a)return;e.preventDefault();openChamp(bySlug(a.getAttribute("href").split("/")[1]))});
+function renderCards(){renderEvos();
   const q=$("q").value.trim().toLowerCase();
   const list=DB.filter(c=>(!FILT.r||c.r===FILT.r)&&(!FILT.role||c.role===FILT.role)&&(!FILT.el||c.el===FILT.el)&&(!FILT.cl||c.cl===FILT.cl)&&(!q||[c.n,c.a,c.ab,c.pa,c.note,c.el,c.cl,c.get].join(" ").toLowerCase().includes(q)));
   $("fcount").textContent=list.length+" de "+DB.length+" bonecos";
   $("cards").innerHTML=list.map(c=>{const b=c.b,t=tierOf(c.n);
-    return '<article class="card '+c.r+'"><div class="hd">'+face(c,"portrait")+'<div class="nm"><h3>'+esc(c.n)+'</h3>'+(c.a?'<span class="alias">'+esc(c.a)+'</span>':'')+
+    return '<article class="card '+c.r+'" data-open="'+esc(c.n)+'"><div class="hd">'+face(c,"portrait")+'<div class="nm"><h3>'+esc(c.n)+'</h3>'+(c.a?'<span class="alias">'+esc(c.a)+'</span>':'')+
       '<div class="chips">'+(t?'<span class="pill" style="--pc:var('+tierColor(t)+')">Tier '+t+'</span>':'')+infoChips(c)+'</div></div></div>'+
       '<div class="body">'+
       (b?'<div class="base"><div class="h">Vida Lv 1<b>'+fmt(b.hp,1)+'</b></div><div class="d">DPS Lv 1<b>'+fmt(b.dps,1)+'</b></div><div class="a">'+(b.heal?"Cura":"Habilidade")+' Lv 1<b>'+(b.ab?fmt(b.ab,b.ab<20?1:0)+(b.abUnsure||b.healUnsure?"≈":""):"escudo")+'</b></div></div>':'')+
@@ -1894,7 +2113,7 @@ function renderCards(){
       (c.pa?'<div class="sec pa"><span class="lab">Passiva</span><p>'+splitName(c.pa)+'</p></div>':((c.r==="cosmic"||c.r==="myth")?'':'<div class="sec pa"><span class="lab">Passiva</span><p class="muted">Sem passiva: lendários e abaixo perderam a passiva no update de 28/11.</p></div>'))+
       '<div class="sec get"><span class="lab">Onde pegar</span><p>'+esc(c.get)+'</p></div>'+
       (c.note?'<div class="sec tip"><span class="lab">Dica</span><p>'+esc(c.note)+'</p></div>':'')+
-      '</div></article>'}).join("")||'<p class="muted">Nenhum boneco com esse filtro.</p>';
+      '<button type="button" class="more" data-open="'+esc(c.n)+'">Ver ficha completa ›</button></div></article>'}).join("")||'<p class="muted">Nenhum boneco com esse filtro.</p>';
 }
 
 // ---------- traits: bonecos que combinam ----------
@@ -1987,6 +2206,7 @@ const PASV={
 const isAoe=c=>c.b.tgt==="Área";
 const colOf=c=>c.role==="Tanque"?1:c.role==="Dano"?0:2;
 // traits que o modelo considera para recomendar (Honoured One fica de fora: só 1 por time)
+const TDUP=new Set(["champion","lightspeed"]);
 const TRC=["champion","lightspeed","giant","draconic","deadeye","boxer","commander","crimson","strong3","tough3","taunt","sorc3","tactical","supporter"];
 // valor de um boneco. mapId: id do mapa ou "neutro"; raid: bool; s: estrelas; ids: traits
 function evalChamp(c,mapId,raid,s,ids){
@@ -2016,7 +2236,7 @@ const BTCACHE={};
 function bestTraits(c,mapId,raid,s){const id=c.n+"|"+mapId+"|"+raid+"|"+s;if(BTCACHE[id])return BTCACHE[id];
   const b=evalChamp(c,mapId,raid,s,[]);let best=[],bv=-1;
   const tryIds=ids=>{const v=traitMetric(evalChamp(c,mapId,raid,s,ids),b);if(v>bv){bv=v;best=ids}};
-  TRC.forEach(a=>{if(s>=2)TRC.forEach(z=>{if(z>a)tryIds([a,z])});else tryIds([a])});
+  TRC.forEach(a=>{if(s>=2)TRC.forEach(z=>{if(z>a||(z===a&&TDUP.has(a)))tryIds([a,z])});else tryIds([a])});
   return BTCACHE[id]=best}
 // pontuação de um contexto (mapa + modo)
 const TCUT=[["S+",0.8],["S",0.6],["A",0.42],["B",0.25],["C",-1]];
@@ -2175,6 +2395,10 @@ $("edPub").addEventListener("click",async()=>{if(!fbMods)return;if(!FB.user){fbL
 let ENMAP="blue",ENSEL=null;
 function enemyBest(e){const L=50,st=2;return DB.map(c=>({c,s:stats(c,L,st,0,["none"]),o:emult(c.el,e.el),d:emult(e.el,c.el)}))}
 const DROPK={kill:"Abates no mundo (chance por abate)",clear:"Cada vitória no chefe",chest:"Baú do chefe"};
+function hpHTML(e){const h=EHP[e.n];
+  if(!h)return '<div class="dropbox none"><h3>Vida</h3><p class="small muted">Ainda sem print da vida desse inimigo. Mande na aba Colabore.</p></div>';
+  const lv=[1,10,20,30,40,50,60,70];
+  return '<div class="dropbox"><h3>Vida</h3><p class="small muted">No print: <b>'+fmt(h[1])+'</b> no Nv '+h[0]+'. A vida dobra a cada 10 níveis.</p><div class="hprow">'+lv.map(L=>'<span'+(L===h[0]?' class="on"':'')+'><small>Nv '+L+'</small><b>'+fmt(ehpAt(e.n,L))+'</b></span>').join("")+'</div></div>'}
 function dropHTML(e){const d=DROPS[e.n];
   if(!d)return '<div class="dropbox none"><h3>Drops</h3><p class="small muted">'+(e.boss?"Esse chefe não dá drop.":"Esse inimigo não dá drop.")+'</p></div>';
   return '<div class="dropbox"><h3>Drops</h3><p class="small muted">'+DROPK[d[0]]+'</p><ul>'+d[1].map(([k,q])=>'<li><img src="'+ITEMS[k][1]+'" alt=""><span>'+esc(ITEMS[k][0])+'</span><b>'+esc(q)+'</b></li>').join("")+'</ul></div>'}
@@ -2182,7 +2406,7 @@ function renderEnemies(){
   $("enMaps").innerHTML=MAPS.map(m=>'<button type="button" class="mapbtn" style="--mc:var('+m.c+')" data-m="'+m.id+'" aria-pressed="'+(m.id===ENMAP)+'">'+esc(m.n)+'</button>').join("");
   const M=MAPS.find(m=>m.id===ENMAP);$("enNote").textContent=M.note;
   const es=mapEnemies(ENMAP);if(!ENSEL||ENSEL.m!==ENMAP)ENSEL=es[0];
-  $("enGrid").innerHTML=es.map((e,i)=>'<button type="button" class="ecard'+(e===ENSEL?' sel':'')+'" data-i="'+ENEMIES.indexOf(e)+'" style="--ec:var('+ELC[e.el][1]+')"><img src="'+e.img+'" alt="" loading="lazy"><span class="en">'+esc(e.n)+'</span><span class="chips">'+elPill(e.el)+(e.boss?'<span class="boss">Chefe</span>':'')+'</span>'+(DROPS[e.n]?'<span class="edrop">'+DROPS[e.n][1].map(([k])=>'<img src="'+ITEMS[k][1]+'" alt="'+esc(ITEMS[k][0])+'" title="'+esc(ITEMS[k][0])+'">').join("")+'</span>':'')+'</button>').join("");
+  $("enGrid").innerHTML=es.map((e,i)=>'<button type="button" class="ecard'+(e===ENSEL?' sel':'')+'" data-i="'+ENEMIES.indexOf(e)+'" style="--ec:var('+ELC[e.el][1]+')"><img src="'+e.img+'" alt="" loading="lazy"><span class="en">'+esc(e.n)+'</span>'+(EHP[e.n]?'<span class="ehp">❤ '+fmt(EHP[e.n][1])+' · Nv '+EHP[e.n][0]+'</span>':'')+'<span class="chips">'+elPill(e.el)+(e.boss?'<span class="boss">Chefe</span>':'')+'</span>'+(DROPS[e.n]?'<span class="edrop">'+DROPS[e.n][1].map(([k])=>'<img src="'+ITEMS[k][1]+'" alt="'+esc(ITEMS[k][0])+'" title="'+esc(ITEMS[k][0])+'">').join("")+'</span>':'')+'</button>').join("");
   const e=ENSEL,list=enemyBest(e).filter(x=>!x.c.b.heal),good=list.filter(x=>x.o>1).sort((a,b)=>b.s.tot-a.s.tot),bad=DB.filter(c=>emult(e.el,c.el)>1);
   const cm=(c,x,cls)=>'<span class="cmini">'+face(c,"mini")+esc(c.n)+(x?'<span class="x'+(cls?' '+cls:'')+'">'+x+'</span>':'')+'</span>';
   const strongEl=ELEMS.filter(a=>emult(a,e.el)>1),weakEl=ELEMS.filter(a=>emult(e.el,a)>1);
@@ -2190,11 +2414,34 @@ function renderEnemies(){
   $("enDetail").innerHTML='<div class="edetail"><img class="big" src="'+e.img+'" alt=""><div style="display:flex;flex-direction:column;gap:12px;min-width:0"><div><h3 style="font-size:24px">'+esc(e.n)+'</h3><div class="chips" style="margin-top:6px">'+elPill(e.el)+(e.boss?'<span class="boss">Chefe</span>':'')+pill(M.n,M.c,true)+'</div></div>'+
    (strongEl.length?'<div><h3 style="color:var(--ok)">Dão o dobro de dano nele</h3><p class="small muted">Elemento: '+strongEl.map(a=>ELC[a][0]).join(", ")+'. Ordem: maior dano/s no Lv 50, 2★.</p><div class="clist" style="margin-top:6px">'+(good.length?good.map(x=>cm(x.c,"×2")).join(""):'<span class="muted">Nenhum boneco desse elemento.</span>')+'</div></div>':'<div class="note">Normal não tem fraqueza: nenhum elemento dá dano extra nele. Use o seu maior dano puro.</div>')+
    (weakEl.length?'<div><h3 style="color:var(--bad)">Levam o dobro de dano dele</h3><p class="small muted">Elemento: '+weakEl.map(a=>ELC[a][0]).join(", ")+'.</p><div class="clist" style="margin-top:6px">'+(bad.length?bad.map(c=>cm(c,"⚠","bad")).join(""):'<span class="muted">Nenhum.</span>')+'</div></div>':'')+
-   dropHTML(e)+'<div class="btnrow"><button type="button" class="primary" id="enToTeam">Enfrentar no Team Maker</button></div></div></div>';
+   hpHTML(e)+dropHTML(e)+'<div class="btnrow"><button type="button" class="primary" id="enToTeam">Enfrentar no Team Maker</button></div></div></div>';
 }
 $("enMaps").addEventListener("click",e=>{const b=e.target.closest(".mapbtn");if(!b)return;ENMAP=b.dataset.m;ENSEL=null;renderEnemies()});
 $("enGrid").addEventListener("click",e=>{const b=e.target.closest(".ecard");if(!b)return;ENSEL=ENEMIES[+b.dataset.i];renderEnemies();$("enDetail").scrollIntoView({behavior:"smooth",block:"nearest"})});
 $("enDetail").addEventListener("click",e=>{if(!e.target.closest("#enToTeam"))return;FOE=[ENSEL.n,"","","",""];store.set("acx-foe-v1",FOE);$("foeMap").value="";location.hash="time"});
+
+// ---------- raids ----------
+let RAIDSEL=store.get("acx-raid","pirate");if(!RAIDS.some(r=>r.id===RAIDSEL))RAIDSEL="pirate";let RAIDFOE="";
+function raidTop(r){const E=tlEval(r.id+"-raid",1,true);const by=col=>E.filter(e=>colOf(e.c)===col).sort((a,b)=>b.rel-a.rel);return by(0).slice(0,3).concat(by(1).slice(0,1),by(2).slice(0,1))}
+function renderRaids(){
+  $("raidCards").innerHTML=RAIDS.map(r=>{const M=MAPS.find(m=>m.id===r.id),foes=ENEMIES.filter(e=>e.m===r.id);
+    const els=[...new Set(foes.map(e=>e.el))],strong=ELEMS.filter(a=>els.some(d=>emult(a,d)>1)),weak=ELEMS.filter(a=>els.some(d=>emult(d,a)>1));
+    const cb=COMBOS.map((x,i)=>[x,i]).filter(([x])=>x.mode==="Raid"&&x.g==="time"&&x.title.includes(r.map==="Pirate Town"?"Pirate":"Curse"));
+    return '<article class="raidcard" style="--mc:var('+M.c+')"><img class="art" src="'+r.img+'" alt="'+esc(r.n)+'"><div class="rb"><div class="chips">'+pill(r.map,M.c,true)+els.map(elPill).join("")+'</div>'+
+      '<p class="small">'+(strong.length?'<b style="color:var(--ok)">Dão o dobro:</b> '+strong.map(a=>ELC[a][0]).join(", ")+'. ':'')+(weak.length?'<b style="color:var(--bad)">Levam o dobro:</b> '+weak.map(a=>ELC[a][0]).join(", ")+'.':'')+'</p>'+
+      '<div><b class="small">Modificadores</b><ul class="mods">'+r.mods.map(([n,d])=>'<li><b>'+esc(n)+'</b><span>'+esc(d)+'</span></li>').join("")+'</ul><p class="small muted">O texto do modificador ainda não foi confirmado. Se tiver o print, mande na aba Colabore.</p></div>'+
+      '<div><b class="small">Melhores na raid (1★, com traits)</b><div class="clist">'+raidTop(r).map(e=>'<a class="cmini" href="#personagens/'+slug(e.c.n)+'">'+face(e.c,"mini")+esc(e.c.n)+'<span class="x">'+e.tier+'</span></a>').join("")+'</div></div>'+
+      (cb.length?'<div class="btnrow">'+cb.map(([x])=>'<a class="btn" href="#combos">Time: '+esc(x.title)+'</a>').join("")+'</div>':'')+'</div></article>'}).join("");
+  $("raidSeg").innerHTML=RAIDS.map(r=>'<button type="button" data-v="'+r.id+'" aria-pressed="'+(r.id===RAIDSEL)+'">'+esc(r.n)+'</button>').join("");
+  const R=RAIDS.find(r=>r.id===RAIDSEL),foes=ENEMIES.filter(e=>e.m===R.id&&EHP[e.n]);if(!foes.some(e=>e.n===RAIDFOE))RAIDFOE=R.boss;
+  $("raidFoe").innerHTML=foes.map(e=>'<option'+(e.n===RAIDFOE?' selected':'')+'>'+esc(e.n)+'</option>').join("");
+  $("raidTable").innerHTML='<thead><tr><th>Nível</th><th class="n">Inimigo</th><th class="n">Vida de '+esc(RAIDFOE)+'</th><th class="n">'+itemIc("gems")+' Gems</th><th class="n">'+itemIc("medal")+' Medalhas</th><th class="n">'+itemIc("gold")+' Ouro</th></tr></thead><tbody>'+
+    RAID_LV.map(([n,lv,g,m,o])=>'<tr><td><b>Nível '+n+'</b></td><td class="n">Nv '+lv+'</td><td class="n">'+fmt(ehpAt(RAIDFOE,lv))+'</td><td class="n">'+g+'</td><td class="n">'+m+'</td><td class="n">'+o+'</td></tr>').join("")+'</tbody>';
+  const shop=(L,cur)=>L.map(([k,n,d,p,lim])=>'<div class="sitem">'+itemIc(k)+'<div><b>'+esc(n)+'</b><span class="small muted">'+esc(d)+(lim?' · '+esc(lim):'')+'</span></div><span class="price">'+(p==="?"?'—':itemIc(cur)+esc(p))+'</span></div>').join("");
+  $("raidShop").innerHTML=shop(RAID_SHOP,"medal");$("goldShop").innerHTML=shop(GOLD_SHOP,"gold");
+}
+$("raidSeg").addEventListener("click",e=>{const b=e.target.closest("button[data-v]");if(!b)return;RAIDSEL=b.dataset.v;store.set("acx-raid",RAIDSEL);RAIDFOE="";renderRaids()});
+$("raidFoe").addEventListener("change",()=>{RAIDFOE=$("raidFoe").value;renderRaids()});
 
 // ---------- elementos ----------
 (function(){
@@ -2498,6 +2745,9 @@ function setTheme(v,save){document.documentElement.setAttribute("data-theme",v);
 $("selTheme").addEventListener("change",()=>setTheme($("selTheme").value,true));
 (()=>{let s=null;try{s=localStorage.getItem("acx-theme")}catch(e){}
   if(s)setTheme(s,false);else{const cur=document.documentElement.getAttribute("data-theme");$("selTheme").value=cur==="light"||cur==="dark"?cur:(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}})();
+// ---------- cópia não oficial ----------
+(function(){const h=location.hostname,ok=(/(^|\.)animechampionswiki\.com\.br$|^localhost$|^127\.0\.0\.1$|claude|anthropic/.test(h)&&location.protocol!=="file:")||/acx-codex\.html$/.test(location.pathname);
+  if(ok)return;const b=document.createElement("div");b.className="copied";b.innerHTML='Esta é uma cópia não oficial. A wiki original, sempre atualizada, é <a href="https://animechampionswiki.com.br/">animechampionswiki.com.br</a> (by Notery).';document.body.prepend(b)})();
 // ---------- modo site (GitHub Pages) ----------
 if(!window.claude&&!window.ACX_FB){["segForm","formNovo","formCor","myList","inbox"].forEach(id=>{const el=$(id);if(el){const p=el.closest(".panel")||el;p.hidden=true}});$("colabOff").innerHTML="Mande o print do card (de preferência do <b>Índice</b> do jogo, no Lv 1) direto na DM do Discord <b>notery_</b>, dizendo o nível, as estrelas, se é shiny e as traits do boneco.";$("colabOff").hidden=false;}
 // ---------- início ----------

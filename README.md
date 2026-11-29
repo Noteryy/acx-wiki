@@ -7,3 +7,5 @@ Site: https://animechampionswiki.com.br/
 Contato: Discord **notery_**
 
 Página de fã, sem ligação com o desenvolvedor do jogo.
+
+© 2026 Notery. Todos os direitos reservados: os dados, textos, cálculos e o código desta wiki não podem ser copiados ou republicados sem autorização.
