@@ -497,6 +497,62 @@ body{background-image:radial-gradient(color-mix(in srgb,var(--fg) 7%,transparent
 .achrow>div:first-child{flex:1 1 280px;min-width:0}
 .achrow b{font-family:var(--f-display);font-size:15.5px}
 #achSeg button{min-width:36px}
+/* navegação: abas em texto com sublinhado + mini abas */
+.tabs{gap:2px 16px!important;border-bottom:1px solid var(--line);padding-bottom:0!important}
+.tabs button{background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:8px 2px 10px!important;color:var(--muted);font-size:15.5px!important;position:relative;transform:none!important}
+.tabs button span{position:static!important;width:auto!important;height:auto!important;overflow:visible!important;clip:auto!important}
+.tabs button svg.tgi{width:20px!important;height:20px!important;display:block!important}
+.tabs button:hover{color:var(--fg)}
+.tabs button[aria-selected="true"]{color:var(--fg)!important;background:none!important}
+.tabs button[aria-selected="true"]::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:3px;border-radius:3px 3px 0 0;background:var(--tc,var(--accent))}
+.subtabs{display:flex;gap:6px;flex-wrap:wrap}
+.subtabs button{display:inline-flex;align-items:center;gap:6px;padding:4px 12px 4px 6px;border-radius:999px;font-size:13.5px;font-family:var(--f-display);font-weight:600;background:var(--panel-2);color:var(--muted);border:2px solid transparent}
+.subtabs button svg{width:20px;height:20px}
+.subtabs button[aria-pressed="true"]{background:color-mix(in srgb,var(--tc) 16%,var(--panel));border-color:color-mix(in srgb,var(--tc) 55%,transparent);color:var(--fg)}
+@media (max-width:700px){.tabs{flex-wrap:nowrap!important;overflow-x:auto!important;gap:14px!important}.tabs button{font-size:14px!important}}
+/* personagens em quadradinhos (cartas com arte sobre a cor do elemento) */
+.sqgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:12px}
+.sq{display:flex;flex-direction:column;align-items:stretch;gap:2px;padding:6px 6px 9px;border-radius:16px;border:3px solid var(--rc,var(--line));background:var(--panel);color:var(--fg);text-align:left;font-weight:700;box-shadow:var(--shadow);transition:transform .15s}
+.sq:hover{transform:translateY(-3px)}
+.sq .art{position:relative;aspect-ratio:1/1;border-radius:11px;overflow:hidden;background:radial-gradient(circle at 50% 40%,color-mix(in srgb,var(--ec) 55%,var(--panel)),color-mix(in srgb,var(--ec) 25%,var(--panel-2)));display:grid;place-items:center;margin-bottom:5px}
+.sq .art img{width:100%;height:100%;object-fit:cover}
+.sq .art .ini{font-family:var(--f-display);font-size:28px}
+.sq .tb{position:absolute;top:5px;right:5px;background:var(--pc);color:#fff;font-family:var(--f-display);font-weight:700;font-size:13px;border-radius:8px;padding:1px 7px;box-shadow:0 2px 0 rgba(0,0,0,.25)}
+.sq .evb{position:absolute;top:5px;left:5px;background:var(--accent);color:#fff;font-weight:900;font-size:12px;border-radius:8px;padding:0 6px}
+.sq b{font-family:var(--f-display);font-weight:600;font-size:14.5px;line-height:1.15;padding:0 3px}
+.sq small{font-size:11.5px;color:var(--rc,var(--muted));font-weight:800;padding:0 3px}
+/* habilidades */
+#hSeg button{white-space:nowrap}
+.abfilter{flex-direction:row;flex-wrap:wrap;align-items:end}.abfilter label{flex:1 1 260px}
+.ablist{display:flex;flex-direction:column;gap:10px}
+.abrow{display:grid;grid-template-columns:200px minmax(0,1.3fr) minmax(0,1fr);gap:14px;background:var(--panel);border:2px solid var(--line);border-left:5px solid var(--rc,var(--line));border-radius:16px;padding:12px 14px;box-shadow:var(--shadow)}
+.abrow .who{display:flex;align-items:center;gap:10px;background:none;border:0;padding:0;text-align:left;color:var(--fg);align-self:start}
+.abrow .who span{display:flex;flex-direction:column;line-height:1.2}.abrow .who small{font-size:12px;color:var(--muted)}
+.abrow p{margin:4px 0 0;font-size:14.5px}
+.abn,.pan{font-family:var(--f-display);font-weight:700;font-size:15.5px}
+.abn{color:var(--abil);cursor:help;border-bottom:2px dotted color-mix(in srgb,var(--abil) 60%,transparent)}
+.pan{color:var(--r-epic)}
+.abtip{cursor:help;border-bottom:2px dotted color-mix(in srgb,var(--accent) 60%,transparent)}
+@media (max-width:820px){.abrow{grid-template-columns:1fr;gap:8px}}
+#tipcard .tsub{display:block;font-family:var(--f-body);font-size:11.5px;color:var(--muted);font-weight:700}
+#tipcard .tab{margin:6px 0 0;font-size:13px;line-height:1.4}
+#tipcard .abm{margin:4px 0 0;color:var(--muted);font-size:12px}
+#tipcard .tpa{margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);font-size:12.5px}
+#tipcard .tpa b{display:block}#tipcard .tpa span{color:var(--muted)}
+/* combos na ficha e nas raids */
+details.cbi{display:block;background:var(--panel-2);border-radius:12px;border-left:4px solid var(--cc,var(--accent));padding:0}
+details.cbi summary{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 10px;cursor:pointer;list-style:none}
+details.cbi summary::-webkit-details-marker{display:none}
+details.cbi .ct{display:flex;flex-direction:column}
+details.cbi[open] summary{border-bottom:1px solid var(--line)}
+.cbd{padding:8px 12px 12px;display:flex;flex-direction:column;gap:8px;font-size:14px}
+.cbd ol{margin:0;padding-left:20px}
+.cmems{display:flex;flex-wrap:wrap;gap:6px}
+.cmem{display:flex;align-items:center;gap:6px;background:var(--panel);border-radius:10px;padding:4px 8px 4px 4px;cursor:pointer}
+.cmem.cur{outline:2px solid var(--accent)}
+.cmem .mini{width:30px;height:30px;border-width:2px;border-radius:8px}
+.cmem .nm{font-weight:800;font-size:13px}.cmem small{color:var(--muted)}
+.cmem .tfx img{width:22px;height:22px}
 /* raids */
 .raidcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px}
 .raidcard{background:var(--panel);border:2px solid var(--line);border-top:5px solid var(--mc);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--shadow)}
@@ -644,6 +700,7 @@ footer .formula{background:var(--panel);font-size:13.5px;color:var(--fg)}
       <div class="prefs"><select id="selLang" aria-label="Idioma"><option value="pt">PT · Português</option><option value="en">EN · English</option></select><select id="selTheme" aria-label="Tema"><option value="light">☀ Claro</option><option value="dark">☾ Escuro</option><option value="gray">◐ Cinza</option></select></div>
     </div>
     <nav class="tabs" role="tablist" aria-label="Seções" id="tabs"></nav>
+    <nav class="subtabs" id="subtabs" aria-label="Mini abas" hidden></nav>
   </div>
 </header>
 
@@ -733,24 +790,28 @@ footer .formula{background:var(--panel);font-size:13.5px;color:var(--fg)}
 </section>
 
 <section class="view" id="v-personagens" role="tabpanel" hidden>
-  <div class="vhead"><h2>Personagens</h2><p class="lede">Status no Lv 1, habilidade, passiva e onde conseguir cada boneco.</p></div>
+  <div class="vhead"><h2>Personagens</h2><p class="lede">Clique num boneco para abrir a ficha: status, habilidade, passiva, evolução, melhores traits e times.</p></div>
   <div class="panel">
     <label>Buscar<input id="q" type="text" placeholder="nome, personagem, passiva…"></label>
     <div class="fgroups" id="fgroups"></div>
   </div>
   <p class="small muted" id="fcount"></p>
-  <div class="panel evopanel"><h3>Evoluções</h3><div class="evos" id="evos"></div><p class="small muted">Evoluir zera as estrelas. A 2ª trait fica guardada e volta a funcionar quando ele chega em 2★.</p></div>
   <div class="cards" id="cards"></div>
-  <dialog class="cdlg" id="cdlg" aria-labelledby="cdTitle"><div id="cdBody"></div></dialog>
   <details>
     <summary>Invocação, pity e evolução</summary>
     <ul class="plain">
       <li>Invocar ×15 custa 750 Gems. Garantido (pity): Lendário em 60, Mítico em 800, Cósmico em 20.000 invocações.</li>
       <li>Ascensão (Ascender Campeão): pede cópias do boneco. Solo Hunter: 1 cópia para 1★ e 2 para 2★. Cada ★ dá +25% de vida, ataque e habilidade; 1★ liga o efeito de estrela da passiva e 2★ abre a 2ª vaga de trait.</li>
-      <li>Evoluções: veja o quadro "Evoluções" acima. Evoluir zera as estrelas; a 2ª trait fica guardada e volta em 2★.</li>
+      <li>Evoluções: Untouchable Sorcerer, Young Assassin e Ki Warrior evoluem; os itens aparecem na ficha deles. Evoluir zera as estrelas; a 2ª trait fica guardada e volta em 2★.</li>
       <li>Elementos: com vantagem você dá o dobro de dano. Código RELEASE: 1.000 Gems + 2 Vouchers.</li>
     </ul>
   </details>
+</section>
+
+<section class="view" id="v-habilidades" role="tabpanel" hidden>
+  <div class="vhead"><h2>Habilidades</h2><p class="lede">A habilidade e a passiva de cada boneco. Passe o mouse (ou toque) no nome da habilidade para ver o resumo; clique no boneco para abrir a ficha.</p></div>
+  <div class="panel abfilter"><label>Buscar<input id="hq" type="text" placeholder="nome, habilidade, efeito…"></label><div class="seg" id="hSeg" role="group" aria-label="Tipo"></div></div>
+  <div class="ablist" id="abList"></div>
 </section>
 
 <section class="view" id="v-traits" role="tabpanel" hidden>
@@ -849,7 +910,7 @@ footer .formula{background:var(--panel);font-size:13.5px;color:var(--fg)}
       <li>O menu mostra as suas Chaves de Raid. O Veil Vessel (Curse City) dá a chave em 0,5% dos abates.</li>
       <li>Quanto maior o nível, mais Gems, Medalhas de Raid e Ouro.</li>
       <li>Na raid vale mais quem bate em chefe: Tático (+50% contra chefes) e quem quebra a guarda (Awakened Sorcerer, Untouchable Sorcerer 1★).</li>
-      <li>Times prontos para cada raid estão na aba <a href="#combos">Combos</a>.</li>
+      <li>O time pronto de cada raid está no card dela, logo acima; os outros combos aparecem na ficha de cada boneco.</li>
     </ul></div>
     <div class="panel"><h3>Raid Merchant</h3><p class="small muted">Loja das Medalhas de Raid.</p><div class="shop" id="raidShop"></div>
       <h3>Gold Merchant</h3><div class="shop" id="goldShop"></div></div>
@@ -950,6 +1011,7 @@ footer .formula{background:var(--panel);font-size:13.5px;color:var(--fg)}
 </section>
 
 </main>
+<dialog class="cdlg" id="cdlg" aria-labelledby="cdTitle"><div id="cdBody"></div></dialog>
 <footer>
   <div class="wrap">
     <div class="formula">status = base Lv 1 × 2<sup>(nível − 1) ÷ 10</sup> × shiny (×1,25) × estrelas (1 + 0,25 por ★) × (1 + traits)</div>
@@ -1552,6 +1614,26 @@ PAT.unshift(
  [/^Sem traits\. Recarga (.+)\.$/,m=>"No traits. Cooldown "+m[1]+"."],
  [/^([A-Za-zÀ-ú]+(?:, [A-Za-zÀ-ú]+)*)\.$/,m=>{const p=m[1].split(", ");return p.every(x=>ELPT[x])?p.map(x=>ELPT[x]).join(", ")+".":null}]
 );
+// ---------- traduções: navegação em grupos, quadradinhos, aba Habilidades ----------
+Object.assign(EN,{"Habilidades":"Abilities","Ferramentas":"Tools","Inimigos e Raids":"Enemies & Raids","Mini abas":"Sub-tabs",
+"Habilidade e passiva de cada boneco.":"Each champion's ability and passive.",
+"A habilidade e a passiva de cada boneco. Passe o mouse (ou toque) no nome da habilidade para ver o resumo; clique no boneco para abrir a ficha.":"Every champion's ability and passive. Hover (or tap) an ability name for a summary; click the champion to open the profile.",
+"Clique num boneco para abrir a ficha: status, habilidade, passiva, evolução, melhores traits e times.":"Click a champion to open the profile: stats, ability, passive, evolution, best traits and teams.",
+"Todas":"All","Área":"Area","Um alvo":"Single target","Cura e escudo":"Heal & shield","Sem passiva":"No passive","Evolui para":"Evolves into","Nada encontrado.":"Nothing found.",
+"nome, habilidade, efeito…":"name, ability, effect…","Evolui":"Evolves",
+"Evoluções: Untouchable Sorcerer, Young Assassin e Ki Warrior evoluem; os itens aparecem na ficha deles. Evoluir zera as estrelas; a 2ª trait fica guardada e volta em 2★.":"Evolutions: Untouchable Sorcerer, Young Assassin and Ki Warrior evolve; the items are in their profiles. Evolving resets the stars; the 2nd trait is kept and comes back at 2★.",
+"Melhores times e combos":"Best teams and combos","Toque num combo para ver como ele funciona.":"Tap a combo to see how it works.","Montar no Team Maker":"Build in Team Maker",
+"Time pronto":"Ready team","O time pronto de cada raid está no card dela, logo acima; os outros combos aparecem na ficha de cada boneco.":"Each raid's ready team is on its card above; the other combos are in each champion's profile.",
+"Dupla":"Duo","Trio":"Trio","Quarteto":"Quartet"});
+PAT.unshift(
+ [/^✦ (.+)$/,m=>{const a=EN[m[1]];return a?"✦ "+a:null}],
+ [/^Passiva · (.+)$/,m=>"Passive · "+(EN[m[1]]||m[1])],
+ [/^Recarga ([\d.,]+) s$/,m=>"Cooldown "+m[1]+" s"],
+ [/^(Cósmico|Mítico|Lendário|Épico|Raro) · (.+)$/,m=>(EN[m[1]]||m[1])+" · "+(ELPT[m[2]]||m[2])],
+ [/^(.+) \(✦ (.+)\)$/,m=>m[1]+" (✦ "+(EN[m[2]]||m[2])+")"],
+ [/^(Dupla|Trio|Quarteto|Time) · (.+)$/,m=>({Dupla:"Duo",Trio:"Trio",Quarteto:"Quartet",Time:"Team"}[m[1]])+" · "+m[2]],
+ [/^[a-zà-ú0-9+−].+$/,m=>{const a=EN["— "+m[0]];return a?a.replace(/^— /,""):null}]
+);
 function trText(s){const k=s.trim();if(!k)return null;if(EN[k]!==undefined)return EN[k];for(const [re,f] of PAT){const m=k.match(re);if(m){const r=f(m);if(r)return r}}return null}
 const I18N_ATTRS=["placeholder","title","aria-label","alt"];
 const TXT=new WeakMap();
@@ -1858,10 +1940,10 @@ const ROL={Dano:"Dano",Tanque:"Tanque",Suporte:"Apoio",Cura:"Cura"};
 const TABS=[["inicio","Início","--accent-2",'<path d="M12 3l9 8h-3v9h-5v-6h-2v6H6v-9H3z"/>'],["calculadora","Calculadora","--accent",'<path d="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm2 4v3h10V7zm0 6v2h2v-2zm4 0v2h2v-2zm4 0v6h2v-6zm-8 4v2h2v-2zm4 0v2h2v-2z"/>'],
  ["ranking","Ranking","--t-s",'<path d="M4 20V10h4v10zm6 0V4h4v16zm6 0v-7h4v7z"/>'],
  ["personagens","Personagens","--r-cosmic",'<path d="M12 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10zm0 2c-4.4 0-8 2.2-8 5v2h16v-2c0-2.8-3.6-5-8-5z"/>'],
+ ["habilidades","Habilidades","--abil",'<path d="M12 2l2.2 6.3L21 9l-5.2 4.2L17.5 20 12 16.4 6.5 20l1.7-6.8L3 9l6.8-.7z"/>'],
  ["traits","Traits","--r-leg",'<path d="M12 2l3 6.5 7 .8-5.2 4.8 1.5 7L12 17.6 5.7 21l1.5-7L2 9.3l7-.8z"/>'],
  ["tierlist","Tier List","--t-sp",'<path d="M3 5h4v4H3zm6 0h12v4H9zM3 11h4v4H3zm6 0h8v4H9zm-6 6h4v4H3zm6 0h5v4H9z"/>'],
  ["time","Team Maker","--c-nature",'<path d="M8 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm8 0a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM8 13c-3.3 0-7 1.7-7 4v3h14v-3c0-2.3-3.7-4-7-4zm8 0c-.6 0-1.3.1-2 .2 1.2.9 2 2.1 2 3.8v3h7v-3c0-2.2-3.6-4-7-4z"/>'],
- ["combos","Combos","--c-spark",'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>'],
  ["inimigos","Inimigos","--atk",'<path d="M12 2C6.5 2 3 6 3 10.5c0 2.5 1.2 4.6 3 6V20h3v-2h2v2h2v-2h2v2h3v-3.5c1.8-1.4 3-3.5 3-6C21 6 17.5 2 12 2zm-3.5 11a2 2 0 1 1 0-4 2 2 0 0 1 0 4zm7 0a2 2 0 1 1 0-4 2 2 0 0 1 0 4z"/>'],
  ["raids","Raids","--atk",'<path d="M3 21V9h4v3h3V9h4v3h3V9h4v12zM12 2v5l5-2z"/>'],
  ["elementos","Elementos","--c-fire",'<path d="M12 2c1 4 6 6 6 11a6 6 0 0 1-12 0c0-3 2-4.5 3-6 0 2 1 3 2 3 0-3-1-5 1-8z"/>'],
@@ -1921,23 +2003,31 @@ elementos:`<circle cx="32" cy="14" r="9" fill="#ff7a29" ${GO}/><circle cx="50" c
 update:`<path d="M16 12h30a6 6 0 0 1 6 6v34H22a6 6 0 0 1-6-6z" fill="#ffe8a3" ${GO}/><path d="M10 12a6 6 0 0 1 12 0v6H10z" fill="#d9a441" ${GO}/><path d="M22 52a6 6 0 0 1-12 0v-4h12" fill="#d9a441" ${GO}/><path d="M27 22h18M27 29h18M27 36h12" stroke="#a87b2a" stroke-width="3" stroke-linecap="round"/><circle cx="44" cy="46" r="7" fill="#e03131" ${GO}/><path d="m44 42 1.2 2.6 2.8.3-2.1 1.9.6 2.8-2.5-1.4-2.5 1.4.6-2.8-2.1-1.9 2.8-.3z" fill="#ffd43b"/>`,
 colabore:`<path d="M8 14a6 6 0 0 1 6-6h36a6 6 0 0 1 6 6v24a6 6 0 0 1-6 6H28l-12 11v-11h-2a6 6 0 0 1-6-6z" fill="#ff6fb1" ${GO}/><path d="M32 37c-8-5-12-9-12-14a6 6 0 0 1 12-2 6 6 0 0 1 12 2c0 5-4 9-12 14z" fill="#fff" ${GO} stroke-width="2.5"/>`
 };
+GICON.habilidades=`<path d="M32 4l6 16 17 2-13 11 4 17-14-9-14 9 4-17L9 22l17-2z" fill="#ffd43b" ${GO}/><path d="M32 16l3 8 8 1-6 5 2 8-7-4-7 4 2-8-6-5 8-1z" fill="#ff8a3d" ${GO} stroke-width="2.5"/><path d="M52 44l2 5 5 2-5 2-2 5-2-5-5-2 5-2zM12 44l1.5 3.5 3.5 1.5-3.5 1.5L12 54l-1.5-3.5L7 49l3.5-1.5z" fill="#fff" ${GO} stroke-width="2"/>`;
 GICON.raids=`<path d="M32 5v16" stroke="#101634" stroke-width="3"/><path d="M33 5h15l-4 4.5 4 4.5H33z" fill="#ff4d6d" ${GO} stroke-width="2.5"/><path d="M8 30h48v26H8z" fill="#ff9f43" ${GO}/><path d="M8 30v-9h9v5h6v-5h9v5h6v-5h9v5h3v-5h6v9" fill="#ffb86b" ${GO}/><path d="M26 56V45a6 6 0 0 1 12 0v11z" fill="#8a4b1f" ${GO}/><rect x="13" y="36" width="7" height="8" rx="2" fill="#ffe08a" ${GO} stroke-width="2.5"/><rect x="44" y="36" width="7" height="8" rx="2" fill="#ffe08a" ${GO} stroke-width="2.5"/>`;
 // cor de fundo dos botões (como o menu do jogo) e tecla de atalho
-const GTILE={inicio:["#ff8a5b","#d9481e","H"],calculadora:["#8f6bff","#5a33d6","C"],ranking:["#ffb02e","#d77a00","R"],personagens:["#3aa8ff","#1764d6","P"],traits:["#ff6bb5","#d02f80","T"],tierlist:["#ff5f6d","#cc2a3d","L"],time:["#3ccf7a","#159a4f","M"],combos:["#27c4e0","#0b8aa8","B"],inimigos:["#9b5cff","#6326c9","I"],raids:["#ff7a45","#d2401b","D"],elementos:["#ff8f3a","#cf5a0d","E"],update:["#f5c437","#c58f00","U"],colabore:["#f25ca8","#b8236f","O"]};
+const GTILE={inicio:["#ff8a5b","#d9481e","H"],calculadora:["#8f6bff","#5a33d6","C"],ranking:["#ffb02e","#d77a00","R"],personagens:["#3aa8ff","#1764d6","P"],traits:["#ff6bb5","#d02f80","T"],tierlist:["#ff5f6d","#cc2a3d","L"],time:["#3ccf7a","#159a4f","M"],combos:["#27c4e0","#0b8aa8","B"],inimigos:["#9b5cff","#6326c9","I"],raids:["#ff7a45","#d2401b","D"],habilidades:["#ffb020","#d97706","A"],elementos:["#ff8f3a","#cf5a0d","E"],update:["#f5c437","#c58f00","U"],colabore:["#f25ca8","#b8236f","O"]};
 const gIcon=(v,cls)=>'<svg class="'+(cls||"gi")+'" viewBox="0 0 64 64" aria-hidden="true">'+(GICON[v]||"")+'</svg>';
 
-$("tabs").innerHTML=TABS.map(([v,l,c,ic])=>'<button role="tab" data-v="'+v+'" style="--tc:var('+c+')">'+(GICON[v]?'<svg class="tgi" viewBox="0 0 64 64" aria-hidden="true">'+GICON[v]+'</svg>':'<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor">'+ic+'</g></svg>')+'<span>'+l+'</span></button>').join("");
-function show(v){const sub=(v||"").split("/")[1];v=(v||"").split("/")[0];if(!VIEWS.includes(v))v="inicio";if(v!=="personagens"&&typeof closeChamp==="function")closeChamp();VIEWS.forEach(x=>{$("v-"+x).hidden=x!==v});document.querySelectorAll(".tabs button").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.v===v)));
+const GROUPS=[["inicio","Início","--accent-2",["inicio","update"]],["personagens","Personagens","--r-cosmic",["personagens","habilidades","traits"]],["ferramentas","Ferramentas","--accent",["calculadora","ranking","time"]],["tierlist","Tier List","--t-sp",["tierlist"]],["inimigos","Inimigos e Raids","--atk",["inimigos","raids","elementos"]],["colabore","Colabore","--c-water",["colabore"]]];
+const groupOf=v=>GROUPS.find(g=>g[3].includes(v))||GROUPS[0];
+const GLAST={};
+$("tabs").innerHTML=GROUPS.map(([g,l,c,vs])=>'<button role="tab" data-g="'+g+'" style="--tc:var('+c+')">'+(GICON[vs[0]]?'<svg class="tgi" viewBox="0 0 64 64" aria-hidden="true">'+GICON[vs[0]]+'</svg>':'')+'<span>'+l+'</span></button>').join("");
+function renderSub(v){const G=groupOf(v),el=$("subtabs");if(G[3].length<2){el.hidden=true;el.innerHTML="";return}el.hidden=false;
+  el.innerHTML=G[3].map(x=>{const T=TABS.find(t=>t[0]===x);return '<button type="button" data-v="'+x+'" aria-pressed="'+(x===v)+'" style="--tc:var('+T[2]+')">'+(GICON[x]?'<svg viewBox="0 0 64 64" aria-hidden="true">'+GICON[x]+'</svg>':'')+T[1]+'</button>'}).join("")}
+function show(v){const sub=(v||"").split("/")[1];v=(v||"").split("/")[0];if(v==="combos")v="personagens";if(!VIEWS.includes(v))v="inicio";if(!sub)closeChamp();VIEWS.forEach(x=>{$("v-"+x).hidden=x!==v});const G=groupOf(v);GLAST[G[0]]=v;document.querySelectorAll(".tabs button").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.g===G[0])));renderSub(v);
   const tc=TABS.find(t=>t[0]===v)[2];$("v-"+v).style.setProperty("--tc","var("+tc+")");
   if(v==="personagens"&&sub)setTimeout(()=>openChamp(bySlug(sub)),0);
-  ({raids:renderRaids,ranking:renderRank,personagens:renderCards,tierlist:renderTL,time:renderTeam,combos:renderCombos,inimigos:renderEnemies,update:renderUpdate}[v]||(()=>{}))();}
-document.querySelectorAll(".tabs button").forEach(b=>b.addEventListener("click",()=>{if(location.hash!=="#"+b.dataset.v)location.hash=b.dataset.v;else show(b.dataset.v);window.scrollTo(0,0)}));
+  ({habilidades:renderAbil,raids:renderRaids,ranking:renderRank,personagens:renderCards,tierlist:renderTL,time:renderTeam,combos:renderCombos,inimigos:renderEnemies,update:renderUpdate}[v]||(()=>{}))();}
+const go=v=>{if(location.hash!=="#"+v)location.hash=v;else show(v);window.scrollTo(0,0)};
+document.querySelectorAll(".tabs button").forEach(b=>b.addEventListener("click",()=>{const G=GROUPS.find(g=>g[0]===b.dataset.g);go(GLAST[G[0]]||G[3][0])}));
+$("subtabs").addEventListener("click",e=>{const b=e.target.closest("button[data-v]");if(b)go(b.dataset.v)});
 window.addEventListener("hashchange",()=>show(location.hash.slice(1)));
 
 // ---------- lobby ----------
-const LOBBY={calculadora:"Status reais por nível, estrela, shiny e traits.",ranking:"Quem dá mais dano e tem mais vida.",personagens:"Os 31 bonecos, habilidades e passivas.",traits:"Todas as traits e para quem servem.",tierlist:"Tier oficial e da comunidade.",time:"Monte o time contra os inimigos.",combos:"Duplas, trios, quartetos e times.",inimigos:"Inimigos, vida, chefes e drops.",raids:"Níveis, modificadores, recompensas e loja.",elementos:"Quem dá o dobro em quem.",update:"Quem subiu e quem desceu.",colabore:"Mande prints e correções."};
-const NAVI={"raids":"<path d=\"M4 21V10h3v3h3v-3h4v3h3v-3h3v11\"/><path d=\"M10 21v-4a2 2 0 0 1 4 0v4M12 10V3l5 2-5 2\"/>","calculadora":"<rect x=\"5\" y=\"2.5\" width=\"14\" height=\"19\" rx=\"3\"/><rect x=\"8\" y=\"5.5\" width=\"8\" height=\"4\" rx=\"1\"/><path d=\"M8.5 13h.01M12 13h.01M15.5 13h.01M8.5 16.5h.01M12 16.5h.01M15.5 16.5h.01\"/>","ranking":"<path d=\"M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z\"/><path d=\"M7 6H4.5a2.5 2.5 0 0 0 3 4M17 6h2.5a2.5 2.5 0 0 1-3 4\"/>","personagens":"<circle cx=\"12\" cy=\"8\" r=\"4\"/><path d=\"M4 21a8 8 0 0 1 16 0\"/>","traits":"<path d=\"m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z\"/>","tierlist":"<rect x=\"3\" y=\"4\" width=\"5\" height=\"4\" rx=\"1\"/><rect x=\"3\" y=\"10\" width=\"5\" height=\"4\" rx=\"1\"/><rect x=\"3\" y=\"16\" width=\"5\" height=\"4\" rx=\"1\"/><path d=\"M11 6h10M11 12h7M11 18h4\"/>","time":"<circle cx=\"9\" cy=\"8\" r=\"3.5\"/><path d=\"M2.5 20a6.5 6.5 0 0 1 13 0\"/><circle cx=\"17\" cy=\"9\" r=\"2.5\"/><path d=\"M17 14a4.5 4.5 0 0 1 4.5 6\"/>","combos":"<path d=\"M13 2 4 14h7l-1 8 9-12h-7z\"/>","inimigos":"<path d=\"M12 3a8 8 0 0 0-8 8c0 3 1.5 5 3.5 6v3.5h9V17c2-1 3.5-3 3.5-6a8 8 0 0 0-8-8z\"/><circle cx=\"9\" cy=\"11.5\" r=\"1.6\"/><circle cx=\"15\" cy=\"11.5\" r=\"1.6\"/><path d=\"M10.5 20.5V18M13.5 20.5V18\"/>","elementos":"<path d=\"M12 2.5c3.5 4 6.5 6.8 6.5 11a6.5 6.5 0 0 1-13 0c0-2.8 1.5-4.8 3-6.5.6 1.8 1.6 2.8 2.8 3.2-.3-2.6.1-5 .7-7.7z\"/>","update":"<path d=\"M3.5 12a8.5 8.5 0 1 0 2.6-6.1L3.5 8.5\"/><path d=\"M3.5 3.5v5h5M12 7.5V12l3 2\"/>","colabore":"<path d=\"M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v9a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 4v-4h0A1.5 1.5 0 0 1 4 15.5z\"/><path d=\"M12 13.5c-2.6-1.6-3.8-2.9-3.8-4.3a1.9 1.9 0 0 1 3.8-.4 1.9 1.9 0 0 1 3.8.4c0 1.4-1.2 2.7-3.8 4.3z\"/>"};
-$("lobby").innerHTML=TABS.filter(t=>t[0]!=="inicio").map(([v,l])=>{const g=GTILE[v]||["#888","#555",""];
+const LOBBY={calculadora:"Status reais por nível, estrela, shiny e traits.",ranking:"Quem dá mais dano e tem mais vida.",personagens:"Os 31 bonecos, habilidades e passivas.",traits:"Todas as traits e para quem servem.",tierlist:"Tier oficial e da comunidade.",time:"Monte o time contra os inimigos.",combos:"Duplas, trios, quartetos e times.",inimigos:"Inimigos, vida, chefes e drops.",raids:"Níveis, modificadores, recompensas e loja.",habilidades:"Habilidade e passiva de cada boneco.",elementos:"Quem dá o dobro em quem.",update:"Quem subiu e quem desceu.",colabore:"Mande prints e correções."};
+const NAVI={"habilidades":"<path d=\"M12 3l2 5.5 5.5.5-4.2 3.6 1.4 5.6L12 15.2 7.3 18.2l1.4-5.6L4.5 9l5.5-.5z\"/><path d=\"M19 3v3M17.5 4.5h3\"/>","raids":"<path d=\"M4 21V10h3v3h3v-3h4v3h3v-3h3v11\"/><path d=\"M10 21v-4a2 2 0 0 1 4 0v4M12 10V3l5 2-5 2\"/>","calculadora":"<rect x=\"5\" y=\"2.5\" width=\"14\" height=\"19\" rx=\"3\"/><rect x=\"8\" y=\"5.5\" width=\"8\" height=\"4\" rx=\"1\"/><path d=\"M8.5 13h.01M12 13h.01M15.5 13h.01M8.5 16.5h.01M12 16.5h.01M15.5 16.5h.01\"/>","ranking":"<path d=\"M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z\"/><path d=\"M7 6H4.5a2.5 2.5 0 0 0 3 4M17 6h2.5a2.5 2.5 0 0 1-3 4\"/>","personagens":"<circle cx=\"12\" cy=\"8\" r=\"4\"/><path d=\"M4 21a8 8 0 0 1 16 0\"/>","traits":"<path d=\"m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z\"/>","tierlist":"<rect x=\"3\" y=\"4\" width=\"5\" height=\"4\" rx=\"1\"/><rect x=\"3\" y=\"10\" width=\"5\" height=\"4\" rx=\"1\"/><rect x=\"3\" y=\"16\" width=\"5\" height=\"4\" rx=\"1\"/><path d=\"M11 6h10M11 12h7M11 18h4\"/>","time":"<circle cx=\"9\" cy=\"8\" r=\"3.5\"/><path d=\"M2.5 20a6.5 6.5 0 0 1 13 0\"/><circle cx=\"17\" cy=\"9\" r=\"2.5\"/><path d=\"M17 14a4.5 4.5 0 0 1 4.5 6\"/>","combos":"<path d=\"M13 2 4 14h7l-1 8 9-12h-7z\"/>","inimigos":"<path d=\"M12 3a8 8 0 0 0-8 8c0 3 1.5 5 3.5 6v3.5h9V17c2-1 3.5-3 3.5-6a8 8 0 0 0-8-8z\"/><circle cx=\"9\" cy=\"11.5\" r=\"1.6\"/><circle cx=\"15\" cy=\"11.5\" r=\"1.6\"/><path d=\"M10.5 20.5V18M13.5 20.5V18\"/>","elementos":"<path d=\"M12 2.5c3.5 4 6.5 6.8 6.5 11a6.5 6.5 0 0 1-13 0c0-2.8 1.5-4.8 3-6.5.6 1.8 1.6 2.8 2.8 3.2-.3-2.6.1-5 .7-7.7z\"/>","update":"<path d=\"M3.5 12a8.5 8.5 0 1 0 2.6-6.1L3.5 8.5\"/><path d=\"M3.5 3.5v5h5M12 7.5V12l3 2\"/>","colabore":"<path d=\"M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v9a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 4v-4h0A1.5 1.5 0 0 1 4 15.5z\"/><path d=\"M12 13.5c-2.6-1.6-3.8-2.9-3.8-4.3a1.9 1.9 0 0 1 3.8-.4 1.9 1.9 0 0 1 3.8.4c0 1.4-1.2 2.7-3.8 4.3z\"/>"};
+$("lobby").innerHTML=TABS.filter(t=>t[0]!=="inicio"&&t[0]!=="update").map(([v,l])=>{const g=GTILE[v]||["#888","#555",""];
   return '<a class="ntile" href="#'+v+'" style="--ga:'+g[0]+';--gb:'+g[1]+'"><span class="nbox"><svg viewBox="0 0 24 24" aria-hidden="true">'+(NAVI[v]||"")+'</svg></span><b>'+l+'</b><small>'+(LOBBY[v]||"")+'</small></a>'}).join("");
 // atalhos de teclado (como no jogo)
 document.addEventListener("keydown",e=>{if(e.ctrlKey||e.metaKey||e.altKey||e.repeat)return;const el=document.activeElement;if(el&&(/^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName)||el.isContentEditable))return;
@@ -2067,7 +2157,7 @@ const itemIc=k=>k&&ITEMS[k]?'<img src="'+ITEMS[k][1]+'" alt="">':'<span class="n
 function evoHTML(e,cur){const f=byName(e.from),to=byName(e.to);
   return '<div class="evo"><div class="evp"><a href="#personagens/'+slug(e.from)+'" class="'+(cur===e.from?'cur':'')+'">'+face(f,"mini")+'<span>'+esc(e.from)+'<small>'+RAR[f.r]+'</small></span></a><span class="arr" aria-hidden="true">→</span><a href="#personagens/'+slug(e.to)+'" class="'+(cur===e.to?'cur':'')+'">'+face(to,"mini")+'<span>'+esc(e.to)+'<small>'+RAR[to.r]+'</small></span></a></div>'+
     '<div class="evc"><span class="lab">Precisa</span>'+e.cost.map(([k,q])=>'<span class="cost">'+itemIc(k)+'<b>'+esc(q)+'</b> '+esc(ITEMS[k][0])+'</span>').join("")+'</div>'+
-    '<div class="evc"><span class="lab">Desbloqueia</span><span class="cost">✦ <b>'+esc(e.ab)+'</b></span></div><p class="small muted">'+esc(e.where)+'</p></div>'}
+    '<div class="evc"><span class="lab">Desbloqueia</span><span class="cost abtip" data-tip="1" data-ab="'+esc(e.to)+'" tabindex="0">✦ <b>'+esc(e.ab)+'</b></span></div><p class="small muted">'+esc(e.where)+'</p></div>'}
 function renderEvos(){$("evos").innerHTML=EVOLVES.map(e=>evoHTML(e)).join("")}
 function trList(ids){ids=(ids||[]).filter(k=>k&&TR[k]);if(!ids.length)return '<span class="muted">—</span>';
   return '<span class="tfx" data-tip="1" data-tr="'+ids.join(",")+'">'+trIcons(ids)+'<span>'+esc(ids.map(k=>TR[k].n.replace(/ \(.*\)/,"")).join(" + "))+'</span></span>'}
@@ -2084,26 +2174,36 @@ function champHTML(c){const b=c.b,t=tierOf(c.n),ev=EVOLVES.find(e=>e.from===c.n|
    '<section><h4>Passiva</h4>'+(c.pa?'<p>'+splitName(c.pa)+'</p>':'<p class="muted">Sem passiva: lendários e abaixo perderam a passiva no update de 28/11.</p>')+'</section>'+
    (ev?'<section><h4>Evolução</h4>'+evoHTML(ev,c.n)+'</section>':'')+
    '<section><h4>Melhores traits</h4><ul class="btl">'+BT.map(([l,ids])=>'<li><span class="lab">'+l+'</span>'+trList(ids)+'</li>').join("")+'</ul><p class="small muted">Calculado pelo mesmo modelo da tier list. Passe o mouse (ou segure o dedo) na trait para ver o efeito.</p></section>'+
-   '<section><h4>Melhores times</h4>'+(cbs.length?'<div class="cbl">'+cbs.map(([x,i])=>'<div class="cbi"><div><b>'+esc(x.title)+'</b><span class="small muted"> · '+({dupla:"Dupla",trio:"Trio",quarteto:"Quarteto",time:"Time"}[x.g])+' · '+x.mode+'</span></div><div class="fc">'+x.m.map(m=>{const cc=byName(m[0]);return cc?face(cc,"mini"):""}).join("")+'</div><button type="button" data-cb="'+i+'">Montar</button></div>').join("")+'</div>':'<p class="muted">Ainda não tem combo com esse boneco.</p>')+'</section>'+
+   '<section><h4>Melhores times e combos</h4>'+(cbs.length?'<div class="cbl">'+cbs.map(([x,i])=>comboItem(x,i,c.n)).join("")+'</div><p class="small muted">Toque num combo para ver como ele funciona.</p>':'<p class="muted">Ainda não tem combo com esse boneco.</p>')+'</section>'+
    (palL.length?'<section><h4>Combina com</h4><div class="clist">'+palL.map(([n,l])=>{const cc=byName(n);return '<a class="cmini" href="#personagens/'+slug(n)+'" title="'+esc(l.join(", "))+'">'+face(cc,"mini")+esc(n)+'<span class="x">'+l.length+'</span></a>'}).join("")+'</div><p class="small muted">Número = em quantos combos eles aparecem juntos.</p></section>':'')+
    '<section><h4>Onde pegar</h4><p>'+esc(c.get)+'</p>'+(c.note?'<h4>Dica</h4><p>'+esc(c.note)+'</p>':'')+'</section>'+
    '<div class="btnrow"><a class="btn primary" href="#calculadora" data-fit="'+esc(c.n)+'">Abrir na calculadora</a><a class="btn" href="#tierlist">Ver na tier list</a></div></div>'}
+const CBGN={dupla:"Dupla",trio:"Trio",quarteto:"Quarteto",time:"Time"};
+function comboItem(x,i,cur){const cx=LANG==="en"&&COMBOS_EN[i]||x;
+  const mem=x.m.map(([n,s,...tr])=>{const cc=byName(n);if(!cc)return"";tr=tr.filter(k=>k&&TR[k]);
+    return '<div class="cmem'+(n===cur?' cur':'')+'" data-open="'+esc(n)+'">'+face(cc,"mini")+'<span class="nm">'+esc(n)+' <small>'+s+'★</small></span>'+(tr.length?'<span class="tfx" data-tip="1" data-n="'+esc(n)+'" data-tr="'+tr.join(",")+'">'+trIcons(tr)+'</span>':'')+'</div>'}).join("");
+  return '<details class="cbi" style="--cc:var('+x.c+')"><summary><div class="ct"><b>'+esc(cx.title)+'</b><span class="small muted">'+CBGN[x.g]+' · '+x.mode+'</span></div><div class="fc">'+x.m.map(m=>{const cc=byName(m[0]);return cc?face(cc,"mini"):""}).join("")+'</div></summary>'+
+    '<div class="cbd"><p>'+esc(cx.d)+'</p><div class="cmems">'+mem+'</div><ol>'+cx.how.map(s=>'<li>'+esc(s)+'</li>').join("")+'</ol><div class="btnrow"><button type="button" class="primary" data-cb="'+i+'">Montar no Team Maker</button></div></div></details>'}
 let CDOPEN="";
-function openChamp(c){if(!c)return;const d=$("cdlg");CDOPEN=c.n;$("cdBody").innerHTML=champHTML(c);if(!d.open){if(d.showModal)d.showModal();else d.setAttribute("open","")}d.scrollTop=0;
-  if(location.hash!=="#personagens/"+slug(c.n))history.replaceState(null,"","#personagens/"+slug(c.n))}
-function closeChamp(){const d=$("cdlg");if(d.open){if(d.close)d.close();else d.removeAttribute("open")}}
+function buildCombo(i){const x=COMBOS[i];const names=x.m.map(m=>m[0]);const keep=team.filter(m=>m.n&&!names.includes(m.n));
+  team=x.m.map(([n,s,t1,t2])=>({n,L:50,st:Math.max(s,t2?2:s),sh:0,t1:t1||"none",t2:t2||"none"})).concat(keep).slice(0,5);while(team.length<5)team.push(EMPTY());edI=0;saveTeam();location.hash="time"}
+function openChamp(c){if(!c)return;const d=$("cdlg");CDOPEN=c.n;$("cdBody").innerHTML=champHTML(c);if(LANG==="en"&&typeof applyLang==="function")applyLang();if(!d.open){if(d.showModal)d.showModal();else d.setAttribute("open","")}d.scrollTop=0;
+  if(/^#personagens(\/|$)/.test(location.hash)&&location.hash!=="#personagens/"+slug(c.n))history.replaceState(null,"","#personagens/"+slug(c.n))}
+function closeChamp(){const d=$("cdlg");if(d&&d.open){if(d.close)d.close();else d.removeAttribute("open")}tipHide()}
 $("cdlg").addEventListener("close",()=>{CDOPEN="";if(location.hash.startsWith("#personagens/"))history.replaceState(null,"","#personagens")});
 $("cdlg").addEventListener("click",e=>{if(e.target===$("cdlg")||e.target.closest("[data-close]")){closeChamp();return}
   const a=e.target.closest("a[href^='#personagens/']");if(a){e.preventDefault();openChamp(bySlug(a.getAttribute("href").split("/")[1]));return}
-  const cb=e.target.closest("button[data-cb]");if(cb){const x=COMBOS[+cb.dataset.cb];closeChamp();const names=x.m.map(m=>m[0]);const keep=team.filter(m=>m.n&&!names.includes(m.n));
-    team=x.m.map(([n,s,t1,t2])=>({n,L:50,st:Math.max(s,t2?2:s),sh:0,t1:t1||"none",t2:t2||"none"})).concat(keep).slice(0,5);while(team.length<5)team.push(EMPTY());edI=0;saveTeam();location.hash="time";return}
+  const cb=e.target.closest("button[data-cb]");if(cb){closeChamp();buildCombo(+cb.dataset.cb);return}
   if(e.target.closest("a[href^='#']"))closeChamp()});
-$("cards").addEventListener("click",e=>{const o=e.target.closest("[data-open]");if(!o||e.target.closest("a"))return;if(o.tagName!=="BUTTON"&&window.getSelection&&String(getSelection()).length)return;openChamp(byName(o.dataset.open))});
-$("evos").addEventListener("click",e=>{const a=e.target.closest("a[href^='#personagens/']");if(!a)return;e.preventDefault();openChamp(bySlug(a.getAttribute("href").split("/")[1]))});
-function renderCards(){renderEvos();
+document.addEventListener("click",e=>{const o=e.target.closest("[data-open]");if(!o||e.target.closest("a")||e.target.closest("[data-ab]"))return;openChamp(byName(o.dataset.open))});
+function renderCards(){
   const q=$("q").value.trim().toLowerCase();
   const list=DB.filter(c=>(!FILT.r||c.r===FILT.r)&&(!FILT.role||c.role===FILT.role)&&(!FILT.el||c.el===FILT.el)&&(!FILT.cl||c.cl===FILT.cl)&&(!q||[c.n,c.a,c.ab,c.pa,c.note,c.el,c.cl,c.get].join(" ").toLowerCase().includes(q)));
   $("fcount").textContent=list.length+" de "+DB.length+" bonecos";
+  $("cards").className="sqgrid";
+  $("cards").innerHTML=list.map(c=>{const t=tierOf(c.n),ev=EVOLVES.some(e=>e.from===c.n||e.to===c.n);
+    return '<button type="button" class="sq '+c.r+'" data-open="'+esc(c.n)+'" style="--ec:var('+ELC[c.el][1]+')"><span class="art">'+imgOf(c)+(t?'<span class="tb" style="--pc:var('+tierColor(t)+')">'+t+'</span>':'')+(ev?'<span class="evb" title="Evolui">⇪</span>':'')+'</span><b>'+esc(c.n)+'</b><small>'+RAR[c.r]+' · '+ELC[c.el][0]+'</small></button>'}).join("")||'<p class="muted">Nenhum boneco com esse filtro.</p>';
+  return;
   $("cards").innerHTML=list.map(c=>{const b=c.b,t=tierOf(c.n);
     return '<article class="card '+c.r+'" data-open="'+esc(c.n)+'"><div class="hd">'+face(c,"portrait")+'<div class="nm"><h3>'+esc(c.n)+'</h3>'+(c.a?'<span class="alias">'+esc(c.a)+'</span>':'')+
       '<div class="chips">'+(t?'<span class="pill" style="--pc:var('+tierColor(t)+')">Tier '+t+'</span>':'')+infoChips(c)+'</div></div></div>'+
@@ -2279,7 +2379,10 @@ const TCOLS=[["Dano","--c-dano",["Dano"],'<path d="M20 2l2 2-11 11 2 2-2 2-2-2-3
 const TREFF={};TRAITS.forEach(g=>g.list.forEach(([k,n,ch,eff,ex])=>{TREFF[k]={n,eff:eff.map(x=>x[0]),ex}}));
 const tipEl=document.createElement("div");tipEl.id="tipcard";tipEl.setAttribute("role","tooltip");document.body.appendChild(tipEl);
 let tipFor=null,tipTimer=0,tipTouch=false;
-function tipShow(el){const n=el.dataset.n,c=byName(n);if(!c)return;tipFor=el;
+function tipShow(el){if(el.dataset.ab){const c=byName(el.dataset.ab);if(!c)return;tipFor=el;const sp=s=>{const i=s.indexOf(":");return i>0&&i<40?[s.slice(0,i),s.slice(i+1).trim()]:["",s]};const [an,ad]=sp(c.ab||""),[pn,pd]=sp(c.pa||"");
+    tipEl.innerHTML='<div class="th">'+face(c,"mini")+'<span>'+esc(an||c.b.abn||c.n)+'<small class="tsub">'+esc(c.n)+'</small></span></div><p class="tab">'+esc(ad)+'</p>'+abMeta(c.b)+(c.b.cd?'<p class="abm">Recarga '+fmt(c.b.cd,1)+' s</p>':'')+(c.pa?'<div class="tpa"><b>Passiva: '+esc(pn)+'</b><span>'+esc(pd)+'</span></div>':'');
+    if(LANG==="en"&&typeof applyLang==="function")applyLang(tipEl);tipEl.classList.add("on");tipPlace(el);return}
+  const n=el.dataset.n,c=byName(n);if(!c)return;tipFor=el;
   const ids=(el.dataset.tr||"").split(",").filter(k=>k&&TR[k]&&k!=="none"),en=LANG==="en";
   tipEl.innerHTML='<div class="th">'+face(c,"mini")+'<span>'+esc(n)+'</span></div>'+(el.dataset.why?'<p class="tw">'+esc(el.dataset.why)+'</p>':'')+
     (ids.length?ids.map(k=>{const d=TREFF[k];return '<div class="tt"><img src="'+TR[k].ic+'" alt=""><div><b>'+esc(d?d.n:TR[k].n)+'</b><span>'+esc(d?d.eff.join(" · "):"")+'</span>'+(d&&d.ex?'<span>'+esc(d.ex)+'</span>':'')+'</div></div>'}).join("")
@@ -2295,6 +2398,8 @@ document.addEventListener("touchstart",e=>{tipTouch=true;const el=e.target.close
 ["touchend","touchmove","touchcancel"].forEach(ev=>document.addEventListener(ev,()=>clearTimeout(tipTimer),{passive:true}));
 document.addEventListener("click",e=>{const el=e.target.closest("[data-tip]");if(el&&el.dataset.held){delete el.dataset.held;e.preventDefault();e.stopPropagation()}},true);
 document.addEventListener("contextmenu",e=>{if(e.target.closest("[data-tip]")&&tipTouch)e.preventDefault()});
+document.addEventListener("click",e=>{const el=e.target.closest("[data-ab]");if(el){e.preventDefault();e.stopPropagation();if(tipFor===el&&!tipTouch)return;tipShow(el);return}if(tipFor&&!e.target.closest("#tipcard"))tipHide()});
+document.addEventListener("keydown",e=>{const el=document.activeElement;if((e.key==="Enter"||e.key===" ")&&el&&el.dataset&&el.dataset.ab){e.preventDefault();tipShow(el)}else if(e.key==="Escape")tipHide()});
 addEventListener("scroll",()=>{if(tipFor)tipHide()},{passive:true});
 function tierGrid(tl,chip,labelBtn,small){
   return '<div class="tg'+(small?' sm':'')+'"><div class="tg-head"><span></span>'+TCOLS.map(([n,c,,ic])=>'<b style="--hc:var('+c+')"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor">'+ic+'</g></svg>'+n+'</b>').join("")+'</div>'+
@@ -2420,10 +2525,26 @@ $("enMaps").addEventListener("click",e=>{const b=e.target.closest(".mapbtn");if(
 $("enGrid").addEventListener("click",e=>{const b=e.target.closest(".ecard");if(!b)return;ENSEL=ENEMIES[+b.dataset.i];renderEnemies();$("enDetail").scrollIntoView({behavior:"smooth",block:"nearest"})});
 $("enDetail").addEventListener("click",e=>{if(!e.target.closest("#enToTeam"))return;FOE=[ENSEL.n,"","","",""];store.set("acx-foe-v1",FOE);$("foeMap").value="";location.hash="time"});
 
+// ---------- habilidades ----------
+let HTYPE="";const HTYPES=[["","Todas"],["area","Área"],["single","Um alvo"],["sup","Cura e escudo"]];
+const abType=c=>c.b.heal||!c.b.ab?"sup":c.b.tgt==="Área"||/área/i.test(c.b.abn||"")?"area":"single";
+function renderAbil(){
+  $("hSeg").innerHTML=HTYPES.map(([k,l])=>'<button type="button" data-v="'+k+'" aria-pressed="'+(k===HTYPE)+'">'+l+'</button>').join("");
+  const q=$("hq").value.trim().toLowerCase();
+  const L=DB.filter(c=>(!HTYPE||abType(c)===HTYPE)&&(!q||[c.n,c.a,c.ab,c.pa,c.b.abn].join(" ").toLowerCase().includes(q)));
+  const sp=s=>{const i=(s||"").indexOf(":");return i>0&&i<40?[s.slice(0,i),s.slice(i+1).trim()]:["",s||""]};
+  $("abList").innerHTML=L.map(c=>{const [an,ad]=sp(c.ab),[pn,pd]=sp(c.pa),ev=EVOLVES.find(e=>e.from===c.n);
+    return '<article class="abrow '+c.r+'"><button type="button" class="who" data-open="'+esc(c.n)+'">'+face(c,"mini")+'<span><b>'+esc(c.n)+'</b><small>'+RAR[c.r]+' · '+ELC[c.el][0]+'</small></span></button>'+
+      '<div class="abx"><span class="abn" data-tip="1" data-ab="'+esc(c.n)+'" tabindex="0">✦ '+esc(an||c.b.abn||"Habilidade")+'</span><p>'+esc(ad)+'</p>'+abMeta(c.b)+(ev?'<p class="small">Evolui para <b class="abtip" data-tip="1" data-ab="'+esc(ev.to)+'" tabindex="0">'+esc(ev.to)+' (✦ '+esc(ev.ab)+')</b></p>':'')+'</div>'+
+      '<div class="pax">'+(c.pa?'<span class="pan">Passiva · '+esc(pn)+'</span><p>'+esc(pd)+'</p>':'<span class="pan muted">Sem passiva</span>')+'</div></article>'}).join("")||'<p class="muted">Nada encontrado.</p>'}
+$("hSeg").addEventListener("click",e=>{const b=e.target.closest("button[data-v]");if(!b)return;HTYPE=b.dataset.v;renderAbil()});
+$("hq").addEventListener("input",renderAbil);
+
 // ---------- raids ----------
 let RAIDSEL=store.get("acx-raid","pirate");if(!RAIDS.some(r=>r.id===RAIDSEL))RAIDSEL="pirate";let RAIDFOE="";
 function raidTop(r){const E=tlEval(r.id+"-raid",1,true);const by=col=>E.filter(e=>colOf(e.c)===col).sort((a,b)=>b.rel-a.rel);return by(0).slice(0,3).concat(by(1).slice(0,1),by(2).slice(0,1))}
 function renderRaids(){
+  $("raidCards").onclick=e=>{const b=e.target.closest("button[data-cb]");if(b)buildCombo(+b.dataset.cb)};
   $("raidCards").innerHTML=RAIDS.map(r=>{const M=MAPS.find(m=>m.id===r.id),foes=ENEMIES.filter(e=>e.m===r.id);
     const els=[...new Set(foes.map(e=>e.el))],strong=ELEMS.filter(a=>els.some(d=>emult(a,d)>1)),weak=ELEMS.filter(a=>els.some(d=>emult(d,a)>1));
     const cb=COMBOS.map((x,i)=>[x,i]).filter(([x])=>x.mode==="Raid"&&x.g==="time"&&x.title.includes(r.map==="Pirate Town"?"Pirate":"Curse"));
@@ -2431,7 +2552,7 @@ function renderRaids(){
       '<p class="small">'+(strong.length?'<b style="color:var(--ok)">Dão o dobro:</b> '+strong.map(a=>ELC[a][0]).join(", ")+'. ':'')+(weak.length?'<b style="color:var(--bad)">Levam o dobro:</b> '+weak.map(a=>ELC[a][0]).join(", ")+'.':'')+'</p>'+
       '<div><b class="small">Modificadores</b><ul class="mods">'+r.mods.map(([n,d])=>'<li><b>'+esc(n)+'</b><span>'+esc(d)+'</span></li>').join("")+'</ul><p class="small muted">O texto do modificador ainda não foi confirmado. Se tiver o print, mande na aba Colabore.</p></div>'+
       '<div><b class="small">Melhores na raid (1★, com traits)</b><div class="clist">'+raidTop(r).map(e=>'<a class="cmini" href="#personagens/'+slug(e.c.n)+'">'+face(e.c,"mini")+esc(e.c.n)+'<span class="x">'+e.tier+'</span></a>').join("")+'</div></div>'+
-      (cb.length?'<div class="btnrow">'+cb.map(([x])=>'<a class="btn" href="#combos">Time: '+esc(x.title)+'</a>').join("")+'</div>':'')+'</div></article>'}).join("");
+      (cb.length?'<div><b class="small">Time pronto</b><div class="cbl">'+cb.map(([x,i])=>comboItem(x,i)).join("")+'</div></div>':'')+'</div></article>'}).join("");
   $("raidSeg").innerHTML=RAIDS.map(r=>'<button type="button" data-v="'+r.id+'" aria-pressed="'+(r.id===RAIDSEL)+'">'+esc(r.n)+'</button>').join("");
   const R=RAIDS.find(r=>r.id===RAIDSEL),foes=ENEMIES.filter(e=>e.m===R.id&&EHP[e.n]);if(!foes.some(e=>e.n===RAIDFOE))RAIDFOE=R.boss;
   $("raidFoe").innerHTML=foes.map(e=>'<option'+(e.n===RAIDFOE?' selected':'')+'>'+esc(e.n)+'</option>').join("");
