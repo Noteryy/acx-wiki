@@ -17,6 +17,7 @@
 <link rel="icon" type="image/png" href="logo/logo-64.png">
 <link rel="apple-touch-icon" href="logo/logo-180.png"><script>window.ACX_FB={"apiKey":"AIzaSyB-dlFTqWxr6WYJg69eFZ_arr4e0cX60e0","authDomain":"acxwiki.firebaseapp.com","projectId":"acxwiki","storageBucket":"acxwiki.firebasestorage.app","messagingSenderId":"77319528901","appId":"1:77319528901:web:99140d66c677197fff2bac"};</script>
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Anime Champions Wiki","alternateName":"Anime Champions X Wiki","url":"https://animechampionswiki.com.br/","inLanguage":"pt-BR","description":"Wiki de fã do Anime Champions X (Roblox): tier list, calculadora, personagens, traits, raids e inimigos."}</script>
 </head>
 <body>
 
@@ -1083,6 +1084,7 @@ footer .formula{background:var(--panel);font-size:13.5px;color:var(--fg)}
     <p>Página de fã, sem ligação com o desenvolvedor. Os números podem mudar a cada update.</p>
     <p class="small">© 2026 Notery · animechampionswiki.com.br. Dados, textos e cálculos feitos por nós a partir de prints; copiar sem dar crédito não é permitido.</p>
   </div>
+<div class="wrap sitelinks"><style>.sitelinks{padding-block:6px 22px;font-size:13px;color:var(--muted)}.sitelinks b{display:block;margin:10px 0 4px;color:var(--fg)}.sitelinks a{color:var(--muted);margin-right:12px;line-height:1.9;white-space:nowrap}</style><b>Páginas</b><a href="/calculadora/">Calculadora de Status</a><a href="/ranking/">Ranking de Dano e Vida</a><a href="/personagens/">Personagens</a><a href="/habilidades/">Habilidades e Passivas</a><a href="/traits/">Traits</a><a href="/tier-list/">Tier List (Update 0.5)</a><a href="/team-maker/">Team Maker</a><a href="/inimigos/">Inimigos</a><a href="/raids/">Raids</a><a href="/elementos/">Elementos</a><a href="/update-log/">Update 0.5</a><a href="/leaks/">Leaks</a><a href="/colabore/">Colabore com a Anime Champions Wiki</a><b>Personagens</b><a href="/personagens/wood-sage/">Wood Sage</a><a href="/personagens/fire-devil/">Fire Devil</a><a href="/personagens/first-king/">First King</a><a href="/personagens/solo-hunter/">Solo Hunter</a><a href="/personagens/awakened-sorcerer/">Awakened Sorcerer</a><a href="/personagens/untouchable-sorcerer/">Untouchable Sorcerer</a><a href="/personagens/flame-pirate/">Flame Pirate</a><a href="/personagens/sand-ninja/">Sand Ninja</a><a href="/personagens/traitor-ninja/">Traitor Ninja</a><a href="/personagens/lightning-assassin/">Lightning Assassin</a><a href="/personagens/sage-ninja/">Sage Ninja</a><a href="/personagens/bounty-hunter/">Bounty Hunter</a><a href="/personagens/demon-fighter/">Demon Fighter</a><a href="/personagens/awakened-ki-warrior/">Awakened Ki Warrior</a><a href="/personagens/water-hashira/">Water Hashira</a><a href="/personagens/symbol-of-peace/">Symbol of Peace</a><a href="/personagens/water-goddess/">Water Goddess</a><a href="/personagens/medical-ninja/">Medical Ninja</a><a href="/personagens/sniper/">Sniper</a><a href="/personagens/ice-princess/">Ice Princess</a><a href="/personagens/berserker/">Berserker</a><a href="/personagens/soulbreaker/">Soulbreaker</a><a href="/personagens/young-assassin/">Young Assassin</a><a href="/personagens/cursed-vessel/">Cursed Vessel</a><a href="/personagens/gum-gum-pirate/">Gum Gum Pirate</a><a href="/personagens/ki-warrior/">Ki Warrior</a><a href="/personagens/fire-mage/">Fire Mage</a><a href="/personagens/priestess/">Priestess</a><a href="/personagens/street-brawler/">Street Brawler</a><a href="/personagens/swordsman/">Swordsman</a><a href="/personagens/elf-archer/">Elf Archer</a></div>
 </footer>
 
 <script>
@@ -2033,6 +2035,7 @@ const ELC={Fire:["Fogo","--c-fire"],Water:["Água","--c-water"],Nature:["Naturez
 const CLC={Slayer:["Slayer","--c-slayer"],Mage:["Mago","--c-mage"],Marksman:["Atirador","--c-marksman"],Vanguard:["Vanguarda","--c-vanguard"],Support:["Suporte","--c-support"]};
 const ROC={Dano:"--c-dano",Tanque:"--c-tanque",Suporte:"--c-suporte",Cura:"--c-cura"};
 const ROL={Dano:"Dano",Tanque:"Tanque",Suporte:"Apoio",Cura:"Cura"};
+document.querySelectorAll(".seo-pre").forEach(e=>e.remove());
 const TABS=[["inicio","Início","--accent-2",'<path d="M12 3l9 8h-3v9h-5v-6h-2v6H6v-9H3z"/>'],["calculadora","Calculadora","--accent",'<path d="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm2 4v3h10V7zm0 6v2h2v-2zm4 0v2h2v-2zm4 0v6h2v-6zm-8 4v2h2v-2zm4 0v2h2v-2z"/>'],
  ["ranking","Ranking","--t-s",'<path d="M4 20V10h4v10zm6 0V4h4v16zm6 0v-7h4v7z"/>'],
  ["personagens","Personagens","--r-cosmic",'<path d="M12 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10zm0 2c-4.4 0-8 2.2-8 5v2h16v-2c0-2.8-3.6-5-8-5z"/>'],
@@ -2241,7 +2244,7 @@ $("rank").addEventListener("click",e=>{const t=e.target.closest("th[data-k]");if
 
 // ---------- personagens ----------
 const FILT={r:"",role:"",el:"",cl:""};
-const FG=[["Raridade","r",Object.keys(RARC).map(k=>[k,RAR[k],RARC[k]])],["Função","role",Object.keys(ROC).map(k=>[k,ROL[k],ROC[k]])],["Elemento","el",Object.keys(ELC).map(k=>[k,ELC[k][0],ELC[k][1],ELC[k][2]])],["Classe","cl",Object.keys(CLC).map(k=>[k,CLC[k][0],CLC[k][1]])]];
+const FG=[["Raridade","r",Object.keys(RARC).filter(k=>DB.some(c=>c.r===k)).map(k=>[k,RAR[k],RARC[k]])],["Função","role",Object.keys(ROC).map(k=>[k,ROL[k],ROC[k]])],["Elemento","el",Object.keys(ELC).map(k=>[k,ELC[k][0],ELC[k][1],ELC[k][2]])],["Classe","cl",Object.keys(CLC).map(k=>[k,CLC[k][0],CLC[k][1]])]];
 $("fgroups").innerHTML=FG.map(([lab,key,opts])=>'<div class="fgroup"><span class="lab">'+lab+'</span>'+opts.map(([v,l,col,light])=>'<button type="button" class="fchip'+(light?' light':'')+'" style="--pc:var('+col+')" data-k="'+key+'" data-v="'+v+'" aria-pressed="false">'+esc(l)+'</button>').join("")+'</div>').join("");
 $("fgroups").addEventListener("click",e=>{const b=e.target.closest(".fchip");if(!b)return;const k=b.dataset.k;FILT[k]=FILT[k]===b.dataset.v?"":b.dataset.v;
   document.querySelectorAll('.fchip[data-k="'+k+'"]').forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.v===FILT[k])));renderCards()});
@@ -3025,7 +3028,8 @@ $("selTheme").addEventListener("change",()=>setTheme($("selTheme").value,true));
 if(!window.claude&&!window.ACX_FB){["segForm","formNovo","formCor","myList","inbox"].forEach(id=>{const el=$(id);if(el){const p=el.closest(".panel")||el;p.hidden=true}});$("colabOff").innerHTML="Mande o print do card (de preferência do <b>Índice</b> do jogo, no Lv 1) direto na DM do Discord <b>notery_</b>, dizendo o nível, as estrelas, se é shiny e as traits do boneco.";$("colabOff").hidden=false;}
 // ---------- início ----------
 buildPick("A","Traitor Ninja");buildCompare();
-renderCalc();show(location.hash.slice(1));
+renderCalc();show(location.hash.slice(1)||document.body.dataset.route||"");
+if(document.querySelector("base"))document.addEventListener("click",e=>{const a=e.target.closest('a[href^="#"]');if(!a||e.defaultPrevented)return;e.preventDefault();const h=a.getAttribute("href").slice(1);if(location.hash.slice(1)!==h)location.hash=h;else show(h)});
 if(LANG==="en"){$("selLang").value="en";document.documentElement.lang="en";i18nAll()}
 })();
 </script>
