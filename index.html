@@ -573,7 +573,7 @@ details.cbi[open] summary{border-bottom:1px solid var(--line)}
 :root[data-theme="dark"],:root[data-theme="gray"]{--r-secret:#ff4d6d}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--r-secret:#ff4d6d}}
 .leakwarn{align-self:flex-start;font-family:var(--f-display);font-weight:700;font-size:12.5px;letter-spacing:.08em;color:#fff;background:repeating-linear-gradient(135deg,var(--r-secret) 0 12px,color-mix(in srgb,var(--r-secret) 75%,#000) 12px 24px);border-radius:8px;padding:4px 12px;width:max-content}
-.leakcard{border-top:5px solid var(--r-secret)!important;background:linear-gradient(135deg,color-mix(in srgb,var(--r-secret) 14%,var(--panel)),var(--panel) 60%)}
+.leakcard{border-top:5px solid var(--r-cosmic)!important;background:linear-gradient(135deg,color-mix(in srgb,var(--r-cosmic) 14%,var(--panel)),var(--panel) 60%)}
 .lhd{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center}
 .lhd h3{font-size:26px}.lhd .alias{color:var(--muted);font-size:15px;font-weight:700}
 .lhd .chips{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0 10px}
@@ -584,7 +584,7 @@ details.cbi[open] summary{border-bottom:1px solid var(--line)}
 .lgrid section{display:flex;flex-direction:column;gap:6px}.lgrid h4,.lsub{font-family:var(--f-display);font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:0}
 .lsub{margin-top:10px}.lgrid p{margin:0}
 .pmp{display:flex;align-items:center;gap:8px}.pmp img{width:34px;height:34px;border-radius:8px}
-.cst tr.me td{background:color-mix(in srgb,var(--r-secret) 12%,transparent);font-weight:800}
+.cst tr.me td{background:color-mix(in srgb,var(--r-cosmic) 12%,transparent);font-weight:800}
 .cst .who{display:flex;align-items:center;gap:8px}.cst .who .mini{width:28px;height:28px;border-width:2px;border-radius:8px}
 .ltier{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
 .ltier li{display:grid;grid-template-columns:150px auto minmax(0,1fr);gap:10px;align-items:center;font-size:14px}
@@ -996,7 +996,7 @@ footer .formula{background:var(--panel);font-size:13.5px;color:var(--fg)}
 <section class="view" id="v-leaks" role="tabpanel" hidden>
   <div class="vhead"><h2>Leaks</h2><p class="lede">Coisas que apareceram em prints e podem chegar no jogo. Nada aqui é oficial: pode mudar ou nem sair. Os números calculados usam a mesma base dos outros bonecos.</p></div>
   <div class="leakwarn">LEAK · não oficial</div>
-  <article class="panel leakcard secret" id="leakCard"></article>
+  <article class="panel leakcard cosmic" id="leakCard"></article>
   <div class="rgrid">
     <div class="panel"><h3>Como ele ficaria no jogo</h3><div id="leakCalc"></div></div>
     <div class="panel"><h3>Em qual tier ele entraria</h3><div id="leakTier"></div></div>
@@ -1707,7 +1707,7 @@ Object.assign(EN,{"ou":"or",
 "Calculado pelo mesmo modelo da tier list, contando a função do boneco (dano, tanque ou suporte). \"ou\" aparece quando outra opção fica a menos de 10% da melhor. Passe o mouse (ou segure o dedo) na trait para ver o efeito.":"Calculated with the same model as the tier list, taking the champion's role into account (damage, tank or support). \"or\" shows when another option is within 10% of the best. Hover (or long-press) a trait to see its effect.",
 "Status, tier list, traits, habilidades, raids e inimigos do Anime Champions X, tudo calculado a partir de prints do jogo.":"Stats, tier list, traits, abilities, raids and enemies for Anime Champions X, all calculated from in-game screenshots."});
 // ---------- traduções: aba Leaks ----------
-Object.assign(EN,{"Leaks":"Leaks","Personagem e mapa que podem chegar.":"A champion and a map that may be coming.","Secreto":"Secret","LEAK · não oficial":"LEAK · unofficial",
+Object.assign(EN,{"Leaks":"Leaks","O print é de um leak antigo, que mostrava a raridade \"Secret\". Ele deve chegar como Cósmico.":"The screenshot is from an old leak that showed the \"Secret\" rarity. He should arrive as Cosmic.","Personagem e mapa que podem chegar.":"A champion and a map that may be coming.","Secreto":"Secret","LEAK · não oficial":"LEAK · unofficial",
 "Coisas que apareceram em prints e podem chegar no jogo. Nada aqui é oficial: pode mudar ou nem sair. Os números calculados usam a mesma base dos outros bonecos.":"Things that showed up in screenshots and may come to the game. Nothing here is official: it can change or never release. The calculated numbers use the same base as the other champions.",
 "Como ele ficaria no jogo":"How he would look in game","Em qual tier ele entraria":"Which tier he would enter",
 "Dano em área:":"Area damage:","no Lv 1. Aplica":"at Lv 1. Applies","Maldição (Curse)":"Curse",", um efeito novo que ainda não sabemos o que faz.":", a new effect we don't know yet.",
@@ -2647,7 +2647,7 @@ $("hSeg").addEventListener("click",e=>{const b=e.target.closest("button[data-v]"
 $("hq").addEventListener("input",renderAbil);
 
 // ---------- leaks ----------
-const LEAK={n:"Puppet Master",a:"Aizen",r:"secret",el:"Dark",cl:"Mage",role:"Dano",icon:"puppet-master",
+const LEAK={n:"Puppet Master",a:"Aizen",r:"cosmic",el:"Dark",cl:"Mage",role:"Dano",icon:"puppet-master",
   b:{hp:298,dps:16,ab:367,cd:20,spd:16,abn:"Black Box",tgt:"Área",src:"Leak (prints do Índice, Lv 1)"},
   ab:"Black Box: dano em área (367 no Lv 1) que aplica Maldição (Curse). Recarga 20 s.",
   pa:"Master Plan: o time dele tem 50% mais chance de combate: ×1,5 na chance de crítico, de esquiva e de proc do time. 1★: dobra (×2).",get:"Ainda não está no jogo."};
@@ -2658,8 +2658,8 @@ function leakEval(){if(leakEval.r)return leakEval.r;DB.push(LEAK);let r={};
     r={g0:run("geral",false,0),g1:run("geral",false,1),g2:run("geral",false,2),pr:run("pirate",true,1),cr:run("curse",true,1)}}finally{DB.pop()}
   return leakEval.r=r}
 function renderLeaks(){const c=LEAK,b=c.b;
-  $("leakCard").innerHTML='<div class="lhd">'+face(c,"portrait")+'<div class="nm"><h3>'+esc(c.n)+' <span class="alias">('+esc(c.a)+')</span></h3><div class="chips">'+pill(RAR.secret,"--r-secret")+elPill(c.el)+pill(CLC[c.cl][0],CLC[c.cl][1])+pill("Dano","--c-dano")+'</div>'+
-    '<div class="base"><div class="h">Vida Lv 1<b>'+b.hp+'</b></div><div class="d">DPS Lv 1<b>'+b.dps+'</b></div><div class="a">Black Box Lv 1<b>'+b.ab+'</b></div><div>Velocidade<b>'+b.spd+'</b></div></div></div></div>'+
+  $("leakCard").innerHTML='<div class="lhd">'+face(c,"portrait")+'<div class="nm"><h3>'+esc(c.n)+' <span class="alias">('+esc(c.a)+')</span></h3><div class="chips">'+pill(RAR.cosmic,"--r-cosmic")+elPill(c.el)+pill(CLC[c.cl][0],CLC[c.cl][1])+pill("Dano","--c-dano")+'</div>'+
+    '<p class="small muted">O print é de um leak antigo, que mostrava a raridade "Secret". Ele deve chegar como Cósmico.</p><div class="base"><div class="h">Vida Lv 1<b>'+b.hp+'</b></div><div class="d">DPS Lv 1<b>'+b.dps+'</b></div><div class="a">Black Box Lv 1<b>'+b.ab+'</b></div><div>Velocidade<b>'+b.spd+'</b></div></div></div></div>'+
     '<div class="lgrid"><section><h4>Habilidade</h4><p><b class="abn">✦ Black Box</b> · 20 s</p><p>Dano em área: <b>367</b> no Lv 1. Aplica <b>Maldição (Curse)</b>, um efeito novo que ainda não sabemos o que faz.</p></section>'+
     '<section><h4>Passiva</h4><p class="pmp"><img src="leaks/master-plan.webp" alt=""><b>Master Plan</b></p><p>"A chance de combate do time dele é 50% maior": <b>×1,5</b> na chance de crítico, esquiva e proc do time todo. <b>1★:</b> dobra, <b>×2</b>.</p><p class="small muted">Exemplos: Fire Devil com 30% de esquiva passa para 45% (60% com ele 1★). Mira Certeira e Preciso III dão mais crítico; Concussivo, Farpado e Executor ativam mais vezes.</p></section></div>';
   const L=[1,10,20,30,40,50],S=L.map(l=>stats(c,l,0,0,["none"],{ach:ACH})),S1=stats(c,50,1,0,["none"],{ach:ACH}),S2=stats(c,50,2,0,["none"],{ach:ACH});
