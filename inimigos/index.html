@@ -570,6 +570,22 @@ details.cbi[open] summary{border-bottom:1px solid var(--line)}
 .cmem .mini{width:30px;height:30px;border-width:2px;border-radius:8px}
 .cmem .nm{font-weight:800;font-size:13px}.cmem small{color:var(--muted)}
 .cmem .tfx img{width:22px;height:22px}
+/* códigos */
+.codes{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:14px}
+.code{background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--t-a);border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:8px;box-shadow:var(--shadow)}
+.code .ch{display:flex;align-items:center;gap:10px}
+.code code,.sc code{font-family:ui-monospace,"Cascadia Code",Consolas,monospace;font-weight:800;font-size:21px;letter-spacing:.02em;background:var(--panel-2);border-radius:10px;padding:4px 12px;flex:1;min-width:0;overflow-wrap:anywhere}
+.code .ch button{flex:none}
+button.done{background:var(--ok)!important;color:#fff!important}
+.cst2{align-self:flex-start;font-size:12px;font-weight:800;border-radius:999px;padding:2px 10px}
+.cst2.ok{background:var(--ok-bg);color:var(--ok)}.cst2.pend{background:var(--warn-bg);color:var(--warn)}
+.rw{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.rw li{display:flex;align-items:center;gap:10px;font-weight:700}.rw img,.rw .noic{width:30px;height:30px;border-radius:8px}
+.codechk{grid-column:1/-1}
+.steps{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:6px}
+.scodes{display:flex;flex-direction:column;gap:8px;margin-bottom:8px}
+.sc{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 8px;align-items:center}
+.sc code{font-size:15px;padding:2px 8px}.sc span{grid-column:1}.sc button{grid-row:1/3;grid-column:2;padding:5px 10px;font-size:13px}
 /* leaks */
 :root[data-theme="dark"],:root[data-theme="gray"]{--r-secret:#ff4d6d}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--r-secret:#ff4d6d}}
@@ -770,10 +786,25 @@ footer .formula{background:var(--panel);font-size:13.5px;color:var(--fg)}
       <nav class="gnav" id="lobby" aria-label="Categorias"></nav>
     </section>
     <aside class="side">
+      <section class="gpanel"><h3 class="gbar">Códigos ativos</h3><div id="sideCodes"></div></section>
       <section class="gpanel"><h3 class="gbar">Update 0.5</h3><div id="sideUpd"></div></section>
       <section class="gpanel"><h3 class="gbar">No topo da tier</h3><div id="sideTop"></div></section>
       <section class="gpanel"><h3 class="gbar">Achou um erro?</h3><p class="small">Mande o print na aba <a href="#colabore">Colabore</a> ou chame no Discord <b>notery_</b>. Cada correção conferida entra no site.</p></section>
     </aside>
+  </div>
+</section>
+
+<section class="view" id="v-codigos" role="tabpanel" hidden>
+  <div class="vhead"><h2>Códigos</h2><p class="lede">Códigos do Anime Champions X que estão funcionando e o que cada um dá. Toque em Copiar e cole no jogo. Os códigos diferenciam maiúsculas de minúsculas.</p></div>
+  <div class="codes" id="codeList"></div>
+  <div class="rgrid">
+    <div class="panel"><h3>Como resgatar</h3><ol class="steps">
+      <li>Entre no Anime Champions X e termine o tutorial.</li>
+      <li>Clique no botão <b>Store</b> (Loja), no lado esquerdo da tela.</li>
+      <li>Cole o código na caixa <b>Enter a code</b>, do jeito que está escrito aqui.</li>
+      <li>Clique em <b>Redeem</b> (Resgatar). Cada código só funciona uma vez por conta.</li>
+    </ol></div>
+    <div class="panel"><h3>Expirados</h3><div id="codeExp"></div><p class="small muted">Achou um código novo ou um que parou de funcionar? Mande na aba <a href="#colabore">Colabore</a> ou no Discord <b>notery_</b>.</p></div>
   </div>
 </section>
 
@@ -850,7 +881,7 @@ footer .formula{background:var(--panel);font-size:13.5px;color:var(--fg)}
       <li>Invocar ×15 custa 750 Gems. Garantido (pity): Lendário em 60, Mítico em 800, Cósmico em 20.000 invocações.</li>
       <li>Ascensão (Ascender Campeão): pede cópias do boneco. Solo Hunter: 1 cópia para 1★ e 2 para 2★. Cada ★ dá +25% de vida, ataque e habilidade; 1★ liga o efeito de estrela da passiva e 2★ abre a 2ª vaga de trait.</li>
       <li>Evoluções: Untouchable Sorcerer, Young Assassin e Ki Warrior evoluem; os itens aparecem na ficha deles. Evoluir zera as estrelas; a 2ª trait fica guardada e volta em 2★.</li>
-      <li>Elementos: com vantagem você dá o dobro de dano. Código RELEASE: 1.000 Gems + 2 Vouchers.</li>
+      <li>Elementos: com vantagem você dá o dobro de dano. Códigos do jogo: veja a aba <a href="#codigos">Códigos</a>.</li>
     </ul>
   </details>
 </section>
@@ -1084,7 +1115,7 @@ footer .formula{background:var(--panel);font-size:13.5px;color:var(--fg)}
     <p>Página de fã, sem ligação com o desenvolvedor. Os números podem mudar a cada update.</p>
     <p class="small">© 2026 Notery · animechampionswiki.com.br. Dados, textos e cálculos feitos por nós a partir de prints; copiar sem dar crédito não é permitido.</p>
   </div>
-<div class="wrap sitelinks"><style>.sitelinks{padding-block:6px 22px;font-size:13px;color:var(--muted)}.sitelinks b{display:block;margin:10px 0 4px;color:var(--fg)}.sitelinks a{color:var(--muted);margin-right:12px;line-height:1.9;white-space:nowrap}</style><b>Páginas</b><a href="/calculadora/">Calculadora de Status</a><a href="/ranking/">Ranking de Dano e Vida</a><a href="/personagens/">Personagens</a><a href="/habilidades/">Habilidades e Passivas</a><a href="/traits/">Traits</a><a href="/tier-list/">Tier List (Update 0.5)</a><a href="/team-maker/">Team Maker</a><a href="/inimigos/">Inimigos</a><a href="/raids/">Raids</a><a href="/elementos/">Elementos</a><a href="/update-log/">Update 0.5</a><a href="/leaks/">Leaks</a><a href="/colabore/">Colabore com a Anime Champions Wiki</a><b>Personagens</b><a href="/personagens/wood-sage/">Wood Sage</a><a href="/personagens/fire-devil/">Fire Devil</a><a href="/personagens/first-king/">First King</a><a href="/personagens/solo-hunter/">Solo Hunter</a><a href="/personagens/awakened-sorcerer/">Awakened Sorcerer</a><a href="/personagens/untouchable-sorcerer/">Untouchable Sorcerer</a><a href="/personagens/flame-pirate/">Flame Pirate</a><a href="/personagens/sand-ninja/">Sand Ninja</a><a href="/personagens/traitor-ninja/">Traitor Ninja</a><a href="/personagens/lightning-assassin/">Lightning Assassin</a><a href="/personagens/sage-ninja/">Sage Ninja</a><a href="/personagens/bounty-hunter/">Bounty Hunter</a><a href="/personagens/demon-fighter/">Demon Fighter</a><a href="/personagens/awakened-ki-warrior/">Awakened Ki Warrior</a><a href="/personagens/water-hashira/">Water Hashira</a><a href="/personagens/symbol-of-peace/">Symbol of Peace</a><a href="/personagens/water-goddess/">Water Goddess</a><a href="/personagens/medical-ninja/">Medical Ninja</a><a href="/personagens/sniper/">Sniper</a><a href="/personagens/ice-princess/">Ice Princess</a><a href="/personagens/berserker/">Berserker</a><a href="/personagens/soulbreaker/">Soulbreaker</a><a href="/personagens/young-assassin/">Young Assassin</a><a href="/personagens/cursed-vessel/">Cursed Vessel</a><a href="/personagens/gum-gum-pirate/">Gum Gum Pirate</a><a href="/personagens/ki-warrior/">Ki Warrior</a><a href="/personagens/fire-mage/">Fire Mage</a><a href="/personagens/priestess/">Priestess</a><a href="/personagens/street-brawler/">Street Brawler</a><a href="/personagens/swordsman/">Swordsman</a><a href="/personagens/elf-archer/">Elf Archer</a></div>
+<div class="wrap sitelinks"><style>.sitelinks{padding-block:6px 22px;font-size:13px;color:var(--muted)}.sitelinks b{display:block;margin:10px 0 4px;color:var(--fg)}.sitelinks a{color:var(--muted);margin-right:12px;line-height:1.9;white-space:nowrap}</style><b>Páginas</b><a href="/codigos/">Códigos (novembro de 2026)</a><a href="/calculadora/">Calculadora de Status</a><a href="/ranking/">Ranking de Dano e Vida</a><a href="/personagens/">Personagens</a><a href="/habilidades/">Habilidades e Passivas</a><a href="/traits/">Traits</a><a href="/tier-list/">Tier List (Update 0.5)</a><a href="/team-maker/">Team Maker</a><a href="/inimigos/">Inimigos</a><a href="/raids/">Raids</a><a href="/elementos/">Elementos</a><a href="/update-log/">Update 0.5</a><a href="/leaks/">Leaks</a><a href="/colabore/">Colabore com a Anime Champions Wiki</a><b>Personagens</b><a href="/personagens/wood-sage/">Wood Sage</a><a href="/personagens/fire-devil/">Fire Devil</a><a href="/personagens/first-king/">First King</a><a href="/personagens/solo-hunter/">Solo Hunter</a><a href="/personagens/awakened-sorcerer/">Awakened Sorcerer</a><a href="/personagens/untouchable-sorcerer/">Untouchable Sorcerer</a><a href="/personagens/flame-pirate/">Flame Pirate</a><a href="/personagens/sand-ninja/">Sand Ninja</a><a href="/personagens/traitor-ninja/">Traitor Ninja</a><a href="/personagens/lightning-assassin/">Lightning Assassin</a><a href="/personagens/sage-ninja/">Sage Ninja</a><a href="/personagens/bounty-hunter/">Bounty Hunter</a><a href="/personagens/demon-fighter/">Demon Fighter</a><a href="/personagens/awakened-ki-warrior/">Awakened Ki Warrior</a><a href="/personagens/water-hashira/">Water Hashira</a><a href="/personagens/symbol-of-peace/">Symbol of Peace</a><a href="/personagens/water-goddess/">Water Goddess</a><a href="/personagens/medical-ninja/">Medical Ninja</a><a href="/personagens/sniper/">Sniper</a><a href="/personagens/ice-princess/">Ice Princess</a><a href="/personagens/berserker/">Berserker</a><a href="/personagens/soulbreaker/">Soulbreaker</a><a href="/personagens/young-assassin/">Young Assassin</a><a href="/personagens/cursed-vessel/">Cursed Vessel</a><a href="/personagens/gum-gum-pirate/">Gum Gum Pirate</a><a href="/personagens/ki-warrior/">Ki Warrior</a><a href="/personagens/fire-mage/">Fire Mage</a><a href="/personagens/priestess/">Priestess</a><a href="/personagens/street-brawler/">Street Brawler</a><a href="/personagens/swordsman/">Swordsman</a><a href="/personagens/elf-archer/">Elf Archer</a></div>
 </footer>
 
 <script>
@@ -1732,6 +1763,17 @@ PAT.unshift(
  [/^× estrelas, com as suas (\d+) conquistas\. Sem traits\.$/,m=>"× stars, with your "+m[1]+" achievements. No traits."],
  [/^Entre com o Google para votar \(um voto por conta\)\. (\d+) votos até agora\.$/,m=>"Sign in with Google to vote (one vote per account). "+m[1]+" votes so far."]
 );
+// ---------- traduções: códigos ----------
+Object.assign(EN,{"Códigos":"Codes","Códigos ativos":"Active codes","Códigos ativos e o que cada um dá.":"Active codes and what each one gives.",
+"Códigos do Anime Champions X que estão funcionando e o que cada um dá. Toque em Copiar e cole no jogo. Os códigos diferenciam maiúsculas de minúsculas.":"Working Anime Champions X codes and what each one gives. Tap Copy and paste it in the game. Codes are case-sensitive.",
+"Copiar":"Copy","Funcionando (conferido)":"Working (verified)","Funcionando (a confirmar)":"Working (unverified)","Como resgatar":"How to redeem","Expirados":"Expired",
+"Entre no Anime Champions X e termine o tutorial.":"Join Anime Champions X and finish the tutorial.","(Loja), no lado esquerdo da tela.":"(Shop), on the left side of the screen.",
+"Clique no botão":"Click the","Cole o código na caixa":"Paste the code into the",", do jeito que está escrito aqui.":" box, exactly as written here.","(Resgatar). Cada código só funciona uma vez por conta.":"(Redeem). Each code works once per account.","Clique em":"Click",
+"Achou um código novo ou um que parou de funcionar? Mande na aba":"Found a new code or one that stopped working? Send it in the","Nenhum código expirado até agora.":"No expired codes yet.","ou no Discord":"or on Discord",
+"1.000 Gems":"1,000 Gems","2 Vales":"2 Vouchers","3 Chaves de Raid":"3 Raid Keys","1 Shiny Token":"1 Shiny Token","1 Super Potencializador de Sorte":"1 Super Luck Booster","10 Potencializadores de Sorte":"10 Luck Boosters","5.000 Gems":"5,000 Gems","25 Fichas de Traço":"25 Trait Tokens",
+"Ver todos os códigos →":"See all codes →","Elementos: com vantagem você dá o dobro de dano. Códigos do jogo: veja a aba":"Elements: with the advantage you deal double damage. Game codes: see the"});
+PAT.unshift([/^Lista conferida em (.+)\. "A confirmar" = apareceu em sites de códigos, mas ainda não testamos no jogo\.$/,m=>"List checked on "+m[1]+". \"Unverified\" = listed on code sites, but we haven't tested it in game yet."],
+ [/^(.+) \+ (.+?)( …)?$/,m=>{const a=EN[m[1]],b=EN[m[2]];return a&&b?a+" + "+b+(m[3]||""):null}]);
 function trText(s){const k=s.trim();if(!k)return null;if(EN[k]!==undefined)return EN[k];for(const [re,f] of PAT){const m=k.match(re);if(m){const r=f(m);if(r)return r}}return null}
 const I18N_ATTRS=["placeholder","title","aria-label","alt"];
 const TXT=new WeakMap();
@@ -1837,6 +1879,12 @@ const RAID_LV=[[1,20,320,50,"29.000"],[2,25,360,66,"70.000"],[3,30,400,84,"150K"
 // lojas: [ícone, nome, o que faz, preço, limite]
 const RAID_SHOP=[["","Summon Size II","Upgrade: invoca até 20 campeões de uma vez.","5.000",""],["trtoken","Ficha de Traço","Usada para re-rolar as traits.","10",""],["luck15","Potencializador de Sorte ×1,5","×1,5 de sorte em 10 puxadas de invocação.","100",""],["shiny","Shiny Token","Passa o shiny para outro campeão.","1.000","3 por semana"],["cosmic","Fruta Cósmica","+1 nível no campeão.","?","5 por semana"]];
 const GOLD_SHOP=[["curse","Fruta Amaldiçoada","+12.500 XP (campeões até o Nv 40).","2.500"],["","Habilidades Automáticas","Os campeões usam as habilidades sozinhos.","?"],["","Vaga no Time II","O time pode ter um quinto campeão.","?"]];
+
+// códigos do jogo: [código, recompensas [ícone, texto], confirmado por nós]
+const CODES={checked:"30/11/2026",active:[
+ ["RELEASE",[["gems","1.000 Gems"],["voucher","2 Vales"]],1],
+ ["miniupdate",[["key","3 Chaves de Raid"],["shiny","1 Shiny Token"],["luck10","1 Super Potencializador de Sorte"],["luck15","10 Potencializadores de Sorte"]],0],
+ ["gems",[["gems","5.000 Gems"],["trtoken","25 Fichas de Traço"]],0]],expired:[]};
 
 const TR={
  none:{n:"Sem trait"},
@@ -2036,7 +2084,8 @@ const CLC={Slayer:["Slayer","--c-slayer"],Mage:["Mago","--c-mage"],Marksman:["At
 const ROC={Dano:"--c-dano",Tanque:"--c-tanque",Suporte:"--c-suporte",Cura:"--c-cura"};
 const ROL={Dano:"Dano",Tanque:"Tanque",Suporte:"Apoio",Cura:"Cura"};
 document.querySelectorAll(".seo-pre").forEach(e=>e.remove());
-const TABS=[["inicio","Início","--accent-2",'<path d="M12 3l9 8h-3v9h-5v-6h-2v6H6v-9H3z"/>'],["calculadora","Calculadora","--accent",'<path d="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm2 4v3h10V7zm0 6v2h2v-2zm4 0v2h2v-2zm4 0v6h2v-6zm-8 4v2h2v-2zm4 0v2h2v-2z"/>'],
+const TABS=[["inicio","Início","--accent-2",'<path d="M12 3l9 8h-3v9h-5v-6h-2v6H6v-9H3z"/>'],["codigos","Códigos","--t-a",'<path d="M20 7h-2.2A3 3 0 0 0 12 4.8 3 3 0 0 0 6.2 7H4v5h1v8h14v-8h1zM15 6a1 1 0 1 1 0 2h-2a2 2 0 0 1 2-2zM9 6a2 2 0 0 1 2 2H9a1 1 0 1 1 0-2z"/>'],
+ ["calculadora","Calculadora","--accent",'<path d="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm2 4v3h10V7zm0 6v2h2v-2zm4 0v2h2v-2zm4 0v6h2v-6zm-8 4v2h2v-2zm4 0v2h2v-2z"/>'],
  ["ranking","Ranking","--t-s",'<path d="M4 20V10h4v10zm6 0V4h4v16zm6 0v-7h4v7z"/>'],
  ["personagens","Personagens","--r-cosmic",'<path d="M12 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10zm0 2c-4.4 0-8 2.2-8 5v2h16v-2c0-2.8-3.6-5-8-5z"/>'],
  ["habilidades","Habilidades","--abil",'<path d="M12 2l2.2 6.3L21 9l-5.2 4.2L17.5 20 12 16.4 6.5 20l1.7-6.8L3 9l6.8-.7z"/>'],
@@ -2105,12 +2154,13 @@ colabore:`<path d="M8 14a6 6 0 0 1 6-6h36a6 6 0 0 1 6 6v24a6 6 0 0 1-6 6H28l-12 
 };
 GICON.habilidades=`<path d="M32 4l6 16 17 2-13 11 4 17-14-9-14 9 4-17L9 22l17-2z" fill="#ffd43b" ${GO}/><path d="M32 16l3 8 8 1-6 5 2 8-7-4-7 4 2-8-6-5 8-1z" fill="#ff8a3d" ${GO} stroke-width="2.5"/><path d="M52 44l2 5 5 2-5 2-2 5-2-5-5-2 5-2zM12 44l1.5 3.5 3.5 1.5-3.5 1.5L12 54l-1.5-3.5L7 49l3.5-1.5z" fill="#fff" ${GO} stroke-width="2"/>`;
 GICON.leaks=`<circle cx="27" cy="27" r="18" fill="#ffe0e6" ${GO}/><path d="M40 40l14 14" stroke="#101634" stroke-width="10" stroke-linecap="round"/><path d="M40 40l14 14" stroke="#e11d48" stroke-width="5" stroke-linecap="round"/><path d="M21 22a6.5 6.5 0 1 1 8.6 6.2c-1.6.6-2.4 1.6-2.4 3.6" fill="none" stroke="#e11d48" stroke-width="4.2" stroke-linecap="round"/><circle cx="27" cy="38" r="2.6" fill="#e11d48"/>`;
+GICON.codigos=`<path d="M10 26h44v30H10z" fill="#ff5f6d" ${GO}/><path d="M6 18h52v10H6z" fill="#ff8a95" ${GO}/><path d="M28 18h8v38h-8z" fill="#ffd43b" ${GO}/><path d="M32 18c-4-10-16-12-16-4 0 4 8 4 16 4zM32 18c4-10 16-12 16-4 0 4-8 4-16 4z" fill="#ffd43b" ${GO}/>`;
 GICON.raids=`<path d="M32 5v16" stroke="#101634" stroke-width="3"/><path d="M33 5h15l-4 4.5 4 4.5H33z" fill="#ff4d6d" ${GO} stroke-width="2.5"/><path d="M8 30h48v26H8z" fill="#ff9f43" ${GO}/><path d="M8 30v-9h9v5h6v-5h9v5h6v-5h9v5h3v-5h6v9" fill="#ffb86b" ${GO}/><path d="M26 56V45a6 6 0 0 1 12 0v11z" fill="#8a4b1f" ${GO}/><rect x="13" y="36" width="7" height="8" rx="2" fill="#ffe08a" ${GO} stroke-width="2.5"/><rect x="44" y="36" width="7" height="8" rx="2" fill="#ffe08a" ${GO} stroke-width="2.5"/>`;
 // cor de fundo dos botões (como o menu do jogo) e tecla de atalho
-const GTILE={inicio:["#ff8a5b","#d9481e","H"],calculadora:["#8f6bff","#5a33d6","C"],ranking:["#ffb02e","#d77a00","R"],personagens:["#3aa8ff","#1764d6","P"],traits:["#ff6bb5","#d02f80","T"],tierlist:["#ff5f6d","#cc2a3d","L"],time:["#3ccf7a","#159a4f","M"],combos:["#27c4e0","#0b8aa8","B"],inimigos:["#9b5cff","#6326c9","I"],raids:["#ff7a45","#d2401b","D"],leaks:["#f43f5e","#9f1239","K"],habilidades:["#ffb020","#d97706","A"],elementos:["#ff8f3a","#cf5a0d","E"],update:["#f5c437","#c58f00","U"],colabore:["#f25ca8","#b8236f","O"]};
+const GTILE={inicio:["#ff8a5b","#d9481e","H"],calculadora:["#8f6bff","#5a33d6","C"],ranking:["#ffb02e","#d77a00","R"],personagens:["#3aa8ff","#1764d6","P"],traits:["#ff6bb5","#d02f80","T"],tierlist:["#ff5f6d","#cc2a3d","L"],time:["#3ccf7a","#159a4f","M"],combos:["#27c4e0","#0b8aa8","B"],inimigos:["#9b5cff","#6326c9","I"],raids:["#ff7a45","#d2401b","D"],codigos:["#ffc531","#e08a00","G"],leaks:["#f43f5e","#9f1239","K"],habilidades:["#ffb020","#d97706","A"],elementos:["#ff8f3a","#cf5a0d","E"],update:["#f5c437","#c58f00","U"],colabore:["#f25ca8","#b8236f","O"]};
 const gIcon=(v,cls)=>'<svg class="'+(cls||"gi")+'" viewBox="0 0 64 64" aria-hidden="true">'+(GICON[v]||"")+'</svg>';
 
-const GROUPS=[["inicio","Início","--accent-2",["inicio","update"]],["personagens","Personagens","--r-cosmic",["personagens","habilidades","traits"]],["ferramentas","Ferramentas","--accent",["calculadora","ranking","time"]],["tierlist","Tier List","--t-sp",["tierlist"]],["inimigos","Inimigos e Raids","--atk",["inimigos","raids","elementos"]],["leaks","Leaks","--r-secret",["leaks"]],["colabore","Colabore","--c-water",["colabore"]]];
+const GROUPS=[["inicio","Início","--accent-2",["inicio","update"]],["codigos","Códigos","--t-a",["codigos"]],["personagens","Personagens","--r-cosmic",["personagens","habilidades","traits"]],["ferramentas","Ferramentas","--accent",["calculadora","ranking","time"]],["tierlist","Tier List","--t-sp",["tierlist"]],["inimigos","Inimigos e Raids","--atk",["inimigos","raids","elementos"]],["leaks","Leaks","--r-secret",["leaks"]],["colabore","Colabore","--c-water",["colabore"]]];
 const groupOf=v=>GROUPS.find(g=>g[3].includes(v))||GROUPS[0];
 const GLAST={};
 $("tabs").innerHTML=GROUPS.map(([g,l,c,vs])=>'<button role="tab" data-g="'+g+'" style="--tc:var('+c+')">'+(GICON[vs[0]]?'<svg class="tgi" viewBox="0 0 64 64" aria-hidden="true">'+GICON[vs[0]]+'</svg>':'')+'<span>'+l+'</span></button>').join("");
@@ -2119,15 +2169,15 @@ function renderSub(v){const G=groupOf(v),el=$("subtabs");if(G[3].length<2){el.hi
 function show(v){const sub=(v||"").split("/")[1];v=(v||"").split("/")[0];if(v==="combos")v="personagens";if(!VIEWS.includes(v))v="inicio";if(!sub)closeChamp();VIEWS.forEach(x=>{$("v-"+x).hidden=x!==v});const G=groupOf(v);GLAST[G[0]]=v;document.querySelectorAll(".tabs button").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.g===G[0])));renderSub(v);
   const tc=TABS.find(t=>t[0]===v)[2];$("v-"+v).style.setProperty("--tc","var("+tc+")");
   if(v==="personagens"&&sub)setTimeout(()=>openChamp(bySlug(sub)),0);
-  ({leaks:renderLeaks,habilidades:renderAbil,raids:renderRaids,ranking:renderRank,personagens:renderCards,tierlist:renderTL,time:renderTeam,combos:renderCombos,inimigos:renderEnemies,update:renderUpdate}[v]||(()=>{}))();}
+  ({codigos:renderCodes,leaks:renderLeaks,habilidades:renderAbil,raids:renderRaids,ranking:renderRank,personagens:renderCards,tierlist:renderTL,time:renderTeam,combos:renderCombos,inimigos:renderEnemies,update:renderUpdate}[v]||(()=>{}))();}
 const go=v=>{if(location.hash!=="#"+v)location.hash=v;else show(v);window.scrollTo(0,0)};
 document.querySelectorAll(".tabs button").forEach(b=>b.addEventListener("click",()=>{const G=GROUPS.find(g=>g[0]===b.dataset.g);go(GLAST[G[0]]||G[3][0])}));
 $("subtabs").addEventListener("click",e=>{const b=e.target.closest("button[data-v]");if(b)go(b.dataset.v)});
 window.addEventListener("hashchange",()=>show(location.hash.slice(1)));
 
 // ---------- lobby ----------
-const LOBBY={calculadora:"Status reais por nível, estrela, shiny e traits.",ranking:"Quem dá mais dano e tem mais vida.",personagens:"Os 31 bonecos, habilidades e passivas.",traits:"Todas as traits e para quem servem.",tierlist:"Tier oficial e da comunidade.",time:"Monte o time contra os inimigos.",combos:"Duplas, trios, quartetos e times.",inimigos:"Inimigos, vida, chefes e drops.",raids:"Níveis, modificadores, recompensas e loja.",leaks:"Personagem e mapa que podem chegar.",habilidades:"Habilidade e passiva de cada boneco.",elementos:"Quem dá o dobro em quem.",update:"Quem subiu e quem desceu.",colabore:"Mande prints e correções."};
-const NAVI={"leaks":"<circle cx=\"11\" cy=\"11\" r=\"7\"/><path d=\"M16.5 16.5 21 21M9 9a2.2 2.2 0 1 1 2.8 2.1c-.6.2-.8.6-.8 1.2M11 14.6h.01\"/>","habilidades":"<path d=\"M12 3l2 5.5 5.5.5-4.2 3.6 1.4 5.6L12 15.2 7.3 18.2l1.4-5.6L4.5 9l5.5-.5z\"/><path d=\"M19 3v3M17.5 4.5h3\"/>","raids":"<path d=\"M4 21V10h3v3h3v-3h4v3h3v-3h3v11\"/><path d=\"M10 21v-4a2 2 0 0 1 4 0v4M12 10V3l5 2-5 2\"/>","calculadora":"<rect x=\"5\" y=\"2.5\" width=\"14\" height=\"19\" rx=\"3\"/><rect x=\"8\" y=\"5.5\" width=\"8\" height=\"4\" rx=\"1\"/><path d=\"M8.5 13h.01M12 13h.01M15.5 13h.01M8.5 16.5h.01M12 16.5h.01M15.5 16.5h.01\"/>","ranking":"<path d=\"M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z\"/><path d=\"M7 6H4.5a2.5 2.5 0 0 0 3 4M17 6h2.5a2.5 2.5 0 0 1-3 4\"/>","personagens":"<circle cx=\"12\" cy=\"8\" r=\"4\"/><path d=\"M4 21a8 8 0 0 1 16 0\"/>","traits":"<path d=\"m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z\"/>","tierlist":"<rect x=\"3\" y=\"4\" width=\"5\" height=\"4\" rx=\"1\"/><rect x=\"3\" y=\"10\" width=\"5\" height=\"4\" rx=\"1\"/><rect x=\"3\" y=\"16\" width=\"5\" height=\"4\" rx=\"1\"/><path d=\"M11 6h10M11 12h7M11 18h4\"/>","time":"<circle cx=\"9\" cy=\"8\" r=\"3.5\"/><path d=\"M2.5 20a6.5 6.5 0 0 1 13 0\"/><circle cx=\"17\" cy=\"9\" r=\"2.5\"/><path d=\"M17 14a4.5 4.5 0 0 1 4.5 6\"/>","combos":"<path d=\"M13 2 4 14h7l-1 8 9-12h-7z\"/>","inimigos":"<path d=\"M12 3a8 8 0 0 0-8 8c0 3 1.5 5 3.5 6v3.5h9V17c2-1 3.5-3 3.5-6a8 8 0 0 0-8-8z\"/><circle cx=\"9\" cy=\"11.5\" r=\"1.6\"/><circle cx=\"15\" cy=\"11.5\" r=\"1.6\"/><path d=\"M10.5 20.5V18M13.5 20.5V18\"/>","elementos":"<path d=\"M12 2.5c3.5 4 6.5 6.8 6.5 11a6.5 6.5 0 0 1-13 0c0-2.8 1.5-4.8 3-6.5.6 1.8 1.6 2.8 2.8 3.2-.3-2.6.1-5 .7-7.7z\"/>","update":"<path d=\"M3.5 12a8.5 8.5 0 1 0 2.6-6.1L3.5 8.5\"/><path d=\"M3.5 3.5v5h5M12 7.5V12l3 2\"/>","colabore":"<path d=\"M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v9a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 4v-4h0A1.5 1.5 0 0 1 4 15.5z\"/><path d=\"M12 13.5c-2.6-1.6-3.8-2.9-3.8-4.3a1.9 1.9 0 0 1 3.8-.4 1.9 1.9 0 0 1 3.8.4c0 1.4-1.2 2.7-3.8 4.3z\"/>"};
+const LOBBY={calculadora:"Status reais por nível, estrela, shiny e traits.",ranking:"Quem dá mais dano e tem mais vida.",personagens:"Os 31 bonecos, habilidades e passivas.",traits:"Todas as traits e para quem servem.",tierlist:"Tier oficial e da comunidade.",time:"Monte o time contra os inimigos.",combos:"Duplas, trios, quartetos e times.",inimigos:"Inimigos, vida, chefes e drops.",raids:"Níveis, modificadores, recompensas e loja.",codigos:"Códigos ativos e o que cada um dá.",leaks:"Personagem e mapa que podem chegar.",habilidades:"Habilidade e passiva de cada boneco.",elementos:"Quem dá o dobro em quem.",update:"Quem subiu e quem desceu.",colabore:"Mande prints e correções."};
+const NAVI={"codigos":"<rect x=\"3.5\" y=\"8\" width=\"17\" height=\"4\" rx=\"1\"/><path d=\"M5 12v8.5h14V12M12 8v12.5M12 8c-1.5-4-6.5-4.5-6.5-1.8C5.5 8 9 8 12 8zm0 0c1.5-4 6.5-4.5 6.5-1.8C18.5 8 15 8 12 8z\"/>","leaks":"<circle cx=\"11\" cy=\"11\" r=\"7\"/><path d=\"M16.5 16.5 21 21M9 9a2.2 2.2 0 1 1 2.8 2.1c-.6.2-.8.6-.8 1.2M11 14.6h.01\"/>","habilidades":"<path d=\"M12 3l2 5.5 5.5.5-4.2 3.6 1.4 5.6L12 15.2 7.3 18.2l1.4-5.6L4.5 9l5.5-.5z\"/><path d=\"M19 3v3M17.5 4.5h3\"/>","raids":"<path d=\"M4 21V10h3v3h3v-3h4v3h3v-3h3v11\"/><path d=\"M10 21v-4a2 2 0 0 1 4 0v4M12 10V3l5 2-5 2\"/>","calculadora":"<rect x=\"5\" y=\"2.5\" width=\"14\" height=\"19\" rx=\"3\"/><rect x=\"8\" y=\"5.5\" width=\"8\" height=\"4\" rx=\"1\"/><path d=\"M8.5 13h.01M12 13h.01M15.5 13h.01M8.5 16.5h.01M12 16.5h.01M15.5 16.5h.01\"/>","ranking":"<path d=\"M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z\"/><path d=\"M7 6H4.5a2.5 2.5 0 0 0 3 4M17 6h2.5a2.5 2.5 0 0 1-3 4\"/>","personagens":"<circle cx=\"12\" cy=\"8\" r=\"4\"/><path d=\"M4 21a8 8 0 0 1 16 0\"/>","traits":"<path d=\"m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z\"/>","tierlist":"<rect x=\"3\" y=\"4\" width=\"5\" height=\"4\" rx=\"1\"/><rect x=\"3\" y=\"10\" width=\"5\" height=\"4\" rx=\"1\"/><rect x=\"3\" y=\"16\" width=\"5\" height=\"4\" rx=\"1\"/><path d=\"M11 6h10M11 12h7M11 18h4\"/>","time":"<circle cx=\"9\" cy=\"8\" r=\"3.5\"/><path d=\"M2.5 20a6.5 6.5 0 0 1 13 0\"/><circle cx=\"17\" cy=\"9\" r=\"2.5\"/><path d=\"M17 14a4.5 4.5 0 0 1 4.5 6\"/>","combos":"<path d=\"M13 2 4 14h7l-1 8 9-12h-7z\"/>","inimigos":"<path d=\"M12 3a8 8 0 0 0-8 8c0 3 1.5 5 3.5 6v3.5h9V17c2-1 3.5-3 3.5-6a8 8 0 0 0-8-8z\"/><circle cx=\"9\" cy=\"11.5\" r=\"1.6\"/><circle cx=\"15\" cy=\"11.5\" r=\"1.6\"/><path d=\"M10.5 20.5V18M13.5 20.5V18\"/>","elementos":"<path d=\"M12 2.5c3.5 4 6.5 6.8 6.5 11a6.5 6.5 0 0 1-13 0c0-2.8 1.5-4.8 3-6.5.6 1.8 1.6 2.8 2.8 3.2-.3-2.6.1-5 .7-7.7z\"/>","update":"<path d=\"M3.5 12a8.5 8.5 0 1 0 2.6-6.1L3.5 8.5\"/><path d=\"M3.5 3.5v5h5M12 7.5V12l3 2\"/>","colabore":"<path d=\"M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v9a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 4v-4h0A1.5 1.5 0 0 1 4 15.5z\"/><path d=\"M12 13.5c-2.6-1.6-3.8-2.9-3.8-4.3a1.9 1.9 0 0 1 3.8-.4 1.9 1.9 0 0 1 3.8.4c0 1.4-1.2 2.7-3.8 4.3z\"/>"};
 const lobbyTile=([v,l])=>{const g=GTILE[v]||["#888","#555",""];
   return '<a class="ntile" href="#'+v+'" style="--ga:'+g[0]+';--gb:'+g[1]+'"><span class="nbox"><svg viewBox="0 0 24 24" aria-hidden="true">'+(NAVI[v]||"")+'</svg></span><b>'+l+'</b><small>'+(LOBBY[v]||"")+'</small></a>'};
 $("lobby").innerHTML=GROUPS.filter(G=>G[0]!=="inicio").map(G=>'<div class="lgroup" style="--tc:var('+G[2]+')"><h4>'+G[1]+'</h4><div class="lrow">'+G[3].map(v=>lobbyTile([v,TABS.find(x=>x[0]===v)[1]])).join("")+'</div></div>').join("");
@@ -2648,6 +2698,18 @@ function renderAbil(){
       '<div class="pax">'+(c.pa?'<span class="pan">Passiva · '+esc(pn)+'</span><p>'+esc(pd)+'</p>':'<span class="pan muted">Sem passiva</span>')+'</div></article>'}).join("")||'<p class="muted">Nada encontrado.</p>'}
 $("hSeg").addEventListener("click",e=>{const b=e.target.closest("button[data-v]");if(!b)return;HTYPE=b.dataset.v;renderAbil()});
 $("hq").addEventListener("input",renderAbil);
+
+// ---------- códigos ----------
+function codeCard(c){const [code,rw,ok]=c;
+  return '<article class="code"><div class="ch"><code>'+esc(code)+'</code><button type="button" class="primary" data-copy="'+esc(code)+'">Copiar</button></div>'+
+    '<span class="cst2 '+(ok?'ok':'pend')+'">'+(ok?'Funcionando (conferido)':'Funcionando (a confirmar)')+'</span><ul class="rw">'+rw.map(([k,txt])=>'<li>'+itemIc(k)+'<span>'+esc(txt)+'</span></li>').join("")+'</ul></article>'}
+function renderCodes(){$("codeList").innerHTML=CODES.active.map(codeCard).join("")+'<p class="small muted codechk">Lista conferida em '+CODES.checked+'. "A confirmar" = apareceu em sites de códigos, mas ainda não testamos no jogo.</p>';
+  $("codeExp").innerHTML=CODES.expired.length?'<ul class="plain">'+CODES.expired.map(([c,r])=>'<li><code>'+esc(c)+'</code> · '+esc(r)+'</li>').join("")+'</ul>':'<p class="muted">Nenhum código expirado até agora.</p>'}
+function renderSideCodes(){const el=$("sideCodes");if(!el)return;el.innerHTML='<div class="scodes">'+CODES.active.map(([c,rw])=>'<div class="sc"><code>'+esc(c)+'</code><span class="small muted">'+esc(rw.map(r=>r[1]).slice(0,2).join(" + "))+(rw.length>2?" …":"")+'</span><button type="button" data-copy="'+esc(c)+'" aria-label="Copiar '+esc(c)+'">Copiar</button></div>').join("")+'</div><a class="small" href="#codigos">Ver todos os códigos →</a>'}
+renderSideCodes();
+document.addEventListener("click",e=>{const b=e.target.closest("[data-copy]");if(!b)return;const v=b.dataset.copy,old=b.textContent;
+  const done=()=>{b.textContent=LANG==="en"?"Copied!":"Copiado!";b.classList.add("done");setTimeout(()=>{b.textContent=old;b.classList.remove("done")},1400)};
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(v).then(done,()=>{});else done()});
 
 // ---------- leaks ----------
 const LEAK={n:"Puppet Master",a:"Aizen",r:"cosmic",el:"Dark",cl:"Mage",role:"Dano",icon:"puppet-master",
