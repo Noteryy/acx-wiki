@@ -30,7 +30,7 @@
   --accent:#5b3df5; --accent-2:#e83e8c; --accent-ink:#ffffff; --accent-soft:#e9e6fb;
   --warn:#9a5b00; --warn-bg:#fff2d6; --ok:#0f7a4a; --ok-bg:#d9f6e8; --bad:#b42335; --bad-bg:#fde2e6;
   --hp:#16a05a; --atk:#e0344a; --abil:#f06a10; --crit:#c99600; --dodge:#0b93a8; --spd:#5b6588; --farm:#8a4fd8; --team:#2f74d0;
-  --r-rare:#2f74d0; --r-epic:#8a3fd1; --r-leg:#d08f00; --r-myth:#e0344a; --r-cosmic:#c42bb0; --r-unk:#7b7f93;
+  --r-rare:#2f74d0; --r-epic:#8a3fd1; --r-leg:#d08f00; --r-myth:#e0344a; --r-cosmic:#c42bb0; --r-secret:#d1123f; --r-unk:#7b7f93;
   --t-myth:#5fae1d;
   --t-sp:#e0405a; --t-s:#f08a24; --t-a:#e6b800; --t-b:#3fae5a; --t-c:#3a86d6;
   --c-fire:#ef5a0c; --c-water:#1b7fe0; --c-nature:#23a04a; --c-light:#e5a400; --c-dark:#7a3fe0; --c-spark:#06a8c2; --c-normal:#7c8591;
@@ -198,7 +198,7 @@ tbody tr:nth-child(1) .rk{background:#f5c518;color:#2a2000} tbody tr:nth-child(2
 .mini img{width:100%;height:100%;object-fit:cover}
 .mini .ini{font-size:13px}
 .rar{display:inline-block;font-family:var(--f-display);font-weight:600;font-size:11.5px;padding:0 8px;border-radius:999px;border:2px solid currentColor;white-space:nowrap;color:var(--rc)}
-.rare{--rc:var(--r-rare)}.epic{--rc:var(--r-epic)}.leg{--rc:var(--r-leg)}.myth{--rc:var(--r-myth)}.cosmic{--rc:var(--r-cosmic)}.unk{--rc:var(--r-unk)}
+.rare{--rc:var(--r-rare)}.epic{--rc:var(--r-epic)}.leg{--rc:var(--r-leg)}.myth{--rc:var(--r-myth)}.cosmic{--rc:var(--r-cosmic)}.secret{--rc:var(--r-secret)}.unk{--rc:var(--r-unk)}
 .bars{display:flex;flex-direction:column;gap:3px;min-width:110px}
 .bar{height:8px;border-radius:5px;min-width:2px}
 .bar.d{background:var(--atk)} .bar.h{background:var(--hp)}
@@ -569,6 +569,36 @@ details.cbi[open] summary{border-bottom:1px solid var(--line)}
 .cmem .mini{width:30px;height:30px;border-width:2px;border-radius:8px}
 .cmem .nm{font-weight:800;font-size:13px}.cmem small{color:var(--muted)}
 .cmem .tfx img{width:22px;height:22px}
+/* leaks */
+:root[data-theme="dark"],:root[data-theme="gray"]{--r-secret:#ff4d6d}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--r-secret:#ff4d6d}}
+.leakwarn{align-self:flex-start;font-family:var(--f-display);font-weight:700;font-size:12.5px;letter-spacing:.08em;color:#fff;background:repeating-linear-gradient(135deg,var(--r-secret) 0 12px,color-mix(in srgb,var(--r-secret) 75%,#000) 12px 24px);border-radius:8px;padding:4px 12px;width:max-content}
+.leakcard{border-top:5px solid var(--r-secret)!important;background:linear-gradient(135deg,color-mix(in srgb,var(--r-secret) 14%,var(--panel)),var(--panel) 60%)}
+.lhd{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center}
+.lhd h3{font-size:26px}.lhd .alias{color:var(--muted);font-size:15px;font-weight:700}
+.lhd .chips{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0 10px}
+.lhd .base{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;max-width:520px}
+.lhd .base div{display:flex;flex-direction:column;font-size:11.5px;color:var(--muted);background:var(--panel-2);border-radius:12px;padding:7px 9px}
+.lhd .base b{font-family:var(--f-display);font-size:19px;color:var(--fg)}.lhd .base .h b{color:var(--hp)}.lhd .base .d b{color:var(--atk)}.lhd .base .a b{color:var(--abil)}
+.lgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.lgrid section{display:flex;flex-direction:column;gap:6px}.lgrid h4,.lsub{font-family:var(--f-display);font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:0}
+.lsub{margin-top:10px}.lgrid p{margin:0}
+.pmp{display:flex;align-items:center;gap:8px}.pmp img{width:34px;height:34px;border-radius:8px}
+.cst tr.me td{background:color-mix(in srgb,var(--r-secret) 12%,transparent);font-weight:800}
+.cst .who{display:flex;align-items:center;gap:8px}.cst .who .mini{width:28px;height:28px;border-width:2px;border-radius:8px}
+.ltier{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.ltier li{display:grid;grid-template-columns:150px auto minmax(0,1fr);gap:10px;align-items:center;font-size:14px}
+.ltier .lab,.btl>.lab{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.tierb{font-family:var(--f-display);font-weight:700;color:#fff;background:var(--pc);border-radius:8px;padding:2px 9px;min-width:36px;text-align:center}
+@media (max-width:560px){.ltier li{grid-template-columns:auto minmax(0,1fr)}.ltier li .lab{grid-column:1/-1}.lhd .base{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.poll .pban{width:100%;max-width:520px;border-radius:14px;display:block}
+.popts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px}
+.popt{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;padding:12px 14px;border-radius:14px;border:2px solid var(--line);background:var(--panel-2)}
+.popt .pbar{position:absolute;inset:0 auto 0 0;background:color-mix(in srgb,var(--accent) 22%,transparent);transition:width .4s}
+.popt>*:not(.pbar){position:relative}
+.popt b{font-family:var(--f-display);font-size:17px}.popt small{color:var(--muted);font-weight:700}
+.popt .pp{margin-top:4px;font-family:var(--f-display);font-weight:700}
+.popt.on{border-color:var(--accent)}
 /* raids */
 .raidcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px}
 .raidcard{background:var(--panel);border:2px solid var(--line);border-top:5px solid var(--mc);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--shadow)}
@@ -961,6 +991,23 @@ footer .formula{background:var(--panel);font-size:13.5px;color:var(--fg)}
   <div class="uchg" id="updPas"></div>
   <h3>Traits que mudaram</h3>
   <div class="uchg" id="updTr"></div>
+</section>
+
+<section class="view" id="v-leaks" role="tabpanel" hidden>
+  <div class="vhead"><h2>Leaks</h2><p class="lede">Coisas que apareceram em prints e podem chegar no jogo. Nada aqui é oficial: pode mudar ou nem sair. Os números calculados usam a mesma base dos outros bonecos.</p></div>
+  <div class="leakwarn">LEAK · não oficial</div>
+  <article class="panel leakcard secret" id="leakCard"></article>
+  <div class="rgrid">
+    <div class="panel"><h3>Como ele ficaria no jogo</h3><div id="leakCalc"></div></div>
+    <div class="panel"><h3>Em qual tier ele entraria</h3><div id="leakTier"></div></div>
+  </div>
+  <div class="panel poll">
+    <img class="pban" src="leaks/ant-invasion.webp" alt="Ant Invasion">
+    <h3>Mapa novo: Ant Invasion</h3>
+    <p>Só temos essa print: um mapa chamado "Ant Invasion", com um castelo ao fundo. Formigas gigantes aparecem em dois animes famosos. De qual você acha que ele é?</p>
+    <div class="popts" id="pollOpts"></div>
+    <p class="small muted" id="pollMsg"></p>
+  </div>
 </section>
 
 <section class="view" id="v-colabore" role="tabpanel" hidden>
@@ -1659,6 +1706,30 @@ Object.assign(EN,{"ou":"or",
 "Champion no tanque; na raid, Champion + Giant (imune a atordoamento).":"Champion on the tank; in raids, Champion + Giant (stun immune).",
 "Calculado pelo mesmo modelo da tier list, contando a função do boneco (dano, tanque ou suporte). \"ou\" aparece quando outra opção fica a menos de 10% da melhor. Passe o mouse (ou segure o dedo) na trait para ver o efeito.":"Calculated with the same model as the tier list, taking the champion's role into account (damage, tank or support). \"or\" shows when another option is within 10% of the best. Hover (or long-press) a trait to see its effect.",
 "Status, tier list, traits, habilidades, raids e inimigos do Anime Champions X, tudo calculado a partir de prints do jogo.":"Stats, tier list, traits, abilities, raids and enemies for Anime Champions X, all calculated from in-game screenshots."});
+// ---------- traduções: aba Leaks ----------
+Object.assign(EN,{"Leaks":"Leaks","Personagem e mapa que podem chegar.":"A champion and a map that may be coming.","Secreto":"Secret","LEAK · não oficial":"LEAK · unofficial",
+"Coisas que apareceram em prints e podem chegar no jogo. Nada aqui é oficial: pode mudar ou nem sair. Os números calculados usam a mesma base dos outros bonecos.":"Things that showed up in screenshots and may come to the game. Nothing here is official: it can change or never release. The calculated numbers use the same base as the other champions.",
+"Como ele ficaria no jogo":"How he would look in game","Em qual tier ele entraria":"Which tier he would enter",
+"Dano em área:":"Area damage:","no Lv 1. Aplica":"at Lv 1. Applies","Maldição (Curse)":"Curse",", um efeito novo que ainda não sabemos o que faz.":", a new effect we don't know yet.",
+"\"A chance de combate do time dele é 50% maior\":":"\"His team's combat chances are 50% higher\":","na chance de crítico, esquiva e proc do time todo.":"to the whole team's crit, dodge and proc chance.","dobra,":"doubled,",
+"Exemplos: Fire Devil com 30% de esquiva passa para 45% (60% com ele 1★). Mira Certeira e Preciso III dão mais crítico; Concussivo, Farpado e Executor ativam mais vezes.":"Examples: Fire Devil's 30% dodge becomes 45% (60% with him at 1★). Deadeye and Accurate III give more crit; Concussive, Barbed and Executioner proc more often.",
+"Mesma conta dos outros: base Lv 1 × 2":"Same math as the others: base Lv 1 × 2","× estrelas. Sem traits.":"× stars. No traits.",
+"Contra os melhores de dano (Lv 50, 0★, sem traits)":"Against the top damage dealers (Lv 50, 0★, no traits)","Dano/s":"Dmg/s","área":"area",
+"Dano/s = DPS + habilidade ÷ recarga, com +40% para habilidade em área (vários inimigos nos mundos).":"Dmg/s = DPS + ability ÷ cooldown, with +40% for area abilities (several enemies in worlds).",
+"Geral · 0★":"Overall · 0★","Geral · 1★":"Overall · 1★","Geral · 2★":"Overall · 2★","· acima de":"· above",
+"Estimativa pelo mesmo modelo da tier list, colocando ele no meio dos 31 bonecos: conta o dano, a vida, a área (+40% nos mundos) e a passiva como utilidade do time (×1,5 = um pouco menos que um Commander; ×2 com 1★). Ainda não sabemos o tempo de conjuração nem o que a Maldição faz: se ela enfraquecer os inimigos, ele sobe.":"Estimated with the same tier list model, placing him among the 31 champions: it counts damage, HP, area (+40% in worlds) and the passive as team utility (×1.5 = a bit less than a Commander; ×2 at 1★). We don't know his cast time or what Curse does yet: if it weakens enemies, he goes up.",
+"Mapa novo: Ant Invasion":"New map: Ant Invasion",
+"Só temos essa print: um mapa chamado \"Ant Invasion\", com um castelo ao fundo. Formigas gigantes aparecem em dois animes famosos. De qual você acha que ele é?":"All we have is this screenshot: a map called \"Ant Invasion\" with a castle in the background. Giant ants show up in two famous anime. Which one do you think it is?",
+"Formigas Quimera e o Rei Meruem":"Chimera Ants and King Meruem","Ilha de Jeju e o Rei Formiga":"Jeju Island and the Ant King",
+"A votação conta no site animechampionswiki.com.br; aqui o seu chute fica salvo só neste aparelho.":"Votes count on animechampionswiki.com.br; here your guess is saved only on this device.",
+"Seu voto está marcado. Dá para trocar quando quiser.":"Your vote is in. You can change it anytime.","Toque numa opção para votar.":"Tap an option to vote.",
+"Não deu para carregar os votos agora.":"Couldn't load the votes right now.","Não consegui salvar o voto. Tente de novo.":"Couldn't save your vote. Try again."});
+PAT.unshift(
+ [/^(\d+)º de (\d+) no dano · logo abaixo de$/,m=>"#"+m[1]+" of "+m[2]+" in damage · right below"],
+ [/^(\d+)º de (\d+) no dano$/,m=>"#"+m[1]+" of "+m[2]+" in damage"],
+ [/^× estrelas, com as suas (\d+) conquistas\. Sem traits\.$/,m=>"× stars, with your "+m[1]+" achievements. No traits."],
+ [/^Entre com o Google para votar \(um voto por conta\)\. (\d+) votos até agora\.$/,m=>"Sign in with Google to vote (one vote per account). "+m[1]+" votes so far."]
+);
 function trText(s){const k=s.trim();if(!k)return null;if(EN[k]!==undefined)return EN[k];for(const [re,f] of PAT){const m=k.match(re);if(m){const r=f(m);if(r)return r}}return null}
 const I18N_ATTRS=["placeholder","title","aria-label","alt"];
 const TXT=new WeakMap();
@@ -1957,7 +2028,7 @@ const COMBOS=[
   how:["Berserker de tanque (escudo de 10 s a cada 20 s, leva 50% menos dano).","Medical Ninja cura o aliado mais ferido.","Gum Gum Pirate, Ice Princess e Sniper de dano."]}
 ];
 const RAR={cosmic:"Cósmico",myth:"Mítico",leg:"Lendário",epic:"Épico",rare:"Raro",secret:"Secreto",unk:"?"};
-const RARC={cosmic:"--r-cosmic",myth:"--r-myth",leg:"--r-leg",epic:"--r-epic",rare:"--r-rare"};
+const RARC={secret:"--r-secret",cosmic:"--r-cosmic",myth:"--r-myth",leg:"--r-leg",epic:"--r-epic",rare:"--r-rare"};
 const ELC={Fire:["Fogo","--c-fire"],Water:["Água","--c-water"],Nature:["Natureza","--c-nature"],Light:["Luz","--c-light",1],Dark:["Trevas","--c-dark"],Spark:["Faísca","--c-spark"],Normal:["Normal","--c-normal"]};
 const CLC={Slayer:["Slayer","--c-slayer"],Mage:["Mago","--c-mage"],Marksman:["Atirador","--c-marksman"],Vanguard:["Vanguarda","--c-vanguard"],Support:["Suporte","--c-support"]};
 const ROC={Dano:"--c-dano",Tanque:"--c-tanque",Suporte:"--c-suporte",Cura:"--c-cura"};
@@ -1970,6 +2041,7 @@ const TABS=[["inicio","Início","--accent-2",'<path d="M12 3l9 8h-3v9h-5v-6h-2v6
  ["tierlist","Tier List","--t-sp",'<path d="M3 5h4v4H3zm6 0h12v4H9zM3 11h4v4H3zm6 0h8v4H9zm-6 6h4v4H3zm6 0h5v4H9z"/>'],
  ["time","Team Maker","--c-nature",'<path d="M8 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm8 0a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM8 13c-3.3 0-7 1.7-7 4v3h14v-3c0-2.3-3.7-4-7-4zm8 0c-.6 0-1.3.1-2 .2 1.2.9 2 2.1 2 3.8v3h7v-3c0-2.2-3.6-4-7-4z"/>'],
  ["inimigos","Inimigos","--atk",'<path d="M12 2C6.5 2 3 6 3 10.5c0 2.5 1.2 4.6 3 6V20h3v-2h2v2h2v-2h2v2h3v-3.5c1.8-1.4 3-3.5 3-6C21 6 17.5 2 12 2zm-3.5 11a2 2 0 1 1 0-4 2 2 0 0 1 0 4zm7 0a2 2 0 1 1 0-4 2 2 0 0 1 0 4z"/>'],
+ ["leaks","Leaks","--r-secret",'<path d="M10 3a7 7 0 1 1 0 14 7 7 0 0 1 0-14zm5.5 12.1L21 20.6 19.6 22l-5.5-5.5z"/>'],
  ["raids","Raids","--atk",'<path d="M3 21V9h4v3h3V9h4v3h3V9h4v12zM12 2v5l5-2z"/>'],
  ["elementos","Elementos","--c-fire",'<path d="M12 2c1 4 6 6 6 11a6 6 0 0 1-12 0c0-3 2-4.5 3-6 0 2 1 3 2 3 0-3-1-5 1-8z"/>'],
  ["update","Update Log","--t-a",'<path d="M13 3a9 9 0 1 0 8.9 10.3l-2-.3A7 7 0 1 1 13 5c1.9 0 3.6.8 4.9 2L15 10h7V3l-2.7 2.7A9 9 0 0 0 13 3zm-1 5v5.4l4.6 2.7 1-1.7-3.6-2.1V8z"/>'],
@@ -2029,12 +2101,13 @@ update:`<path d="M16 12h30a6 6 0 0 1 6 6v34H22a6 6 0 0 1-6-6z" fill="#ffe8a3" ${
 colabore:`<path d="M8 14a6 6 0 0 1 6-6h36a6 6 0 0 1 6 6v24a6 6 0 0 1-6 6H28l-12 11v-11h-2a6 6 0 0 1-6-6z" fill="#ff6fb1" ${GO}/><path d="M32 37c-8-5-12-9-12-14a6 6 0 0 1 12-2 6 6 0 0 1 12 2c0 5-4 9-12 14z" fill="#fff" ${GO} stroke-width="2.5"/>`
 };
 GICON.habilidades=`<path d="M32 4l6 16 17 2-13 11 4 17-14-9-14 9 4-17L9 22l17-2z" fill="#ffd43b" ${GO}/><path d="M32 16l3 8 8 1-6 5 2 8-7-4-7 4 2-8-6-5 8-1z" fill="#ff8a3d" ${GO} stroke-width="2.5"/><path d="M52 44l2 5 5 2-5 2-2 5-2-5-5-2 5-2zM12 44l1.5 3.5 3.5 1.5-3.5 1.5L12 54l-1.5-3.5L7 49l3.5-1.5z" fill="#fff" ${GO} stroke-width="2"/>`;
+GICON.leaks=`<circle cx="27" cy="27" r="18" fill="#ffe0e6" ${GO}/><path d="M40 40l14 14" stroke="#101634" stroke-width="10" stroke-linecap="round"/><path d="M40 40l14 14" stroke="#e11d48" stroke-width="5" stroke-linecap="round"/><path d="M21 22a6.5 6.5 0 1 1 8.6 6.2c-1.6.6-2.4 1.6-2.4 3.6" fill="none" stroke="#e11d48" stroke-width="4.2" stroke-linecap="round"/><circle cx="27" cy="38" r="2.6" fill="#e11d48"/>`;
 GICON.raids=`<path d="M32 5v16" stroke="#101634" stroke-width="3"/><path d="M33 5h15l-4 4.5 4 4.5H33z" fill="#ff4d6d" ${GO} stroke-width="2.5"/><path d="M8 30h48v26H8z" fill="#ff9f43" ${GO}/><path d="M8 30v-9h9v5h6v-5h9v5h6v-5h9v5h3v-5h6v9" fill="#ffb86b" ${GO}/><path d="M26 56V45a6 6 0 0 1 12 0v11z" fill="#8a4b1f" ${GO}/><rect x="13" y="36" width="7" height="8" rx="2" fill="#ffe08a" ${GO} stroke-width="2.5"/><rect x="44" y="36" width="7" height="8" rx="2" fill="#ffe08a" ${GO} stroke-width="2.5"/>`;
 // cor de fundo dos botões (como o menu do jogo) e tecla de atalho
-const GTILE={inicio:["#ff8a5b","#d9481e","H"],calculadora:["#8f6bff","#5a33d6","C"],ranking:["#ffb02e","#d77a00","R"],personagens:["#3aa8ff","#1764d6","P"],traits:["#ff6bb5","#d02f80","T"],tierlist:["#ff5f6d","#cc2a3d","L"],time:["#3ccf7a","#159a4f","M"],combos:["#27c4e0","#0b8aa8","B"],inimigos:["#9b5cff","#6326c9","I"],raids:["#ff7a45","#d2401b","D"],habilidades:["#ffb020","#d97706","A"],elementos:["#ff8f3a","#cf5a0d","E"],update:["#f5c437","#c58f00","U"],colabore:["#f25ca8","#b8236f","O"]};
+const GTILE={inicio:["#ff8a5b","#d9481e","H"],calculadora:["#8f6bff","#5a33d6","C"],ranking:["#ffb02e","#d77a00","R"],personagens:["#3aa8ff","#1764d6","P"],traits:["#ff6bb5","#d02f80","T"],tierlist:["#ff5f6d","#cc2a3d","L"],time:["#3ccf7a","#159a4f","M"],combos:["#27c4e0","#0b8aa8","B"],inimigos:["#9b5cff","#6326c9","I"],raids:["#ff7a45","#d2401b","D"],leaks:["#f43f5e","#9f1239","K"],habilidades:["#ffb020","#d97706","A"],elementos:["#ff8f3a","#cf5a0d","E"],update:["#f5c437","#c58f00","U"],colabore:["#f25ca8","#b8236f","O"]};
 const gIcon=(v,cls)=>'<svg class="'+(cls||"gi")+'" viewBox="0 0 64 64" aria-hidden="true">'+(GICON[v]||"")+'</svg>';
 
-const GROUPS=[["inicio","Início","--accent-2",["inicio","update"]],["personagens","Personagens","--r-cosmic",["personagens","habilidades","traits"]],["ferramentas","Ferramentas","--accent",["calculadora","ranking","time"]],["tierlist","Tier List","--t-sp",["tierlist"]],["inimigos","Inimigos e Raids","--atk",["inimigos","raids","elementos"]],["colabore","Colabore","--c-water",["colabore"]]];
+const GROUPS=[["inicio","Início","--accent-2",["inicio","update"]],["personagens","Personagens","--r-cosmic",["personagens","habilidades","traits"]],["ferramentas","Ferramentas","--accent",["calculadora","ranking","time"]],["tierlist","Tier List","--t-sp",["tierlist"]],["inimigos","Inimigos e Raids","--atk",["inimigos","raids","elementos"]],["leaks","Leaks","--r-secret",["leaks"]],["colabore","Colabore","--c-water",["colabore"]]];
 const groupOf=v=>GROUPS.find(g=>g[3].includes(v))||GROUPS[0];
 const GLAST={};
 $("tabs").innerHTML=GROUPS.map(([g,l,c,vs])=>'<button role="tab" data-g="'+g+'" style="--tc:var('+c+')">'+(GICON[vs[0]]?'<svg class="tgi" viewBox="0 0 64 64" aria-hidden="true">'+GICON[vs[0]]+'</svg>':'')+'<span>'+l+'</span></button>').join("");
@@ -2043,15 +2116,15 @@ function renderSub(v){const G=groupOf(v),el=$("subtabs");if(G[3].length<2){el.hi
 function show(v){const sub=(v||"").split("/")[1];v=(v||"").split("/")[0];if(v==="combos")v="personagens";if(!VIEWS.includes(v))v="inicio";if(!sub)closeChamp();VIEWS.forEach(x=>{$("v-"+x).hidden=x!==v});const G=groupOf(v);GLAST[G[0]]=v;document.querySelectorAll(".tabs button").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.g===G[0])));renderSub(v);
   const tc=TABS.find(t=>t[0]===v)[2];$("v-"+v).style.setProperty("--tc","var("+tc+")");
   if(v==="personagens"&&sub)setTimeout(()=>openChamp(bySlug(sub)),0);
-  ({habilidades:renderAbil,raids:renderRaids,ranking:renderRank,personagens:renderCards,tierlist:renderTL,time:renderTeam,combos:renderCombos,inimigos:renderEnemies,update:renderUpdate}[v]||(()=>{}))();}
+  ({leaks:renderLeaks,habilidades:renderAbil,raids:renderRaids,ranking:renderRank,personagens:renderCards,tierlist:renderTL,time:renderTeam,combos:renderCombos,inimigos:renderEnemies,update:renderUpdate}[v]||(()=>{}))();}
 const go=v=>{if(location.hash!=="#"+v)location.hash=v;else show(v);window.scrollTo(0,0)};
 document.querySelectorAll(".tabs button").forEach(b=>b.addEventListener("click",()=>{const G=GROUPS.find(g=>g[0]===b.dataset.g);go(GLAST[G[0]]||G[3][0])}));
 $("subtabs").addEventListener("click",e=>{const b=e.target.closest("button[data-v]");if(b)go(b.dataset.v)});
 window.addEventListener("hashchange",()=>show(location.hash.slice(1)));
 
 // ---------- lobby ----------
-const LOBBY={calculadora:"Status reais por nível, estrela, shiny e traits.",ranking:"Quem dá mais dano e tem mais vida.",personagens:"Os 31 bonecos, habilidades e passivas.",traits:"Todas as traits e para quem servem.",tierlist:"Tier oficial e da comunidade.",time:"Monte o time contra os inimigos.",combos:"Duplas, trios, quartetos e times.",inimigos:"Inimigos, vida, chefes e drops.",raids:"Níveis, modificadores, recompensas e loja.",habilidades:"Habilidade e passiva de cada boneco.",elementos:"Quem dá o dobro em quem.",update:"Quem subiu e quem desceu.",colabore:"Mande prints e correções."};
-const NAVI={"habilidades":"<path d=\"M12 3l2 5.5 5.5.5-4.2 3.6 1.4 5.6L12 15.2 7.3 18.2l1.4-5.6L4.5 9l5.5-.5z\"/><path d=\"M19 3v3M17.5 4.5h3\"/>","raids":"<path d=\"M4 21V10h3v3h3v-3h4v3h3v-3h3v11\"/><path d=\"M10 21v-4a2 2 0 0 1 4 0v4M12 10V3l5 2-5 2\"/>","calculadora":"<rect x=\"5\" y=\"2.5\" width=\"14\" height=\"19\" rx=\"3\"/><rect x=\"8\" y=\"5.5\" width=\"8\" height=\"4\" rx=\"1\"/><path d=\"M8.5 13h.01M12 13h.01M15.5 13h.01M8.5 16.5h.01M12 16.5h.01M15.5 16.5h.01\"/>","ranking":"<path d=\"M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z\"/><path d=\"M7 6H4.5a2.5 2.5 0 0 0 3 4M17 6h2.5a2.5 2.5 0 0 1-3 4\"/>","personagens":"<circle cx=\"12\" cy=\"8\" r=\"4\"/><path d=\"M4 21a8 8 0 0 1 16 0\"/>","traits":"<path d=\"m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z\"/>","tierlist":"<rect x=\"3\" y=\"4\" width=\"5\" height=\"4\" rx=\"1\"/><rect x=\"3\" y=\"10\" width=\"5\" height=\"4\" rx=\"1\"/><rect x=\"3\" y=\"16\" width=\"5\" height=\"4\" rx=\"1\"/><path d=\"M11 6h10M11 12h7M11 18h4\"/>","time":"<circle cx=\"9\" cy=\"8\" r=\"3.5\"/><path d=\"M2.5 20a6.5 6.5 0 0 1 13 0\"/><circle cx=\"17\" cy=\"9\" r=\"2.5\"/><path d=\"M17 14a4.5 4.5 0 0 1 4.5 6\"/>","combos":"<path d=\"M13 2 4 14h7l-1 8 9-12h-7z\"/>","inimigos":"<path d=\"M12 3a8 8 0 0 0-8 8c0 3 1.5 5 3.5 6v3.5h9V17c2-1 3.5-3 3.5-6a8 8 0 0 0-8-8z\"/><circle cx=\"9\" cy=\"11.5\" r=\"1.6\"/><circle cx=\"15\" cy=\"11.5\" r=\"1.6\"/><path d=\"M10.5 20.5V18M13.5 20.5V18\"/>","elementos":"<path d=\"M12 2.5c3.5 4 6.5 6.8 6.5 11a6.5 6.5 0 0 1-13 0c0-2.8 1.5-4.8 3-6.5.6 1.8 1.6 2.8 2.8 3.2-.3-2.6.1-5 .7-7.7z\"/>","update":"<path d=\"M3.5 12a8.5 8.5 0 1 0 2.6-6.1L3.5 8.5\"/><path d=\"M3.5 3.5v5h5M12 7.5V12l3 2\"/>","colabore":"<path d=\"M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v9a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 4v-4h0A1.5 1.5 0 0 1 4 15.5z\"/><path d=\"M12 13.5c-2.6-1.6-3.8-2.9-3.8-4.3a1.9 1.9 0 0 1 3.8-.4 1.9 1.9 0 0 1 3.8.4c0 1.4-1.2 2.7-3.8 4.3z\"/>"};
+const LOBBY={calculadora:"Status reais por nível, estrela, shiny e traits.",ranking:"Quem dá mais dano e tem mais vida.",personagens:"Os 31 bonecos, habilidades e passivas.",traits:"Todas as traits e para quem servem.",tierlist:"Tier oficial e da comunidade.",time:"Monte o time contra os inimigos.",combos:"Duplas, trios, quartetos e times.",inimigos:"Inimigos, vida, chefes e drops.",raids:"Níveis, modificadores, recompensas e loja.",leaks:"Personagem e mapa que podem chegar.",habilidades:"Habilidade e passiva de cada boneco.",elementos:"Quem dá o dobro em quem.",update:"Quem subiu e quem desceu.",colabore:"Mande prints e correções."};
+const NAVI={"leaks":"<circle cx=\"11\" cy=\"11\" r=\"7\"/><path d=\"M16.5 16.5 21 21M9 9a2.2 2.2 0 1 1 2.8 2.1c-.6.2-.8.6-.8 1.2M11 14.6h.01\"/>","habilidades":"<path d=\"M12 3l2 5.5 5.5.5-4.2 3.6 1.4 5.6L12 15.2 7.3 18.2l1.4-5.6L4.5 9l5.5-.5z\"/><path d=\"M19 3v3M17.5 4.5h3\"/>","raids":"<path d=\"M4 21V10h3v3h3v-3h4v3h3v-3h3v11\"/><path d=\"M10 21v-4a2 2 0 0 1 4 0v4M12 10V3l5 2-5 2\"/>","calculadora":"<rect x=\"5\" y=\"2.5\" width=\"14\" height=\"19\" rx=\"3\"/><rect x=\"8\" y=\"5.5\" width=\"8\" height=\"4\" rx=\"1\"/><path d=\"M8.5 13h.01M12 13h.01M15.5 13h.01M8.5 16.5h.01M12 16.5h.01M15.5 16.5h.01\"/>","ranking":"<path d=\"M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z\"/><path d=\"M7 6H4.5a2.5 2.5 0 0 0 3 4M17 6h2.5a2.5 2.5 0 0 1-3 4\"/>","personagens":"<circle cx=\"12\" cy=\"8\" r=\"4\"/><path d=\"M4 21a8 8 0 0 1 16 0\"/>","traits":"<path d=\"m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z\"/>","tierlist":"<rect x=\"3\" y=\"4\" width=\"5\" height=\"4\" rx=\"1\"/><rect x=\"3\" y=\"10\" width=\"5\" height=\"4\" rx=\"1\"/><rect x=\"3\" y=\"16\" width=\"5\" height=\"4\" rx=\"1\"/><path d=\"M11 6h10M11 12h7M11 18h4\"/>","time":"<circle cx=\"9\" cy=\"8\" r=\"3.5\"/><path d=\"M2.5 20a6.5 6.5 0 0 1 13 0\"/><circle cx=\"17\" cy=\"9\" r=\"2.5\"/><path d=\"M17 14a4.5 4.5 0 0 1 4.5 6\"/>","combos":"<path d=\"M13 2 4 14h7l-1 8 9-12h-7z\"/>","inimigos":"<path d=\"M12 3a8 8 0 0 0-8 8c0 3 1.5 5 3.5 6v3.5h9V17c2-1 3.5-3 3.5-6a8 8 0 0 0-8-8z\"/><circle cx=\"9\" cy=\"11.5\" r=\"1.6\"/><circle cx=\"15\" cy=\"11.5\" r=\"1.6\"/><path d=\"M10.5 20.5V18M13.5 20.5V18\"/>","elementos":"<path d=\"M12 2.5c3.5 4 6.5 6.8 6.5 11a6.5 6.5 0 0 1-13 0c0-2.8 1.5-4.8 3-6.5.6 1.8 1.6 2.8 2.8 3.2-.3-2.6.1-5 .7-7.7z\"/>","update":"<path d=\"M3.5 12a8.5 8.5 0 1 0 2.6-6.1L3.5 8.5\"/><path d=\"M3.5 3.5v5h5M12 7.5V12l3 2\"/>","colabore":"<path d=\"M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v9a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 4v-4h0A1.5 1.5 0 0 1 4 15.5z\"/><path d=\"M12 13.5c-2.6-1.6-3.8-2.9-3.8-4.3a1.9 1.9 0 0 1 3.8-.4 1.9 1.9 0 0 1 3.8.4c0 1.4-1.2 2.7-3.8 4.3z\"/>"};
 const lobbyTile=([v,l])=>{const g=GTILE[v]||["#888","#555",""];
   return '<a class="ntile" href="#'+v+'" style="--ga:'+g[0]+';--gb:'+g[1]+'"><span class="nbox"><svg viewBox="0 0 24 24" aria-hidden="true">'+(NAVI[v]||"")+'</svg></span><b>'+l+'</b><small>'+(LOBBY[v]||"")+'</small></a>'};
 $("lobby").innerHTML=GROUPS.filter(G=>G[0]!=="inicio").map(G=>'<div class="lgroup" style="--tc:var('+G[2]+')"><h4>'+G[1]+'</h4><div class="lrow">'+G[3].map(v=>lobbyTile([v,TABS.find(x=>x[0]===v)[1]])).join("")+'</div></div>').join("");
@@ -2573,6 +2646,52 @@ function renderAbil(){
 $("hSeg").addEventListener("click",e=>{const b=e.target.closest("button[data-v]");if(!b)return;HTYPE=b.dataset.v;renderAbil()});
 $("hq").addEventListener("input",renderAbil);
 
+// ---------- leaks ----------
+const LEAK={n:"Puppet Master",a:"Aizen",r:"secret",el:"Dark",cl:"Mage",role:"Dano",icon:"puppet-master",
+  b:{hp:298,dps:16,ab:367,cd:20,spd:16,abn:"Black Box",tgt:"Área",src:"Leak (prints do Índice, Lv 1)"},
+  ab:"Black Box: dano em área (367 no Lv 1) que aplica Maldição (Curse). Recarga 20 s.",
+  pa:"Master Plan: o time dele tem 50% mais chance de combate: ×1,5 na chance de crítico, de esquiva e de proc do time. 1★: dobra (×2).",get:"Ainda não está no jogo."};
+PASV["Puppet Master"]=(s,x)=>({util:s>=1?0.35:0.2,notes:["×"+(s>=1?"2":"1,5")+" crítico, esquiva e proc do time"]});
+function leakEval(){if(leakEval.r)return leakEval.r;DB.push(LEAK);let r={};
+  try{const run=(m,raid,s)=>{const E=scoreAll(m,raid,s,true),col=E.filter(e=>colOf(e.c)===0).sort((a,b)=>b.rel-a.rel),i=col.findIndex(e=>e.c===LEAK);
+      return{tier:col[i].tier,rank:i+1,of:col.length,above:col[i-1]?col[i-1].c.n:"",below:col[i+1]?col[i+1].c.n:"",ids:bestTraits(LEAK,m==="geral"?"neutro":m,raid,s)}};
+    r={g0:run("geral",false,0),g1:run("geral",false,1),g2:run("geral",false,2),pr:run("pirate",true,1),cr:run("curse",true,1)}}finally{DB.pop()}
+  return leakEval.r=r}
+function renderLeaks(){const c=LEAK,b=c.b;
+  $("leakCard").innerHTML='<div class="lhd">'+face(c,"portrait")+'<div class="nm"><h3>'+esc(c.n)+' <span class="alias">('+esc(c.a)+')</span></h3><div class="chips">'+pill(RAR.secret,"--r-secret")+elPill(c.el)+pill(CLC[c.cl][0],CLC[c.cl][1])+pill("Dano","--c-dano")+'</div>'+
+    '<div class="base"><div class="h">Vida Lv 1<b>'+b.hp+'</b></div><div class="d">DPS Lv 1<b>'+b.dps+'</b></div><div class="a">Black Box Lv 1<b>'+b.ab+'</b></div><div>Velocidade<b>'+b.spd+'</b></div></div></div></div>'+
+    '<div class="lgrid"><section><h4>Habilidade</h4><p><b class="abn">✦ Black Box</b> · 20 s</p><p>Dano em área: <b>367</b> no Lv 1. Aplica <b>Maldição (Curse)</b>, um efeito novo que ainda não sabemos o que faz.</p></section>'+
+    '<section><h4>Passiva</h4><p class="pmp"><img src="leaks/master-plan.webp" alt=""><b>Master Plan</b></p><p>"A chance de combate do time dele é 50% maior": <b>×1,5</b> na chance de crítico, esquiva e proc do time todo. <b>1★:</b> dobra, <b>×2</b>.</p><p class="small muted">Exemplos: Fire Devil com 30% de esquiva passa para 45% (60% com ele 1★). Mira Certeira e Preciso III dão mais crítico; Concussivo, Farpado e Executor ativam mais vezes.</p></section></div>';
+  const L=[1,10,20,30,40,50],S=L.map(l=>stats(c,l,0,0,["none"],{ach:ACH})),S1=stats(c,50,1,0,["none"],{ach:ACH}),S2=stats(c,50,2,0,["none"],{ach:ACH});
+  const cmpN=["Solo Hunter","First King","Fire Devil","Awakened Sorcerer"],tot=(cc,s)=>(s.dps+(s.cd?s.ab/s.cd:0)*(isAoe(cc)?1.4:1));
+  $("leakCalc").innerHTML='<div class="tbl-wrap"><table class="cst"><thead><tr><th>Nível</th><th class="n">Vida</th><th class="n">DPS</th><th class="n">Black Box</th></tr></thead><tbody>'+
+    L.map((l,i)=>'<tr><td>Lv '+l+'</td><td class="n">'+fmt(S[i].hp)+'</td><td class="n">'+fmt(S[i].dps,1)+'</td><td class="n">'+fmt(S[i].ab)+'</td></tr>').join("")+
+    '<tr><td>Lv 50 · 1★</td><td class="n">'+fmt(S1.hp)+'</td><td class="n">'+fmt(S1.dps,1)+'</td><td class="n">'+fmt(S1.ab)+'</td></tr><tr><td>Lv 50 · 2★</td><td class="n">'+fmt(S2.hp)+'</td><td class="n">'+fmt(S2.dps,1)+'</td><td class="n">'+fmt(S2.ab)+'</td></tr></tbody></table></div>'+
+    '<p class="small muted">Mesma conta dos outros: base Lv 1 × 2<sup>(nível − 1) ÷ 10</sup> × estrelas'+(ACH?', com as suas '+ACH+' conquistas':'')+'. Sem traits.</p>'+
+    '<h4 class="lsub">Contra os melhores de dano (Lv 50, 0★, sem traits)</h4><div class="tbl-wrap"><table class="cst"><thead><tr><th>Boneco</th><th class="n">Vida</th><th class="n">DPS</th><th class="n">Habilidade</th><th class="n">Dano/s</th></tr></thead><tbody>'+
+    [c].concat(cmpN.map(byName)).map(cc=>{const s=stats(cc,50,0,0,["none"],{ach:ACH});return '<tr'+(cc===c?' class="me"':'')+'><td><span class="who">'+face(cc,"mini")+esc(cc.n)+'</span></td><td class="n">'+fmt(s.hp)+'</td><td class="n">'+fmt(s.dps,1)+'</td><td class="n">'+fmt(s.ab)+(isAoe(cc)?' <small>área</small>':'')+'</td><td class="n">'+fmt(tot(cc,s))+'</td></tr>'}).join("")+
+    '</tbody></table></div><p class="small muted">Dano/s = DPS + habilidade ÷ recarga, com +40% para habilidade em área (vários inimigos nos mundos).</p>';
+  const R=leakEval(),line=(lab,x)=>'<li><span class="lab">'+lab+'</span><span class="tierb" style="--pc:var('+tierColor(x.tier)+')">'+x.tier+'</span><span>'+x.rank+'º de '+x.of+' no dano'+(x.above?' · logo abaixo de <b>'+esc(x.above)+'</b>':'')+(x.below?' · acima de <b>'+esc(x.below)+'</b>':'')+'</span></li>';
+  $("leakTier").innerHTML='<ul class="ltier">'+line("Geral · 0★",R.g0)+line("Geral · 1★",R.g1)+line("Geral · 2★",R.g2)+line("Raid Pirate Town · 1★",R.pr)+line("Raid Curse City · 1★",R.cr)+'</ul>'+
+    '<div class="btl"><span class="lab">Melhores traits</span><ul class="btl"><li><span class="lab">1★</span>'+trList(R.g1.ids)+'</li><li><span class="lab">2★</span>'+trList(R.g2.ids)+'</li></ul></div>'+
+    '<p class="small muted">Estimativa pelo mesmo modelo da tier list, colocando ele no meio dos 31 bonecos: conta o dano, a vida, a área (+40% nos mundos) e a passiva como utilidade do time (×1,5 = um pouco menos que um Commander; ×2 com 1★). Ainda não sabemos o tempo de conjuração nem o que a Maldição faz: se ela enfraquecer os inimigos, ele sobe.</p>';
+  renderPoll();if(fbMods)loadPoll()}
+// enquete do mapa
+const POLL={id:"mapa-formigas",opts:[["hxh","Hunter x Hunter","Formigas Quimera e o Rei Meruem"],["sl","Solo Leveling","Ilha de Jeju e o Rei Formiga"]]};
+let PV={hxh:0,sl:0},MYV=store.get("acx-poll-mapa-formigas","");
+async function loadPoll(){if(!fbMods){renderPoll();return}
+  try{const F=fbMods.fs,D=fbMods.D;const q=await F.getDocs(F.collection(D,"enquetes",POLL.id,"votos"));PV={hxh:0,sl:0};q.forEach(d=>{const v=(d.data()||{}).v;if(v in PV)PV[v]++});
+    if(FB.user){const m=await F.getDoc(F.doc(D,"enquetes",POLL.id,"votos",FB.user.uid));if(m.exists())MYV=m.data().v}}catch(e){POLLERR=true}
+  renderPoll()}
+let POLLERR=false;
+function renderPoll(){const tot=PV.hxh+PV.sl,el=$("pollOpts");if(!el)return;
+  el.innerHTML=POLL.opts.map(([k,n,d])=>{const p=tot?Math.round(PV[k]/tot*100):0;return '<button type="button" class="popt'+(MYV===k?' on':'')+'" data-pv="'+k+'" aria-pressed="'+(MYV===k)+'"><span class="pbar" style="width:'+(fbMods?p:(MYV===k?100:0))+'%"></span><b>'+n+'</b><small>'+d+'</small>'+(fbMods?'<span class="pp">'+p+'% · '+PV[k]+'</span>':'')+'</button>'}).join("");
+  $("pollMsg").textContent=POLLERR?"Não deu para carregar os votos agora.":fbMods?(FB.user?(MYV?"Seu voto está marcado. Dá para trocar quando quiser.":"Toque numa opção para votar."):"Entre com o Google para votar (um voto por conta). "+tot+" votos até agora."):"A votação conta no site animechampionswiki.com.br; aqui o seu chute fica salvo só neste aparelho."}
+$("pollOpts").addEventListener("click",async e=>{const b=e.target.closest("[data-pv]");if(!b)return;const k=b.dataset.pv;
+  if(!fbMods){MYV=k;store.set("acx-poll-mapa-formigas",k);renderPoll();return}
+  if(!FB.user){fbLogin();return}
+  try{const F=fbMods.fs;await F.setDoc(F.doc(fbMods.D,"enquetes",POLL.id,"votos",FB.user.uid),{v:k,em:new Date().toISOString()});MYV=k;store.set("acx-poll-mapa-formigas",k);await loadPoll()}catch(er){$("pollMsg").textContent="Não consegui salvar o voto. Tente de novo."}});
+
 // ---------- raids ----------
 let RAIDSEL=store.get("acx-raid","pirate");if(!RAIDS.some(r=>r.id===RAIDSEL))RAIDSEL="pirate";let RAIDFOE="";
 function raidTop(r){const E=tlEval(r.id+"-raid",1,true);const by=col=>E.filter(e=>colOf(e.c)===col).sort((a,b)=>b.rel-a.rel);return by(0).slice(0,3).concat(by(1).slice(0,1),by(2).slice(0,1))}
@@ -2869,7 +2988,7 @@ async function fbInit(){
 async function fbLogin(){if(!fbMods)return;try{await fbMods.auth.signInWithPopup(fbMods.A,new fbMods.auth.GoogleAuthProvider())}catch(e){}}
 function acctHTML(){const u=FB.user;return u?'<span class="small">Conectado como <b>'+esc(String(u.displayName||"jogador").slice(0,40))+'</b></span><button type="button" data-fb="out">Sair</button><span class="small muted">Seu ID: <code>'+esc(u.uid)+'</code></span>'
   :'<button type="button" class="primary" data-fb="in">Entrar com Google</button><span class="small muted">Precisa entrar para enviar correções, publicar tier list e curtir.</span>'}
-function fbAuthChanged(){
+function fbAuthChanged(){if(!$("v-leaks").hidden)loadPoll();
   document.querySelectorAll(".acct").forEach(el=>{el.hidden=false;el.innerHTML=acctHTML()});
   IS_OWNER=false;$("inbox").hidden=true;loadMine();
   if(FB.user)cloudAll().then(()=>{IS_OWNER=true;$("inbox").hidden=false;loadInbox()},()=>{});

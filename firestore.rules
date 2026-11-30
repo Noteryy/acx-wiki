@@ -66,5 +66,15 @@ service cloud.firestore {
           && getAfter(/databases/$(database)/documents/oficial/$(key)).data.likes == get(/databases/$(database)/documents/oficial/$(key)).data.likes - 1;
       }
     }
+
+    // Enquetes (aba Leaks): todos veem os votos; quem entrou com o Google vota 1 vez e pode trocar.
+    match /enquetes/{pid}/votos/{uid} {
+      allow read: if true;
+      allow create, update: if signed() && uid == request.auth.uid
+        && pid in ['mapa-formigas']
+        && request.resource.data.keys().hasOnly(['v', 'em'])
+        && request.resource.data.v in ['hxh', 'sl'];
+      allow delete: if signed() && uid == request.auth.uid;
+    }
   }
 }
