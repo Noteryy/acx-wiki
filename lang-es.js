@@ -108,3 +108,7 @@ Object.assign(ES,{"Count passives":"Contar pasivas","Area ability (+40%)":"Habil
 ": an estimate for abilities that hit several enemies in worlds. Off = same number as the game against 1 enemy.":": estimación para habilidades que golpean a varios enemigos en los mundos. Apagado = el mismo número del juego contra 1 enemigo.",
 "With a map picked, it counts the element advantage. Healers go to the bottom.":"Con un mapa elegido, cuenta la ventaja de elemento. Los sanadores quedan al final."});
 ES_PAT.unshift([/^passive ([+−-]?\d+)%$/,m=>"pasiva "+m[1]+"%"],[/^over 12 s, each (.+)$/,m=>"en 12 s, cada "+(ES[m[1]]||m[1])]);
+// ---------- ES: buffs do time na calculadora ----------
+Object.assign(ES,{"Team buffs":"Buffs del equipo","Bonuses that other champions and traits in your team give. If your in-game card was seen with them active, turn them on here so the numbers match. They add up with the other damage bonuses, like achievements.":"Bonus que dan otros campeones y traits de tu equipo. Si tu carta del juego se vio con ellos activos, enciéndelos aquí para que los números coincidan. Se suman a los otros bonus de daño, como los logros.",
+"Commander in the team (+30% damage)":"Commander en el equipo (+30% de daño)","First King 1★ in the team (+15% damage)":"First King 1★ en el equipo (+15% de daño)","No team buff counting.":"Ningún buff del equipo contando."});
+ES_PAT.unshift([/^Counting: (.+)\.$/,m=>"Contando: "+m[1].replace(" (the champion's own trait)"," (trait del propio campeón)")+"."]);
