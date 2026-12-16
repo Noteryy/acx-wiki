@@ -1,0 +1,23 @@
+{
+ "name": "Anime Champions X Wiki",
+ "short_name": "ACX Wiki",
+ "description": "Tier list, codes, calculator and champions for Anime Champions X (Roblox).",
+ "start_url": "/",
+ "scope": "/",
+ "display": "standalone",
+ "background_color": "#111214",
+ "theme_color": "#111214",
+ "icons": [
+  {
+   "src": "/logo/logo-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "/logo/logo-wiki.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  }
+ ]
+}
